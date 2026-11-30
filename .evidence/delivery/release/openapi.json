@@ -1652,6 +1652,13 @@
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
           "signed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -1953,6 +1960,13 @@
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -2085,6 +2099,13 @@
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -2295,6 +2316,13 @@
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -2428,6 +2456,13 @@
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -2851,6 +2886,18 @@
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
           "signed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          },
+          {
+            "kind": "negative",
+            "role": "primary",
+            "storyId": "unpaid-at-deadline"
+          }
         ]
       }
     },
@@ -3177,6 +3224,13 @@
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -3305,6 +3359,13 @@
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          }
         ]
       }
     },
@@ -3571,6 +3632,18 @@
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          },
+          {
+            "kind": "negative",
+            "role": "primary",
+            "storyId": "unpaid-at-deadline"
+          }
         ]
       }
     },
@@ -3595,6 +3668,12 @@
                   "summary": "subscribe-and-open#post",
                   "value": {
                     "id": "subscribe-and-open-post"
+                  }
+                },
+                "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                  "summary": "unpaid-at-deadline#expired-payment",
+                  "value": {
+                    "id": "unpaid-at-deadline-expired-payment"
                   }
                 }
               },
@@ -3691,6 +3770,19 @@
             }
           },
           "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                    "summary": "unpaid-at-deadline#expired-payment",
+                    "value": {
+                      "error": "PAYMENT_WINDOW_CLOSED"
+                    }
+                  }
+                },
+                "schema": {}
+              }
+            },
             "description": "业务窗口已关闭或资源状态冲突"
           },
           "422": {
@@ -3724,6 +3816,18 @@
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "subscribe-and-open"
+          },
+          {
+            "kind": "negative",
+            "role": "negative",
+            "storyId": "unpaid-at-deadline"
+          }
         ]
       }
     },
