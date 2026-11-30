@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.payment-received",
+  "kind": "derivation",
+  "label": "到账金额取自代付凭证的实付金额",
+  "description": "到账金额取自代付凭证的实付金额",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "receipt": {
+      "ref": "confirmation.transfer"
+    }
+  },
+  "expression": "receipt.paid_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "confirmation.subscription-payment",
+    "attribute": "paid_minor"
+  }
+}

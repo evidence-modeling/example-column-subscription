@@ -1,0 +1,33 @@
+meta {
+  name: unpaid-at-deadline#expired-payment
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_2_1_1}}/subscription-payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.subscriber
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "id": "unpaid-at-deadline-expired-payment"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.error: eq "PAYMENT_WINDOW_CLOSED"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,44 @@
+{
+  "type": "entity",
+  "id": "contract.subscription",
+  "category": "evidence",
+  "kind": "contract",
+  "label": "专栏订阅合同（Column Subscription）",
+  "contextRef": "context.content-subscription",
+  "roleRefs": [
+    "role.subscriber",
+    "role.publisher"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "column_id",
+      "label": "订阅专栏编号",
+      "meaning": "订阅专栏编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "price_minor",
+      "label": "订阅标价",
+      "meaning": "订阅标价，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

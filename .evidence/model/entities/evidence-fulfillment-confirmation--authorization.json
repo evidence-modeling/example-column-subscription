@@ -1,0 +1,27 @@
+{
+  "type": "entity",
+  "id": "confirmation.authorization",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "扣款授权回执（Debit Authorization）",
+  "contextRef": "context.third-party-payment",
+  "responsibleRoleRef": "role.principal",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    }
+  ]
+}

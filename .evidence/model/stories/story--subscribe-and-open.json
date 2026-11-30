@@ -1,0 +1,181 @@
+{
+  "type": "story",
+  "id": "subscribe-and-open",
+  "title": "正常订阅开通",
+  "kind": "primary",
+  "steps": [
+    {
+      "id": "subscribe",
+      "sequence": 1,
+      "actorRef": "role.subscriber",
+      "activity": "签订专栏订阅合同",
+      "workObjectRef": "contract.subscription",
+      "targetActorRef": "role.publisher",
+      "asOf": "2026-07-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "subscribe-and-open-subscribe",
+        "column_id": "column-history",
+        "price_minor": 3900,
+        "signed_at": "2026-07-01T09:00:00Z"
+      }
+    },
+    {
+      "id": "bill",
+      "sequence": 2,
+      "actorRef": "role.publisher",
+      "activity": "请订阅人支付专栏订阅款",
+      "workObjectRef": "request.subscription-payment",
+      "targetActorRef": "role.subscriber",
+      "asOf": "2026-07-01T09:00:00Z",
+      "basedOn": [
+        "subscribe"
+      ],
+      "values": {
+        "id": "subscribe-and-open-bill",
+        "amount_due_minor": 3900,
+        "started_at": "2026-07-01T09:00:00Z",
+        "expired_at": "2026-07-02T09:00:00Z"
+      }
+    },
+    {
+      "id": "mandate",
+      "sequence": 3,
+      "actorRef": "role.principal",
+      "activity": "委托支付机构代付订阅款",
+      "workObjectRef": "contract.payment-mandate",
+      "targetActorRef": "role.payment-agent",
+      "asOf": "2026-07-01T10:00:00Z",
+      "basedOn": [
+        "bill"
+      ],
+      "values": {
+        "id": "subscribe-and-open-mandate",
+        "bill_id": "subscribe-and-open-bill",
+        "amount_minor": 3900,
+        "signed_at": "2026-07-01T10:00:00Z"
+      }
+    },
+    {
+      "id": "authorize-debit",
+      "sequence": 4,
+      "actorRef": "role.payment-agent",
+      "activity": "申请扣款授权",
+      "workObjectRef": "request.authorization",
+      "targetActorRef": "role.principal",
+      "asOf": "2026-07-01T10:00:00Z",
+      "basedOn": [
+        "mandate"
+      ],
+      "values": {
+        "id": "subscribe-and-open-authorize-debit",
+        "started_at": "2026-07-01T10:00:00Z",
+        "expired_at": "2026-07-02T10:00:00Z"
+      }
+    },
+    {
+      "id": "authorize",
+      "sequence": 5,
+      "actorRef": "role.principal",
+      "activity": "确认账户扣款授权",
+      "workObjectRef": "confirmation.authorization",
+      "targetActorRef": "role.payment-agent",
+      "asOf": "2026-07-01T10:00:00Z",
+      "basedOn": [
+        "authorize-debit"
+      ],
+      "values": {
+        "id": "subscribe-and-open-authorize",
+        "confirmed_at": "2026-07-01T10:00:00Z"
+      }
+    },
+    {
+      "id": "instruct",
+      "sequence": 6,
+      "actorRef": "role.principal",
+      "activity": "指示向内容平台转账",
+      "workObjectRef": "request.transfer",
+      "targetActorRef": "role.payment-agent",
+      "asOf": "2026-07-01T11:00:00Z",
+      "basedOn": [
+        "authorize"
+      ],
+      "values": {
+        "id": "subscribe-and-open-instruct",
+        "started_at": "2026-07-01T11:00:00Z",
+        "expired_at": "2026-07-02T11:00:00Z"
+      }
+    },
+    {
+      "id": "transfer",
+      "sequence": 7,
+      "actorRef": "role.payment-agent",
+      "activity": "签发代付支付凭证",
+      "workObjectRef": "confirmation.transfer",
+      "targetActorRef": "role.principal",
+      "asOf": "2026-07-01T11:00:00Z",
+      "basedOn": [
+        "instruct"
+      ],
+      "values": {
+        "id": "subscribe-and-open-transfer",
+        "bill_id": "subscribe-and-open-bill",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-07-01T11:00:00Z"
+      }
+    },
+    {
+      "id": "post",
+      "sequence": 8,
+      "actorRef": "role.subscriber",
+      "activity": "以代付凭证核销订阅款",
+      "workObjectRef": "confirmation.subscription-payment",
+      "targetActorRef": "role.publisher",
+      "asOf": "2026-07-01T11:00:00Z",
+      "basedOn": [
+        "bill",
+        "transfer"
+      ],
+      "values": {
+        "id": "subscribe-and-open-post",
+        "receipt_id": "subscribe-and-open-transfer",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-07-01T11:00:00Z"
+      }
+    },
+    {
+      "id": "open",
+      "sequence": 9,
+      "actorRef": "role.subscriber",
+      "activity": "申请开通阅读权限",
+      "workObjectRef": "request.access",
+      "targetActorRef": "role.publisher",
+      "asOf": "2026-07-01T12:00:00Z",
+      "basedOn": [
+        "post"
+      ],
+      "values": {
+        "id": "subscribe-and-open-open",
+        "started_at": "2026-07-01T12:00:00Z",
+        "expired_at": "2026-07-02T12:00:00Z"
+      }
+    },
+    {
+      "id": "grant",
+      "sequence": 10,
+      "actorRef": "role.publisher",
+      "activity": "开通约定专栏并出具回执",
+      "workObjectRef": "confirmation.access",
+      "targetActorRef": "role.subscriber",
+      "asOf": "2026-07-01T12:00:00Z",
+      "basedOn": [
+        "open"
+      ],
+      "values": {
+        "id": "subscribe-and-open-grant",
+        "column_id": "column-history",
+        "confirmed_at": "2026-07-01T12:00:00Z"
+      }
+    }
+  ]
+}

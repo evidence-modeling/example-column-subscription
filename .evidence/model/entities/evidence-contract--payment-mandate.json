@@ -1,0 +1,44 @@
+{
+  "type": "entity",
+  "id": "contract.payment-mandate",
+  "category": "evidence",
+  "kind": "contract",
+  "label": "代付委托书（Payment Mandate）",
+  "contextRef": "context.third-party-payment",
+  "roleRefs": [
+    "role.principal",
+    "role.payment-agent"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "bill_id",
+      "label": "委托支付的订阅款申请编号",
+      "meaning": "委托支付的订阅款申请编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "amount_minor",
+      "label": "委托支付金额",
+      "meaning": "委托支付金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

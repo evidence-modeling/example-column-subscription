@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.processor-role.payment-agent",
+  "kind": "plays_role",
+  "sourceRef": "party.processor",
+  "targetRef": "role.payment-agent",
+  "label": "担任代付服务方"
+}

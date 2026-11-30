@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.access-column",
+  "kind": "derivation",
+  "label": "开通订阅合同指定的专栏",
+  "description": "开通订阅合同指定的专栏",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "subscription": {
+      "ref": "contract.subscription"
+    }
+  },
+  "expression": "subscription.column_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.access",
+    "attribute": "column_id"
+  }
+}

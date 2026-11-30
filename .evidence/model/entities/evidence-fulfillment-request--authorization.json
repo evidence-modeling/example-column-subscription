@@ -1,0 +1,38 @@
+{
+  "type": "entity",
+  "id": "request.authorization",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "扣款授权申请（Debit Authorization Request）",
+  "contextRef": "context.third-party-payment",
+  "responsibleRoleRef": "role.payment-agent",
+  "fulfillmentAction": "授权扣划订阅款",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.authorization-deadline"
+    }
+  ]
+}

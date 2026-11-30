@@ -1,0 +1,46 @@
+{
+  "type": "entity",
+  "id": "request.subscription-payment",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "订阅款申请（Subscription Payment Request）",
+  "contextRef": "context.content-subscription",
+  "responsibleRoleRef": "role.publisher",
+  "fulfillmentAction": "支付专栏订阅款",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.subscription-payment-deadline"
+    },
+    {
+      "name": "amount_due_minor",
+      "label": "应付订阅款",
+      "meaning": "应付订阅款，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.subscription-price"
+    }
+  ]
+}

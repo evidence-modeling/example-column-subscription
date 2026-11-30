@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.publisher-role.publisher",
+  "kind": "plays_role",
+  "sourceRef": "party.publisher",
+  "targetRef": "role.publisher",
+  "label": "担任内容提供方"
+}

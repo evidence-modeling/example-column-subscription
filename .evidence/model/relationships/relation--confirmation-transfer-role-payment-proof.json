@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.transfer-role.payment-proof",
+  "kind": "plays_role",
+  "sourceRef": "confirmation.transfer",
+  "targetRef": "role.payment-proof",
+  "label": "支付机构的代付回执用作订阅合同的到账依据"
+}

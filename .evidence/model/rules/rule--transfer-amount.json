@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.transfer-amount",
+  "kind": "derivation",
+  "label": "按已授权委托书上的金额划款",
+  "description": "按已授权委托书上的金额划款",
+  "contextRef": "context.third-party-payment",
+  "bindings": {
+    "mandate": {
+      "ref": "contract.payment-mandate"
+    }
+  },
+  "expression": "mandate.amount_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "confirmation.transfer",
+    "attribute": "paid_minor"
+  }
+}

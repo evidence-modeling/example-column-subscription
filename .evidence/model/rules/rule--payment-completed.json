@@ -1,0 +1,21 @@
+{
+  "type": "rule",
+  "id": "rule.payment-completed",
+  "kind": "completion",
+  "label": "代付款须对应本次账单、金额足额且在付款窗口内到账",
+  "description": "代付款须对应本次账单、金额足额且在付款窗口内到账",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "bill": {
+      "ref": "request.subscription-payment"
+    },
+    "receipt": {
+      "ref": "confirmation.transfer"
+    },
+    "posting": {
+      "ref": "confirmation.subscription-payment"
+    }
+  },
+  "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
+  "resultType": "bool"
+}

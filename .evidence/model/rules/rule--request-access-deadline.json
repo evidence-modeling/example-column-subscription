@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.access-deadline",
+  "kind": "derivation",
+  "label": "专栏开通申请自发起起 24 小时有效",
+  "description": "专栏开通申请自发起起 24 小时有效",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "self": {
+      "ref": "request.access"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.access",
+    "attribute": "expired_at"
+  }
+}

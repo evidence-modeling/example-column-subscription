@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.reader-role.principal",
+  "kind": "plays_role",
+  "sourceRef": "party.reader",
+  "targetRef": "role.principal",
+  "label": "担任付款委托方"
+}

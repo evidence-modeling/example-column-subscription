@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.payment-expired",
+  "kind": "breach",
+  "label": "付款窗口结束时仍无及时到账确认",
+  "description": "付款窗口结束时仍无及时到账确认",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "bill": {
+      "ref": "request.subscription-payment"
+    },
+    "postings": {
+      "ref": "confirmation.subscription-payment",
+      "cardinality": "many"
+    },
+    "asOf": {
+      "type": "timestamp"
+    }
+  },
+  "expression": "asOf > bill.expired_at && !postings.exists(p, p.confirmed_at >= bill.started_at && p.confirmed_at <= bill.expired_at && p.paid_minor == bill.amount_due_minor)",
+  "resultType": "bool"
+}

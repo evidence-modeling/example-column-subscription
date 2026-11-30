@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.transfer-deadline",
+  "kind": "derivation",
+  "label": "代付指令自发起起 24 小时有效",
+  "description": "代付指令自发起起 24 小时有效",
+  "contextRef": "context.third-party-payment",
+  "bindings": {
+    "self": {
+      "ref": "request.transfer"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.transfer",
+    "attribute": "expired_at"
+  }
+}

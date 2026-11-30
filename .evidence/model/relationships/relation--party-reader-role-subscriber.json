@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.reader-role.subscriber",
+  "kind": "plays_role",
+  "sourceRef": "party.reader",
+  "targetRef": "role.subscriber",
+  "label": "担任订阅方"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.payment-receipt",
+  "kind": "derivation",
+  "label": "沿用支付机构签发的回执编号",
+  "description": "沿用支付机构签发的回执编号",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "receipt": {
+      "ref": "confirmation.transfer"
+    }
+  },
+  "expression": "receipt.id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.subscription-payment",
+    "attribute": "receipt_id"
+  }
+}

@@ -1,0 +1,35 @@
+meta {
+  name: subscribe-and-open#authorize-debit
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/payment-mandates/{{capture_1_3_1}}/authorization
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.payment-agent
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "id": "subscribe-and-open-authorize-debit"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-07-02T10:00:00Z"
+  res.body?.id: eq "subscribe-and-open-authorize-debit"
+  res.body?.started_at: eq "2026-07-01T10:00:00Z"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

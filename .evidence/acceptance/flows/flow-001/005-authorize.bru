@@ -1,0 +1,34 @@
+meta {
+  name: subscribe-and-open#authorize
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/payment-mandates/{{capture_1_3_1}}/authorization/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.principal
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "id": "subscribe-and-open-authorize"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-07-01T10:00:00Z"
+  res.body?.id: eq "subscribe-and-open-authorize"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

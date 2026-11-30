@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.third-party-payment",
+  "category": "context",
+  "kind": "contract",
+  "label": "第三方代付协议（Payment Mandate）",
+  "rootRefs": [
+    "contract.payment-mandate"
+  ]
+}

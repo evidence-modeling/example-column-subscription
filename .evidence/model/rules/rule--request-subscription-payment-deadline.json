@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.subscription-payment-deadline",
+  "kind": "derivation",
+  "label": "订阅款申请自发起起 24 小时有效",
+  "description": "订阅款申请自发起起 24 小时有效",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "self": {
+      "ref": "request.subscription-payment"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.subscription-payment",
+    "attribute": "expired_at"
+  }
+}

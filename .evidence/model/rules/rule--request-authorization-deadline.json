@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.authorization-deadline",
+  "kind": "derivation",
+  "label": "扣款授权申请自发起起 24 小时有效",
+  "description": "扣款授权申请自发起起 24 小时有效",
+  "contextRef": "context.third-party-payment",
+  "bindings": {
+    "self": {
+      "ref": "request.authorization"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.authorization",
+    "attribute": "expired_at"
+  }
+}

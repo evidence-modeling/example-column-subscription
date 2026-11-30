@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.content-subscription",
+  "category": "context",
+  "kind": "contract",
+  "label": "内容订阅协议（Content Subscription）",
+  "rootRefs": [
+    "contract.subscription"
+  ]
+}

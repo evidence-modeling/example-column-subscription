@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.authorization-request.authorization",
+  "kind": "references",
+  "sourceRef": "confirmation.authorization",
+  "targetRef": "request.authorization",
+  "label": "对本次申请出具回执",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

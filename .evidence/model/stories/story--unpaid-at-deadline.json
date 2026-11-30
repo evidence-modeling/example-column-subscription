@@ -1,0 +1,65 @@
+{
+  "type": "story",
+  "id": "unpaid-at-deadline",
+  "title": "超时未支付",
+  "kind": "negative",
+  "steps": [
+    {
+      "id": "subscribe",
+      "sequence": 1,
+      "actorRef": "role.subscriber",
+      "activity": "签订专栏订阅合同",
+      "workObjectRef": "contract.subscription",
+      "targetActorRef": "role.publisher",
+      "asOf": "2026-07-06T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "unpaid-at-deadline-subscribe",
+        "column_id": "column-history",
+        "price_minor": 3900,
+        "signed_at": "2026-07-06T09:00:00Z"
+      }
+    },
+    {
+      "id": "bill",
+      "sequence": 2,
+      "actorRef": "role.publisher",
+      "activity": "请订阅人支付专栏订阅款",
+      "workObjectRef": "request.subscription-payment",
+      "targetActorRef": "role.subscriber",
+      "asOf": "2026-07-06T09:00:00Z",
+      "basedOn": [
+        "subscribe"
+      ],
+      "values": {
+        "id": "unpaid-at-deadline-bill",
+        "amount_due_minor": 3900,
+        "started_at": "2026-07-06T09:00:00Z",
+        "expired_at": "2026-07-07T09:00:00Z"
+      }
+    },
+    {
+      "id": "expired-payment",
+      "sequence": 3,
+      "actorRef": "role.subscriber",
+      "activity": "支付窗口关闭后尝试确认到账",
+      "workObjectRef": "confirmation.subscription-payment",
+      "targetActorRef": "role.publisher",
+      "asOf": "2026-07-07T10:00:00Z",
+      "basedOn": [
+        "bill"
+      ],
+      "values": {
+        "id": "unpaid-at-deadline-expired-payment",
+        "confirmed_at": "2026-07-07T10:00:00Z"
+      },
+      "expectedStatus": 409,
+      "inputs": {
+        "id": "unpaid-at-deadline-expired-payment"
+      },
+      "expect": {
+        "$.error": "PAYMENT_WINDOW_CLOSED"
+      }
+    }
+  ]
+}

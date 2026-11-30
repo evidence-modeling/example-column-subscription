@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.transfer-bill",
+  "kind": "derivation",
+  "label": "付款回执标明委托书指定的订阅款申请",
+  "description": "付款回执标明委托书指定的订阅款申请",
+  "contextRef": "context.third-party-payment",
+  "bindings": {
+    "mandate": {
+      "ref": "contract.payment-mandate"
+    }
+  },
+  "expression": "mandate.bill_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "confirmation.transfer",
+    "attribute": "bill_id"
+  }
+}

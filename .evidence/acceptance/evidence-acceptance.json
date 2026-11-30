@@ -1,0 +1,1333 @@
+{
+  "projection": {
+    "flows": [
+      {
+        "id": "subscribe-and-open",
+        "steps": [
+          {
+            "actingRoleRef": "role.subscriber",
+            "asOf": "2026-07-01T09:00:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-history",
+              "$[\"id\"]": "subscribe-and-open-subscribe",
+              "$[\"price_minor\"]": 3900,
+              "$[\"signed_at\"]": "2026-07-01T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "column_id": "column-history",
+              "id": "subscribe-and-open-subscribe",
+              "price_minor": 3900
+            },
+            "parameters": {},
+            "ref": "subscribe-and-open#subscribe",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}"
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "subscribe-and-open-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}"
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "unpaid-at-deadline-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "column_id": {
+                  "description": "订阅专栏编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "订阅标价，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "column_id",
+                "price_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-01T09:00:00Z",
+            "assertions": {
+              "$[\"amount_due_minor\"]": 3900,
+              "$[\"expired_at\"]": "2026-07-02T09:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-bill",
+              "$[\"started_at\"]": "2026-07-01T09:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-bill"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#bill",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}/subscription-payment"
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-02T09:00:00Z",
+                  "id": "subscribe-and-open-bill",
+                  "started_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}/subscription-payment"
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-07T09:00:00Z",
+                  "id": "unpaid-at-deadline-bill",
+                  "started_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "amount_due_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应付订阅款，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.subscription-price",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.subscription-price"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.subscription-payment-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.subscription-payment-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "amount_due_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.principal",
+            "asOf": "2026-07-01T10:00:00Z",
+            "assertions": {
+              "$[\"amount_minor\"]": 3900,
+              "$[\"bill_id\"]": "subscribe-and-open-bill",
+              "$[\"id\"]": "subscribe-and-open-mandate",
+              "$[\"signed_at\"]": "2026-07-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "inputs": {
+              "amount_minor": 3900,
+              "bill_id": "subscribe-and-open-bill",
+              "id": "subscribe-and-open-mandate"
+            },
+            "parameters": {},
+            "ref": "subscribe-and-open#mandate",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署代付委托书（Payment Mandate），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payment-mandates/{contractId}"
+                    }
+                  },
+                  "amount_minor": 3900,
+                  "bill_id": "subscribe-and-open-bill",
+                  "id": "subscribe-and-open-mandate",
+                  "signed_at": "2026-07-01T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "amount_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "委托支付金额，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "bill_id": {
+                  "description": "委托支付的订阅款申请编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "bill_id",
+                "amount_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/payment-mandates"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.payment-agent",
+            "asOf": "2026-07-01T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-02T10:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-authorize-debit",
+              "$[\"started_at\"]": "2026-07-01T10:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-authorize-debit"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-and-open#authorize-debit",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起扣款授权申请（Debit Authorization Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payment-mandates/{contractId}/authorization"
+                    }
+                  },
+                  "expired_at": "2026-07-02T10:00:00Z",
+                  "id": "subscribe-and-open-authorize-debit",
+                  "started_at": "2026-07-01T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.authorization-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.authorization-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/payment-mandates/{contractId}/authorization"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.principal",
+            "asOf": "2026-07-01T10:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-01T10:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-authorize"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-authorize"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-and-open#authorize",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/authorizations/{authorizationId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-01T10:00:00Z",
+                  "id": "subscribe-and-open-authorize"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/payment-mandates/{contractId}/authorization/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.principal",
+            "asOf": "2026-07-01T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-instruct",
+              "$[\"started_at\"]": "2026-07-01T11:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-instruct"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-and-open#instruct",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起代付指令（Transfer Instruction），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payment-mandates/{contractId}/transfer"
+                    }
+                  },
+                  "expired_at": "2026-07-02T11:00:00Z",
+                  "id": "subscribe-and-open-instruct",
+                  "started_at": "2026-07-01T11:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.transfer-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.transfer-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/payment-mandates/{contractId}/transfer"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.payment-agent",
+            "asOf": "2026-07-01T11:00:00Z",
+            "assertions": {
+              "$[\"bill_id\"]": "subscribe-and-open-bill",
+              "$[\"confirmed_at\"]": "2026-07-01T11:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-transfer",
+              "$[\"paid_minor\"]": 3900
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-transfer"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-and-open#transfer",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/transfers/{transferId}"
+                    }
+                  },
+                  "bill_id": "subscribe-and-open-bill",
+                  "confirmed_at": "2026-07-01T11:00:00Z",
+                  "id": "subscribe-and-open-transfer",
+                  "paid_minor": 3900
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "bill_id": {
+                  "description": "对应订阅款申请编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.transfer-bill",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.transfer-bill"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际划付金额，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.transfer-amount",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.transfer-amount"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "bill_id",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/payment-mandates/{contractId}/transfer/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.subscriber",
+            "asOf": "2026-07-01T11:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-01T11:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-post",
+              "$[\"paid_minor\"]": 3900,
+              "$[\"receipt_id\"]": "subscribe-and-open-transfer"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-post"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#post",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscription-payments/{subscriptionPaymentId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-01T11:00:00Z",
+                  "id": "subscribe-and-open-post",
+                  "paid_minor": 3900,
+                  "receipt_id": "subscribe-and-open-transfer"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "到账金额，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.payment-received",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.payment-received"
+                },
+                "receipt_id": {
+                  "description": "原代付回执编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.payment-receipt",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.payment-receipt"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "receipt_id",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.subscriber",
+            "asOf": "2026-07-01T12:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-02T12:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-open",
+              "$[\"started_at\"]": "2026-07-01T12:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-open"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#open",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起专栏开通申请（Column Access Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}/access"
+                    }
+                  },
+                  "expired_at": "2026-07-02T12:00:00Z",
+                  "id": "subscribe-and-open-open",
+                  "started_at": "2026-07-01T12:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.access-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.access-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/access"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-01T12:00:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-history",
+              "$[\"confirmed_at\"]": "2026-07-01T12:00:00Z",
+              "$[\"id\"]": "subscribe-and-open-grant"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "subscribe-and-open-grant"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#grant",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/accesses/{accessId}"
+                    }
+                  },
+                  "column_id": "column-history",
+                  "confirmed_at": "2026-07-01T12:00:00Z",
+                  "id": "subscribe-and-open-grant"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "column_id": {
+                  "description": "开通的专栏编号",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.access-column",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.access-column"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "column_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/access/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "id": "unpaid-at-deadline",
+        "steps": [
+          {
+            "actingRoleRef": "role.subscriber",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-history",
+              "$[\"id\"]": "unpaid-at-deadline-subscribe",
+              "$[\"price_minor\"]": 3900,
+              "$[\"signed_at\"]": "2026-07-06T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "column_id": "column-history",
+              "id": "unpaid-at-deadline-subscribe",
+              "price_minor": 3900
+            },
+            "parameters": {},
+            "ref": "unpaid-at-deadline#subscribe",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}"
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "subscribe-and-open-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}"
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "unpaid-at-deadline-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "column_id": {
+                  "description": "订阅专栏编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "订阅标价，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "column_id",
+                "price_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"amount_due_minor\"]": 3900,
+              "$[\"expired_at\"]": "2026-07-07T09:00:00Z",
+              "$[\"id\"]": "unpaid-at-deadline-bill",
+              "$[\"started_at\"]": "2026-07-06T09:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "unpaid-at-deadline-bill"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "unpaid-at-deadline#bill",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}/subscription-payment"
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-02T09:00:00Z",
+                  "id": "subscribe-and-open-bill",
+                  "started_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/subscriptions/{contractId}/subscription-payment"
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-07T09:00:00Z",
+                  "id": "unpaid-at-deadline-bill",
+                  "started_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "amount_due_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应付订阅款，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.subscription-price",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.subscription-price"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.subscription-payment-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.subscription-payment-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "amount_due_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.subscriber",
+            "asOf": "2026-07-07T10:00:00Z",
+            "assertions": {
+              "$.error": "PAYMENT_WINDOW_CLOSED"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "unpaid-at-deadline-expired-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "unpaid-at-deadline#expired-payment",
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
+            },
+            "status": 409
+          }
+        ]
+      }
+    ],
+    "modelId": "column-subscription"
+  },
+  "version": 1
+}

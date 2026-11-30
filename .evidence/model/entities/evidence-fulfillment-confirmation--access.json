@@ -1,0 +1,35 @@
+{
+  "type": "entity",
+  "id": "confirmation.access",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "阅读权限开通回执（Column Access Grant）",
+  "contextRef": "context.content-subscription",
+  "responsibleRoleRef": "role.publisher",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "column_id",
+      "label": "开通的专栏编号",
+      "meaning": "开通的专栏编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.access-column"
+    }
+  ]
+}

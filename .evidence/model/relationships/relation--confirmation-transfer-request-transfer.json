@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.transfer-request.transfer",
+  "kind": "references",
+  "sourceRef": "confirmation.transfer",
+  "targetRef": "request.transfer",
+  "label": "对本次申请出具回执",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

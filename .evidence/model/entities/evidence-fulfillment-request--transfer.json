@@ -1,0 +1,38 @@
+{
+  "type": "entity",
+  "id": "request.transfer",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "代付指令（Transfer Instruction）",
+  "contextRef": "context.third-party-payment",
+  "responsibleRoleRef": "role.principal",
+  "fulfillmentAction": "按委托向内容平台划款",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.transfer-deadline"
+    }
+  ]
+}

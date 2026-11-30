@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.subscription-price",
+  "kind": "derivation",
+  "label": "应付订阅款等于合同标价",
+  "description": "应付订阅款等于合同标价",
+  "contextRef": "context.content-subscription",
+  "bindings": {
+    "subscription": {
+      "ref": "contract.subscription"
+    }
+  },
+  "expression": "subscription.price_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "request.subscription-payment",
+    "attribute": "amount_due_minor"
+  }
+}

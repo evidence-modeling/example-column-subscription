@@ -1,0 +1,13 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "7.0",
+  "id": "column-subscription",
+  "name": "内容专栏订阅与第三方代付",
+  "description": "平台凭支付机构签发的代付回执确认订阅款，再为订阅人开通专栏。",
+  "version": "1.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": [
+    "context.content-subscription",
+    "context.third-party-payment"
+  ]
+}
