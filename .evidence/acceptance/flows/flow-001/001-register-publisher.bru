@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.publisher
   x-evidence-asof: {{asOf}}
@@ -25,6 +26,9 @@ body:json {
 
 vars:post-response {
   capture_1_1_1: res.body?.id
+  address_1_1: req.getUrl()
+  address_1_1_1: res.body?._links?.["self"]
+  address_1_1_2: res.getHeader("location")
 }
 
 assert {
@@ -35,6 +39,9 @@ assert {
 tests {
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
   });
   test("$[\"display_name\"]", function () {
     expect(res.body?.display_name).to.equal("内容平台");

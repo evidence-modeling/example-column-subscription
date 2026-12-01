@@ -5,12 +5,13 @@ meta {
 }
 
 post {
-  url: {{host}}/payment-mandates/{{capture_1_6_1}}/authorization
+  url: {{host}}
   body: json
   auth: none
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.payment-agent
   x-evidence-asof: {{asOf_2}}
@@ -22,11 +23,53 @@ body:json {
   }
 }
 
+script:pre-request {
+  const link = bru.getVar("address_1_6_2");
+  let href = typeof link === "string" ? link : link?.href;
+  if (!href) throw new Error("Missing next:request.authorization link");
+  if (link?.templated) {
+    const parameters = {"contractId":"capture_1_6_1"};
+    href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+      if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
+      return encodeURIComponent(value);
+    });
+  }
+  const base = bru.getVar("address_1_6");
+  const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+  if (!origin) throw new Error("Missing upstream request URL");
+  if (/^https?:\/\//i.test(href)) req.setUrl(href);
+  else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+  else if (href.startsWith("/")) req.setUrl(origin + href);
+  else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+  else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+}
+
+vars:post-response {
+  address_1_7: req.getUrl()
+  address_1_7_1: res.body?._links?.["self"]
+  address_1_7_2: res.body?._links?.["next:confirmation.authorization"]
+  address_1_7_3: res.getHeader("location")
+}
+
 assert {
   res.status: eq 201
   res.body?.expired_at: eq "2026-07-02T10:00:00Z"
   res.body?.id: eq "subscribe-and-open-authorize-debit"
   res.body?.started_at: eq "2026-07-01T10:00:00Z"
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:confirmation.authorization", function () {
+    expect(res.body?._links?.["next:confirmation.authorization"]?.href).to.be.a("string").and.match(/\S/);
+  });
 }
 
 settings {

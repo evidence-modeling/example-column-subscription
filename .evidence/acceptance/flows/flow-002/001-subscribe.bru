@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.subscriber
   x-evidence-asof: {{asOf_5}}
@@ -26,6 +27,13 @@ body:json {
 
 vars:post-response {
   capture_2_1_1: res.body?.id
+  address_2_1: req.getUrl()
+  address_2_1_1: res.body?._links?.["self"]
+  address_2_1_2: res.body?._links?.["next:request.access"]
+  address_2_1_3: res.body?._links?.["next:request.subscription-payment"]
+  address_2_1_4: res.body?._links?.["party:party.publisher"]
+  address_2_1_5: res.body?._links?.["subject:thing.column"]
+  address_2_1_6: res.getHeader("location")
 }
 
 assert {
@@ -34,6 +42,27 @@ assert {
   res.body?.id: eq "unpaid-at-deadline-subscribe"
   res.body?.price_minor: eq 3900
   res.body?.signed_at: eq "2026-07-06T09:00:00Z"
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.access", function () {
+    expect(res.body?._links?.["next:request.access"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.subscription-payment", function () {
+    expect(res.body?._links?.["next:request.subscription-payment"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link party:party.publisher", function () {
+    expect(res.body?._links?.["party:party.publisher"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link subject:thing.column", function () {
+    expect(res.body?._links?.["subject:thing.column"]?.href).to.be.a("string").and.match(/\S/);
+  });
 }
 
 settings {

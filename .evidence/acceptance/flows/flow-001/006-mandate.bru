@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.principal
   x-evidence-asof: {{asOf_2}}
@@ -26,6 +27,11 @@ body:json {
 
 vars:post-response {
   capture_1_6_1: res.body?.id
+  address_1_6: req.getUrl()
+  address_1_6_1: res.body?._links?.["self"]
+  address_1_6_2: res.body?._links?.["next:request.authorization"]
+  address_1_6_3: res.body?._links?.["next:request.transfer"]
+  address_1_6_4: res.getHeader("location")
 }
 
 assert {
@@ -34,6 +40,21 @@ assert {
   res.body?.bill_id: eq "subscribe-and-open-bill"
   res.body?.id: eq "subscribe-and-open-mandate"
   res.body?.signed_at: eq "2026-07-01T10:00:00Z"
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.authorization", function () {
+    expect(res.body?._links?.["next:request.authorization"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.transfer", function () {
+    expect(res.body?._links?.["next:request.transfer"]?.href).to.be.a("string").and.match(/\S/);
+  });
 }
 
 settings {

@@ -14,12 +14,21 @@
             "captures": {
               "capture_1_0": "$.id"
             },
+            "contextRef": "context.publishing",
+            "dependencies": [],
             "inputs": {
               "display_name": "内容平台",
               "id": "publisher-main"
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/publishers"
+            },
             "parameters": {},
             "ref": "subscribe-and-open#register-publisher",
+            "requiredLinkRels": [
+              "self"
+            ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
@@ -83,6 +92,7 @@
               "method": "POST",
               "path": "/publishers"
             },
+            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -95,14 +105,25 @@
             "captures": {
               "capture_2_0": "$.id"
             },
+            "contextRef": "context.publishing",
+            "dependencies": [
+              "subscribe-and-open#register-publisher"
+            ],
             "inputs": {
               "id": "column-history",
               "title": "历史专栏"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/publishers/{publisherId}/columns"
             },
             "parameters": {
               "publisherId": "capture_1_0"
             },
             "ref": "subscribe-and-open#register-column",
+            "requiredLinkRels": [
+              "self"
+            ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
@@ -166,6 +187,7 @@
               "method": "POST",
               "path": "/publishers/{publisherId}/columns"
             },
+            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -176,15 +198,26 @@
               "$[\"title\"]": "开篇"
             },
             "captures": {},
+            "contextRef": "context.publishing",
+            "dependencies": [
+              "subscribe-and-open#register-column"
+            ],
             "inputs": {
               "id": "chapter-history-01",
               "title": "开篇"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
             },
             "parameters": {
               "columnId": "capture_2_0",
               "publisherId": "capture_1_0"
             },
             "ref": "subscribe-and-open#register-chapter",
+            "requiredLinkRels": [
+              "self"
+            ],
             "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
@@ -248,6 +281,7 @@
               "method": "POST",
               "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
             },
+            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -262,13 +296,29 @@
             "captures": {
               "capture_4_0": "$.id"
             },
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "subscribe-and-open#register-column"
+            ],
             "inputs": {
               "column_id": "column-history",
               "id": "subscribe-and-open-subscribe",
               "price_minor": 3900
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/subscriptions"
+            },
             "parameters": {},
             "ref": "subscribe-and-open#subscribe",
+            "requiredLinkRels": [
+              "self",
+              "next:request.access",
+              "next:request.subscription-payment",
+              "party:party.publisher",
+              "subject:thing.column"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -370,6 +420,7 @@
               "method": "POST",
               "path": "/subscriptions"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -382,13 +433,27 @@
               "$[\"started_at\"]": "2026-07-01T09:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "subscribe-and-open#subscribe"
+            ],
             "inputs": {
               "id": "subscribe-and-open-bill"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#subscribe",
+              "kind": "follow-hal",
+              "rel": "next:request.subscription-payment"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#bill",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.subscription-payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -497,6 +562,7 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -511,13 +577,27 @@
             "captures": {
               "capture_6_0": "$.id"
             },
+            "contextRef": "context.third-party-payment",
+            "dependencies": [
+              "subscribe-and-open#bill"
+            ],
             "inputs": {
               "amount_minor": 3900,
               "bill_id": "subscribe-and-open-bill",
               "id": "subscribe-and-open-mandate"
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/payment-mandates"
+            },
             "parameters": {},
             "ref": "subscribe-and-open#mandate",
+            "requiredLinkRels": [
+              "self",
+              "next:request.authorization",
+              "next:request.transfer"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -608,6 +688,7 @@
               "method": "POST",
               "path": "/payment-mandates"
             },
+            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -619,13 +700,27 @@
               "$[\"started_at\"]": "2026-07-01T10:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.third-party-payment",
+            "dependencies": [
+              "subscribe-and-open#mandate"
+            ],
             "inputs": {
               "id": "subscribe-and-open-authorize-debit"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#mandate",
+              "kind": "follow-hal",
+              "rel": "next:request.authorization"
             },
             "parameters": {
               "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#authorize-debit",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.authorization"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -702,6 +797,7 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/authorization"
             },
+            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -712,13 +808,27 @@
               "$[\"id\"]": "subscribe-and-open-authorize"
             },
             "captures": {},
+            "contextRef": "context.third-party-payment",
+            "dependencies": [
+              "subscribe-and-open#authorize-debit"
+            ],
             "inputs": {
               "id": "subscribe-and-open-authorize"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#authorize-debit",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.authorization"
             },
             "parameters": {
               "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#authorize",
+            "requiredLinkRels": [
+              "self",
+              "next:request.transfer"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -783,6 +893,7 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/authorization/confirmation"
             },
+            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -794,13 +905,27 @@
               "$[\"started_at\"]": "2026-07-01T11:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.third-party-payment",
+            "dependencies": [
+              "subscribe-and-open#authorize"
+            ],
             "inputs": {
               "id": "subscribe-and-open-instruct"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#authorize",
+              "kind": "follow-hal",
+              "rel": "next:request.transfer"
             },
             "parameters": {
               "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#instruct",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.transfer"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -877,6 +1002,7 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/transfer"
             },
+            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -889,13 +1015,26 @@
               "$[\"paid_minor\"]": 3900
             },
             "captures": {},
+            "contextRef": "context.third-party-payment",
+            "dependencies": [
+              "subscribe-and-open#instruct"
+            ],
             "inputs": {
               "id": "subscribe-and-open-transfer"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#instruct",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.transfer"
             },
             "parameters": {
               "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#transfer",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -992,6 +1131,7 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/transfer/confirmation"
             },
+            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -1004,13 +1144,28 @@
               "$[\"receipt_id\"]": "subscribe-and-open-transfer"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "subscribe-and-open#bill",
+              "subscribe-and-open#transfer"
+            ],
             "inputs": {
               "id": "subscribe-and-open-post"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#bill",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.subscription-payment"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#post",
+            "requiredLinkRels": [
+              "self",
+              "next:request.access"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1107,6 +1262,7 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -1118,13 +1274,27 @@
               "$[\"started_at\"]": "2026-07-01T12:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "subscribe-and-open#post"
+            ],
             "inputs": {
               "id": "subscribe-and-open-open"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#post",
+              "kind": "follow-hal",
+              "rel": "next:request.access"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#open",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.access"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1201,6 +1371,7 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/access"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -1212,13 +1383,26 @@
               "$[\"id\"]": "subscribe-and-open-grant"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "subscribe-and-open#open"
+            ],
             "inputs": {
               "id": "subscribe-and-open-grant"
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-and-open#open",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.access"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#grant",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1294,6 +1478,7 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/access/confirmation"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           }
         ]
@@ -1313,13 +1498,27 @@
             "captures": {
               "capture_1_0": "$.id"
             },
+            "contextRef": "context.content-subscription",
+            "dependencies": [],
             "inputs": {
               "column_id": "column-history",
               "id": "unpaid-at-deadline-subscribe",
               "price_minor": 3900
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/subscriptions"
+            },
             "parameters": {},
             "ref": "unpaid-at-deadline#subscribe",
+            "requiredLinkRels": [
+              "self",
+              "next:request.access",
+              "next:request.subscription-payment",
+              "party:party.publisher",
+              "subject:thing.column"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1421,6 +1620,7 @@
               "method": "POST",
               "path": "/subscriptions"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -1433,13 +1633,27 @@
               "$[\"started_at\"]": "2026-07-06T09:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "unpaid-at-deadline#subscribe"
+            ],
             "inputs": {
               "id": "unpaid-at-deadline-bill"
+            },
+            "navigation": {
+              "fromStepRef": "unpaid-at-deadline#subscribe",
+              "kind": "follow-hal",
+              "rel": "next:request.subscription-payment"
             },
             "parameters": {
               "contractId": "capture_1_0"
             },
             "ref": "unpaid-at-deadline#bill",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.subscription-payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1548,6 +1762,7 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment"
             },
+            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -1557,17 +1772,28 @@
               "$.error": "PAYMENT_WINDOW_CLOSED"
             },
             "captures": {},
+            "contextRef": "context.content-subscription",
+            "dependencies": [
+              "unpaid-at-deadline#bill"
+            ],
             "inputs": {
               "id": "unpaid-at-deadline-expired-payment"
+            },
+            "navigation": {
+              "fromStepRef": "unpaid-at-deadline#bill",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.subscription-payment"
             },
             "parameters": {
               "contractId": "capture_1_0"
             },
             "ref": "unpaid-at-deadline#expired-payment",
+            "requiredLinkRels": [],
             "route": {
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
             },
+            "serviceId": "service.content-subscription",
             "status": 409
           }
         ]
@@ -1575,5 +1801,5 @@
     ],
     "modelId": "column-subscription"
   },
-  "version": 1
+  "version": 9
 }
