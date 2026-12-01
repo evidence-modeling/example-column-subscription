@@ -3,7 +3,8 @@
   "id": "confirmation.authorization",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "扣款授权回执（Debit Authorization）",
+  "name": "Debit Authorization",
+  "label": "扣款授权回执",
   "contextRef": "context.third-party-payment",
   "responsibleRoleRef": "role.principal",
   "attributes": [

@@ -3,7 +3,8 @@
   "id": "contract.subscription",
   "category": "evidence",
   "kind": "contract",
-  "label": "专栏订阅合同（Column Subscription）",
+  "name": "Column Subscription",
+  "label": "专栏订阅合同",
   "contextRef": "context.content-subscription",
   "roleRefs": [
     "role.subscriber",

@@ -3,7 +3,8 @@
   "id": "context.third-party-payment",
   "category": "context",
   "kind": "contract",
-  "label": "第三方代付协议（Payment Mandate）",
+  "name": "Payment Mandate",
+  "label": "第三方代付协议",
   "rootRefs": [
     "contract.payment-mandate"
   ]

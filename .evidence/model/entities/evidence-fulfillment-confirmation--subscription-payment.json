@@ -3,7 +3,8 @@
   "id": "confirmation.subscription-payment",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "订阅款到账确认（Subscription Payment Confirmation）",
+  "name": "Subscription Payment Confirmation",
+  "label": "订阅款到账确认",
   "contextRef": "context.content-subscription",
   "responsibleRoleRef": "role.subscriber",
   "attributes": [

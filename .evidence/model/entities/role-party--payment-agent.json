@@ -3,6 +3,7 @@
   "id": "role.payment-agent",
   "category": "role",
   "kind": "party",
-  "label": "代付服务方（Payment Agent）",
+  "name": "Payment Agent",
+  "label": "代付服务方",
   "contextRef": "context.third-party-payment"
 }

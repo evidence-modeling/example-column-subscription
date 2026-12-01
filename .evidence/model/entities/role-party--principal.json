@@ -3,6 +3,7 @@
   "id": "role.principal",
   "category": "role",
   "kind": "party",
-  "label": "付款委托方（Payment Principal）",
+  "name": "Payment Principal",
+  "label": "付款委托方",
   "contextRef": "context.third-party-payment"
 }

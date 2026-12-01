@@ -482,7 +482,7 @@
       },
       "contract_payment-mandate": {
         "additionalProperties": false,
-        "description": "签署代付委托书（Payment Mandate），双方权责自此成立",
+        "description": "签署代付委托书，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -691,7 +691,7 @@
       },
       "contract_subscription": {
         "additionalProperties": false,
-        "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+        "description": "签署专栏订阅合同，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -911,7 +911,7 @@
       },
       "request_access": {
         "additionalProperties": false,
-        "description": "发起专栏开通申请（Column Access Request），开启一个有截止时间的履约窗口",
+        "description": "发起专栏开通申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -983,7 +983,7 @@
       },
       "request_authorization": {
         "additionalProperties": false,
-        "description": "发起扣款授权申请（Debit Authorization Request），开启一个有截止时间的履约窗口",
+        "description": "发起扣款授权申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1055,7 +1055,7 @@
       },
       "request_subscription-payment": {
         "additionalProperties": false,
-        "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+        "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1159,7 +1159,7 @@
       },
       "request_transfer": {
         "additionalProperties": false,
-        "description": "发起代付指令（Transfer Instruction），开启一个有截止时间的履约窗口",
+        "description": "发起代付指令，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1616,7 +1616,7 @@
                 }
               }
             },
-            "description": "签署代付委托书（Payment Mandate），双方权责自此成立",
+            "description": "签署代付委托书，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -1635,7 +1635,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署代付委托书（Payment Mandate），双方权责自此成立",
+        "summary": "签署代付委托书，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -1919,7 +1919,7 @@
                 }
               }
             },
-            "description": "发起扣款授权申请（Debit Authorization Request），开启一个有截止时间的履约窗口",
+            "description": "发起扣款授权申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -1938,7 +1938,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起扣款授权申请（Debit Authorization Request），开启一个有截止时间的履约窗口",
+        "summary": "发起扣款授权申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -2062,7 +2062,7 @@
                 }
               }
             },
-            "description": "登记扣款授权回执（Debit Authorization）",
+            "description": "登记扣款授权回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2081,7 +2081,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记扣款授权回执（Debit Authorization）",
+        "summary": "登记扣款授权回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -2275,7 +2275,7 @@
                 }
               }
             },
-            "description": "发起代付指令（Transfer Instruction），开启一个有截止时间的履约窗口",
+            "description": "发起代付指令，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2294,7 +2294,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起代付指令（Transfer Instruction），开启一个有截止时间的履约窗口",
+        "summary": "发起代付指令，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -2410,7 +2410,7 @@
                 }
               }
             },
-            "description": "登记代付支付凭证（Transfer Receipt）",
+            "description": "登记代付支付凭证",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2429,7 +2429,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记代付支付凭证（Transfer Receipt）",
+        "summary": "登记代付支付凭证",
         "tags": [
           "flow:fulfillment"
         ],
@@ -2850,7 +2850,7 @@
                 }
               }
             },
-            "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+            "description": "签署专栏订阅合同，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2869,7 +2869,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+        "summary": "签署专栏订阅合同，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -3183,7 +3183,7 @@
                 }
               }
             },
-            "description": "发起专栏开通申请（Column Access Request），开启一个有截止时间的履约窗口",
+            "description": "发起专栏开通申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3202,7 +3202,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起专栏开通申请（Column Access Request），开启一个有截止时间的履约窗口",
+        "summary": "发起专栏开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3317,7 +3317,7 @@
                 }
               }
             },
-            "description": "登记阅读权限开通回执（Column Access Grant）",
+            "description": "登记阅读权限开通回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3336,7 +3336,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记阅读权限开通回执（Column Access Grant）",
+        "summary": "登记阅读权限开通回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3587,7 +3587,7 @@
                 }
               }
             },
-            "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+            "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3606,7 +3606,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+        "summary": "发起订阅款申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3757,7 +3757,7 @@
                 }
               }
             },
-            "description": "登记订阅款到账确认（Subscription Payment Confirmation）",
+            "description": "登记订阅款到账确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3789,7 +3789,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记订阅款到账确认（Subscription Payment Confirmation）",
+        "summary": "登记订阅款到账确认",
         "tags": [
           "flow:fulfillment"
         ],

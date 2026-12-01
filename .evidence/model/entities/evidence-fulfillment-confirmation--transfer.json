@@ -3,7 +3,8 @@
   "id": "confirmation.transfer",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "代付支付凭证（Transfer Receipt）",
+  "name": "Transfer Receipt",
+  "label": "代付支付凭证",
   "contextRef": "context.third-party-payment",
   "responsibleRoleRef": "role.payment-agent",
   "attributes": [

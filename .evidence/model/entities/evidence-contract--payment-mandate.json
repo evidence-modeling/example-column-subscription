@@ -3,7 +3,8 @@
   "id": "contract.payment-mandate",
   "category": "evidence",
   "kind": "contract",
-  "label": "代付委托书（Payment Mandate）",
+  "name": "Payment Mandate",
+  "label": "代付委托书",
   "contextRef": "context.third-party-payment",
   "roleRefs": [
     "role.principal",

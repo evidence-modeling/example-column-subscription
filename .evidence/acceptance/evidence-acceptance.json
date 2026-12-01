@@ -25,7 +25,7 @@
             "ref": "subscribe-and-open#subscribe",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+              "description": "签署专栏订阅合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -145,7 +145,7 @@
             "ref": "subscribe-and-open#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+              "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -274,7 +274,7 @@
             "ref": "subscribe-and-open#mandate",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署代付委托书（Payment Mandate），双方权责自此成立",
+              "description": "签署代付委托书，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -382,7 +382,7 @@
             "ref": "subscribe-and-open#authorize-debit",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起扣款授权申请（Debit Authorization Request），开启一个有截止时间的履约窗口",
+              "description": "发起扣款授权申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -557,7 +557,7 @@
             "ref": "subscribe-and-open#instruct",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起代付指令（Transfer Instruction），开启一个有截止时间的履约窗口",
+              "description": "发起代付指令，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -881,7 +881,7 @@
             "ref": "subscribe-and-open#open",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起专栏开通申请（Column Access Request），开启一个有截止时间的履约窗口",
+              "description": "发起专栏开通申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1076,7 +1076,7 @@
             "ref": "unpaid-at-deadline#subscribe",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署专栏订阅合同（Column Subscription），双方权责自此成立",
+              "description": "签署专栏订阅合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1196,7 +1196,7 @@
             "ref": "unpaid-at-deadline#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起订阅款申请（Subscription Payment Request），开启一个有截止时间的履约窗口",
+              "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {

@@ -3,7 +3,8 @@
   "id": "confirmation.access",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "阅读权限开通回执（Column Access Grant）",
+  "name": "Column Access Grant",
+  "label": "阅读权限开通回执",
   "contextRef": "context.content-subscription",
   "responsibleRoleRef": "role.publisher",
   "attributes": [
