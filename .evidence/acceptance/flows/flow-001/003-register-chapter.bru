@@ -1,0 +1,43 @@
+meta {
+  name: subscribe-and-open#register-chapter
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/publishers/{{capture_1_1_1}}/columns/{{capture_1_2_1}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.publisher
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "id": "chapter-history-01",
+    "title": "开篇"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body?.id: eq "chapter-history-01"
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("开篇");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,33 +1,33 @@
 meta {
-  name: subscribe-and-open#transfer
+  name: subscribe-and-open#post
   type: http
-  seq: 7
+  seq: 11
 }
 
 post {
-  url: {{host}}/payment-mandates/{{capture_1_3_1}}/transfer/confirmation
+  url: {{host}}/subscriptions/{{capture_1_4_1}}/subscription-payment/confirmation
   body: json
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  x-evidence-role: role.payment-agent
+  x-evidence-role: role.subscriber
   x-evidence-asof: {{asOf_3}}
 }
 
 body:json {
   {
-    "id": "subscribe-and-open-transfer"
+    "id": "subscribe-and-open-post"
   }
 }
 
 assert {
   res.status: eq 201
-  res.body?.bill_id: eq "subscribe-and-open-bill"
   res.body?.confirmed_at: eq "2026-07-01T11:00:00Z"
-  res.body?.id: eq "subscribe-and-open-transfer"
+  res.body?.id: eq "subscribe-and-open-post"
   res.body?.paid_minor: eq 3900
+  res.body?.receipt_id: eq "subscribe-and-open-transfer"
 }
 
 settings {

@@ -5,6 +5,252 @@
         "id": "subscribe-and-open",
         "steps": [
           {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-01T09:00:00Z",
+            "assertions": {
+              "$[\"display_name\"]": "内容平台",
+              "$[\"id\"]": "publisher-main"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "display_name": "内容平台",
+              "id": "publisher-main"
+            },
+            "parameters": {},
+            "ref": "subscribe-and-open#register-publisher",
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/publishers/{publisherId}"
+                    }
+                  },
+                  "display_name": "内容平台",
+                  "id": "publisher-main"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "display_name": {
+                  "description": "平台名称",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "平台编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "display_name",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/publishers"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "column-history",
+              "$[\"title\"]": "历史专栏"
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "inputs": {
+              "id": "column-history",
+              "title": "历史专栏"
+            },
+            "parameters": {
+              "publisherId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#register-column",
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/publishers/{publisherId}/columns/{columnId}"
+                    }
+                  },
+                  "id": "column-history",
+                  "title": "历史专栏"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "专栏编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "title": {
+                  "description": "专栏标题",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/publishers/{publisherId}/columns"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.publisher",
+            "asOf": "2026-07-01T09:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "chapter-history-01",
+              "$[\"title\"]": "开篇"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "chapter-history-01",
+              "title": "开篇"
+            },
+            "parameters": {
+              "columnId": "capture_2_0",
+              "publisherId": "capture_1_0"
+            },
+            "ref": "subscribe-and-open#register-chapter",
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}"
+                    }
+                  },
+                  "id": "chapter-history-01",
+                  "title": "开篇"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "章节编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "title": {
+                  "description": "章节标题",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
+            },
+            "status": 201
+          },
+          {
             "actingRoleRef": "role.subscriber",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
@@ -14,7 +260,7 @@
               "$[\"signed_at\"]": "2026-07-01T09:00:00Z"
             },
             "captures": {
-              "capture_1_0": "$.id"
+              "capture_4_0": "$.id"
             },
             "inputs": {
               "column_id": "column-history",
@@ -25,7 +271,7 @@
             "ref": "subscribe-and-open#subscribe",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署专栏订阅合同，双方权责自此成立",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -140,12 +386,12 @@
               "id": "subscribe-and-open-bill"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -263,7 +509,7 @@
               "$[\"signed_at\"]": "2026-07-01T10:00:00Z"
             },
             "captures": {
-              "capture_3_0": "$.id"
+              "capture_6_0": "$.id"
             },
             "inputs": {
               "amount_minor": 3900,
@@ -274,7 +520,7 @@
             "ref": "subscribe-and-open#mandate",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署代付委托书，双方权责自此成立",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -377,12 +623,12 @@
               "id": "subscribe-and-open-authorize-debit"
             },
             "parameters": {
-              "contractId": "capture_3_0"
+              "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#authorize-debit",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起扣款授权申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -470,7 +716,7 @@
               "id": "subscribe-and-open-authorize"
             },
             "parameters": {
-              "contractId": "capture_3_0"
+              "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#authorize",
             "responseSchema": {
@@ -480,7 +726,7 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/authorizations/{authorizationId}"
+                      "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}"
                     }
                   },
                   "confirmed_at": "2026-07-01T10:00:00Z",
@@ -552,12 +798,12 @@
               "id": "subscribe-and-open-instruct"
             },
             "parameters": {
-              "contractId": "capture_3_0"
+              "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#instruct",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起代付指令，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -647,7 +893,7 @@
               "id": "subscribe-and-open-transfer"
             },
             "parameters": {
-              "contractId": "capture_3_0"
+              "contractId": "capture_6_0"
             },
             "ref": "subscribe-and-open#transfer",
             "responseSchema": {
@@ -657,7 +903,7 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/transfers/{transferId}"
+                      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}"
                     }
                   },
                   "bill_id": "subscribe-and-open-bill",
@@ -762,7 +1008,7 @@
               "id": "subscribe-and-open-post"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#post",
             "responseSchema": {
@@ -772,7 +1018,7 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/subscription-payments/{subscriptionPaymentId}"
+                      "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}"
                     }
                   },
                   "confirmed_at": "2026-07-01T11:00:00Z",
@@ -876,12 +1122,12 @@
               "id": "subscribe-and-open-open"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#open",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起专栏开通申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -970,7 +1216,7 @@
               "id": "subscribe-and-open-grant"
             },
             "parameters": {
-              "contractId": "capture_1_0"
+              "contractId": "capture_4_0"
             },
             "ref": "subscribe-and-open#grant",
             "responseSchema": {
@@ -980,7 +1226,7 @@
                 {
                   "_links": {
                     "self": {
-                      "href": "/accesses/{accessId}"
+                      "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}"
                     }
                   },
                   "column_id": "column-history",
@@ -1076,7 +1322,7 @@
             "ref": "unpaid-at-deadline#subscribe",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署专栏订阅合同，双方权责自此成立",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1196,7 +1442,7 @@
             "ref": "unpaid-at-deadline#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {

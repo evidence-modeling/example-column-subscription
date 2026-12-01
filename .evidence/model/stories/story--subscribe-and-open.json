@@ -5,14 +5,71 @@
   "kind": "primary",
   "steps": [
     {
-      "id": "subscribe",
+      "id": "register-publisher",
       "sequence": 1,
+      "actorRef": "role.publisher",
+      "activity": "登记出版平台",
+      "workObjectRef": "party.publisher",
+      "asOf": "2026-07-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "sequence": 2,
+      "actorRef": "role.publisher",
+      "activity": "建立历史专栏",
+      "workObjectRef": "thing.column",
+      "asOf": "2026-07-01T09:00:00Z",
+      "basedOn": [
+        "register-publisher"
+      ],
+      "values": {
+        "id": "column-history",
+        "title": "历史专栏"
+      },
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter",
+      "sequence": 3,
+      "actorRef": "role.publisher",
+      "activity": "添加专栏首章",
+      "workObjectRef": "thing.chapter",
+      "asOf": "2026-07-01T09:00:00Z",
+      "basedOn": [
+        "register-column"
+      ],
+      "values": {
+        "id": "chapter-history-01",
+        "title": "开篇"
+      },
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "subscribe",
+      "sequence": 4,
       "actorRef": "role.subscriber",
       "activity": "签订专栏订阅合同",
       "workObjectRef": "contract.subscription",
       "targetActorRef": "role.publisher",
       "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [],
+      "basedOn": [
+        "register-column"
+      ],
       "values": {
         "id": "subscribe-and-open-subscribe",
         "column_id": "column-history",
@@ -22,7 +79,7 @@
     },
     {
       "id": "bill",
-      "sequence": 2,
+      "sequence": 5,
       "actorRef": "role.publisher",
       "activity": "请订阅人支付专栏订阅款",
       "workObjectRef": "request.subscription-payment",
@@ -40,7 +97,7 @@
     },
     {
       "id": "mandate",
-      "sequence": 3,
+      "sequence": 6,
       "actorRef": "role.principal",
       "activity": "委托支付机构代付订阅款",
       "workObjectRef": "contract.payment-mandate",
@@ -58,7 +115,7 @@
     },
     {
       "id": "authorize-debit",
-      "sequence": 4,
+      "sequence": 7,
       "actorRef": "role.payment-agent",
       "activity": "申请扣款授权",
       "workObjectRef": "request.authorization",
@@ -75,7 +132,7 @@
     },
     {
       "id": "authorize",
-      "sequence": 5,
+      "sequence": 8,
       "actorRef": "role.principal",
       "activity": "确认账户扣款授权",
       "workObjectRef": "confirmation.authorization",
@@ -91,7 +148,7 @@
     },
     {
       "id": "instruct",
-      "sequence": 6,
+      "sequence": 9,
       "actorRef": "role.principal",
       "activity": "指示向内容平台转账",
       "workObjectRef": "request.transfer",
@@ -108,7 +165,7 @@
     },
     {
       "id": "transfer",
-      "sequence": 7,
+      "sequence": 10,
       "actorRef": "role.payment-agent",
       "activity": "签发代付支付凭证",
       "workObjectRef": "confirmation.transfer",
@@ -126,7 +183,7 @@
     },
     {
       "id": "post",
-      "sequence": 8,
+      "sequence": 11,
       "actorRef": "role.subscriber",
       "activity": "以代付凭证核销订阅款",
       "workObjectRef": "confirmation.subscription-payment",
@@ -145,7 +202,7 @@
     },
     {
       "id": "open",
-      "sequence": 9,
+      "sequence": 12,
       "actorRef": "role.subscriber",
       "activity": "申请开通阅读权限",
       "workObjectRef": "request.access",
@@ -162,7 +219,7 @@
     },
     {
       "id": "grant",
-      "sequence": 10,
+      "sequence": 13,
       "actorRef": "role.publisher",
       "activity": "开通约定专栏并出具回执",
       "workObjectRef": "confirmation.access",

@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "thing.chapter",
+  "category": "participant",
+  "kind": "thing",
+  "name": "Chapter",
+  "label": "章节",
+  "contextRef": "context.publishing",
+  "lifecycle": "creatable",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "章节编号",
+      "meaning": "章节编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "title",
+      "label": "章节标题",
+      "meaning": "章节标题",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

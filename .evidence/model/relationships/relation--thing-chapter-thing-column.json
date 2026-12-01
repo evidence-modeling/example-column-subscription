@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.thing.chapter-thing.column",
+  "kind": "references",
+  "sourceRef": "thing.chapter",
+  "targetRef": "thing.column",
+  "label": "章节归属专栏",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

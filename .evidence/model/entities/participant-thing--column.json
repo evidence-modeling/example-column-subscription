@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "thing.column",
+  "category": "participant",
+  "kind": "thing",
+  "name": "Column",
+  "label": "专栏",
+  "contextRef": "context.publishing",
+  "lifecycle": "creatable",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "专栏编号",
+      "meaning": "专栏编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "title",
+      "label": "专栏标题",
+      "meaning": "专栏标题",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

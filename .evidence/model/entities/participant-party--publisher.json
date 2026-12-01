@@ -4,5 +4,23 @@
   "category": "participant",
   "kind": "party",
   "name": "Content Platform",
-  "label": "内容平台"
+  "label": "内容平台",
+  "contextRef": "context.publishing",
+  "lifecycle": "creatable",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "平台编号",
+      "meaning": "平台编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "平台名称",
+      "meaning": "平台名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
 }

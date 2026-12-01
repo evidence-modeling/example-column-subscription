@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.subscription-party.publisher",
+  "kind": "references",
+  "sourceRef": "contract.subscription",
+  "targetRef": "party.publisher",
+  "label": "关联订阅服务的平台",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

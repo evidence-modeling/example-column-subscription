@@ -1,0 +1,25 @@
+{
+  "type": "entity",
+  "id": "thing.topic",
+  "category": "participant",
+  "kind": "thing",
+  "name": "Topic",
+  "label": "主题",
+  "contextRef": "context.publishing",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "主题编号",
+      "meaning": "主题编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "title",
+      "label": "主题标题",
+      "meaning": "主题标题",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

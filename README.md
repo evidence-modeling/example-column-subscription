@@ -9,7 +9,8 @@
 
 ## 故事演练
 
-- `subscribe-and-open` 中，`confirmation.transfer` 在代付协议内记录划款事实，同时在订阅协议内充当 `role.payment-proof`。到账确认引用原回执编号，核对账单、金额与支付时间，再开通合同指定的专栏。
+- `subscribe-and-open` 先登记出版平台、专栏和首章。章节入口沿用前两次建档返回的编号，形成 `/publishers/{publisherId}/columns/{columnId}/chapters`。独立的主题资源通过 HAL 关联到出版平台。
+- `confirmation.transfer` 在代付协议内记录划款事实，同时在订阅协议内充当 `role.payment-proof`。到账确认引用原回执编号，核对账单、金额与支付时间，再开通合同指定的专栏。
 - `unpaid-at-deadline` 中，平台开出相同金额的账单。付款窗口自发起起算 24 小时。第 25 小时尝试确认到账，Bruno 预期 HTTP 409 和 `PAYMENT_WINDOW_CLOSED`，故事在此结束。
 
 在仓库根目录运行以下命令，可查看两份协议的权责、回放故事并核对已提交的 OpenAPI 与 Bruno 集合。

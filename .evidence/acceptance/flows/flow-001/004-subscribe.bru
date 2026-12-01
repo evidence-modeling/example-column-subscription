@@ -1,7 +1,7 @@
 meta {
   name: subscribe-and-open#subscribe
   type: http
-  seq: 1
+  seq: 4
 }
 
 post {
@@ -25,7 +25,7 @@ body:json {
 }
 
 vars:post-response {
-  capture_1_1_1: res.body?.id
+  capture_1_4_1: res.body?.id
 }
 
 assert {

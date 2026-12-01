@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.thing.topic-party.publisher",
+  "kind": "references",
+  "sourceRef": "thing.topic",
+  "targetRef": "party.publisher",
+  "label": "平台维护主题",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

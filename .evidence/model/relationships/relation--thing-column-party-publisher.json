@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.thing.column-party.publisher",
+  "kind": "references",
+  "sourceRef": "thing.column",
+  "targetRef": "party.publisher",
+  "label": "专栏归属出版平台",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

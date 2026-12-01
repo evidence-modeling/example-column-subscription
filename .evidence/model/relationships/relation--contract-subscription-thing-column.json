@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.subscription-thing.column",
+  "kind": "references",
+  "sourceRef": "contract.subscription",
+  "targetRef": "thing.column",
+  "label": "订阅指定专栏",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

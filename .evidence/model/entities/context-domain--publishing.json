@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "context.publishing",
+  "category": "context",
+  "kind": "domain",
+  "name": "Publishing",
+  "label": "专栏出版",
+  "rootRefs": [
+    "party.publisher",
+    "thing.topic"
+  ]
+}
