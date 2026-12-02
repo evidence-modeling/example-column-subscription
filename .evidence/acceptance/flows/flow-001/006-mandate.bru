@@ -28,10 +28,7 @@ body:json {
 vars:post-response {
   capture_1_6_1: res.body?.id
   address_1_6: req.getUrl()
-  address_1_6_1: res.body?._links?.["self"]
-  address_1_6_2: res.body?._links?.["next:request.authorization"]
-  address_1_6_3: res.body?._links?.["next:request.transfer"]
-  address_1_6_4: res.getHeader("location")
+  address_1_6_1: res.body?._links?.["ev:request-authorization"]
 }
 
 assert {
@@ -43,17 +40,27 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:request.authorization", function () {
-    expect(res.body?._links?.["next:request.authorization"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link next:request.transfer", function () {
-    expect(res.body?._links?.["next:request.transfer"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:request-authorization", function () {
+    const value = res.body?._links?.["ev:request-authorization"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-transfer", function () {
+    const value = res.body?._links?.["ev:request-transfer"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 

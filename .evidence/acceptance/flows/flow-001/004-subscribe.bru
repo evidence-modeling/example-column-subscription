@@ -28,12 +28,7 @@ body:json {
 vars:post-response {
   capture_1_4_1: res.body?.id
   address_1_4: req.getUrl()
-  address_1_4_1: res.body?._links?.["self"]
-  address_1_4_2: res.body?._links?.["next:request.access"]
-  address_1_4_3: res.body?._links?.["next:request.subscription-payment"]
-  address_1_4_4: res.body?._links?.["party:party.publisher"]
-  address_1_4_5: res.body?._links?.["subject:thing.column"]
-  address_1_4_6: res.getHeader("location")
+  address_1_4_1: res.body?._links?.["ev:request-subscription-payment"]
 }
 
 assert {
@@ -45,23 +40,35 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link next:request.access", function () {
-    expect(res.body?._links?.["next:request.access"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link next:request.subscription-payment", function () {
-    expect(res.body?._links?.["next:request.subscription-payment"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:party", function () {
+    const value = res.body?._links?.["ev:party"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link party:party.publisher", function () {
-    expect(res.body?._links?.["party:party.publisher"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link subject:thing.column", function () {
-    expect(res.body?._links?.["subject:thing.column"]?.href).to.be.a("string").and.match(/\S/);
+  test("HAL link ev:request-access", function () {
+    const value = res.body?._links?.["ev:request-access"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-subscription-payment", function () {
+    const value = res.body?._links?.["ev:request-subscription-payment"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 

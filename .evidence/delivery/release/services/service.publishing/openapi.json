@@ -5,8 +5,16 @@
         "summary": "subscribe-and-open#register-publisher",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/publishers/{publisherId}"
+              "href": "/publishers/{publisherId}",
+              "templated": true
             }
           },
           "display_name": "内容平台",
@@ -17,8 +25,16 @@
         "summary": "subscribe-and-open#register-chapter",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}"
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
             }
           },
           "id": "chapter-history-01",
@@ -29,8 +45,16 @@
         "summary": "subscribe-and-open#register-column",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/publishers/{publisherId}/columns/{columnId}"
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
             }
           },
           "id": "column-history",
@@ -39,14 +63,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "party_publisher": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/publishers/{publisherId}"
+                "href": "/publishers/{publisherId}",
+                "templated": true
               }
             },
             "display_name": "内容平台",
@@ -55,27 +185,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "display_name": {
             "description": "平台名称",
@@ -103,7 +213,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "publishers": {
+              "ev:publishers": {
                 "items": {
                   "$ref": "#/components/schemas/party_publisherSummary"
                 },
@@ -111,32 +221,12 @@
               }
             },
             "required": [
-              "publishers"
+              "ev:publishers"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -154,27 +244,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "display_name": {
             "description": "平台名称",
@@ -201,8 +271,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}"
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
               }
             },
             "id": "chapter-history-01",
@@ -211,27 +289,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "章节编号",
@@ -259,7 +317,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "chapters": {
+              "ev:chapters": {
                 "items": {
                   "$ref": "#/components/schemas/thing_chapterSummary"
                 },
@@ -267,32 +325,12 @@
               }
             },
             "required": [
-              "chapters"
+              "ev:chapters"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -310,27 +348,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "章节编号",
@@ -357,8 +375,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/publishers/{publisherId}/columns/{columnId}"
+                "href": "/publishers/{publisherId}/columns/{columnId}",
+                "templated": true
               }
             },
             "id": "column-history",
@@ -367,27 +393,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "专栏编号",
@@ -415,7 +421,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "columns": {
+              "ev:columns": {
                 "items": {
                   "$ref": "#/components/schemas/thing_columnSummary"
                 },
@@ -423,32 +429,12 @@
               }
             },
             "required": [
-              "columns"
+              "ev:columns"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -466,27 +452,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "专栏编号",
@@ -512,27 +478,7 @@
         "description": "读取资源详情",
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "主题编号",
@@ -560,7 +506,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "topics": {
+              "ev:topics": {
                 "items": {
                   "$ref": "#/components/schemas/thing_topicSummary"
                 },
@@ -568,32 +514,12 @@
               }
             },
             "required": [
-              "topics"
+              "ev:topics"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -611,27 +537,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "主题编号",
@@ -674,9 +580,16 @@
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_embedded": {
-                        "publishers": [
+                        "ev:publishers": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/publishers/{publisherId}",
                                 "templated": true
@@ -688,9 +601,15 @@
                         ]
                       },
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
-                          "href": "/publishers",
-                          "templated": false
+                          "href": "/publishers"
                         }
                       },
                       "total": 1
@@ -701,9 +620,15 @@
                   "$ref": "#/components/schemas/party_publisherCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/publishers",
-                    "templated": false
+                    "href": "/publishers"
                   }
                 }
               }
@@ -777,6 +702,13 @@
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}",
                           "templated": true
@@ -791,6 +723,13 @@
                   "$ref": "#/components/schemas/party_publisher"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}",
                     "templated": true
@@ -863,9 +802,15 @@
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
-                        "columns": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-columns": {
                           "href": "/publishers/{publisherId}/columns",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -882,9 +827,15 @@
                   "$ref": "#/components/schemas/party_publisher"
                 },
                 "x-evidence-link-templates": {
-                  "columns": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:child-columns": {
                     "href": "/publishers/{publisherId}/columns",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -938,9 +889,16 @@
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_embedded": {
-                        "columns": [
+                        "ev:columns": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/publishers/{publisherId}/columns/{columnId}",
                                 "templated": true
@@ -952,6 +910,13 @@
                         ]
                       },
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}/columns",
                           "templated": true
@@ -965,6 +930,13 @@
                   "$ref": "#/components/schemas/thing_columnCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}/columns",
                     "templated": true
@@ -1050,6 +1022,13 @@
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}/columns/{columnId}",
                           "templated": true
@@ -1064,6 +1043,13 @@
                   "$ref": "#/components/schemas/thing_column"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}/columns/{columnId}",
                     "templated": true
@@ -1144,9 +1130,15 @@
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_links": {
-                        "chapters": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
                           "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1163,9 +1155,15 @@
                   "$ref": "#/components/schemas/thing_column"
                 },
                 "x-evidence-link-templates": {
-                  "chapters": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:child-chapters": {
                     "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -1227,9 +1225,16 @@
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_embedded": {
-                        "chapters": [
+                        "ev:chapters": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
                                 "templated": true
@@ -1241,6 +1246,13 @@
                         ]
                       },
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
                           "templated": true
@@ -1254,6 +1266,13 @@
                   "$ref": "#/components/schemas/thing_chapterCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
                     "templated": true
@@ -1347,6 +1366,13 @@
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
                           "templated": true
@@ -1361,6 +1387,13 @@
                   "$ref": "#/components/schemas/thing_chapter"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
                     "templated": true
@@ -1449,6 +1482,13 @@
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
                           "templated": true
@@ -1463,6 +1503,13 @@
                   "$ref": "#/components/schemas/thing_chapter"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
                     "templated": true
@@ -1504,9 +1551,15 @@
                   "$ref": "#/components/schemas/thing_topicCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/topics",
-                    "templated": false
+                    "href": "/topics"
                   }
                 }
               }
@@ -1552,11 +1605,20 @@
                   "$ref": "#/components/schemas/thing_topic"
                 },
                 "x-evidence-link-templates": {
-                  "related:party.publisher": {
-                    "href": "/publishers/{publisherId}",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:related": [
+                    {
+                      "href": "/publishers/{publisherId}",
+                      "name": "party.publisher",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/topics/{topicId}",
                     "templated": true
@@ -1597,6 +1659,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "column-subscription",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.publishing",

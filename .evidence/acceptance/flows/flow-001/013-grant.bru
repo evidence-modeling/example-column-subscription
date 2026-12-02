@@ -24,10 +24,12 @@ body:json {
 }
 
 script:pre-request {
-  const link = bru.getVar("address_1_12_2");
-  let href = typeof link === "string" ? link : link?.href;
-  if (!href) throw new Error("Missing next:confirmation.access link");
-  if (link?.templated) {
+  const value = bru.getVar("address_1_12_1");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-access target");
+  if (templated) {
     const parameters = {"contractId":"capture_1_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
@@ -46,12 +48,6 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
 }
 
-vars:post-response {
-  address_1_13: req.getUrl()
-  address_1_13_1: res.body?._links?.["self"]
-  address_1_13_2: res.getHeader("location")
-}
-
 assert {
   res.status: eq 201
   res.body?.column_id: eq "column-history"
@@ -60,11 +56,19 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
 }
 

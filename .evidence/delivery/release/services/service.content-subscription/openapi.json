@@ -5,8 +5,16 @@
         "summary": "subscribe-and-open#grant",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}"
+              "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+              "templated": true
             }
           },
           "column_id": "column-history",
@@ -18,8 +26,16 @@
         "summary": "subscribe-and-open#post",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}"
+              "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-01T11:00:00Z",
@@ -32,8 +48,16 @@
         "summary": "subscribe-and-open#subscribe",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}"
+              "href": "/subscriptions/{contractId}",
+              "templated": true
             }
           },
           "column_id": "column-history",
@@ -46,8 +70,16 @@
         "summary": "unpaid-at-deadline#subscribe",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}"
+              "href": "/subscriptions/{contractId}",
+              "templated": true
             }
           },
           "column_id": "column-history",
@@ -60,8 +92,16 @@
         "summary": "subscribe-and-open#open",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}/access"
+              "href": "/subscriptions/{contractId}/access",
+              "templated": true
             }
           },
           "expired_at": "2026-07-02T12:00:00Z",
@@ -73,8 +113,16 @@
         "summary": "subscribe-and-open#bill",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}/subscription-payment"
+              "href": "/subscriptions/{contractId}/subscription-payment",
+              "templated": true
             }
           },
           "amount_due_minor": 3900,
@@ -87,8 +135,16 @@
         "summary": "unpaid-at-deadline#bill",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/subscriptions/{contractId}/subscription-payment"
+              "href": "/subscriptions/{contractId}/subscription-payment",
+              "templated": true
             }
           },
           "amount_due_minor": 3900,
@@ -99,14 +155,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "confirmation_access": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}"
+                "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                "templated": true
               }
             },
             "column_id": "column-history",
@@ -116,27 +278,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "column_id": {
             "description": "开通的专栏编号",
@@ -176,8 +318,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}"
+                "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-01T11:00:00Z",
@@ -188,27 +338,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -268,8 +398,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}"
+                "href": "/subscriptions/{contractId}",
+                "templated": true
               }
             },
             "column_id": "column-history",
@@ -279,8 +417,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}"
+                "href": "/subscriptions/{contractId}",
+                "templated": true
               }
             },
             "column_id": "column-history",
@@ -291,27 +437,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "column_id": {
             "description": "订阅专栏编号",
@@ -365,7 +491,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "subscriptions": {
+              "ev:subscriptions": {
                 "items": {
                   "$ref": "#/components/schemas/contract_subscriptionSummary"
                 },
@@ -373,32 +499,12 @@
               }
             },
             "required": [
-              "subscriptions"
+              "ev:subscriptions"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -416,27 +522,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "column_id": {
             "description": "订阅专栏编号",
@@ -488,8 +574,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}/access"
+                "href": "/subscriptions/{contractId}/access",
+                "templated": true
               }
             },
             "expired_at": "2026-07-02T12:00:00Z",
@@ -499,27 +593,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -560,8 +634,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}/subscription-payment"
+                "href": "/subscriptions/{contractId}/subscription-payment",
+                "templated": true
               }
             },
             "amount_due_minor": 3900,
@@ -571,8 +653,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/subscriptions/{contractId}/subscription-payment"
+                "href": "/subscriptions/{contractId}/subscription-payment",
+                "templated": true
               }
             },
             "amount_due_minor": 3900,
@@ -583,27 +673,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "amount_due_minor": {
             "anyOf": [
@@ -680,9 +750,16 @@
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_embedded": {
-                        "subscriptions": [
+                        "ev:subscriptions": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/subscriptions/{contractId}",
                                 "templated": true
@@ -696,19 +773,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/subscriptions",
-                          "templated": false
+                          "href": "/subscriptions"
                         }
                       },
                       "total": 1
@@ -718,9 +799,16 @@
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_embedded": {
-                        "subscriptions": [
+                        "ev:subscriptions": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/subscriptions/{contractId}",
                                 "templated": true
@@ -734,19 +822,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/subscriptions",
-                          "templated": false
+                          "href": "/subscriptions"
                         }
                       },
                       "total": 1
@@ -757,19 +849,23 @@
                   "$ref": "#/components/schemas/contract_subscriptionCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.subscription-payment": {
+                  "ev:request-subscription-payment": {
                     "href": "/subscriptions/{contractId}/subscription-payment",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/subscriptions",
-                    "templated": false
+                    "href": "/subscriptions"
                   }
                 }
               }
@@ -872,28 +968,37 @@
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
-                        "party:party.publisher": {
-                          "href": "/publishers/{publisherId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.column": {
-                          "href": "/publishers/{publisherId}/columns/{columnId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -907,28 +1012,37 @@
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
-                        "party:party.publisher": {
-                          "href": "/publishers/{publisherId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.column": {
-                          "href": "/publishers/{publisherId}/columns/{columnId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -943,28 +1057,37 @@
                   "$ref": "#/components/schemas/contract_subscription"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:party": [
+                    {
+                      "href": "/publishers/{publisherId}",
+                      "name": "party.publisher",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.subscription-payment": {
+                  "ev:request-subscription-payment": {
                     "href": "/subscriptions/{contractId}/subscription-payment",
-                    "method": "POST",
                     "templated": true
                   },
-                  "party:party.publisher": {
-                    "href": "/publishers/{publisherId}",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "ev:subject": [
+                    {
+                      "href": "/publishers/{publisherId}/columns/{columnId}",
+                      "name": "thing.column",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/subscriptions/{contractId}",
-                    "templated": true
-                  },
-                  "subject:thing.column": {
-                    "href": "/publishers/{publisherId}/columns/{columnId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -1044,28 +1167,37 @@
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
-                        "party:party.publisher": {
-                          "href": "/publishers/{publisherId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.column": {
-                          "href": "/publishers/{publisherId}/columns/{columnId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -1079,28 +1211,37 @@
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.subscription-payment": {
+                        "ev:request-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "POST",
                           "templated": true
                         },
-                        "party:party.publisher": {
-                          "href": "/publishers/{publisherId}",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        },
-                        "subject:thing.column": {
-                          "href": "/publishers/{publisherId}/columns/{columnId}",
-                          "method": "GET",
                           "templated": true
                         }
                       },
@@ -1115,28 +1256,37 @@
                   "$ref": "#/components/schemas/contract_subscription"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:party": [
+                    {
+                      "href": "/publishers/{publisherId}",
+                      "name": "party.publisher",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.subscription-payment": {
+                  "ev:request-subscription-payment": {
                     "href": "/subscriptions/{contractId}/subscription-payment",
-                    "method": "POST",
                     "templated": true
                   },
-                  "party:party.publisher": {
-                    "href": "/publishers/{publisherId}",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "ev:subject": [
+                    {
+                      "href": "/publishers/{publisherId}/columns/{columnId}",
+                      "name": "thing.column",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/subscriptions/{contractId}",
-                    "templated": true
-                  },
-                  "subject:thing.column": {
-                    "href": "/publishers/{publisherId}/columns/{columnId}",
-                    "method": "GET",
                     "templated": true
                   }
                 }
@@ -1190,9 +1340,20 @@
                     "summary": "subscribe-and-open#open",
                     "value": {
                       "_links": {
-                        "next:confirmation.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-access": {
                           "href": "/subscriptions/{contractId}/access/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                          "name": "confirmation.access",
                           "templated": true
                         },
                         "self": {
@@ -1210,9 +1371,20 @@
                   "$ref": "#/components/schemas/request_access"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-access": {
                     "href": "/subscriptions/{contractId}/access/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                    "name": "confirmation.access",
                     "templated": true
                   },
                   "self": {
@@ -1233,6 +1405,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.publisher",
           "role.subscriber"
         ],
         "x-evidence-context": "context.content-subscription",
@@ -1302,9 +1475,15 @@
                     "summary": "subscribe-and-open#open",
                     "value": {
                       "_links": {
-                        "next:confirmation.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-access": {
                           "href": "/subscriptions/{contractId}/access/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1322,9 +1501,15 @@
                   "$ref": "#/components/schemas/request_access"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-access": {
                     "href": "/subscriptions/{contractId}/access/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1437,11 +1622,20 @@
                     "summary": "subscribe-and-open#grant",
                     "value": {
                       "_links": {
-                        "request:request.access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscriptions/{contractId}/access",
+                            "name": "request.access",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
                           "templated": true
@@ -1457,11 +1651,20 @@
                   "$ref": "#/components/schemas/confirmation_access"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/subscriptions/{contractId}/access",
+                      "name": "request.access",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
                     "templated": true
@@ -1552,11 +1755,20 @@
                     "summary": "subscribe-and-open#grant",
                     "value": {
                       "_links": {
-                        "request:request.access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscriptions/{contractId}/access",
+                            "name": "request.access",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
                           "templated": true
@@ -1572,11 +1784,20 @@
                   "$ref": "#/components/schemas/confirmation_access"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/subscriptions/{contractId}/access",
+                      "name": "request.access",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
                     "templated": true
@@ -1595,7 +1816,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "role.publisher",
+          "role.subscriber"
         ],
         "x-evidence-context": "context.content-subscription",
         "x-evidence-contract": "contract.subscription",
@@ -1646,19 +1868,29 @@
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
-                        "capability:role.payment-proof:confirmation.transfer": {
-                          "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                          "method": "GET",
-                          "templated": true
-                        },
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscriptions/{contractId}/subscription-payment",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1677,19 +1909,29 @@
                   "$ref": "#/components/schemas/confirmation_subscription-payment"
                 },
                 "x-evidence-link-templates": {
-                  "capability:role.payment-proof:confirmation.transfer": {
-                    "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                    "method": "GET",
-                    "templated": true
-                  },
-                  "next:request.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:capability-payment-proof": [
+                    {
+                      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                      "name": "confirmation.transfer",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/subscriptions/{contractId}/subscription-payment",
+                      "name": "request.subscription-payment",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -1710,6 +1952,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.publisher",
           "role.subscriber"
         ],
         "x-evidence-context": "context.content-subscription",
@@ -1757,9 +2000,20 @@
                     "summary": "subscribe-and-open#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.subscription-payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                          "name": "confirmation.subscription-payment",
                           "templated": true
                         },
                         "self": {
@@ -1777,9 +2031,20 @@
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.subscription-payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                          "name": "confirmation.subscription-payment",
                           "templated": true
                         },
                         "self": {
@@ -1798,9 +2063,20 @@
                   "$ref": "#/components/schemas/request_subscription-payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.subscription-payment": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-subscription-payment": {
                     "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                    "name": "confirmation.subscription-payment",
                     "templated": true
                   },
                   "self": {
@@ -1821,7 +2097,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "role.publisher",
+          "role.subscriber"
         ],
         "x-evidence-context": "context.content-subscription",
         "x-evidence-contract": "contract.subscription",
@@ -1900,9 +2177,15 @@
                     "summary": "subscribe-and-open#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.subscription-payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1920,9 +2203,15 @@
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.subscription-payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
                           "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1941,9 +2230,15 @@
                   "$ref": "#/components/schemas/request_subscription-payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.subscription-payment": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-subscription-payment": {
                     "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2071,19 +2366,29 @@
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
-                        "capability:role.payment-proof:confirmation.transfer": {
-                          "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                          "method": "GET",
-                          "templated": true
-                        },
-                        "next:request.access": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscriptions/{contractId}/subscription-payment",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2102,19 +2407,29 @@
                   "$ref": "#/components/schemas/confirmation_subscription-payment"
                 },
                 "x-evidence-link-templates": {
-                  "capability:role.payment-proof:confirmation.transfer": {
-                    "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                    "method": "GET",
-                    "templated": true
-                  },
-                  "next:request.access": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:capability-payment-proof": [
+                    {
+                      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                      "name": "confirmation.transfer",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/subscriptions/{contractId}/subscription-payment",
+                      "name": "request.subscription-payment",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -2217,6 +2532,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "column-subscription",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.content-subscription",

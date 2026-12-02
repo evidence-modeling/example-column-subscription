@@ -24,10 +24,12 @@ body:json {
 }
 
 script:pre-request {
-  const link = bru.getVar("address_2_2_2");
-  let href = typeof link === "string" ? link : link?.href;
-  if (!href) throw new Error("Missing next:confirmation.subscription-payment link");
-  if (link?.templated) {
+  const value = bru.getVar("address_2_2_1");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-subscription-payment target");
+  if (templated) {
     const parameters = {"contractId":"capture_2_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);

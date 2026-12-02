@@ -26,9 +26,6 @@ body:json {
 
 vars:post-response {
   capture_1_1_1: res.body?.id
-  address_1_1: req.getUrl()
-  address_1_1_1: res.body?._links?.["self"]
-  address_1_1_2: res.getHeader("location")
 }
 
 assert {
@@ -37,11 +34,19 @@ assert {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
   });
   test("HAL link self", function () {
-    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
   test("$[\"display_name\"]", function () {
     expect(res.body?.display_name).to.equal("内容平台");

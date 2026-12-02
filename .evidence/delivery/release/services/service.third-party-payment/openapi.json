@@ -5,8 +5,16 @@
         "summary": "subscribe-and-open#authorize",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}"
+              "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-01T10:00:00Z",
@@ -17,8 +25,16 @@
         "summary": "subscribe-and-open#transfer",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}"
+              "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+              "templated": true
             }
           },
           "bill_id": "subscribe-and-open-bill",
@@ -31,8 +47,16 @@
         "summary": "subscribe-and-open#mandate",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/payment-mandates/{contractId}"
+              "href": "/payment-mandates/{contractId}",
+              "templated": true
             }
           },
           "amount_minor": 3900,
@@ -45,8 +69,16 @@
         "summary": "subscribe-and-open#authorize-debit",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/payment-mandates/{contractId}/authorization"
+              "href": "/payment-mandates/{contractId}/authorization",
+              "templated": true
             }
           },
           "expired_at": "2026-07-02T10:00:00Z",
@@ -58,8 +90,16 @@
         "summary": "subscribe-and-open#instruct",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/payment-mandates/{contractId}/transfer"
+              "href": "/payment-mandates/{contractId}/transfer",
+              "templated": true
             }
           },
           "expired_at": "2026-07-02T11:00:00Z",
@@ -69,14 +109,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "confirmation_authorization": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}"
+                "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-01T10:00:00Z",
@@ -85,27 +231,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -135,8 +261,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}"
+                "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                "templated": true
               }
             },
             "bill_id": "subscribe-and-open-bill",
@@ -147,27 +281,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "bill_id": {
             "description": "对应订阅款申请编号",
@@ -227,8 +341,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/payment-mandates/{contractId}"
+                "href": "/payment-mandates/{contractId}",
+                "templated": true
               }
             },
             "amount_minor": 3900,
@@ -239,27 +361,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "amount_minor": {
             "anyOf": [
@@ -313,7 +415,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "payment-mandates": {
+              "ev:payment-mandates": {
                 "items": {
                   "$ref": "#/components/schemas/contract_payment-mandateSummary"
                 },
@@ -321,32 +423,12 @@
               }
             },
             "required": [
-              "payment-mandates"
+              "ev:payment-mandates"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -364,27 +446,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "amount_minor": {
             "anyOf": [
@@ -436,8 +498,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/payment-mandates/{contractId}/authorization"
+                "href": "/payment-mandates/{contractId}/authorization",
+                "templated": true
               }
             },
             "expired_at": "2026-07-02T10:00:00Z",
@@ -447,27 +517,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -508,8 +558,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/payment-mandates/{contractId}/transfer"
+                "href": "/payment-mandates/{contractId}/transfer",
+                "templated": true
               }
             },
             "expired_at": "2026-07-02T11:00:00Z",
@@ -519,27 +577,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -596,9 +634,16 @@
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_embedded": {
-                        "payment-mandates": [
+                        "ev:payment-mandates": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/payment-mandates/{contractId}",
                                 "templated": true
@@ -612,19 +657,23 @@
                         ]
                       },
                       "_links": {
-                        "next:request.authorization": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-authorization": {
                           "href": "/payment-mandates/{contractId}/authorization",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.transfer": {
+                        "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/payment-mandates",
-                          "templated": false
+                          "href": "/payment-mandates"
                         }
                       },
                       "total": 1
@@ -635,19 +684,23 @@
                   "$ref": "#/components/schemas/contract_payment-mandateCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.authorization": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-authorization": {
                     "href": "/payment-mandates/{contractId}/authorization",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.transfer": {
+                  "ev:request-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/payment-mandates",
-                    "templated": false
+                    "href": "/payment-mandates"
                   }
                 }
               }
@@ -742,14 +795,19 @@
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
-                        "next:request.authorization": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-authorization": {
                           "href": "/payment-mandates/{contractId}/authorization",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.transfer": {
+                        "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -768,14 +826,19 @@
                   "$ref": "#/components/schemas/contract_payment-mandate"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.authorization": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-authorization": {
                     "href": "/payment-mandates/{contractId}/authorization",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.transfer": {
+                  "ev:request-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -854,14 +917,19 @@
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
-                        "next:request.authorization": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-authorization": {
                           "href": "/payment-mandates/{contractId}/authorization",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.transfer": {
+                        "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -880,14 +948,19 @@
                   "$ref": "#/components/schemas/contract_payment-mandate"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.authorization": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-authorization": {
                     "href": "/payment-mandates/{contractId}/authorization",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.transfer": {
+                  "ev:request-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -945,9 +1018,20 @@
                     "summary": "subscribe-and-open#authorize-debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.authorization": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-authorization": {
                           "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                          "name": "confirmation.authorization",
                           "templated": true
                         },
                         "self": {
@@ -965,9 +1049,20 @@
                   "$ref": "#/components/schemas/request_authorization"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.authorization": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-authorization": {
                     "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                    "name": "confirmation.authorization",
                     "templated": true
                   },
                   "self": {
@@ -988,7 +1083,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "role.payment-agent",
+          "role.principal"
         ],
         "x-evidence-context": "context.third-party-payment",
         "x-evidence-contract": "contract.payment-mandate",
@@ -1057,9 +1153,15 @@
                     "summary": "subscribe-and-open#authorize-debit",
                     "value": {
                       "_links": {
-                        "next:confirmation.authorization": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-authorization": {
                           "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1077,9 +1179,15 @@
                   "$ref": "#/components/schemas/request_authorization"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.authorization": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-authorization": {
                     "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1192,14 +1300,22 @@
                     "summary": "subscribe-and-open#authorize",
                     "value": {
                       "_links": {
-                        "next:request.transfer": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/authorization",
+                            "name": "request.authorization",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.authorization": {
-                          "href": "/payment-mandates/{contractId}/authorization",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1216,14 +1332,22 @@
                   "$ref": "#/components/schemas/confirmation_authorization"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.transfer": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/payment-mandates/{contractId}/authorization",
+                      "name": "request.authorization",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.authorization": {
-                    "href": "/payment-mandates/{contractId}/authorization",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -1311,14 +1435,22 @@
                     "summary": "subscribe-and-open#authorize",
                     "value": {
                       "_links": {
-                        "next:request.transfer": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/authorization",
+                            "name": "request.authorization",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.authorization": {
-                          "href": "/payment-mandates/{contractId}/authorization",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -1335,14 +1467,22 @@
                   "$ref": "#/components/schemas/confirmation_authorization"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.transfer": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/payment-mandates/{contractId}/authorization",
+                      "name": "request.authorization",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.authorization": {
-                    "href": "/payment-mandates/{contractId}/authorization",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -1363,6 +1503,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.payment-agent",
           "role.principal"
         ],
         "x-evidence-context": "context.third-party-payment",
@@ -1409,11 +1550,20 @@
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {
-                        "request:request.transfer": {
-                          "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/transfer",
+                            "name": "request.transfer",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
                           "templated": true
@@ -1430,11 +1580,20 @@
                   "$ref": "#/components/schemas/confirmation_transfer"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.transfer": {
-                    "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/payment-mandates/{contractId}/transfer",
+                      "name": "request.transfer",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
                     "templated": true
@@ -1453,7 +1612,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "role.payment-agent",
+          "role.principal"
         ],
         "x-evidence-context": "context.third-party-payment",
         "x-evidence-contract": "contract.payment-mandate",
@@ -1500,9 +1660,20 @@
                     "summary": "subscribe-and-open#instruct",
                     "value": {
                       "_links": {
-                        "next:confirmation.transfer": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                          "name": "confirmation.transfer",
                           "templated": true
                         },
                         "self": {
@@ -1520,9 +1691,20 @@
                   "$ref": "#/components/schemas/request_transfer"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.transfer": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                    "name": "confirmation.transfer",
                     "templated": true
                   },
                   "self": {
@@ -1543,6 +1725,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.payment-agent",
           "role.principal"
         ],
         "x-evidence-context": "context.third-party-payment",
@@ -1612,9 +1795,15 @@
                     "summary": "subscribe-and-open#instruct",
                     "value": {
                       "_links": {
-                        "next:confirmation.transfer": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1632,9 +1821,15 @@
                   "$ref": "#/components/schemas/request_transfer"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.transfer": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-transfer": {
                     "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1747,11 +1942,20 @@
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {
-                        "request:request.transfer": {
-                          "href": "/payment-mandates/{contractId}/transfer",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/transfer",
+                            "name": "request.transfer",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
                           "templated": true
@@ -1768,11 +1972,20 @@
                   "$ref": "#/components/schemas/confirmation_transfer"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.transfer": {
-                    "href": "/payment-mandates/{contractId}/transfer",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/payment-mandates/{contractId}/transfer",
+                      "name": "request.transfer",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
                     "templated": true
@@ -1855,6 +2068,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "column-subscription",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.third-party-payment",
