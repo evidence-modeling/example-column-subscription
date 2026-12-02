@@ -716,13 +716,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
@@ -873,13 +873,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.third-party-payment",
@@ -981,13 +981,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
@@ -1083,20 +1083,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.authorization-deadline"
           }
         ],
-        "x-evidence-entity": "request.authorization",
+        "x-evidence-entity": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1222,19 +1222,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.authorization-deadline"
           }
         ],
-        "x-evidence-entity": "request.authorization",
+        "x-evidence-entity": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1382,15 +1382,15 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.principal"
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.authorization",
+        "x-evidence-entity": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.authorization",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-confirmation": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1503,16 +1503,16 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.authorization",
+        "x-evidence-entity": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.authorization",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-confirmation": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1612,11 +1612,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "bill_id",
@@ -1627,10 +1627,10 @@
             "ruleRef": "rule.transfer-amount"
           }
         ],
-        "x-evidence-entity": "confirmation.transfer",
+        "x-evidence-entity": "a610bd19-2d1f-5054-8911-8edd4572337f",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.transfer",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-confirmation": "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1725,20 +1725,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.transfer-deadline"
           }
         ],
-        "x-evidence-entity": "request.transfer",
+        "x-evidence-entity": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -1864,19 +1864,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.principal"
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.transfer-deadline"
           }
         ],
-        "x-evidence-entity": "request.transfer",
+        "x-evidence-entity": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2018,10 +2018,10 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "bill_id",
@@ -2032,10 +2032,10 @@
             "ruleRef": "rule.transfer-amount"
           }
         ],
-        "x-evidence-entity": "confirmation.transfer",
+        "x-evidence-entity": "a610bd19-2d1f-5054-8911-8edd4572337f",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.transfer",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-confirmation": "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2074,24 +2074,24 @@
   "x-evidence-service": "service.third-party-payment",
   "x-evidence-services": [
     {
-      "contextRef": "context.third-party-payment",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
       "id": "service.third-party-payment",
       "kind": "capability",
       "routePrefixes": [
         "/payment-mandates"
       ],
       "routes": [
-        "route.confirm.confirmation.authorization",
-        "route.confirm.confirmation.transfer",
-        "route.list.contract.payment-mandate",
-        "route.read.confirmation.authorization",
-        "route.read.confirmation.transfer",
-        "route.read.contract.payment-mandate",
-        "route.read.request.authorization",
-        "route.read.request.transfer",
-        "route.request.request.authorization",
-        "route.request.request.transfer",
-        "route.sign.contract.payment-mandate"
+        "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.list.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036"
       ]
     }
   ],

@@ -2,10 +2,10 @@
 
 读者委托支付机构付了 39 元，内容平台凭什么开通专栏？平台先按订阅合同开出 3,900 分的账单。支付机构按另一份委托书扣款，回执记载原账单编号和实付金额。
 
-| 协议 | 参与方 | 权责与凭证 |
-| --- | --- | --- |
-| 内容订阅协议 | 订阅方、内容提供方 | 平台收取标价对应的订阅款。订阅人取得到账确认后申请开通，平台签发阅读权限回执。 |
-| 第三方代付协议 | 付款委托方、代付服务方 | 同一读者授权扣款并指示划款，支付机构签发代付凭证。 |
+| 协议           | 参与方                 | 权责与凭证                                                                     |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------ |
+| 内容订阅协议   | 订阅方、内容提供方     | 平台收取标价对应的订阅款。订阅人取得到账确认后申请开通，平台签发阅读权限回执。 |
+| 第三方代付协议 | 付款委托方、代付服务方 | 同一读者授权扣款并指示划款，支付机构签发代付凭证。                             |
 
 ## 故事演练
 
@@ -17,7 +17,7 @@
 
 ```sh
 pnpm nx build cli
-pnpm evidence check --workspace examples/column-subscription --scope context.content-subscription --scope context.third-party-payment
+pnpm evidence check --workspace examples/column-subscription --scope 3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6 --scope 85fe38d7-592d-58c1-b742-015d970fd273
 pnpm evidence story --workspace examples/column-subscription --flow subscribe-and-open --no-ai
 pnpm evidence export --workspace examples/column-subscription --verify
 ```

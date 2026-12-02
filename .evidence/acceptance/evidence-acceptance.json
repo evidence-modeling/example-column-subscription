@@ -5,7 +5,7 @@
         "id": "subscribe-and-open",
         "steps": [
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
               "$[\"display_name\"]": "内容平台",
@@ -14,7 +14,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.publishing",
+            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
             "dependencies": [],
             "inputs": {
               "display_name": "内容平台",
@@ -187,7 +187,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
               "$[\"id\"]": "column-history",
@@ -196,7 +196,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.publishing",
+            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
             "dependencies": [
               "subscribe-and-open#register-publisher"
             ],
@@ -373,14 +373,14 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
               "$[\"id\"]": "chapter-history-01",
               "$[\"title\"]": "开篇"
             },
             "captures": {},
-            "contextRef": "context.publishing",
+            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
             "dependencies": [
               "subscribe-and-open#register-column"
             ],
@@ -558,7 +558,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.subscriber",
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-history",
@@ -569,7 +569,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "subscribe-and-open#register-column"
             ],
@@ -796,7 +796,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-01T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
@@ -805,7 +805,7 @@
               "$[\"started_at\"]": "2026-07-01T09:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "subscribe-and-open#subscribe"
             ],
@@ -1037,7 +1037,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.principal",
+            "actingRoleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
             "asOf": "2026-07-01T10:00:00Z",
             "assertions": {
               "$[\"amount_minor\"]": 3900,
@@ -1048,7 +1048,7 @@
             "captures": {
               "capture_6_0": "$.id"
             },
-            "contextRef": "context.third-party-payment",
+            "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
               "subscribe-and-open#bill"
             ],
@@ -1254,7 +1254,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.payment-agent",
+            "actingRoleRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
             "asOf": "2026-07-01T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-02T10:00:00Z",
@@ -1262,7 +1262,7 @@
               "$[\"started_at\"]": "2026-07-01T10:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.third-party-payment",
+            "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
               "subscribe-and-open#mandate"
             ],
@@ -1454,14 +1454,14 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.principal",
+            "actingRoleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
             "asOf": "2026-07-01T10:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-01T10:00:00Z",
               "$[\"id\"]": "subscribe-and-open-authorize"
             },
             "captures": {},
-            "contextRef": "context.third-party-payment",
+            "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
               "subscribe-and-open#authorize-debit"
             ],
@@ -1641,7 +1641,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.principal",
+            "actingRoleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
             "asOf": "2026-07-01T11:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-02T11:00:00Z",
@@ -1649,7 +1649,7 @@
               "$[\"started_at\"]": "2026-07-01T11:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.third-party-payment",
+            "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
               "subscribe-and-open#authorize"
             ],
@@ -1841,7 +1841,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.payment-agent",
+            "actingRoleRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
             "asOf": "2026-07-01T11:00:00Z",
             "assertions": {
               "$[\"bill_id\"]": "subscribe-and-open-bill",
@@ -1850,7 +1850,7 @@
               "$[\"paid_minor\"]": 3900
             },
             "captures": {},
-            "contextRef": "context.third-party-payment",
+            "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
               "subscribe-and-open#instruct"
             ],
@@ -2061,7 +2061,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.subscriber",
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-01T11:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-01T11:00:00Z",
@@ -2070,7 +2070,7 @@
               "$[\"receipt_id\"]": "subscribe-and-open-transfer"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "subscribe-and-open#bill",
               "subscribe-and-open#transfer"
@@ -2283,7 +2283,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.subscriber",
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-01T12:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-02T12:00:00Z",
@@ -2291,7 +2291,7 @@
               "$[\"started_at\"]": "2026-07-01T12:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "subscribe-and-open#post"
             ],
@@ -2483,7 +2483,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-01T12:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-history",
@@ -2491,7 +2491,7 @@
               "$[\"id\"]": "subscribe-and-open-grant"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "subscribe-and-open#open"
             ],
@@ -2686,7 +2686,7 @@
         "id": "unpaid-at-deadline",
         "steps": [
           {
-            "actingRoleRef": "role.subscriber",
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-history",
@@ -2697,7 +2697,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [],
             "inputs": {
               "column_id": "column-history",
@@ -2922,7 +2922,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.publisher",
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
@@ -2931,7 +2931,7 @@
               "$[\"started_at\"]": "2026-07-06T09:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "unpaid-at-deadline#subscribe"
             ],
@@ -3163,13 +3163,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.subscriber",
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-07T10:00:00Z",
             "assertions": {
               "$.error": "PAYMENT_WINDOW_CLOSED"
             },
             "captures": {},
-            "contextRef": "context.content-subscription",
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
               "unpaid-at-deadline#bill"
             ],

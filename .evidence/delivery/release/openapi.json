@@ -1800,13 +1800,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
@@ -1957,13 +1957,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.third-party-payment",
@@ -2065,13 +2065,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.payment-mandate",
+        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
@@ -2167,20 +2167,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.authorization-deadline"
           }
         ],
-        "x-evidence-entity": "request.authorization",
+        "x-evidence-entity": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2306,19 +2306,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.authorization-deadline"
           }
         ],
-        "x-evidence-entity": "request.authorization",
+        "x-evidence-entity": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2466,15 +2466,15 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.principal"
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.authorization",
+        "x-evidence-entity": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.authorization",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-confirmation": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2587,16 +2587,16 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [],
-        "x-evidence-entity": "confirmation.authorization",
+        "x-evidence-entity": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.authorization",
-        "x-evidence-fulfillment-request": "request.authorization",
+        "x-evidence-fulfillment-confirmation": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2696,11 +2696,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "bill_id",
@@ -2711,10 +2711,10 @@
             "ruleRef": "rule.transfer-amount"
           }
         ],
-        "x-evidence-entity": "confirmation.transfer",
+        "x-evidence-entity": "a610bd19-2d1f-5054-8911-8edd4572337f",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.transfer",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-confirmation": "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2809,20 +2809,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent",
-          "role.principal"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.transfer-deadline"
           }
         ],
-        "x-evidence-entity": "request.transfer",
+        "x-evidence-entity": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -2948,19 +2948,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.principal"
+          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.transfer-deadline"
           }
         ],
-        "x-evidence-entity": "request.transfer",
+        "x-evidence-entity": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -3102,10 +3102,10 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.payment-agent"
+          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
         ],
-        "x-evidence-context": "context.third-party-payment",
-        "x-evidence-contract": "contract.payment-mandate",
+        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
+        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
         "x-evidence-derived": [
           {
             "name": "bill_id",
@@ -3116,10 +3116,10 @@
             "ruleRef": "rule.transfer-amount"
           }
         ],
-        "x-evidence-entity": "confirmation.transfer",
+        "x-evidence-entity": "a610bd19-2d1f-5054-8911-8edd4572337f",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.transfer",
-        "x-evidence-fulfillment-request": "request.transfer",
+        "x-evidence-fulfillment-confirmation": "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.third-party-payment",
         "x-evidence-stamped": [
@@ -3211,11 +3211,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "party.publisher",
+        "x-evidence-entity": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -3329,11 +3329,11 @@
           "flow:registration"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "party.publisher",
+        "x-evidence-entity": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "register",
         "x-evidence-service": "service.publishing",
@@ -3423,11 +3423,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "party.publisher",
+        "x-evidence-entity": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -3522,11 +3522,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.column",
+        "x-evidence-entity": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -3649,11 +3649,11 @@
           "flow:registration"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.column",
+        "x-evidence-entity": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "register",
         "x-evidence-service": "service.publishing",
@@ -3751,11 +3751,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.column",
+        "x-evidence-entity": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -3858,11 +3858,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.chapter",
+        "x-evidence-entity": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -3993,11 +3993,11 @@
           "flow:registration"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.chapter",
+        "x-evidence-entity": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "register",
         "x-evidence-service": "service.publishing",
@@ -4095,11 +4095,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.chapter",
+        "x-evidence-entity": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -4250,13 +4250,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.subscription",
+        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
@@ -4487,13 +4487,13 @@
           "flow:signing"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.subscription",
+        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "sign",
         "x-evidence-service": "service.content-subscription",
@@ -4672,13 +4672,13 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [],
-        "x-evidence-entity": "contract.subscription",
+        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-exposure": "external",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
@@ -4774,20 +4774,20 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.access-deadline"
           }
         ],
-        "x-evidence-entity": "request.access",
+        "x-evidence-entity": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.access",
+        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -4913,19 +4913,19 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "expired_at",
             "ruleRef": "rule.request.access-deadline"
           }
         ],
-        "x-evidence-entity": "request.access",
+        "x-evidence-entity": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.access",
+        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5066,20 +5066,20 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "column_id",
             "ruleRef": "rule.access-column"
           }
         ],
-        "x-evidence-entity": "confirmation.access",
+        "x-evidence-entity": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.access",
-        "x-evidence-fulfillment-request": "request.access",
+        "x-evidence-fulfillment-confirmation": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5185,21 +5185,21 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "column_id",
             "ruleRef": "rule.access-column"
           }
         ],
-        "x-evidence-entity": "confirmation.access",
+        "x-evidence-entity": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.access",
-        "x-evidence-fulfillment-request": "request.access",
+        "x-evidence-fulfillment-confirmation": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5321,11 +5321,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "receipt_id",
@@ -5336,10 +5336,10 @@
             "ruleRef": "rule.payment-received"
           }
         ],
-        "x-evidence-entity": "confirmation.subscription-payment",
+        "x-evidence-entity": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.subscription-payment",
-        "x-evidence-fulfillment-request": "request.subscription-payment",
+        "x-evidence-fulfillment-confirmation": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5466,11 +5466,11 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher",
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "expired_at",
@@ -5481,9 +5481,9 @@
             "ruleRef": "rule.subscription-price"
           }
         ],
-        "x-evidence-entity": "request.subscription-payment",
+        "x-evidence-entity": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.subscription-payment",
+        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5642,10 +5642,10 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.publisher"
+          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "expired_at",
@@ -5656,9 +5656,9 @@
             "ruleRef": "rule.subscription-price"
           }
         ],
-        "x-evidence-entity": "request.subscription-payment",
+        "x-evidence-entity": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "request.subscription-payment",
+        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-purpose": "request",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5846,10 +5846,10 @@
           "flow:fulfillment"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.subscriber"
+          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
         ],
-        "x-evidence-context": "context.content-subscription",
-        "x-evidence-contract": "contract.subscription",
+        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "x-evidence-derived": [
           {
             "name": "receipt_id",
@@ -5860,10 +5860,10 @@
             "ruleRef": "rule.payment-received"
           }
         ],
-        "x-evidence-entity": "confirmation.subscription-payment",
+        "x-evidence-entity": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "confirmation.subscription-payment",
-        "x-evidence-fulfillment-request": "request.subscription-payment",
+        "x-evidence-fulfillment-confirmation": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "x-evidence-purpose": "confirm",
         "x-evidence-service": "service.content-subscription",
         "x-evidence-stamped": [
@@ -5919,9 +5919,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.topic",
+        "x-evidence-entity": "58c06595-1b31-5eb1-bbfa-655ee648ec13",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -5981,9 +5981,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.publishing",
+        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.topic",
+        "x-evidence-entity": "58c06595-1b31-5eb1-bbfa-655ee648ec13",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.publishing",
@@ -6018,28 +6018,28 @@
   "x-evidence-model-version": "1.0.0",
   "x-evidence-services": [
     {
-      "contextRef": "context.content-subscription",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
       "id": "service.content-subscription",
       "kind": "fulfillment",
       "routePrefixes": [
         "/subscriptions"
       ],
       "routes": [
-        "route.confirm.confirmation.access",
-        "route.confirm.confirmation.subscription-payment",
-        "route.list.contract.subscription",
-        "route.read.confirmation.access",
-        "route.read.confirmation.subscription-payment",
-        "route.read.contract.subscription",
-        "route.read.request.access",
-        "route.read.request.subscription-payment",
-        "route.request.request.access",
-        "route.request.request.subscription-payment",
-        "route.sign.contract.subscription"
+        "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.list.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+        "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+        "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
       ]
     },
     {
-      "contextRef": "context.publishing",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "id": "service.publishing",
       "kind": "domain",
       "routePrefixes": [
@@ -6047,38 +6047,38 @@
         "/topics"
       ],
       "routes": [
-        "route.list.party.publisher",
-        "route.list.thing.chapter",
-        "route.list.thing.column",
-        "route.list.thing.topic",
-        "route.read.party.publisher",
-        "route.read.thing.chapter",
-        "route.read.thing.column",
-        "route.read.thing.topic",
-        "route.register.party.publisher",
-        "route.register.thing.chapter",
-        "route.register.thing.column"
+        "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "route.list.58c06595-1b31-5eb1-bbfa-655ee648ec13",
+        "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "route.read.58c06595-1b31-5eb1-bbfa-655ee648ec13",
+        "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "route.register.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "route.register.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "route.register.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
       ]
     },
     {
-      "contextRef": "context.third-party-payment",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
       "id": "service.third-party-payment",
       "kind": "capability",
       "routePrefixes": [
         "/payment-mandates"
       ],
       "routes": [
-        "route.confirm.confirmation.authorization",
-        "route.confirm.confirmation.transfer",
-        "route.list.contract.payment-mandate",
-        "route.read.confirmation.authorization",
-        "route.read.confirmation.transfer",
-        "route.read.contract.payment-mandate",
-        "route.read.request.authorization",
-        "route.read.request.transfer",
-        "route.request.request.authorization",
-        "route.request.request.transfer",
-        "route.sign.contract.payment-mandate"
+        "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.list.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036"
       ]
     }
   ],
