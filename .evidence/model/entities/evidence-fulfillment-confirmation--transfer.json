@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.transfer",
+  "id": "a610bd19-2d1f-5054-8911-8edd4572337f",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Transfer Receipt",
   "label": "代付支付凭证",
-  "contextRef": "context.third-party-payment",
-  "responsibleRoleRef": "role.payment-agent",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "responsibleRoleRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
   "attributes": [
     {
       "name": "id",
@@ -40,5 +40,6 @@
       "required": true,
       "derivedByRuleRef": "rule.transfer-amount"
     }
-  ]
+  ],
+  "key": "confirmation.transfer"
 }

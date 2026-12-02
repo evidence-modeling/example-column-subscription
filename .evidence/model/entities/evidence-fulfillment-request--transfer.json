@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.transfer",
+  "id": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Transfer Instruction",
   "label": "代付指令",
-  "contextRef": "context.third-party-payment",
-  "responsibleRoleRef": "role.principal",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "responsibleRoleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
   "fulfillmentAction": "按委托向内容平台划款",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.transfer-deadline"
     }
-  ]
+  ],
+  "key": "request.transfer"
 }

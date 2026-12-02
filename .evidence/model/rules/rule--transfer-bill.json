@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "付款回执标明委托书指定的订阅款申请",
   "description": "付款回执标明委托书指定的订阅款申请",
-  "contextRef": "context.third-party-payment",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
   "bindings": {
     "mandate": {
-      "ref": "contract.payment-mandate"
+      "ref": "33aba223-16cb-5551-95e3-9a7657fe9036"
     }
   },
   "expression": "mandate.bill_id",
   "resultType": "id",
   "target": {
-    "entityRef": "confirmation.transfer",
+    "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
     "attribute": "bill_id"
   }
 }

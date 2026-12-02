@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.thing.column-party.publisher",
   "kind": "references",
-  "sourceRef": "thing.column",
-  "targetRef": "party.publisher",
+  "sourceRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+  "targetRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
   "label": "专栏归属出版平台",
   "sourceCardinality": {
     "min": 0,

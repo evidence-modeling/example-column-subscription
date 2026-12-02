@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.authorization-contract.payment-mandate",
   "kind": "references",
-  "sourceRef": "request.authorization",
-  "targetRef": "contract.payment-mandate",
+  "sourceRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+  "targetRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

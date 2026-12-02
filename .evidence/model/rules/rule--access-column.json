@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "开通订阅合同指定的专栏",
   "description": "开通订阅合同指定的专栏",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "subscription": {
-      "ref": "contract.subscription"
+      "ref": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
     }
   },
   "expression": "subscription.column_id",
   "resultType": "id",
   "target": {
-    "entityRef": "confirmation.access",
+    "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
     "attribute": "column_id"
   }
 }

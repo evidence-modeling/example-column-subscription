@@ -4,13 +4,13 @@
   "kind": "breach",
   "label": "付款窗口结束时仍无及时到账确认",
   "description": "付款窗口结束时仍无及时到账确认",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "bill": {
-      "ref": "request.subscription-payment"
+      "ref": "1066129f-0bbb-5624-90ce-244ad5841aa3"
     },
     "postings": {
-      "ref": "confirmation.subscription-payment",
+      "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "cardinality": "many"
     },
     "asOf": {

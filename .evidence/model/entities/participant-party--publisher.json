@@ -1,11 +1,11 @@
 {
   "type": "entity",
-  "id": "party.publisher",
+  "id": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
   "category": "participant",
   "kind": "party",
   "name": "Content Platform",
   "label": "内容平台",
-  "contextRef": "context.publishing",
+  "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
   "lifecycle": "creatable",
   "attributes": [
     {
@@ -22,5 +22,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "party.publisher"
 }

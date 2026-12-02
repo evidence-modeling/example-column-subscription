@@ -1,14 +1,14 @@
 {
   "type": "entity",
-  "id": "contract.payment-mandate",
+  "id": "33aba223-16cb-5551-95e3-9a7657fe9036",
   "category": "evidence",
   "kind": "contract",
   "name": "Payment Mandate",
   "label": "代付委托书",
-  "contextRef": "context.third-party-payment",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
   "roleRefs": [
-    "role.principal",
-    "role.payment-agent"
+    "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+    "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
   ],
   "attributes": [
     {
@@ -41,5 +41,6 @@
       "valueType": "int",
       "required": true
     }
-  ]
+  ],
+  "key": "contract.payment-mandate"
 }

@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "沿用支付机构签发的回执编号",
   "description": "沿用支付机构签发的回执编号",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "receipt": {
-      "ref": "confirmation.transfer"
+      "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
     }
   },
   "expression": "receipt.id",
   "resultType": "id",
   "target": {
-    "entityRef": "confirmation.subscription-payment",
+    "entityRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
     "attribute": "receipt_id"
   }
 }

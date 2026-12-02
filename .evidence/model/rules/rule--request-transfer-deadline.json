@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "代付指令自发起起 24 小时有效",
   "description": "代付指令自发起起 24 小时有效",
-  "contextRef": "context.third-party-payment",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
   "bindings": {
     "self": {
-      "ref": "request.transfer"
+      "ref": "d2fdd125-dc52-5365-ac87-3d09eee11e88"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.transfer",
+    "entityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
     "attribute": "expired_at"
   }
 }

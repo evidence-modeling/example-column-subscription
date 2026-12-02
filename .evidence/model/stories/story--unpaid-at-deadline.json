@@ -7,10 +7,10 @@
     {
       "id": "subscribe",
       "sequence": 1,
-      "actorRef": "role.subscriber",
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "签订专栏订阅合同",
-      "workObjectRef": "contract.subscription",
-      "targetActorRef": "role.publisher",
+      "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-07-06T09:00:00Z",
       "basedOn": [],
       "values": {
@@ -23,10 +23,10 @@
     {
       "id": "bill",
       "sequence": 2,
-      "actorRef": "role.publisher",
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "activity": "请订阅人支付专栏订阅款",
-      "workObjectRef": "request.subscription-payment",
-      "targetActorRef": "role.subscriber",
+      "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-07-06T09:00:00Z",
       "basedOn": [
         "subscribe"
@@ -41,10 +41,10 @@
     {
       "id": "expired-payment",
       "sequence": 3,
-      "actorRef": "role.subscriber",
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "支付窗口关闭后尝试确认到账",
-      "workObjectRef": "confirmation.subscription-payment",
-      "targetActorRef": "role.publisher",
+      "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-07-07T10:00:00Z",
       "basedOn": [
         "bill"

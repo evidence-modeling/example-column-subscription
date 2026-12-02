@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.transfer-confirmation.authorization",
   "kind": "references",
-  "sourceRef": "request.transfer",
-  "targetRef": "confirmation.authorization",
+  "sourceRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+  "targetRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
   "label": "凭已签发的扣款授权执行代付",
   "sourceCardinality": {
     "min": 0,

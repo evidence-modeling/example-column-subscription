@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.confirmation.transfer-role.payment-proof",
   "kind": "plays_role",
-  "sourceRef": "confirmation.transfer",
-  "targetRef": "role.payment-proof",
+  "sourceRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+  "targetRef": "797a9303-c00e-5ed3-a409-40b147f9393f",
   "label": "支付机构的代付回执用作订阅合同的到账依据"
 }

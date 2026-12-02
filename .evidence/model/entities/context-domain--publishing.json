@@ -1,12 +1,13 @@
 {
   "type": "entity",
-  "id": "context.publishing",
+  "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
   "category": "context",
   "kind": "domain",
   "name": "Publishing",
   "label": "专栏出版",
   "rootRefs": [
-    "party.publisher",
-    "thing.topic"
-  ]
+    "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+    "58c06595-1b31-5eb1-bbfa-655ee648ec13"
+  ],
+  "key": "context.publishing"
 }

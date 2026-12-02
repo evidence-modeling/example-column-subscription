@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "专栏开通申请自发起起 24 小时有效",
   "description": "专栏开通申请自发起起 24 小时有效",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "self": {
-      "ref": "request.access"
+      "ref": "925f4273-ef12-5261-ae8c-54d5c612ce49"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.access",
+    "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
     "attribute": "expired_at"
   }
 }

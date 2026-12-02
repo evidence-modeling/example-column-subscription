@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.payment-agent",
+  "id": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
   "category": "role",
   "kind": "party",
   "name": "Payment Agent",
   "label": "代付服务方",
-  "contextRef": "context.third-party-payment"
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "key": "role.payment-agent"
 }

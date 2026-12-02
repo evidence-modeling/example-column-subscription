@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.subscription-payment",
+  "id": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Subscription Payment Confirmation",
   "label": "订阅款到账确认",
-  "contextRef": "context.content-subscription",
-  "responsibleRoleRef": "role.subscriber",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "responsibleRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
   "attributes": [
     {
       "name": "id",
@@ -40,5 +40,6 @@
       "required": true,
       "derivedByRuleRef": "rule.payment-received"
     }
-  ]
+  ],
+  "key": "confirmation.subscription-payment"
 }

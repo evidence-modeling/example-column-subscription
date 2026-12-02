@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.transfer-request.transfer",
   "kind": "references",
-  "sourceRef": "confirmation.transfer",
-  "targetRef": "request.transfer",
+  "sourceRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+  "targetRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

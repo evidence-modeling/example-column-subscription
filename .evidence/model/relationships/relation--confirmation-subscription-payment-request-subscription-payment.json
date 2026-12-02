@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.subscription-payment-request.subscription-payment",
   "kind": "references",
-  "sourceRef": "confirmation.subscription-payment",
-  "targetRef": "request.subscription-payment",
+  "sourceRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+  "targetRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

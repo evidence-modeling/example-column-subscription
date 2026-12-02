@@ -1,11 +1,11 @@
 {
   "type": "entity",
-  "id": "thing.column",
+  "id": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
   "category": "participant",
   "kind": "thing",
   "name": "Column",
   "label": "专栏",
-  "contextRef": "context.publishing",
+  "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
   "lifecycle": "creatable",
   "attributes": [
     {
@@ -22,5 +22,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "thing.column"
 }

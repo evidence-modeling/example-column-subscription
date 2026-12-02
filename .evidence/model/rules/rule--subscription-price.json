@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "应付订阅款等于合同标价",
   "description": "应付订阅款等于合同标价",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "subscription": {
-      "ref": "contract.subscription"
+      "ref": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
     }
   },
   "expression": "subscription.price_minor",
   "resultType": "int",
   "target": {
-    "entityRef": "request.subscription-payment",
+    "entityRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
     "attribute": "amount_due_minor"
   }
 }

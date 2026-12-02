@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "扣款授权申请自发起起 24 小时有效",
   "description": "扣款授权申请自发起起 24 小时有效",
-  "contextRef": "context.third-party-payment",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
   "bindings": {
     "self": {
-      "ref": "request.authorization"
+      "ref": "e7363222-73e0-58e5-9a8b-cb67942e1925"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.authorization",
+    "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
     "attribute": "expired_at"
   }
 }

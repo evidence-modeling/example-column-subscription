@@ -1,14 +1,14 @@
 {
   "type": "entity",
-  "id": "contract.subscription",
+  "id": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
   "category": "evidence",
   "kind": "contract",
   "name": "Column Subscription",
   "label": "专栏订阅合同",
-  "contextRef": "context.content-subscription",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "roleRefs": [
-    "role.subscriber",
-    "role.publisher"
+    "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+    "cdd95679-8fc6-56d8-a987-5fd35581e69c"
   ],
   "attributes": [
     {
@@ -41,5 +41,6 @@
       "valueType": "int",
       "required": true
     }
-  ]
+  ],
+  "key": "contract.subscription"
 }

@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.authorization",
+  "id": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Debit Authorization",
   "label": "扣款授权回执",
-  "contextRef": "context.third-party-payment",
-  "responsibleRoleRef": "role.principal",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "responsibleRoleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
   "attributes": [
     {
       "name": "id",
@@ -24,5 +24,6 @@
       "keyData": true,
       "timeRole": "occurrence"
     }
-  ]
+  ],
+  "key": "confirmation.authorization"
 }

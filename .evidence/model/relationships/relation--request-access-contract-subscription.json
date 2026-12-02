@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.access-contract.subscription",
   "kind": "references",
-  "sourceRef": "request.access",
-  "targetRef": "contract.subscription",
+  "sourceRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+  "targetRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

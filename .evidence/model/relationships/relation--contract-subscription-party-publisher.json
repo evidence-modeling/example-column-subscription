@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.contract.subscription-party.publisher",
   "kind": "references",
-  "sourceRef": "contract.subscription",
-  "targetRef": "party.publisher",
+  "sourceRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+  "targetRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
   "label": "关联订阅服务的平台",
   "sourceCardinality": {
     "min": 0,

@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.subscription-payment-role.payment-proof",
   "kind": "references",
-  "sourceRef": "confirmation.subscription-payment",
-  "targetRef": "role.payment-proof",
+  "sourceRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+  "targetRef": "797a9303-c00e-5ed3-a409-40b147f9393f",
   "label": "凭代付回执确认订阅款",
   "sourceCardinality": {
     "min": 0,

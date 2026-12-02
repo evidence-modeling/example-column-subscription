@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.transfer-contract.payment-mandate",
   "kind": "references",
-  "sourceRef": "request.transfer",
-  "targetRef": "contract.payment-mandate",
+  "sourceRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+  "targetRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.authorization",
+  "id": "e7363222-73e0-58e5-9a8b-cb67942e1925",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Debit Authorization Request",
   "label": "扣款授权申请",
-  "contextRef": "context.third-party-payment",
-  "responsibleRoleRef": "role.payment-agent",
+  "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "responsibleRoleRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
   "fulfillmentAction": "授权扣划订阅款",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.authorization-deadline"
     }
-  ]
+  ],
+  "key": "request.authorization"
 }

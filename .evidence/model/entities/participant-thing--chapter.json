@@ -1,11 +1,11 @@
 {
   "type": "entity",
-  "id": "thing.chapter",
+  "id": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
   "category": "participant",
   "kind": "thing",
   "name": "Chapter",
   "label": "章节",
-  "contextRef": "context.publishing",
+  "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
   "lifecycle": "creatable",
   "attributes": [
     {
@@ -22,5 +22,6 @@
       "valueType": "string",
       "required": true
     }
-  ]
+  ],
+  "key": "thing.chapter"
 }

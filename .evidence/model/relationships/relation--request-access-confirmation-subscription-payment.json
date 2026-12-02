@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.access-confirmation.subscription-payment",
   "kind": "references",
-  "sourceRef": "request.access",
-  "targetRef": "confirmation.subscription-payment",
+  "sourceRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+  "targetRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
   "label": "以本次订阅的到账确认为开通依据",
   "sourceCardinality": {
     "min": 0,
