@@ -3,34 +3,29 @@
   "id": "subscribe-and-open",
   "title": "正常订阅开通",
   "kind": "primary",
-  "steps": [
+  "fixtures": [
     {
       "id": "register-publisher",
-      "sequence": 1,
-      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "activity": "登记出版平台",
       "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-      "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [],
       "values": {
         "id": "publisher-main",
         "display_name": "内容平台"
-      }
+      },
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-07-01T09:00:00Z"
     },
     {
       "id": "register-column",
-      "sequence": 2,
-      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "activity": "建立历史专栏",
       "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-      "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [
-        "register-publisher"
-      ],
       "values": {
         "id": "column-history",
         "title": "历史专栏"
       },
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-07-01T09:00:00Z",
+      "dependsOn": [
+        "register-publisher"
+      ],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -40,28 +35,28 @@
     },
     {
       "id": "register-chapter",
-      "sequence": 3,
-      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "activity": "添加专栏首章",
       "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-      "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [
-        "register-column"
-      ],
       "values": {
         "id": "chapter-history-01",
         "title": "开篇"
       },
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-07-01T09:00:00Z",
+      "dependsOn": [
+        "register-column"
+      ],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",
           "jsonpath": "$.id"
         }
       }
-    },
+    }
+  ],
+  "steps": [
     {
       "id": "subscribe",
-      "sequence": 4,
+      "sequence": 1,
       "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "签订专栏订阅合同",
       "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
@@ -79,7 +74,7 @@
     },
     {
       "id": "bill",
-      "sequence": 5,
+      "sequence": 2,
       "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "activity": "请订阅人支付专栏订阅款",
       "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
@@ -97,7 +92,7 @@
     },
     {
       "id": "mandate",
-      "sequence": 6,
+      "sequence": 3,
       "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
       "activity": "委托支付机构代付订阅款",
       "workObjectRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
@@ -115,7 +110,7 @@
     },
     {
       "id": "authorize-debit",
-      "sequence": 7,
+      "sequence": 4,
       "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "activity": "申请扣款授权",
       "workObjectRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
@@ -132,7 +127,7 @@
     },
     {
       "id": "authorize",
-      "sequence": 8,
+      "sequence": 5,
       "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
       "activity": "确认账户扣款授权",
       "workObjectRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -148,7 +143,7 @@
     },
     {
       "id": "instruct",
-      "sequence": 9,
+      "sequence": 6,
       "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
       "activity": "指示向内容平台转账",
       "workObjectRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
@@ -165,7 +160,7 @@
     },
     {
       "id": "transfer",
-      "sequence": 10,
+      "sequence": 7,
       "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "activity": "签发代付支付凭证",
       "workObjectRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -183,7 +178,7 @@
     },
     {
       "id": "post",
-      "sequence": 11,
+      "sequence": 8,
       "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "以代付凭证核销订阅款",
       "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -202,7 +197,7 @@
     },
     {
       "id": "open",
-      "sequence": 12,
+      "sequence": 9,
       "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "申请开通阅读权限",
       "workObjectRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
@@ -219,7 +214,7 @@
     },
     {
       "id": "grant",
-      "sequence": 13,
+      "sequence": 10,
       "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "activity": "开通约定专栏并出具回执",
       "workObjectRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
