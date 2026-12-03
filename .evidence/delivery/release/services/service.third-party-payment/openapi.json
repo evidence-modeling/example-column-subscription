@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
+        "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
         "summary": "subscribe-and-open#authorize",
         "value": {
           "_links": {
@@ -22,6 +23,7 @@
         }
       },
       "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
+        "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
         "summary": "subscribe-and-open#transfer",
         "value": {
           "_links": {
@@ -44,6 +46,7 @@
         }
       },
       "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
+        "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
         "summary": "subscribe-and-open#mandate",
         "value": {
           "_links": {
@@ -66,6 +69,7 @@
         }
       },
       "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
+        "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
         "summary": "subscribe-and-open#authorize-debit",
         "value": {
           "_links": {
@@ -87,6 +91,7 @@
         }
       },
       "route_read_request_transfer_subscribe-and-open_instruct_1": {
+        "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
         "summary": "subscribe-and-open#instruct",
         "value": {
           "_links": {
@@ -631,6 +636,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_contract_payment-mandate_subscribe-and-open_mandate_1": {
+                    "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_embedded": {
@@ -738,6 +744,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
+                  "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
                   "summary": "subscribe-and-open#mandate",
                   "value": {
                     "amount_minor": 3900,
@@ -792,6 +799,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
+                    "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
@@ -914,6 +922,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
+                    "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
@@ -1015,6 +1024,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
+                    "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
                     "summary": "subscribe-and-open#authorize-debit",
                     "value": {
                       "_links": {
@@ -1120,6 +1130,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
+                  "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
                   "summary": "subscribe-and-open#authorize-debit",
                   "value": {
                     "id": "subscribe-and-open-authorize-debit"
@@ -1150,6 +1161,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
+                    "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
                     "summary": "subscribe-and-open#authorize-debit",
                     "value": {
                       "_links": {
@@ -1267,6 +1279,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
+                  "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
                   "summary": "subscribe-and-open#authorize",
                   "value": {
                     "id": "subscribe-and-open-authorize"
@@ -1297,6 +1310,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
+                    "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
                     "summary": "subscribe-and-open#authorize",
                     "value": {
                       "_links": {
@@ -1432,6 +1446,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
+                    "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
                     "summary": "subscribe-and-open#authorize",
                     "value": {
                       "_links": {
@@ -1547,6 +1562,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
+                    "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {
@@ -1657,6 +1673,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_transfer_subscribe-and-open_instruct_1": {
+                    "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
                     "summary": "subscribe-and-open#instruct",
                     "value": {
                       "_links": {
@@ -1762,6 +1779,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_transfer_subscribe-and-open_instruct_1": {
+                  "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
                   "summary": "subscribe-and-open#instruct",
                   "value": {
                     "id": "subscribe-and-open-instruct"
@@ -1792,6 +1810,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_transfer_subscribe-and-open_instruct_1": {
+                    "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
                     "summary": "subscribe-and-open#instruct",
                     "value": {
                       "_links": {
@@ -1909,6 +1928,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
+                  "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
                   "summary": "subscribe-and-open#transfer",
                   "value": {
                     "id": "subscribe-and-open-transfer"
@@ -1939,6 +1959,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
+                    "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {

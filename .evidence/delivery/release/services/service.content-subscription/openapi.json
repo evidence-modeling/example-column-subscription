@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_confirmation_access_subscribe-and-open_grant_1": {
+        "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
         "summary": "subscribe-and-open#grant",
         "value": {
           "_links": {
@@ -23,6 +24,7 @@
         }
       },
       "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
+        "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
         "summary": "subscribe-and-open#post",
         "value": {
           "_links": {
@@ -45,6 +47,7 @@
         }
       },
       "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
+        "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
         "summary": "subscribe-and-open#subscribe",
         "value": {
           "_links": {
@@ -67,6 +70,7 @@
         }
       },
       "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
+        "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
         "summary": "unpaid-at-deadline#subscribe",
         "value": {
           "_links": {
@@ -89,6 +93,7 @@
         }
       },
       "route_read_request_access_subscribe-and-open_open_1": {
+        "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
         "summary": "subscribe-and-open#open",
         "value": {
           "_links": {
@@ -110,6 +115,7 @@
         }
       },
       "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
+        "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
         "summary": "subscribe-and-open#bill",
         "value": {
           "_links": {
@@ -132,6 +138,7 @@
         }
       },
       "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
+        "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
         "summary": "unpaid-at-deadline#bill",
         "value": {
           "_links": {
@@ -747,6 +754,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_contract_subscription_subscribe-and-open_subscribe_1": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_embedded": {
@@ -796,6 +804,7 @@
                     }
                   },
                   "route_list_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_embedded": {
@@ -903,6 +912,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
+                  "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
                   "summary": "subscribe-and-open#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -911,6 +921,7 @@
                   }
                 },
                 "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                  "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -965,6 +976,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
@@ -1009,6 +1021,7 @@
                     }
                   },
                   "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
@@ -1164,6 +1177,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
@@ -1208,6 +1222,7 @@
                     }
                   },
                   "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
@@ -1337,6 +1352,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_access_subscribe-and-open_open_1": {
+                    "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
                     "summary": "subscribe-and-open#open",
                     "value": {
                       "_links": {
@@ -1442,6 +1458,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_access_subscribe-and-open_open_1": {
+                  "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
                   "summary": "subscribe-and-open#open",
                   "value": {
                     "id": "subscribe-and-open-open"
@@ -1472,6 +1489,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_access_subscribe-and-open_open_1": {
+                    "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
                     "summary": "subscribe-and-open#open",
                     "value": {
                       "_links": {
@@ -1589,6 +1607,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
+                  "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
                   "summary": "subscribe-and-open#grant",
                   "value": {
                     "id": "subscribe-and-open-grant"
@@ -1619,6 +1638,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
+                    "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
                     "summary": "subscribe-and-open#grant",
                     "value": {
                       "_links": {
@@ -1752,6 +1772,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_access_subscribe-and-open_grant_1": {
+                    "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
                     "summary": "subscribe-and-open#grant",
                     "value": {
                       "_links": {
@@ -1865,6 +1886,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                    "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
@@ -1997,6 +2019,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
+                    "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
                     "summary": "subscribe-and-open#bill",
                     "value": {
                       "_links": {
@@ -2028,6 +2051,7 @@
                     }
                   },
                   "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                    "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
                       "_links": {
@@ -2138,12 +2162,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
+                  "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
                   "summary": "subscribe-and-open#bill",
                   "value": {
                     "id": "subscribe-and-open-bill"
                   }
                 },
                 "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                  "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
                   "summary": "unpaid-at-deadline#bill",
                   "value": {
                     "id": "unpaid-at-deadline-bill"
@@ -2174,6 +2200,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
+                    "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
                     "summary": "subscribe-and-open#bill",
                     "value": {
                       "_links": {
@@ -2200,6 +2227,7 @@
                     }
                   },
                   "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                    "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
                       "_links": {
@@ -2327,12 +2355,14 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                  "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
                   "summary": "subscribe-and-open#post",
                   "value": {
                     "id": "subscribe-and-open-post"
                   }
                 },
                 "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                  "description": "订阅方在《订阅款申请》发出二十五小时后，尝试向内容提供方登记《订阅款到账确认》。账单只开放二十四小时，此时已超过付款窗口。该次登记预期不予受理，账单没有凭这次尝试核销，内容提供方也不能以此作为开通历史专栏的到账依据。",
                   "summary": "unpaid-at-deadline#expired-payment",
                   "value": {
                     "id": "unpaid-at-deadline-expired-payment"
@@ -2363,6 +2393,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                    "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
@@ -2457,6 +2488,7 @@
               "application/json": {
                 "examples": {
                   "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                    "description": "订阅方在《订阅款申请》发出二十五小时后，尝试向内容提供方登记《订阅款到账确认》。账单只开放二十四小时，此时已超过付款窗口。该次登记预期不予受理，账单没有凭这次尝试核销，内容提供方也不能以此作为开通历史专栏的到账依据。",
                     "summary": "unpaid-at-deadline#expired-payment",
                     "value": {
                       "error": "PAYMENT_WINDOW_CLOSED"
