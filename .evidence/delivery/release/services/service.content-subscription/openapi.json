@@ -1,166 +1,6 @@
 {
   "components": {
-    "examples": {
-      "route_read_confirmation_access_subscribe-and-open_grant_1": {
-        "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
-        "summary": "subscribe-and-open#grant",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-              "templated": true
-            }
-          },
-          "column_id": "column-history",
-          "confirmed_at": "2026-07-01T12:00:00Z",
-          "id": "subscribe-and-open-grant"
-        }
-      },
-      "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
-        "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
-        "summary": "subscribe-and-open#post",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-              "templated": true
-            }
-          },
-          "confirmed_at": "2026-07-01T11:00:00Z",
-          "id": "subscribe-and-open-post",
-          "paid_minor": 3900,
-          "receipt_id": "subscribe-and-open-transfer"
-        }
-      },
-      "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
-        "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
-        "summary": "subscribe-and-open#subscribe",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}",
-              "templated": true
-            }
-          },
-          "column_id": "column-history",
-          "id": "subscribe-and-open-subscribe",
-          "price_minor": 3900,
-          "signed_at": "2026-07-01T09:00:00Z"
-        }
-      },
-      "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
-        "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
-        "summary": "unpaid-at-deadline#subscribe",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}",
-              "templated": true
-            }
-          },
-          "column_id": "column-history",
-          "id": "unpaid-at-deadline-subscribe",
-          "price_minor": 3900,
-          "signed_at": "2026-07-06T09:00:00Z"
-        }
-      },
-      "route_read_request_access_subscribe-and-open_open_1": {
-        "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
-        "summary": "subscribe-and-open#open",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}/access",
-              "templated": true
-            }
-          },
-          "expired_at": "2026-07-02T12:00:00Z",
-          "id": "subscribe-and-open-open",
-          "started_at": "2026-07-01T12:00:00Z"
-        }
-      },
-      "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
-        "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
-        "summary": "subscribe-and-open#bill",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}/subscription-payment",
-              "templated": true
-            }
-          },
-          "amount_due_minor": 3900,
-          "expired_at": "2026-07-02T09:00:00Z",
-          "id": "subscribe-and-open-bill",
-          "started_at": "2026-07-01T09:00:00Z"
-        }
-      },
-      "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
-        "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
-        "summary": "unpaid-at-deadline#bill",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/subscriptions/{contractId}/subscription-payment",
-              "templated": true
-            }
-          },
-          "amount_due_minor": 3900,
-          "expired_at": "2026-07-07T09:00:00Z",
-          "id": "unpaid-at-deadline-bill",
-          "started_at": "2026-07-06T09:00:00Z"
-        }
-      }
-    },
+    "examples": {},
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -262,7 +102,7 @@
       },
       "confirmation_access": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "登记阅读权限开通回执",
         "examples": [
           {
             "_links": {
@@ -321,7 +161,7 @@
       },
       "confirmation_subscription-payment": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "登记订阅款到账确认",
         "examples": [
           {
             "_links": {
@@ -401,7 +241,7 @@
       },
       "contract_subscription": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "签署专栏订阅合同，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -492,92 +332,9 @@
         ],
         "type": "object"
       },
-      "contract_subscriptionCollection": {
-        "additionalProperties": false,
-        "properties": {
-          "_embedded": {
-            "additionalProperties": false,
-            "properties": {
-              "ev:subscriptions": {
-                "items": {
-                  "$ref": "#/components/schemas/contract_subscriptionSummary"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "ev:subscriptions"
-            ],
-            "type": "object"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "total": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        },
-        "required": [
-          "_links",
-          "_embedded",
-          "total"
-        ],
-        "type": "object"
-      },
-      "contract_subscriptionSummary": {
-        "additionalProperties": false,
-        "properties": {
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "column_id": {
-            "description": "订阅专栏编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "id": {
-            "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "订阅标价，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "signed_at": {
-            "description": "签订时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
-          }
-        },
-        "required": [
-          "_links",
-          "id",
-          "column_id"
-        ],
-        "type": "object"
-      },
       "request_access": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起专栏开通申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -637,7 +394,7 @@
       },
       "request_subscription-payment": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -745,165 +502,6 @@
   "openapi": "3.1.0",
   "paths": {
     "/subscriptions": {
-      "get": {
-        "operationId": "listContractSubscription",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_list_contract_subscription_subscribe-and-open_subscribe_1": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
-                    "summary": "subscribe-and-open#subscribe",
-                    "value": {
-                      "_embedded": {
-                        "ev:subscriptions": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/subscriptions/{contractId}",
-                                "templated": true
-                              }
-                            },
-                            "column_id": "column-history",
-                            "id": "subscribe-and-open-subscribe",
-                            "price_minor": 3900,
-                            "signed_at": "2026-07-01T09:00:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        },
-                        "ev:request-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions"
-                        }
-                      },
-                      "total": 1
-                    }
-                  },
-                  "route_list_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
-                    "summary": "unpaid-at-deadline#subscribe",
-                    "value": {
-                      "_embedded": {
-                        "ev:subscriptions": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/subscriptions/{contractId}",
-                                "templated": true
-                              }
-                            },
-                            "column_id": "column-history",
-                            "id": "unpaid-at-deadline-subscribe",
-                            "price_minor": 3900,
-                            "signed_at": "2026-07-06T09:00:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        },
-                        "ev:request-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions"
-                        }
-                      },
-                      "total": 1
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/contract_subscriptionCollection"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  },
-                  "ev:request-subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions"
-                  }
-                }
-              }
-            },
-            "description": "读取资源集合"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源集合",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "signed_at"
-        ]
-      },
       "post": {
         "operationId": "signContractSubscription",
         "parameters": [],
@@ -987,13 +585,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:party": [
-                          {
-                            "href": "/publishers/{publisherId}",
-                            "name": "party.publisher",
-                            "templated": true
-                          }
-                        ],
                         "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
                           "templated": true
@@ -1002,13 +593,6 @@
                           "href": "/subscriptions/{contractId}/subscription-payment",
                           "templated": true
                         },
-                        "ev:subject": [
-                          {
-                            "href": "/publishers/{publisherId}/columns/{columnId}",
-                            "name": "thing.column",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
                           "templated": true
@@ -1032,13 +616,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:party": [
-                          {
-                            "href": "/publishers/{publisherId}",
-                            "name": "party.publisher",
-                            "templated": true
-                          }
-                        ],
                         "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
                           "templated": true
@@ -1047,13 +624,6 @@
                           "href": "/subscriptions/{contractId}/subscription-payment",
                           "templated": true
                         },
-                        "ev:subject": [
-                          {
-                            "href": "/publishers/{publisherId}/columns/{columnId}",
-                            "name": "thing.column",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
                           "templated": true
@@ -1077,13 +647,6 @@
                       "templated": true
                     }
                   ],
-                  "ev:party": [
-                    {
-                      "href": "/publishers/{publisherId}",
-                      "name": "party.publisher",
-                      "templated": true
-                    }
-                  ],
                   "ev:request-access": {
                     "href": "/subscriptions/{contractId}/access",
                     "templated": true
@@ -1092,13 +655,6 @@
                     "href": "/subscriptions/{contractId}/subscription-payment",
                     "templated": true
                   },
-                  "ev:subject": [
-                    {
-                      "href": "/publishers/{publisherId}/columns/{columnId}",
-                      "name": "thing.column",
-                      "templated": true
-                    }
-                  ],
                   "self": {
                     "href": "/subscriptions/{contractId}",
                     "templated": true
@@ -1158,289 +714,7 @@
         ]
       }
     },
-    "/subscriptions/{contractId}": {
-      "get": {
-        "operationId": "readContractSubscription",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
-                    "summary": "subscribe-and-open#subscribe",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:party": [
-                          {
-                            "href": "/publishers/{publisherId}",
-                            "name": "party.publisher",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        },
-                        "ev:request-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        },
-                        "ev:subject": [
-                          {
-                            "href": "/publishers/{publisherId}/columns/{columnId}",
-                            "name": "thing.column",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        }
-                      },
-                      "column_id": "column-history",
-                      "id": "subscribe-and-open-subscribe",
-                      "price_minor": 3900,
-                      "signed_at": "2026-07-01T09:00:00Z"
-                    }
-                  },
-                  "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
-                    "summary": "unpaid-at-deadline#subscribe",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:party": [
-                          {
-                            "href": "/publishers/{publisherId}",
-                            "name": "party.publisher",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        },
-                        "ev:request-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        },
-                        "ev:subject": [
-                          {
-                            "href": "/publishers/{publisherId}/columns/{columnId}",
-                            "name": "thing.column",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/subscriptions/{contractId}",
-                          "templated": true
-                        }
-                      },
-                      "column_id": "column-history",
-                      "id": "unpaid-at-deadline-subscribe",
-                      "price_minor": 3900,
-                      "signed_at": "2026-07-06T09:00:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/contract_subscription"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:party": [
-                    {
-                      "href": "/publishers/{publisherId}",
-                      "name": "party.publisher",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  },
-                  "ev:request-subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "templated": true
-                  },
-                  "ev:subject": [
-                    {
-                      "href": "/publishers/{publisherId}/columns/{columnId}",
-                      "name": "thing.column",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/subscriptions/{contractId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "signed_at"
-        ]
-      }
-    },
     "/subscriptions/{contractId}/access": {
-      "get": {
-        "operationId": "readRequestAccess",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_request_access_subscribe-and-open_open_1": {
-                    "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
-                    "summary": "subscribe-and-open#open",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-access": {
-                          "href": "/subscriptions/{contractId}/access/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                          "name": "confirmation.access",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        }
-                      },
-                      "expired_at": "2026-07-02T12:00:00Z",
-                      "id": "subscribe-and-open-open",
-                      "started_at": "2026-07-01T12:00:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_access"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-access": {
-                    "href": "/subscriptions/{contractId}/access/confirmation",
-                    "templated": true
-                  },
-                  "ev:result": {
-                    "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                    "name": "confirmation.access",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.access-deadline"
-          }
-        ],
-        "x-evidence-entity": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "requestRequestAccess",
         "parameters": [
@@ -1649,13 +923,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:request": [
-                          {
-                            "href": "/subscriptions/{contractId}/access",
-                            "name": "request.access",
-                            "templated": true
-                          }
-                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
                           "templated": true
@@ -1675,13 +942,6 @@
                     {
                       "href": "https://evidence.local/rels/{rel}",
                       "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/subscriptions/{contractId}/access",
-                      "name": "request.access",
                       "templated": true
                     }
                   ],
@@ -1745,406 +1005,7 @@
         ]
       }
     },
-    "/subscriptions/{contractId}/confirmations/accesses/{accessId}": {
-      "get": {
-        "operationId": "readConfirmationAccess",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "accessId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_confirmation_access_subscribe-and-open_grant_1": {
-                    "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
-                    "summary": "subscribe-and-open#grant",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/subscriptions/{contractId}/access",
-                            "name": "request.access",
-                            "templated": true
-                          }
-                        ],
-                        "self": {
-                          "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                          "templated": true
-                        }
-                      },
-                      "column_id": "column-history",
-                      "confirmed_at": "2026-07-01T12:00:00Z",
-                      "id": "subscribe-and-open-grant"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/confirmation_access"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/subscriptions/{contractId}/access",
-                      "name": "request.access",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "column_id",
-            "ruleRef": "rule.access-column"
-          }
-        ],
-        "x-evidence-entity": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ]
-      }
-    },
-    "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}": {
-      "get": {
-        "operationId": "readConfirmationSubscriptionPayment",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "subscriptionPaymentId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                    "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
-                    "summary": "subscribe-and-open#post",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:capability-payment-proof": [
-                          {
-                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                            "name": "confirmation.transfer",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
-                            "name": "request.subscription-payment",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request-access": {
-                          "href": "/subscriptions/{contractId}/access",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                          "templated": true
-                        }
-                      },
-                      "confirmed_at": "2026-07-01T11:00:00Z",
-                      "id": "subscribe-and-open-post",
-                      "paid_minor": 3900,
-                      "receipt_id": "subscribe-and-open-transfer"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/confirmation_subscription-payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:capability-payment-proof": [
-                    {
-                      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                      "name": "confirmation.transfer",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/subscriptions/{contractId}/subscription-payment",
-                      "name": "request.subscription-payment",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "receipt_id",
-            "ruleRef": "rule.payment-receipt"
-          },
-          {
-            "name": "paid_minor",
-            "ruleRef": "rule.payment-received"
-          }
-        ],
-        "x-evidence-entity": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ]
-      }
-    },
     "/subscriptions/{contractId}/subscription-payment": {
-      "get": {
-        "operationId": "readRequestSubscriptionPayment",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "contractId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
-                    "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
-                    "summary": "subscribe-and-open#bill",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                          "name": "confirmation.subscription-payment",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        }
-                      },
-                      "amount_due_minor": 3900,
-                      "expired_at": "2026-07-02T09:00:00Z",
-                      "id": "subscribe-and-open-bill",
-                      "started_at": "2026-07-01T09:00:00Z"
-                    }
-                  },
-                  "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
-                    "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
-                    "summary": "unpaid-at-deadline#bill",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:confirm-subscription-payment": {
-                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                          "templated": true
-                        },
-                        "ev:result": {
-                          "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                          "name": "confirmation.subscription-payment",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/subscriptions/{contractId}/subscription-payment",
-                          "templated": true
-                        }
-                      },
-                      "amount_due_minor": 3900,
-                      "expired_at": "2026-07-07T09:00:00Z",
-                      "id": "unpaid-at-deadline-bill",
-                      "started_at": "2026-07-06T09:00:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/request_subscription-payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                    "templated": true
-                  },
-                  "ev:result": {
-                    "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                    "name": "confirmation.subscription-payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.subscription-payment-deadline"
-          },
-          {
-            "name": "amount_due_minor",
-            "ruleRef": "rule.subscription-price"
-          }
-        ],
-        "x-evidence-entity": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "requestRequestSubscriptionPayment",
         "parameters": [
@@ -2404,20 +1265,6 @@
                             "templated": true
                           }
                         ],
-                        "ev:capability-payment-proof": [
-                          {
-                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                            "name": "confirmation.transfer",
-                            "templated": true
-                          }
-                        ],
-                        "ev:request": [
-                          {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
-                            "name": "request.subscription-payment",
-                            "templated": true
-                          }
-                        ],
                         "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
                           "templated": true
@@ -2442,20 +1289,6 @@
                     {
                       "href": "https://evidence.local/rels/{rel}",
                       "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:capability-payment-proof": [
-                    {
-                      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                      "name": "confirmation.transfer",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request": [
-                    {
-                      "href": "/subscriptions/{contractId}/subscription-payment",
-                      "name": "request.subscription-payment",
                       "templated": true
                     }
                   ],
@@ -2557,11 +1390,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    },
-    {
-      "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
     }
   ],
   "x-evidence-hypermedia-format": "hal",
@@ -2579,12 +1407,6 @@
       "routes": [
         "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "route.list.84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
         "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
         "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
         "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
@@ -2597,12 +1419,6 @@
       "tags": [
         "flow:signing",
         "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
       ]
     }
   ]
