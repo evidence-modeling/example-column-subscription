@@ -18,7 +18,7 @@
 ```sh
 pnpm nx build cli
 pnpm evidence check --workspace examples/column-subscription --scope 3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6 --scope 85fe38d7-592d-58c1-b742-015d970fd273
-pnpm evidence story --workspace examples/column-subscription --flow subscribe-and-open --no-ai
+pnpm evidence story --workspace examples/column-subscription --flow subscribe-and-open
 pnpm evidence export --workspace examples/column-subscription --verify
 ```
 
