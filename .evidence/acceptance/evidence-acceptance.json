@@ -161,15 +161,11 @@
                 },
                 "display_name": {
                   "description": "平台名称",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "id": {
                   "description": "平台编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 }
               },
               "required": [
@@ -183,7 +179,6 @@
               "method": "POST",
               "path": "/publishers"
             },
-            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -347,15 +342,11 @@
                 },
                 "id": {
                   "description": "专栏编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "title": {
                   "description": "专栏标题",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 }
               },
               "required": [
@@ -369,7 +360,6 @@
               "method": "POST",
               "path": "/publishers/{publisherId}/columns"
             },
-            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -532,15 +522,11 @@
                 },
                 "id": {
                   "description": "章节编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "title": {
                   "description": "章节标题",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 }
               },
               "required": [
@@ -554,7 +540,6 @@
               "method": "POST",
               "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
             },
-            "serviceId": "service.publishing",
             "status": 201
           },
           {
@@ -742,15 +727,11 @@
                 },
                 "column_id": {
                   "description": "订阅专栏编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "price_minor": {
                   "anyOf": [
@@ -764,17 +745,13 @@
                       "type": "string"
                     }
                   ],
-                  "description": "订阅标价，单位为人民币分",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "description": "订阅标价，单位为人民币分"
                 },
                 "signed_at": {
                   "description": "签订时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -790,7 +767,6 @@
               "method": "POST",
               "path": "/subscriptions"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -987,35 +963,23 @@
                     }
                   ],
                   "description": "应付订阅款，单位为人民币分",
-                  "readOnly": true,
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.subscription-price",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.subscription-price"
+                  "readOnly": true
                 },
                 "expired_at": {
                   "description": "截止时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.subscription-payment-deadline",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.subscription-payment-deadline"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -1031,7 +995,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -1210,29 +1173,21 @@
                       "type": "string"
                     }
                   ],
-                  "description": "委托支付金额，单位为人民币分",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "description": "委托支付金额，单位为人民币分"
                 },
                 "bill_id": {
                   "description": "委托支付的订阅款申请编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "signed_at": {
                   "description": "签订时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -1248,7 +1203,6 @@
               "method": "POST",
               "path": "/payment-mandates"
             },
-            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -1415,25 +1369,17 @@
                   "description": "截止时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.authorization-deadline",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.authorization-deadline"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -1448,7 +1394,6 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/authorization"
             },
-            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -1613,15 +1558,11 @@
                   "description": "确认时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 }
               },
               "required": [
@@ -1635,7 +1576,6 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/authorization/confirmation"
             },
-            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -1802,25 +1742,17 @@
                   "description": "截止时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.transfer-deadline",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.transfer-deadline"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -1835,7 +1767,6 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/transfer"
             },
-            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -2002,25 +1933,17 @@
                 "bill_id": {
                   "description": "对应订阅款申请编号",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.transfer-bill",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.transfer-bill"
+                  "type": "string"
                 },
                 "confirmed_at": {
                   "description": "确认时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "paid_minor": {
                   "anyOf": [
@@ -2035,11 +1958,7 @@
                     }
                   ],
                   "description": "实际划付金额，单位为人民币分",
-                  "readOnly": true,
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.transfer-amount",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.transfer-amount"
+                  "readOnly": true
                 }
               },
               "required": [
@@ -2055,7 +1974,6 @@
               "method": "POST",
               "path": "/payment-mandates/{contractId}/transfer/confirmation"
             },
-            "serviceId": "service.third-party-payment",
             "status": 201
           },
           {
@@ -2225,15 +2143,11 @@
                   "description": "确认时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "paid_minor": {
                   "anyOf": [
@@ -2248,20 +2162,12 @@
                     }
                   ],
                   "description": "到账金额，单位为人民币分",
-                  "readOnly": true,
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.payment-received",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.payment-received"
+                  "readOnly": true
                 },
                 "receipt_id": {
                   "description": "原代付回执编号",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.payment-receipt",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.payment-receipt"
+                  "type": "string"
                 }
               },
               "required": [
@@ -2277,7 +2183,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -2444,25 +2349,17 @@
                   "description": "截止时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.access-deadline",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.access-deadline"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -2477,7 +2374,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/access"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -2642,25 +2538,17 @@
                 "column_id": {
                   "description": "开通的专栏编号",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.access-column",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.access-column"
+                  "type": "string"
                 },
                 "confirmed_at": {
                   "description": "确认时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 }
               },
               "required": [
@@ -2675,7 +2563,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/access/confirmation"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           }
         ]
@@ -2866,15 +2753,11 @@
                 },
                 "column_id": {
                   "description": "订阅专栏编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "price_minor": {
                   "anyOf": [
@@ -2888,17 +2771,13 @@
                       "type": "string"
                     }
                   ],
-                  "description": "订阅标价，单位为人民币分",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "description": "订阅标价，单位为人民币分"
                 },
                 "signed_at": {
                   "description": "签订时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -2914,7 +2793,6 @@
               "method": "POST",
               "path": "/subscriptions"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -3111,35 +2989,23 @@
                     }
                   ],
                   "description": "应付订阅款，单位为人民币分",
-                  "readOnly": true,
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.subscription-price",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.subscription-price"
+                  "readOnly": true
                 },
                 "expired_at": {
                   "description": "截止时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-derived-by-rule": "rule.request.subscription-payment-deadline",
-                  "x-evidence-origin": "derived",
-                  "x-evidence-rule": "rule.request.subscription-payment-deadline"
+                  "type": "string"
                 },
                 "id": {
                   "description": "凭证编号",
-                  "type": "string",
-                  "x-evidence-caller-input": true,
-                  "x-evidence-origin": "caller"
+                  "type": "string"
                 },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
                   "readOnly": true,
-                  "type": "string",
-                  "x-evidence-caller-input": false,
-                  "x-evidence-origin": "service-time"
+                  "type": "string"
                 }
               },
               "required": [
@@ -3155,7 +3021,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment"
             },
-            "serviceId": "service.content-subscription",
             "status": 201
           },
           {
@@ -3186,7 +3051,6 @@
               "method": "POST",
               "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
             },
-            "serviceId": "service.content-subscription",
             "status": 409
           }
         ]
@@ -3195,5 +3059,5 @@
     "hypermediaFormat": "hal",
     "modelId": "column-subscription"
   },
-  "version": 10
+  "version": 11
 }

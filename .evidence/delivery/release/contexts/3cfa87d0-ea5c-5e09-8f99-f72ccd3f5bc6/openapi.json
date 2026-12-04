@@ -130,25 +130,17 @@
           "column_id": {
             "description": "开通的专栏编号",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.access-column",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.access-column"
+            "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -191,15 +183,11 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "paid_minor": {
             "anyOf": [
@@ -214,20 +202,12 @@
               }
             ],
             "description": "到账金额，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.payment-received",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.payment-received"
+            "readOnly": true
           },
           "receipt_id": {
             "description": "原代付回执编号",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.payment-receipt",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.payment-receipt"
+            "type": "string"
           }
         },
         "required": [
@@ -288,15 +268,11 @@
           },
           "column_id": {
             "description": "订阅专栏编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "price_minor": {
             "anyOf": [
@@ -310,17 +286,13 @@
                 "type": "string"
               }
             ],
-            "description": "订阅标价，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "订阅标价，单位为人民币分"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -363,25 +335,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.access-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.access-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -452,35 +416,23 @@
               }
             ],
             "description": "应付订阅款，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.subscription-price",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.subscription-price"
+            "readOnly": true
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.subscription-payment-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.subscription-payment-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -533,13 +485,11 @@
                 "properties": {
                   "column_id": {
                     "description": "订阅专栏编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "price_minor": {
                     "anyOf": [
@@ -553,8 +503,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "订阅标价，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "订阅标价，单位为人民币分"
                   }
                 },
                 "required": [
@@ -638,27 +587,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_subscription"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  },
-                  "ev:request-subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -670,8 +598,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/subscriptions/{contractId}"
+                }
               }
             }
           },
@@ -685,32 +612,6 @@
         "summary": "签署专栏订阅合同，双方权责自此成立",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          },
-          {
-            "kind": "negative",
-            "role": "primary",
-            "storyId": "unpaid-at-deadline"
-          }
         ]
       }
     },
@@ -744,8 +645,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -791,23 +691,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_access"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-access": {
-                    "href": "/subscriptions/{contractId}/access/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -819,8 +702,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/subscriptions/{contractId}/access"
+                }
               }
             }
           },
@@ -834,32 +716,6 @@
         "summary": "发起专栏开通申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.access-deadline"
-          }
-        ],
-        "x-evidence-entity": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -893,8 +749,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -936,19 +791,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_access"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -960,8 +802,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/subscriptions/{contractId}/confirmations/accesses/{accessId}"
+                }
               }
             }
           },
@@ -975,33 +816,6 @@
         "summary": "登记阅读权限开通回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "column_id",
-            "ruleRef": "rule.access-column"
-          }
-        ],
-        "x-evidence-entity": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "x-evidence-fulfillment-request": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -1042,8 +856,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1117,23 +930,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_subscription-payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-subscription-payment": {
-                    "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/subscription-payment",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1145,8 +941,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/subscriptions/{contractId}/subscription-payment"
+                }
               }
             }
           },
@@ -1160,41 +955,6 @@
         "summary": "发起订阅款申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.subscription-payment-deadline"
-          },
-          {
-            "name": "amount_due_minor",
-            "ruleRef": "rule.subscription-price"
-          }
-        ],
-        "x-evidence-entity": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          },
-          {
-            "kind": "negative",
-            "role": "primary",
-            "storyId": "unpaid-at-deadline"
-          }
         ]
       }
     },
@@ -1235,8 +995,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1283,23 +1042,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_subscription-payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-access": {
-                    "href": "/subscriptions/{contractId}/access",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1311,8 +1053,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}"
+                }
               }
             }
           },
@@ -1340,42 +1081,6 @@
         "summary": "登记订阅款到账确认",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
-        ],
-        "x-evidence-context": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-        "x-evidence-contract": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "x-evidence-derived": [
-          {
-            "name": "receipt_id",
-            "ruleRef": "rule.payment-receipt"
-          },
-          {
-            "name": "paid_minor",
-            "ruleRef": "rule.payment-received"
-          }
-        ],
-        "x-evidence-entity": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "x-evidence-fulfillment-request": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.content-subscription",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          },
-          {
-            "kind": "negative",
-            "role": "negative",
-            "storyId": "unpaid-at-deadline"
-          }
         ]
       }
     }
@@ -1390,27 +1095,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "column-subscription",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.content-subscription",
-  "x-evidence-services": [
-    {
-      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "id": "service.content-subscription",
-      "kind": "fulfillment",
-      "routePrefixes": [
-        "/subscriptions"
-      ],
-      "routes": [
-        "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
-        "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
-      ]
     }
   ],
   "x-tagGroups": [

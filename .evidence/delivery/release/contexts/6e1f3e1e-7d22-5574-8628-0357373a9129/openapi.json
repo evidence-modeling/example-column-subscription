@@ -128,15 +128,11 @@
           },
           "display_name": {
             "description": "平台名称",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "平台编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -174,15 +170,11 @@
           },
           "id": {
             "description": "章节编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "title": {
             "description": "章节标题",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -220,15 +212,11 @@
           },
           "id": {
             "description": "专栏编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "title": {
             "description": "专栏标题",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -268,13 +256,11 @@
                 "properties": {
                   "display_name": {
                     "description": "平台名称",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "平台编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -315,19 +301,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/party_publisher"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/publishers/{publisherId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -339,8 +312,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/publishers/{publisherId}"
+                }
               }
             }
           },
@@ -354,23 +326,6 @@
         "summary": "建档内容平台",
         "tags": [
           "flow:registration"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
-        ],
-        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "register",
-        "x-evidence-service": "service.publishing",
-        "x-evidence-stamped": [],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -404,13 +359,11 @@
                 "properties": {
                   "id": {
                     "description": "专栏编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "title": {
                     "description": "专栏标题",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -451,19 +404,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/thing_column"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/publishers/{publisherId}/columns/{columnId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -475,8 +415,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/publishers/{publisherId}/columns/{columnId}"
+                }
               }
             }
           },
@@ -490,23 +429,6 @@
         "summary": "建档专栏",
         "tags": [
           "flow:registration"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
-        ],
-        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "register",
-        "x-evidence-service": "service.publishing",
-        "x-evidence-stamped": [],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -548,13 +470,11 @@
                 "properties": {
                   "id": {
                     "description": "章节编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "title": {
                     "description": "章节标题",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -595,19 +515,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/thing_chapter"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -619,8 +526,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}"
+                }
               }
             }
           },
@@ -634,23 +540,6 @@
         "summary": "建档章节",
         "tags": [
           "flow:registration"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "cdd95679-8fc6-56d8-a987-5fd35581e69c"
-        ],
-        "x-evidence-context": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "register",
-        "x-evidence-service": "service.publishing",
-        "x-evidence-stamped": [],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     }
@@ -660,25 +549,6 @@
       "description": "登记系统管理的主体与标的物。",
       "name": "flow:registration",
       "x-displayName": "领域资源建档"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "column-subscription",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.publishing",
-  "x-evidence-services": [
-    {
-      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-      "id": "service.publishing",
-      "kind": "domain",
-      "routePrefixes": [
-        "/publishers"
-      ],
-      "routes": [
-        "route.register.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "route.register.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "route.register.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
-      ]
     }
   ],
   "x-tagGroups": [

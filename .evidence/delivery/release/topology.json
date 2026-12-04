@@ -1,0 +1,121 @@
+{
+  "contexts": [
+    {
+      "consumes": [
+        "797a9303-c00e-5ed3-a409-40b147f9393f"
+      ],
+      "evidenceRefs": [
+        "1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+        "925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
+      ],
+      "id": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "kind": "fulfillment",
+      "name": "内容订阅协议",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+      ],
+      "routePrefixes": [
+        "/subscriptions"
+      ],
+      "routes": [
+        "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [],
+      "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "kind": "domain",
+      "name": "专栏出版",
+      "notes": "领域上下文：管理持久化主体及标的物，可被多个业务上下文共享。",
+      "rootRefs": [
+        "58c06595-1b31-5eb1-bbfa-655ee648ec13",
+        "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+      ],
+      "routePrefixes": [
+        "/publishers"
+      ],
+      "routes": [
+        "route.register.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "route.register.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "route.register.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "33aba223-16cb-5551-95e3-9a7657fe9036",
+        "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "e7363222-73e0-58e5-9a8b-cb67942e1925"
+      ],
+      "id": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "kind": "capability",
+      "name": "第三方代付协议",
+      "notes": "能力支撑上下文：以确认凭证扮演其他合同的履约能力插槽，供应商可整体替换。",
+      "rootRefs": [
+        "33aba223-16cb-5551-95e3-9a7657fe9036"
+      ],
+      "routePrefixes": [
+        "/payment-mandates"
+      ],
+      "routes": [
+        "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036"
+      ],
+      "supplies": [
+        "797a9303-c00e-5ed3-a409-40b147f9393f"
+      ]
+    }
+  ],
+  "limitations": [
+    "派生属性 column_id、receipt_id、paid_minor、expired_at、expired_at、amount_due_minor、bill_id、paid_minor、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "id": "link.capability.85fe38d7-592d-58c1-b742-015d970fd273.797a9303-c00e-5ed3-a409-40b147f9393f",
+      "kind": "capability",
+      "label": "扮演订阅到账依据",
+      "mode": "async",
+      "to": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "viaRef": "797a9303-c00e-5ed3-a409-40b147f9393f"
+    },
+    {
+      "from": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "id": "link.subject.3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "kind": "subject",
+      "label": "关联专栏",
+      "mode": "reference",
+      "to": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "viaRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a"
+    },
+    {
+      "from": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "id": "link.subject.3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "kind": "subject",
+      "label": "关联内容平台",
+      "mode": "reference",
+      "to": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "viaRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+    }
+  ],
+  "modelId": "column-subscription",
+  "modelName": "内容专栏订阅与第三方代付",
+  "modelVersion": "1.0.0",
+  "schemaVersion": "11.0"
+}

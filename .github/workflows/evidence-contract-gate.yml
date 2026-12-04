@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: ["service.content-subscription","service.publishing","service.third-party-payment"]
+        context: ["3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,15 +73,15 @@ jobs:
       - name: Install the pinned OpenAPI comparator
         working-directory: .evidence-toolchain
         run: pnpm api:setup
-      - name: Compare the published service contract
+      - name: Compare the published context contract
         env:
-          SERVICE_ID: ${{ matrix.service }}
+          CONTEXT_ID: ${{ matrix.context }}
         run: |
-          if [[ ! -f ".evidence-baseline/.evidence/delivery/release/services/$SERVICE_ID/openapi.json" ]]; then
-            printf 'No baseline contract for new service %s\n' "$SERVICE_ID"
+          if [[ ! -f ".evidence-baseline/.evidence/delivery/release/contexts/$CONTEXT_ID/openapi.json" ]]; then
+            printf 'No baseline contract for new context %s\n' "$CONTEXT_ID"
             exit 0
           fi
-          node .evidence-toolchain/apps/cli/dist/cli.js diff .evidence-baseline . --service "$SERVICE_ID"
+          node .evidence-toolchain/apps/cli/dist/cli.js diff .evidence-baseline . --context "$CONTEXT_ID"
 
   removed-contracts:
     if: github.event_name == 'pull_request'
@@ -91,16 +91,16 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - name: Check for removed service contracts
+      - name: Check for removed context contracts
         env:
-          CURRENT_SERVICES: '["service.content-subscription","service.publishing","service.third-party-payment"]'
+          CURRENT_CONTEXTS: '["3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]'
         run: |
           shopt -s nullglob
           result=0
-          for contract in .evidence/delivery/release/services/*/openapi.json; do
-            service="$(basename "$(dirname "$contract")")"
-            if ! jq -e --arg service "$service" 'index($service) != null' <<< "$CURRENT_SERVICES" >/dev/null; then
-              printf 'Removed published service contract: %s\n' "$service" >&2
+          for contract in .evidence/delivery/release/contexts/*/openapi.json; do
+            context="$(basename "$(dirname "$contract")")"
+            if ! jq -e --arg context "$context" 'index($context) != null' <<< "$CURRENT_CONTEXTS" >/dev/null; then
+              printf 'Removed published context contract: %s\n' "$context" >&2
               result=1
             fi
           done

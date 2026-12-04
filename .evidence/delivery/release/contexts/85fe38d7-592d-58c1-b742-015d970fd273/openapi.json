@@ -130,15 +130,11 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -179,25 +175,17 @@
           "bill_id": {
             "description": "对应订阅款申请编号",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.transfer-bill",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.transfer-bill"
+            "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "paid_minor": {
             "anyOf": [
@@ -212,11 +200,7 @@
               }
             ],
             "description": "实际划付金额，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.transfer-amount",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.transfer-amount"
+            "readOnly": true
           }
         },
         "required": [
@@ -268,29 +252,21 @@
                 "type": "string"
               }
             ],
-            "description": "委托支付金额，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "委托支付金额，单位为人民币分"
           },
           "bill_id": {
             "description": "委托支付的订阅款申请编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -333,25 +309,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.authorization-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.authorization-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -393,25 +361,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.transfer-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.transfer-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -464,18 +424,15 @@
                         "type": "string"
                       }
                     ],
-                    "description": "委托支付金额，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "委托支付金额，单位为人民币分"
                   },
                   "bill_id": {
                     "description": "委托支付的订阅款申请编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -528,27 +485,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_payment-mandate"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-authorization": {
-                    "href": "/payment-mandates/{contractId}/authorization",
-                    "templated": true
-                  },
-                  "ev:request-transfer": {
-                    "href": "/payment-mandates/{contractId}/transfer",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/payment-mandates/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -560,8 +496,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/payment-mandates/{contractId}"
+                }
               }
             }
           },
@@ -575,27 +510,6 @@
         "summary": "签署代付委托书，双方权责自此成立",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
-          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
-        ],
-        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
-        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.third-party-payment",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -629,8 +543,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -676,23 +589,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_authorization"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-authorization": {
-                    "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/payment-mandates/{contractId}/authorization",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -704,8 +600,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/payment-mandates/{contractId}/authorization"
+                }
               }
             }
           },
@@ -719,32 +614,6 @@
         "summary": "发起扣款授权申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
-        ],
-        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
-        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.authorization-deadline"
-          }
-        ],
-        "x-evidence-entity": "e7363222-73e0-58e5-9a8b-cb67942e1925",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.third-party-payment",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -778,8 +647,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -824,23 +692,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_authorization"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-transfer": {
-                    "href": "/payment-mandates/{contractId}/transfer",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -852,8 +703,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}"
+                }
               }
             }
           },
@@ -867,28 +717,6 @@
         "summary": "登记扣款授权回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
-        ],
-        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
-        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-        "x-evidence-fulfillment-request": "e7363222-73e0-58e5-9a8b-cb67942e1925",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.third-party-payment",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -922,8 +750,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -969,23 +796,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_transfer"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-transfer": {
-                    "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/payment-mandates/{contractId}/transfer",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -997,8 +807,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/payment-mandates/{contractId}/transfer"
+                }
               }
             }
           },
@@ -1012,32 +821,6 @@
         "summary": "发起代付指令，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
-        ],
-        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
-        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.transfer-deadline"
-          }
-        ],
-        "x-evidence-entity": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.third-party-payment",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     },
@@ -1071,8 +854,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1115,19 +897,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_transfer"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1139,8 +908,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}"
+                }
               }
             }
           },
@@ -1154,37 +922,6 @@
         "summary": "登记代付支付凭证",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
-        ],
-        "x-evidence-context": "85fe38d7-592d-58c1-b742-015d970fd273",
-        "x-evidence-contract": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "x-evidence-derived": [
-          {
-            "name": "bill_id",
-            "ruleRef": "rule.transfer-bill"
-          },
-          {
-            "name": "paid_minor",
-            "ruleRef": "rule.transfer-amount"
-          }
-        ],
-        "x-evidence-entity": "a610bd19-2d1f-5054-8911-8edd4572337f",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "a610bd19-2d1f-5054-8911-8edd4572337f",
-        "x-evidence-fulfillment-request": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.third-party-payment",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "subscribe-and-open"
-          }
         ]
       }
     }
@@ -1199,27 +936,6 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "column-subscription",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.third-party-payment",
-  "x-evidence-services": [
-    {
-      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "id": "service.third-party-payment",
-      "kind": "capability",
-      "routePrefixes": [
-        "/payment-mandates"
-      ],
-      "routes": [
-        "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-        "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
-        "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
-        "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-        "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036"
-      ]
     }
   ],
   "x-tagGroups": [
