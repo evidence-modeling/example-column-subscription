@@ -1011,6 +1011,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1061,6 +1070,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -1150,6 +1168,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1201,6 +1228,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -2865,6 +2901,15 @@
       "itemPath": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.access",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.access-column"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationAccess",
       "outputFields": [
         {
@@ -2934,6 +2979,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3027,6 +3073,18 @@
       "itemPath": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.subscription-payment",
+      "operation": {
+        "breaches": [],
+        "completions": [
+          "rule.payment-completed"
+        ],
+        "derivations": [
+          "rule.payment-receipt",
+          "rule.payment-received"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationSubscriptionPayment",
       "outputFields": [
         {
@@ -3143,6 +3201,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3207,6 +3266,15 @@
       "itemPath": "/subscriptions/{contractId}/access",
       "method": "POST",
       "namingId": "route.request.request.access",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.access-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestAccess",
       "outputFields": [
         {
@@ -3275,6 +3343,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -3364,6 +3433,18 @@
       "itemPath": "/subscriptions/{contractId}/subscription-payment",
       "method": "POST",
       "namingId": "route.request.request.subscription-payment",
+      "operation": {
+        "breaches": [
+          "rule.payment-expired"
+        ],
+        "completions": [],
+        "derivations": [
+          "rule.request.subscription-payment-deadline",
+          "rule.subscription-price"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestSubscriptionPayment",
       "outputFields": [
         {
@@ -3479,6 +3560,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -3564,6 +3646,13 @@
       "itemPath": "/subscriptions/{contractId}",
       "method": "POST",
       "namingId": "route.sign.contract.subscription",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "signContractSubscription",
       "outputFields": [
         {
@@ -3622,6 +3711,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3681,6 +3771,13 @@
       "itemPath": "/publishers/{publisherId}",
       "method": "POST",
       "namingId": "route.register.party.publisher",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "registerPartyPublisher",
       "outputFields": [
         {
@@ -3723,6 +3820,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [],
       "summary": "建档内容平台"
@@ -3773,6 +3871,13 @@
       "itemPath": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
       "method": "POST",
       "namingId": "route.register.thing.chapter",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "registerThingChapter",
       "outputFields": [
         {
@@ -3817,6 +3922,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [],
       "summary": "建档章节"
@@ -3867,6 +3973,13 @@
       "itemPath": "/publishers/{publisherId}/columns/{columnId}",
       "method": "POST",
       "namingId": "route.register.thing.column",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "registerThingColumn",
       "outputFields": [
         {
@@ -3910,6 +4023,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [],
       "summary": "建档专栏"
@@ -3953,6 +4067,13 @@
       "itemPath": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.authorization",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationAuthorization",
       "outputFields": [
         {
@@ -3996,6 +4117,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4071,6 +4193,16 @@
       "itemPath": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.transfer",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.transfer-amount",
+          "rule.transfer-bill"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationTransfer",
       "outputFields": [
         {
@@ -4165,6 +4297,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4229,6 +4362,15 @@
       "itemPath": "/payment-mandates/{contractId}/authorization",
       "method": "POST",
       "namingId": "route.request.request.authorization",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.authorization-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestAuthorization",
       "outputFields": [
         {
@@ -4297,6 +4439,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4361,6 +4504,15 @@
       "itemPath": "/payment-mandates/{contractId}/transfer",
       "method": "POST",
       "namingId": "route.request.request.transfer",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.transfer-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestTransfer",
       "outputFields": [
         {
@@ -4429,6 +4581,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4500,6 +4653,13 @@
       "itemPath": "/payment-mandates/{contractId}",
       "method": "POST",
       "namingId": "route.sign.contract.payment-mandate",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "signContractPaymentMandate",
       "outputFields": [
         {
@@ -4558,6 +4718,7 @@
         }
       ],
       "rules": [],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {

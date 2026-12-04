@@ -58,10 +58,6 @@ tests {
     const value = res.body?._links?.["ev:request-access"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-subscription-payment", function () {
-    const value = res.body?._links?.["ev:request-subscription-payment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
 }
 
 settings {

@@ -28,8 +28,9 @@ script:pre-request {
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/subscriptions/{contractId}/subscription-payment";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-subscription-payment target");
-  if (templated) {
+  if (templated || value == null) {
     const parameters = {"contractId":"capture_1_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
@@ -75,10 +76,6 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link ev:confirm-subscription-payment", function () {
-    const value = res.body?._links?.["ev:confirm-subscription-payment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 

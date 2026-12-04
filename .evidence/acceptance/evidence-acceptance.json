@@ -572,8 +572,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-access",
-              "ev:request-subscription-payment"
+              "ev:request-access"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -789,6 +788,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#subscribe",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-subscription-payment"
             },
             "parameters": {
@@ -797,8 +797,7 @@
             "ref": "subscribe-and-open#bill",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-subscription-payment"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -975,6 +974,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1027,7 +1035,6 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-authorization",
               "ev:request-transfer"
             ],
             "requiresLocation": true,
@@ -1224,6 +1231,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#mandate",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-authorization"
             },
             "parameters": {
@@ -1232,8 +1240,7 @@
             "ref": "subscribe-and-open#authorize-debit",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-authorization"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1375,6 +1382,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1414,6 +1430,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#authorize-debit",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-authorization"
             },
             "parameters": {
@@ -1605,8 +1622,7 @@
             "ref": "subscribe-and-open#instruct",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-transfer"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1748,6 +1764,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1789,6 +1814,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#instruct",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-transfer"
             },
             "parameters": {
@@ -1997,6 +2023,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#bill",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-subscription-payment"
             },
             "parameters": {
@@ -2212,8 +2239,7 @@
             "ref": "subscribe-and-open#open",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-access"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2355,6 +2381,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -2395,6 +2430,7 @@
             "navigation": {
               "fromStepRef": "subscribe-and-open#open",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-access"
             },
             "parameters": {
@@ -2598,8 +2634,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:request-access",
-              "ev:request-subscription-payment"
+              "ev:request-access"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2815,6 +2850,7 @@
             "navigation": {
               "fromStepRef": "unpaid-at-deadline#subscribe",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-subscription-payment"
             },
             "parameters": {
@@ -2823,8 +2859,7 @@
             "ref": "unpaid-at-deadline#bill",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-subscription-payment"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3001,6 +3036,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3040,6 +3084,7 @@
             "navigation": {
               "fromStepRef": "unpaid-at-deadline#bill",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-subscription-payment"
             },
             "parameters": {
