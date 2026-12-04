@@ -870,7 +870,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                  "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
+                  "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                   "summary": "subscribe-and-open#mandate",
                   "value": {
                     "amount_minor": 3900,
@@ -922,7 +922,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                    "description": "读者收到《订阅款申请》后，以付款委托方的身份向代付服务方签署《代付委托书》，委托支付该账单上的三十九元。委托书把这次代付与原订阅账单对应起来，支付机构据此申请扣款授权。此时记录的是代付安排，实际划款仍要等授权确认和付款指令。",
+                    "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
@@ -1001,7 +1001,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
-                  "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
+                  "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
                   "summary": "subscribe-and-open#authorize-debit",
                   "value": {
                     "id": "subscribe-and-open-authorize-debit"
@@ -1031,7 +1031,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
-                    "description": "代付服务方收到《代付委托书》，向付款委托方发出《扣款授权申请》，请对方同意从账户扣收本次订阅款。申请自发起起二十四小时内可办理，委托方接续出具授权回执。授权是代付的前提，订阅账单要等实际划款并核对到账后才进入核销。",
+                    "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
                     "summary": "subscribe-and-open#authorize-debit",
                     "value": {
                       "_links": {
@@ -1105,7 +1105,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
-                  "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
+                  "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
                   "summary": "subscribe-and-open#authorize",
                   "value": {
                     "id": "subscribe-and-open-authorize"
@@ -1135,7 +1135,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
-                    "description": "付款委托方核对代付服务方发来的《扣款授权申请》，出具《扣款授权回执》，确认支付机构可以为这次委托从其账户扣款。回执给后续划款提供了账户授权依据。接下来仍由委托方指示把款项转给内容平台，实际支付以代付服务方签发的凭证为准。",
+                    "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
                     "summary": "subscribe-and-open#authorize",
                     "value": {
                       "_links": {
@@ -1208,7 +1208,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_transfer_subscribe-and-open_instruct_1": {
-                  "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
+                  "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
                   "summary": "subscribe-and-open#instruct",
                   "value": {
                     "id": "subscribe-and-open-instruct"
@@ -1238,7 +1238,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_transfer_subscribe-and-open_instruct_1": {
-                    "description": "付款委托方凭已确认的扣款授权，向代付服务方发出《代付指令》，指示将本笔订阅款转给内容平台。指令自发出起二十四小时内有效，代付服务方接续办理并提供支付凭证。凭证须能对应原订阅账单，让内容平台随后核对所收款项。",
+                    "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
                     "summary": "subscribe-and-open#instruct",
                     "value": {
                       "_links": {
@@ -1312,7 +1312,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                  "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
+                  "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
                   "summary": "subscribe-and-open#transfer",
                   "value": {
                     "id": "subscribe-and-open-transfer"
@@ -1342,7 +1342,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                    "description": "代付服务方按照《代付指令》办理划款，向付款委托方签发《代付支付凭证》，记录原订阅账单和实际支付的三十九元。这张单据既说明代付已经发生，也供读者回到订阅关系中作为到账依据。接下来由订阅方凭它向内容提供方核销账单。",
+                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {
@@ -1712,7 +1712,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-                  "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
+                  "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "subscribe-and-open#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -1721,7 +1721,7 @@
                   }
                 },
                 "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                  "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
+                  "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -1773,7 +1773,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，选定已登记的历史专栏，订阅价格为三十九元。双方以这份合同核对订阅的是哪一个专栏以及应收多少款项。签约确定了服务和价款，接下来由内容提供方据此发起收款，订阅方取得到账凭据后再办理阅读权限。",
+                    "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
@@ -1804,7 +1804,7 @@
                     }
                   },
                   "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                    "description": "订阅方与内容提供方签订《专栏订阅合同》，约定以三十九元订阅历史专栏。合同确定了本次购买的内容和价款，也为内容提供方后续请款留下依据。接下来由内容提供方发出订阅账单，订阅方须在账单约定的窗口内办理付款并提供到账依据。",
+                    "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
@@ -1883,7 +1883,7 @@
             "application/json": {
               "examples": {
                 "route_request_request_access_subscribe-and-open_open_1": {
-                  "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
+                  "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
                   "summary": "subscribe-and-open#open",
                   "value": {
                     "id": "subscribe-and-open-open"
@@ -1913,7 +1913,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_access_subscribe-and-open_open_1": {
-                    "description": "订阅方取得《订阅款到账确认》后，向内容提供方提交《专栏开通申请》，请平台开放合同指定的历史专栏。申请自发起起二十四小时内有效。内容提供方接续核对收款和所订专栏，并以阅读权限回执记录实际开通，以便订阅方查明自己可阅读的内容。",
+                    "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
                     "summary": "subscribe-and-open#open",
                     "value": {
                       "_links": {
@@ -1987,7 +1987,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
-                  "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
+                  "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
                   "summary": "subscribe-and-open#grant",
                   "value": {
                     "id": "subscribe-and-open-grant"
@@ -2017,7 +2017,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
-                    "description": "内容提供方收到《专栏开通申请》，按已确认到账的订阅关系为读者开通历史专栏，并签发《阅读权限开通回执》。回执记下实际开通的专栏和确认时间。订阅方据此核对所购专栏与已开通权限，前序订阅合同、到账确认和开通记录也能一并查对。",
+                    "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
                     "summary": "subscribe-and-open#grant",
                     "value": {
                       "_links": {
@@ -2087,14 +2087,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
-                  "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
+                  "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                   "summary": "subscribe-and-open#bill",
                   "value": {
                     "id": "subscribe-and-open-bill"
                   }
                 },
                 "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
-                  "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
+                  "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                   "summary": "unpaid-at-deadline#bill",
                   "value": {
                     "id": "unpaid-at-deadline-bill"
@@ -2124,7 +2124,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
-                    "description": "内容提供方根据《专栏订阅合同》向订阅方发出《订阅款申请》，请对方支付历史专栏的订阅费三十九元。付款窗口从申请发出起算二十四小时。订阅方如委托支付机构划款，需让这笔付款对应本张账单，供内容提供方在收到付款凭据后核对销账。",
+                    "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                     "summary": "subscribe-and-open#bill",
                     "value": {
                       "_links": {
@@ -2151,7 +2151,7 @@
                     }
                   },
                   "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
-                    "description": "内容提供方凭《专栏订阅合同》发出《订阅款申请》，请订阅方支付三十九元。付款窗口从七月六日九时起算，到次日九时关闭，以上时间均为协调世界时。内容提供方需要在窗口内收到可核对的到账凭据，订阅方才能凭确认继续办理专栏开通。",
+                    "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
                       "_links": {
@@ -2226,14 +2226,14 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                  "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
+                  "description": "订阅方向内容提供方出示《代付支付凭证》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                   "summary": "subscribe-and-open#post",
                   "value": {
                     "id": "subscribe-and-open-post"
                   }
                 },
                 "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
-                  "description": "订阅方在《订阅款申请》发出二十五小时后，尝试向内容提供方登记《订阅款到账确认》。账单只开放二十四小时，此时已超过付款窗口。该次登记预期不予受理，账单没有凭这次尝试核销，内容提供方也不能以此作为开通历史专栏的到账依据。",
+                  "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                   "summary": "unpaid-at-deadline#expired-payment",
                   "value": {
                     "id": "unpaid-at-deadline-expired-payment"
@@ -2263,7 +2263,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                    "description": "订阅方把《代付支付凭证》交给内容提供方，对照原《订阅款申请》核对账单、三十九元实付金额与支付时间，并登记《订阅款到账确认》。这份确认把支付机构办理的划款记到对应的订阅账单上。读者随后可凭到账记录申请开通历史专栏。",
+                    "description": "订阅方向内容提供方出示《代付支付凭证》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
@@ -2312,7 +2312,7 @@
               "application/json": {
                 "examples": {
                   "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
-                    "description": "订阅方在《订阅款申请》发出二十五小时后，尝试向内容提供方登记《订阅款到账确认》。账单只开放二十四小时，此时已超过付款窗口。该次登记预期不予受理，账单没有凭这次尝试核销，内容提供方也不能以此作为开通历史专栏的到账依据。",
+                    "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                     "summary": "unpaid-at-deadline#expired-payment",
                     "value": {
                       "error": "PAYMENT_WINDOW_CLOSED"
