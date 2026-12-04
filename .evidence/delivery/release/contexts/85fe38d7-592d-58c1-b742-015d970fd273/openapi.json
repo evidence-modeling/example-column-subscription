@@ -400,7 +400,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                  "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+                  "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                   "summary": "subscribe-and-open#mandate",
                   "value": {
                     "amount_minor": 3900,
@@ -452,7 +452,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                    "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+                    "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
@@ -842,7 +842,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                  "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
+                  "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                   "summary": "subscribe-and-open#transfer",
                   "value": {
                     "id": "subscribe-and-open-transfer"
@@ -872,7 +872,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
+                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {

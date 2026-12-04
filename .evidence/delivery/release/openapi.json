@@ -870,7 +870,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                  "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+                  "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                   "summary": "subscribe-and-open#mandate",
                   "value": {
                     "amount_minor": 3900,
@@ -922,7 +922,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                    "description": "付款委托方向代付服务方签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+                    "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "_links": {
@@ -1312,7 +1312,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                  "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
+                  "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                   "summary": "subscribe-and-open#transfer",
                   "value": {
                     "id": "subscribe-and-open-transfer"
@@ -1342,7 +1342,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。凭证载明对应的订阅账单和本次实付的39元。",
+                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                     "summary": "subscribe-and-open#transfer",
                     "value": {
                       "_links": {
@@ -1712,7 +1712,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-                  "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
+                  "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "subscribe-and-open#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -1721,7 +1721,7 @@
                   }
                 },
                 "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                  "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
+                  "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
                     "column_id": "column-history",
@@ -1773,7 +1773,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-                    "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
+                    "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "_links": {
@@ -1804,7 +1804,7 @@
                     }
                   },
                   "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
-                    "description": "订阅方与内容提供方签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
+                    "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "_links": {
@@ -2226,7 +2226,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                  "description": "订阅方向内容提供方出示《代付支付凭证》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
+                  "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                   "summary": "subscribe-and-open#post",
                   "value": {
                     "id": "subscribe-and-open-post"
@@ -2263,7 +2263,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                    "description": "订阅方向内容提供方出示《代付支付凭证》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
+                    "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                     "summary": "subscribe-and-open#post",
                     "value": {
                       "_links": {
