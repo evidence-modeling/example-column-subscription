@@ -247,7 +247,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:febb3b140f8b59b98683f1c95bb30b90ba41c7bfbade5b2d7c4d31effa3ee79e"
+    "model": "sha256:4045986a127fcb403735d0ac8b0c2fa1e2cd1e277b3640e5bda809fe559a1d68"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -3105,25 +3105,12 @@
           "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
           "id": "rule.payment-completed",
           "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "asOf": {
-              "type": "timestamp"
-            },
-            "bill": {
-              "ref": "1066129f-0bbb-5624-90ce-244ad5841aa3"
-            },
-            "postings": {
-              "cardinality": "many",
-              "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
-            }
-          },
-          "expression": "asOf > bill.expired_at && !postings.exists(p, p.confirmed_at >= bill.started_at && p.confirmed_at <= bill.expired_at && p.paid_minor == bill.amount_due_minor)",
-          "id": "rule.payment-expired",
-          "kind": "breach",
-          "resultType": "bool"
+          "resultType": "bool",
+          "trigger": {
+            "event": "on_emit",
+            "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+            "subjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+          }
         },
         {
           "bindings": {
@@ -3441,23 +3428,6 @@
       "rules": [
         {
           "bindings": {
-            "bill": {
-              "ref": "1066129f-0bbb-5624-90ce-244ad5841aa3"
-            },
-            "posting": {
-              "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
-            },
-            "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
-            }
-          },
-          "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
-          "id": "rule.payment-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
             "asOf": {
               "type": "timestamp"
             },
@@ -3472,7 +3442,11 @@
           "expression": "asOf > bill.expired_at && !postings.exists(p, p.confirmed_at >= bill.started_at && p.confirmed_at <= bill.expired_at && p.paid_minor == bill.amount_due_minor)",
           "id": "rule.payment-expired",
           "kind": "breach",
-          "resultType": "bool"
+          "resultType": "bool",
+          "trigger": {
+            "event": "on_deadline",
+            "subjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3"
+          }
         },
         {
           "bindings": {
@@ -3647,38 +3621,7 @@
           "status": 422
         }
       ],
-      "rules": [
-        {
-          "bindings": {
-            "subscription": {
-              "ref": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
-            }
-          },
-          "expression": "subscription.column_id",
-          "id": "rule.access-column",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "column_id",
-            "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
-          }
-        },
-        {
-          "bindings": {
-            "subscription": {
-              "ref": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
-            }
-          },
-          "expression": "subscription.price_minor",
-          "id": "rule.subscription-price",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "amount_due_minor",
-            "entityRef": "1066129f-0bbb-5624-90ce-244ad5841aa3"
-          }
-        }
-      ],
+      "rules": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4193,53 +4136,6 @@
       "rules": [
         {
           "bindings": {
-            "bill": {
-              "ref": "1066129f-0bbb-5624-90ce-244ad5841aa3"
-            },
-            "posting": {
-              "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
-            },
-            "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
-            }
-          },
-          "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
-          "id": "rule.payment-completed",
-          "kind": "completion",
-          "resultType": "bool"
-        },
-        {
-          "bindings": {
-            "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
-            }
-          },
-          "expression": "receipt.id",
-          "id": "rule.payment-receipt",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "receipt_id",
-            "entityRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
-          }
-        },
-        {
-          "bindings": {
-            "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
-            }
-          },
-          "expression": "receipt.paid_minor",
-          "id": "rule.payment-received",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "paid_minor",
-            "entityRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
-          }
-        },
-        {
-          "bindings": {
             "mandate": {
               "ref": "33aba223-16cb-5551-95e3-9a7657fe9036"
             }
@@ -4661,38 +4557,7 @@
           "status": 422
         }
       ],
-      "rules": [
-        {
-          "bindings": {
-            "mandate": {
-              "ref": "33aba223-16cb-5551-95e3-9a7657fe9036"
-            }
-          },
-          "expression": "mandate.amount_minor",
-          "id": "rule.transfer-amount",
-          "kind": "derivation",
-          "resultType": "int",
-          "target": {
-            "attribute": "paid_minor",
-            "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f"
-          }
-        },
-        {
-          "bindings": {
-            "mandate": {
-              "ref": "33aba223-16cb-5551-95e3-9a7657fe9036"
-            }
-          },
-          "expression": "mandate.bill_id",
-          "id": "rule.transfer-bill",
-          "kind": "derivation",
-          "resultType": "id",
-          "target": {
-            "attribute": "bill_id",
-            "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f"
-          }
-        }
-      ],
+      "rules": [],
       "shape": "collection",
       "stamped": [
         {
