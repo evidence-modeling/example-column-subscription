@@ -51,7 +51,7 @@ script:pre-request {
 
 assert {
   res.status: eq 409
-  res.body?.error: eq "PAYMENT_WINDOW_CLOSED"
+  res.body?.code: eq "state.conflict"
 }
 
 settings {

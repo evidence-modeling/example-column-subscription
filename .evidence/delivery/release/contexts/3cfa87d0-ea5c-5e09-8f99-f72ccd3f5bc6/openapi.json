@@ -1083,7 +1083,7 @@
                     "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                     "summary": "unpaid-at-deadline#expired-payment",
                     "value": {
-                      "error": "PAYMENT_WINDOW_CLOSED"
+                      "code": "state.conflict"
                     }
                   }
                 },

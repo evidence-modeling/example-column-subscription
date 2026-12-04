@@ -247,7 +247,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:4045986a127fcb403735d0ac8b0c2fa1e2cd1e277b3640e5bda809fe559a1d68"
+    "model": "sha256:bafee1e3c6f782fa98bc5e594300434dd3375363efe91c7a9f184124ac0d6e11"
   },
   "hypermedia": [],
   "hypermediaFormat": "hal",
@@ -2801,7 +2801,7 @@
                       "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                       "summary": "unpaid-at-deadline#expired-payment",
                       "value": {
-                        "error": "PAYMENT_WINDOW_CLOSED"
+                        "code": "state.conflict"
                       }
                     }
                   },
@@ -3042,7 +3042,7 @@
         {
           "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
           "expect": {
-            "$.error": "PAYMENT_WINDOW_CLOSED"
+            "$.code": "state.conflict"
           },
           "expectedStatus": 409,
           "inputs": {
