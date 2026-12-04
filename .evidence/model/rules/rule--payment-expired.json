@@ -2,6 +2,10 @@
   "type": "rule",
   "id": "rule.payment-expired",
   "kind": "breach",
+  "trigger": {
+    "event": "on_deadline",
+    "subjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3"
+  },
   "label": "付款窗口结束时仍无及时到账确认",
   "description": "付款窗口结束时仍无及时到账确认",
   "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",

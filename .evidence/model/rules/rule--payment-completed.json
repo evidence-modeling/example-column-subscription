@@ -2,6 +2,11 @@
   "type": "rule",
   "id": "rule.payment-completed",
   "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+    "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3"
+  },
   "label": "代付款须对应本次账单、金额足额且在付款窗口内到账",
   "description": "代付款须对应本次账单、金额足额且在付款窗口内到账",
   "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
