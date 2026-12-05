@@ -24,7 +24,7 @@
 先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
 
 ```sh
-pnpm evidence check --workspace examples/column-subscription --scope 3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6 --scope 85fe38d7-592d-58c1-b742-015d970fd273 --scope 17f25936-e4d9-527e-8b5f-5f053debe73c --scope 661f9284-d088-533a-b1f7-0e6bc9e225c2
+pnpm evidence check --workspace examples/column-subscription --scope 3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6 --scope 85fe38d7-592d-58c1-b742-015d970fd273 --scope 17f25936-e4d9-527e-8b5f-5f053debe73c --scope 661f9284-d088-533a-b1f7-0e6bc9e225c2 --scope 799af8f0-2c69-5c10-b020-30b53e223c0c
 pnpm evidence story --workspace examples/column-subscription --flow subscribe-and-open
 pnpm evidence export --workspace examples/column-subscription --verify
 ```

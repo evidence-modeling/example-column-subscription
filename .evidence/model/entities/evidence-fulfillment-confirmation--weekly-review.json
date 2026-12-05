@@ -1,0 +1,43 @@
+{
+  "type": "entity",
+  "id": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Weekly Progress Review Receipt",
+  "label": "周度进度核验确认",
+  "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+  "responsibleRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "核验时间",
+      "meaning": "周度进度核验确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "verified_chapters_count",
+      "label": "核验已交稿章数",
+      "meaning": "引用交稿确认凭证核验的已交付章节数量",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "on_track",
+      "label": "进度是否达标",
+      "meaning": "本周专栏推进进度是否符合目标",
+      "valueType": "bool",
+      "required": true
+    }
+  ],
+  "key": "confirmation.weekly-review"
+}

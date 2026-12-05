@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.weekly-review-confirmation.manuscript-delivery",
+  "kind": "references",
+  "sourceRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+  "targetRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+  "label": "跨合同引用作者实际章节交稿确认凭证核验催稿进度",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": "many"
+  }
+}

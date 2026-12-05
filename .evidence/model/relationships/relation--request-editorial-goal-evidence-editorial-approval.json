@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.editorial-goal-evidence.editorial-approval",
+  "kind": "references",
+  "sourceRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+  "targetRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+  "label": "关联已通过立项评审的专栏立项凭证",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

@@ -68,6 +68,52 @@
           "id": "author-onboarding-and-royalty-deliver-ch1"
         }
       },
+      "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+        "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-01",
+          "chapter_index": 1,
+          "confirmed_at": "2026-08-05T15:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch1"
+        }
+      },
+      "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+        "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-02",
+          "chapter_index": 2,
+          "confirmed_at": "2026-08-11T16:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch2"
+        }
+      },
       "route_read_confirmation_royalty-settlement_author-onboarding-and-royalty_settle-royalty_1": {
         "description": "平台签约方在结算窗口内向签约作者支付8.40元盈余分成，并出具《专栏分成结算回执》闭合本期收益结算。",
         "summary": "author-onboarding-and-royalty#settle-royalty",
@@ -143,6 +189,33 @@
           "royalty_rate_bps": 3000,
           "settlement_cycle_days": 30,
           "signed_at": "2026-07-08T08:00:00Z"
+        }
+      },
+      "route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3": {
+        "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+        "summary": "editor-goal-and-weekly-review#sign-author",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/author-creations/{contractId}",
+              "templated": true
+            }
+          },
+          "advance_minor": 1500,
+          "breach_penalty_minor": 10000,
+          "column_id": "column-cloud-native",
+          "id": "editor-goal-and-weekly-review-sign-author",
+          "planned_chapters": 24,
+          "royalty_rate_bps": 3000,
+          "settlement_cycle_days": 30,
+          "signed_at": "2026-08-02T09:00:00Z"
         }
       },
       "route_read_request_advance-payment_author-onboarding-and-royalty_request-advance_1": {
@@ -238,6 +311,54 @@
           "expired_at": "2026-07-15T09:00:00Z",
           "id": "column-discontinued-refund-deliver-ch2-req",
           "started_at": "2026-07-08T09:00:00Z"
+        }
+      },
+      "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+        "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-01",
+          "chapter_index": 1,
+          "expired_at": "2026-08-10T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+          "started_at": "2026-08-03T09:00:00Z"
+        }
+      },
+      "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+        "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-02",
+          "chapter_index": 2,
+          "expired_at": "2026-08-15T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+          "started_at": "2026-08-08T09:00:00Z"
         }
       },
       "route_read_request_royalty-settlement_author-onboarding-and-royalty_request-royalty_1": {
@@ -512,6 +633,44 @@
             "chapter_index": 1,
             "confirmed_at": "2026-08-08T15:00:00Z",
             "id": "author-onboarding-and-royalty-deliver-ch1"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-01",
+            "chapter_index": 1,
+            "confirmed_at": "2026-08-05T15:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch1"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-02",
+            "chapter_index": 2,
+            "confirmed_at": "2026-08-11T16:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch2"
           }
         ],
         "properties": {
@@ -670,6 +829,29 @@
             "royalty_rate_bps": 3000,
             "settlement_cycle_days": 30,
             "signed_at": "2026-07-08T08:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/author-creations/{contractId}",
+                "templated": true
+              }
+            },
+            "advance_minor": 1500,
+            "breach_penalty_minor": 10000,
+            "column_id": "column-cloud-native",
+            "id": "editor-goal-and-weekly-review-sign-author",
+            "planned_chapters": 24,
+            "royalty_rate_bps": 3000,
+            "settlement_cycle_days": 30,
+            "signed_at": "2026-08-02T09:00:00Z"
           }
         ],
         "properties": {
@@ -987,6 +1169,46 @@
             "expired_at": "2026-07-15T09:00:00Z",
             "id": "column-discontinued-refund-deliver-ch2-req",
             "started_at": "2026-07-08T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-01",
+            "chapter_index": 1,
+            "expired_at": "2026-08-10T09:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+            "started_at": "2026-08-03T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-02",
+            "chapter_index": 2,
+            "expired_at": "2026-08-15T09:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+            "started_at": "2026-08-08T09:00:00Z"
           }
         ],
         "properties": {
@@ -1623,6 +1845,18 @@
                     "royalty_rate_bps": 3000,
                     "settlement_cycle_days": 30
                   }
+                },
+                "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
+                  "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                  "summary": "editor-goal-and-weekly-review#sign-author",
+                  "value": {
+                    "advance_minor": 1500,
+                    "breach_penalty_minor": 10000,
+                    "column_id": "column-cloud-native",
+                    "planned_chapters": 24,
+                    "royalty_rate_bps": 3000,
+                    "settlement_cycle_days": 30
+                  }
                 }
               },
               "schema": {
@@ -1770,6 +2004,52 @@
                       "royalty_rate_bps": 3000,
                       "settlement_cycle_days": 30,
                       "signed_at": "2026-07-08T08:00:00Z"
+                    }
+                  },
+                  "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
+                    "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                    "summary": "editor-goal-and-weekly-review#sign-author",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-advance-payment": {
+                          "href": "/author-creations/{contractId}/advance-payment",
+                          "templated": true
+                        },
+                        "ev:request-manuscript-delivery": {
+                          "href": "/author-creations/{contractId}/manuscript-deliveries",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "advance_minor": 1500,
+                      "breach_penalty_minor": 10000,
+                      "column_id": "column-cloud-native",
+                      "id": "editor-goal-and-weekly-review-sign-author",
+                      "planned_chapters": 24,
+                      "royalty_rate_bps": 3000,
+                      "settlement_cycle_days": 30,
+                      "signed_at": "2026-08-02T09:00:00Z"
                     }
                   }
                 },
@@ -1920,6 +2200,56 @@
                       "royalty_rate_bps": 3000,
                       "settlement_cycle_days": 30,
                       "signed_at": "2026-07-08T08:00:00Z"
+                    }
+                  },
+                  "route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3": {
+                    "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                    "summary": "editor-goal-and-weekly-review#sign-author",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:proposal": {
+                          "href": "/sample-manuscripts/{sampleManuscriptId}",
+                          "templated": true
+                        },
+                        "ev:request-advance-payment": {
+                          "href": "/author-creations/{contractId}/advance-payment",
+                          "templated": true
+                        },
+                        "ev:request-manuscript-delivery": {
+                          "href": "/author-creations/{contractId}/manuscript-deliveries",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "advance_minor": 1500,
+                      "breach_penalty_minor": 10000,
+                      "column_id": "column-cloud-native",
+                      "id": "editor-goal-and-weekly-review-sign-author",
+                      "planned_chapters": 24,
+                      "royalty_rate_bps": 3000,
+                      "settlement_cycle_days": 30,
+                      "signed_at": "2026-08-02T09:00:00Z"
                     }
                   }
                 },
@@ -2188,6 +2518,22 @@
                     "chapter_id": "chapter-arch-02",
                     "chapter_index": 2
                   }
+                },
+                "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                  "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                  "value": {
+                    "chapter_id": "chapter-cn-01",
+                    "chapter_index": 1
+                  }
+                },
+                "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                  "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                  "value": {
+                    "chapter_id": "chapter-cn-02",
+                    "chapter_index": 2
+                  }
                 }
               },
               "schema": {
@@ -2295,6 +2641,76 @@
                       "expired_at": "2026-07-15T09:00:00Z",
                       "id": "column-discontinued-refund-deliver-ch2-req",
                       "started_at": "2026-07-08T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                    "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "expired_at": "2026-08-10T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                      "started_at": "2026-08-03T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                    "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "expired_at": "2026-08-15T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                      "started_at": "2026-08-08T09:00:00Z"
                     }
                   }
                 },
@@ -2492,6 +2908,10 @@
                             "templated": true
                           }
                         ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
                         "ev:contract": {
                           "href": "/author-creations/{contractId}",
                           "templated": true
@@ -2519,6 +2939,96 @@
                       "chapter_index": 1,
                       "confirmed_at": "2026-08-08T15:00:00Z",
                       "id": "author-onboarding-and-royalty-deliver-ch1"
+                    }
+                  },
+                  "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                    "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "confirmed_at": "2026-08-05T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1"
+                    }
+                  },
+                  "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                    "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "confirmed_at": "2026-08-11T16:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2"
                     }
                   }
                 },
@@ -2643,6 +3153,94 @@
                       "expired_at": "2026-07-15T09:00:00Z",
                       "id": "column-discontinued-refund-deliver-ch2-req",
                       "started_at": "2026-07-08T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                    "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "name": "confirmation.manuscript-delivery",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "expired_at": "2026-08-10T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                      "started_at": "2026-08-03T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                    "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "name": "confirmation.manuscript-delivery",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "expired_at": "2026-08-15T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                      "started_at": "2026-08-08T09:00:00Z"
                     }
                   }
                 },
@@ -2780,6 +3378,16 @@
                   "description": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。",
                   "summary": "author-onboarding-and-royalty#deliver-ch1",
                   "value": {}
+                },
+                "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                  "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                  "value": {}
+                },
+                "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                  "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                  "value": {}
                 }
               },
               "schema": {
@@ -2808,6 +3416,10 @@
                             "templated": true
                           }
                         ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
                         "ev:request": [
                           {
                             "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
@@ -2831,6 +3443,88 @@
                       "chapter_index": 1,
                       "confirmed_at": "2026-08-08T15:00:00Z",
                       "id": "author-onboarding-and-royalty-deliver-ch1"
+                    }
+                  },
+                  "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                    "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "confirmed_at": "2026-08-05T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1"
+                    }
+                  },
+                  "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                    "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "confirmed_at": "2026-08-11T16:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2"
                     }
                   }
                 },

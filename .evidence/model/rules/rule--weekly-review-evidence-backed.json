@@ -1,0 +1,27 @@
+{
+  "type": "rule",
+  "id": "rule.weekly-review-evidence-backed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+    "requestRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+  },
+  "label": "周度进度确认须引用真实交稿确认凭证且核验章数一致",
+  "description": "周度进度核验确认必须在时限内完成，且核验已交稿章数与实际引用的章节交稿确认凭证数一致",
+  "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+  "bindings": {
+    "req": {
+      "ref": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+    },
+    "review": {
+      "ref": "0c59e394-a1a0-5266-b903-f0798371dfb1"
+    },
+    "deliveries": {
+      "ref": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "cardinality": "many"
+    }
+  },
+  "expression": "size(deliveries) > 0 && review.verified_chapters_count == size(deliveries) && review.confirmed_at >= req.started_at && review.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

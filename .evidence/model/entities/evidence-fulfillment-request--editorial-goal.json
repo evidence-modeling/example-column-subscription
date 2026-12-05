@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "id": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Editorial Goal Request",
+  "label": "编辑季度目标申请",
+  "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+  "responsibleRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+  "fulfillmentAction": "审批编辑自主设定的季度专栏推进目标",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "审批截止时间",
+      "meaning": "审批截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.editorial-goal-deadline"
+    },
+    {
+      "name": "column_id",
+      "label": "负责专栏编号",
+      "meaning": "编辑负责推进的专栏编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "target_launched_chapters",
+      "label": "季度计划上线章数",
+      "meaning": "编辑自主设定的季度计划上线章节数",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "request.editorial-goal"
+}

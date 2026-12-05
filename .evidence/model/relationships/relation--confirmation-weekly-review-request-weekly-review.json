@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.weekly-review-request.weekly-review",
+  "kind": "references",
+  "sourceRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+  "targetRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+  "label": "对本周进度检查申请出具核验确认",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

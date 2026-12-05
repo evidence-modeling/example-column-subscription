@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-with-prepaid#subscribe
+  name: subscribe-and-open#subscribe
   type: http
   seq: 1
 }
@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
-  x-evidence-asof: {{asOf_22}}
+  x-evidence-asof: {{asOf_43}}
 }
 
 body:json {
@@ -28,7 +28,6 @@ vars:post-response {
   capture_4_1_1: res.body?.id
   address_4_1: req.getUrl()
   address_4_1_1: res.body?._links?.["ev:request-subscription-payment"]
-  address_4_1_2: res.body?._links?.["ev:request-access"]
   identity_4_1: res.body?.id
 }
 
@@ -36,7 +35,7 @@ assert {
   res.status: eq 201
   res.body?.column_id: eq "column-history"
   res.body?.price_minor: eq 3900
-  res.body?.signed_at: eq "2026-07-10T09:00:00Z"
+  res.body?.signed_at: eq "2026-07-01T09:00:00Z"
 }
 
 tests {

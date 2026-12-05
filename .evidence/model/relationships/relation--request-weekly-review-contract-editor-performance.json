@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.weekly-review-contract.editor-performance",
+  "kind": "references",
+  "sourceRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+  "targetRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+  "label": "依据编辑绩效约定发起周度进度检查",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

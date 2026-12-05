@@ -1,0 +1,315 @@
+{
+  "type": "story",
+  "id": "editor-goal-and-weekly-review",
+  "title": "编辑季度目标审批与周度进度核验",
+  "kind": "primary",
+  "fixtures": [
+    {
+      "id": "register-publisher",
+      "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "values": {
+        "id": "column-cloud-native",
+        "title": "云原生工程实践",
+        "planned_chapters": 24,
+        "status": "published"
+      },
+      "dependsOn": [
+        "register-publisher"
+      ],
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter-01",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-cn-01",
+        "title": "第 1 讲：容器编排核心"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter-02",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-cn-02",
+        "title": "第 2 讲：服务网格演进"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "agree-performance",
+      "sequence": 1,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "activity": "签署",
+      "workObjectRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "asOf": "2026-08-01T10:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "editor-goal-and-weekly-review-agree-performance",
+        "cycle_label": "2026-Q3",
+        "signed_at": "2026-08-01T10:00:00Z"
+      },
+      "narration": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。"
+    },
+    {
+      "id": "goal-1",
+      "sequence": 2,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "activity": "提交",
+      "workObjectRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "asOf": "2026-08-01T10:30:00Z",
+      "basedOn": [
+        "agree-performance",
+        "register-column"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-goal-1",
+        "column_id": "column-cloud-native",
+        "target_launched_chapters": 24,
+        "started_at": "2026-08-01T10:30:00Z",
+        "expired_at": "2026-08-04T10:30:00Z"
+      },
+      "narration": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。"
+    },
+    {
+      "id": "goal-1-rejected",
+      "sequence": 3,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "activity": "签发",
+      "workObjectRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "targetActorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "asOf": "2026-08-01T14:00:00Z",
+      "basedOn": [
+        "goal-1"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-goal-1-rejected",
+        "approved": false,
+        "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量",
+        "confirmed_at": "2026-08-01T14:00:00Z"
+      },
+      "narration": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。"
+    },
+    {
+      "id": "goal-2",
+      "sequence": 4,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "activity": "提交",
+      "workObjectRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "asOf": "2026-08-01T15:00:00Z",
+      "basedOn": [
+        "agree-performance",
+        "register-column"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-goal-2",
+        "column_id": "column-cloud-native",
+        "target_launched_chapters": 12,
+        "started_at": "2026-08-01T15:00:00Z",
+        "expired_at": "2026-08-04T15:00:00Z"
+      },
+      "narration": "负责专栏编辑调整计划后重新提交《编辑季度目标申请》，将季度目标修订为上线12章。"
+    },
+    {
+      "id": "goal-2-approved",
+      "sequence": 5,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "activity": "签发",
+      "workObjectRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "targetActorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "asOf": "2026-08-01T18:00:00Z",
+      "basedOn": [
+        "goal-2"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-goal-2-approved",
+        "approved": true,
+        "review_comment": "目标合理，同意按12章推进并纳入周度检查",
+        "confirmed_at": "2026-08-01T18:00:00Z"
+      },
+      "narration": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。"
+    },
+    {
+      "id": "sign-author",
+      "sequence": 6,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "签署",
+      "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-02T09:00:00Z",
+      "basedOn": [
+        "register-column"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-sign-author",
+        "column_id": "column-cloud-native",
+        "planned_chapters": 24,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30,
+        "signed_at": "2026-08-02T09:00:00Z"
+      },
+      "narration": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。"
+    },
+    {
+      "id": "deliver-ch1-req",
+      "sequence": 7,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "发出",
+      "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-03T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "register-chapter-01"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+        "chapter_id": "chapter-cn-01",
+        "chapter_index": 1,
+        "started_at": "2026-08-03T09:00:00Z",
+        "expired_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "平台签约方向签约作者发出第1章《章节交稿申请》。"
+    },
+    {
+      "id": "deliver-ch1",
+      "sequence": 8,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "出具",
+      "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-05T15:00:00Z",
+      "basedOn": [
+        "deliver-ch1-req",
+        "register-chapter-01"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-deliver-ch1",
+        "chapter_id": "chapter-cn-01",
+        "chapter_index": 1,
+        "confirmed_at": "2026-08-05T15:00:00Z"
+      },
+      "narration": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。"
+    },
+    {
+      "id": "deliver-ch2-req",
+      "sequence": 9,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "发出",
+      "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-08T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "register-chapter-02"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+        "chapter_id": "chapter-cn-02",
+        "chapter_index": 2,
+        "started_at": "2026-08-08T09:00:00Z",
+        "expired_at": "2026-08-15T09:00:00Z"
+      },
+      "narration": "平台签约方向签约作者发出第2章《章节交稿申请》。"
+    },
+    {
+      "id": "deliver-ch2",
+      "sequence": 10,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "出具",
+      "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-11T16:00:00Z",
+      "basedOn": [
+        "deliver-ch2-req",
+        "register-chapter-02"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-deliver-ch2",
+        "chapter_id": "chapter-cn-02",
+        "chapter_index": 2,
+        "confirmed_at": "2026-08-11T16:00:00Z"
+      },
+      "narration": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。"
+    },
+    {
+      "id": "weekly-review-req",
+      "sequence": 11,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "activity": "发出",
+      "workObjectRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "targetActorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "asOf": "2026-08-14T09:00:00Z",
+      "basedOn": [
+        "agree-performance",
+        "goal-2-approved",
+        "deliver-ch1",
+        "deliver-ch2"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-weekly-review-req",
+        "week_label": "2026-W33",
+        "started_at": "2026-08-14T09:00:00Z",
+        "expired_at": "2026-08-17T09:00:00Z"
+      },
+      "narration": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。"
+    },
+    {
+      "id": "weekly-review-confirm",
+      "sequence": 12,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "activity": "出具",
+      "workObjectRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "asOf": "2026-08-14T15:00:00Z",
+      "basedOn": [
+        "weekly-review-req",
+        "deliver-ch1",
+        "deliver-ch2"
+      ],
+      "values": {
+        "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+        "verified_chapters_count": 2,
+        "on_track": true,
+        "confirmed_at": "2026-08-14T15:00:00Z"
+      },
+      "narration": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。"
+    }
+  ]
+}

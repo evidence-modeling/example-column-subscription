@@ -131,6 +131,43 @@
     {
       "consumes": [],
       "evidenceRefs": [
+        "0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+        "cad591d4-03e1-5807-bd4d-c2e654684b00",
+        "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+        "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+      ],
+      "id": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "kind": "fulfillment",
+      "name": "编辑绩效约定",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "dd9aada8-e838-53cb-9a7a-186a53d34c8f"
+      ],
+      "routePrefixes": [
+        "/editor-performances",
+        "/editorial-goal-confirmations",
+        "/editorial-goal-requests",
+        "/weekly-review-confirmations",
+        "/weekly-review-requests"
+      ],
+      "routes": [
+        "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+        "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+        "route.read.cad591d4-03e1-5807-bd4d-c2e654684b00",
+        "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+        "route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+        "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+        "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+        "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
         "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
         "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "61987c58-6813-585f-ab09-e5cff42129f3",
@@ -232,7 +269,7 @@
     }
   ],
   "limitations": [
-    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、rfp.topic-proposal.expired_at、proposal.sample-manuscript.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、rfp.topic-proposal.expired_at、proposal.sample-manuscript.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、request.editorial-goal.expired_at、request.weekly-review.expired_at、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
@@ -297,6 +334,15 @@
       "mode": "reference",
       "to": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "viaRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31"
+    },
+    {
+      "from": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "id": "link.subject.799af8f0-2c69-5c10-b020-30b53e223c0c.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "kind": "subject",
+      "label": "关联专栏",
+      "mode": "reference",
+      "to": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "viaRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a"
     }
   ],
   "modelId": "column-subscription",

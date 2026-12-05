@@ -980,6 +980,29 @@
                   "royalty_rate_bps": 3000,
                   "settlement_cycle_days": 30,
                   "signed_at": "2026-07-08T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/author-creations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "advance_minor": 1500,
+                  "breach_penalty_minor": 10000,
+                  "column_id": "column-cloud-native",
+                  "id": "editor-goal-and-weekly-review-sign-author",
+                  "planned_chapters": 24,
+                  "royalty_rate_bps": 3000,
+                  "settlement_cycle_days": 30,
+                  "signed_at": "2026-08-02T09:00:00Z"
                 }
               ],
               "properties": {
@@ -1697,6 +1720,46 @@
                   "expired_at": "2026-07-15T09:00:00Z",
                   "id": "column-discontinued-refund-deliver-ch2-req",
                   "started_at": "2026-07-08T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-10T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                  "started_at": "2026-08-03T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-08-15T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                  "started_at": "2026-08-08T09:00:00Z"
                 }
               ],
               "properties": {
@@ -1921,6 +1984,44 @@
                   "chapter_index": 1,
                   "confirmed_at": "2026-08-08T15:00:00Z",
                   "id": "author-onboarding-and-royalty-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "confirmed_at": "2026-08-05T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "confirmed_at": "2026-08-11T16:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2"
                 }
               ],
               "properties": {
@@ -6429,6 +6530,29 @@
                   "royalty_rate_bps": 3000,
                   "settlement_cycle_days": 30,
                   "signed_at": "2026-07-08T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/author-creations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "advance_minor": 1500,
+                  "breach_penalty_minor": 10000,
+                  "column_id": "column-cloud-native",
+                  "id": "editor-goal-and-weekly-review-sign-author",
+                  "planned_chapters": 24,
+                  "royalty_rate_bps": 3000,
+                  "settlement_cycle_days": 30,
+                  "signed_at": "2026-08-02T09:00:00Z"
                 }
               ],
               "properties": {
@@ -6728,6 +6852,46 @@
                   "expired_at": "2026-07-15T09:00:00Z",
                   "id": "column-discontinued-refund-deliver-ch2-req",
                   "started_at": "2026-07-08T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-10T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                  "started_at": "2026-08-03T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-08-15T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                  "started_at": "2026-08-08T09:00:00Z"
                 }
               ],
               "properties": {
@@ -10388,6 +10552,3025 @@
             "route": {
               "method": "POST",
               "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "domainSeeds": [
+          {
+            "captures": {},
+            "dependsOn": [],
+            "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "path": "/publishers/publisher-main",
+            "ref": "editor-goal-and-weekly-review#register-publisher",
+            "values": {
+              "display_name": "内容平台",
+              "id": "publisher-main"
+            }
+          },
+          {
+            "captures": {},
+            "dependsOn": [
+              "editor-goal-and-weekly-review#register-publisher"
+            ],
+            "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "path": "/publishers/publisher-main/columns/column-cloud-native",
+            "ref": "editor-goal-and-weekly-review#register-column",
+            "values": {
+              "id": "column-cloud-native",
+              "planned_chapters": 24,
+              "status": "published",
+              "title": "云原生工程实践"
+            }
+          },
+          {
+            "captures": {},
+            "dependsOn": [
+              "editor-goal-and-weekly-review#register-column"
+            ],
+            "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+            "ref": "editor-goal-and-weekly-review#register-chapter-01",
+            "values": {
+              "id": "chapter-cn-01",
+              "title": "第 1 讲：容器编排核心"
+            }
+          },
+          {
+            "captures": {},
+            "dependsOn": [
+              "editor-goal-and-weekly-review#register-column"
+            ],
+            "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+            "ref": "editor-goal-and-weekly-review#register-chapter-02",
+            "values": {
+              "id": "chapter-cn-02",
+              "title": "第 2 讲：服务网格演进"
+            }
+          }
+        ],
+        "id": "editor-goal-and-weekly-review",
+        "steps": [
+          {
+            "actingRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+            "asOf": "2026-08-01T10:00:00Z",
+            "assertions": {
+              "$[\"cycle_label\"]": "2026-Q3",
+              "$[\"id\"]": "editor-goal-and-weekly-review-agree-performance",
+              "$[\"signed_at\"]": "2026-08-01T10:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [],
+            "generatedId": "editor-goal-and-weekly-review-agree-performance",
+            "inputs": {
+              "cycle_label": "2026-Q3"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/editor-performances"
+            },
+            "parameters": {},
+            "ref": "editor-goal-and-weekly-review#agree-performance",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-editorial-goal"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editor-performances/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "cycle_label": "2026-Q3",
+                  "id": "editor-goal-and-weekly-review-agree-performance",
+                  "signed_at": "2026-08-01T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "cycle_label": {
+                  "description": "编辑绩效考核周期标识（如 2026-Q3）",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "cycle_label",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editor-performances"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+            "asOf": "2026-08-01T10:30:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-cloud-native",
+              "$[\"expired_at\"]": "2026-08-04T10:30:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-goal-1",
+              "$[\"started_at\"]": "2026-08-01T10:30:00Z",
+              "$[\"target_launched_chapters\"]": 24
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#agree-performance",
+              "editor-goal-and-weekly-review#register-column"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-goal-1",
+            "inputs": {
+              "column_id": "column-cloud-native",
+              "target_launched_chapters": 24
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#agree-performance",
+              "kind": "follow-hal",
+              "rel": "ev:request-editorial-goal"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "editor-goal-and-weekly-review#goal-1",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-cloud-native",
+                  "expired_at": "2026-08-04T10:30:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-1",
+                  "started_at": "2026-08-01T10:30:00Z",
+                  "target_launched_chapters": 24
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-cloud-native",
+                  "expired_at": "2026-08-04T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-2",
+                  "started_at": "2026-08-01T15:00:00Z",
+                  "target_launched_chapters": 12
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "column_id": {
+                  "description": "编辑负责推进的专栏编号",
+                  "type": "string"
+                },
+                "expired_at": {
+                  "description": "审批截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "target_launched_chapters": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "编辑自主设定的季度计划上线章节数"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "column_id",
+                "target_launched_chapters",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editor-performances/{contractId}/editorial-goals"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+            "asOf": "2026-08-01T14:00:00Z",
+            "assertions": {
+              "$[\"approved\"]": false,
+              "$[\"confirmed_at\"]": "2026-08-01T14:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-goal-1-rejected",
+              "$[\"review_comment\"]": "首季排期偏高，建议先聚焦前12章打磨质量"
+            },
+            "captures": {},
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#goal-1"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-goal-1-rejected",
+            "inputs": {
+              "approved": false,
+              "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#goal-1",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-editorial-goal"
+            },
+            "parameters": {
+              "editorialGoalRequestId": "capture_2_0"
+            },
+            "ref": "editor-goal-and-weekly-review#goal-1-rejected",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "approved": false,
+                  "confirmed_at": "2026-08-01T14:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-1-rejected",
+                  "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "approved": true,
+                  "confirmed_at": "2026-08-01T18:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-2-approved",
+                  "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "approved": {
+                  "description": "主编是否同意编辑申报的季度目标",
+                  "type": "boolean"
+                },
+                "confirmed_at": {
+                  "description": "审批确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "review_comment": {
+                  "description": "主编对目标申报的审批意见",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "approved",
+                "review_comment",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+            "asOf": "2026-08-01T15:00:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-cloud-native",
+              "$[\"expired_at\"]": "2026-08-04T15:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-goal-2",
+              "$[\"started_at\"]": "2026-08-01T15:00:00Z",
+              "$[\"target_launched_chapters\"]": 12
+            },
+            "captures": {
+              "capture_4_0": "$.id"
+            },
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#agree-performance",
+              "editor-goal-and-weekly-review#register-column"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-goal-2",
+            "inputs": {
+              "column_id": "column-cloud-native",
+              "target_launched_chapters": 12
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#agree-performance",
+              "kind": "follow-hal",
+              "rel": "ev:request-editorial-goal"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "editor-goal-and-weekly-review#goal-2",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-cloud-native",
+                  "expired_at": "2026-08-04T10:30:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-1",
+                  "started_at": "2026-08-01T10:30:00Z",
+                  "target_launched_chapters": 24
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-cloud-native",
+                  "expired_at": "2026-08-04T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-2",
+                  "started_at": "2026-08-01T15:00:00Z",
+                  "target_launched_chapters": 12
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "column_id": {
+                  "description": "编辑负责推进的专栏编号",
+                  "type": "string"
+                },
+                "expired_at": {
+                  "description": "审批截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "target_launched_chapters": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "编辑自主设定的季度计划上线章节数"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "column_id",
+                "target_launched_chapters",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editor-performances/{contractId}/editorial-goals"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+            "asOf": "2026-08-01T18:00:00Z",
+            "assertions": {
+              "$[\"approved\"]": true,
+              "$[\"confirmed_at\"]": "2026-08-01T18:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-goal-2-approved",
+              "$[\"review_comment\"]": "目标合理，同意按12章推进并纳入周度检查"
+            },
+            "captures": {},
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#goal-2"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-goal-2-approved",
+            "inputs": {
+              "approved": true,
+              "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#goal-2",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-editorial-goal"
+            },
+            "parameters": {
+              "editorialGoalRequestId": "capture_4_0"
+            },
+            "ref": "editor-goal-and-weekly-review#goal-2-approved",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "approved": false,
+                  "confirmed_at": "2026-08-01T14:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-1-rejected",
+                  "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "approved": true,
+                  "confirmed_at": "2026-08-01T18:00:00Z",
+                  "id": "editor-goal-and-weekly-review-goal-2-approved",
+                  "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "approved": {
+                  "description": "主编是否同意编辑申报的季度目标",
+                  "type": "boolean"
+                },
+                "confirmed_at": {
+                  "description": "审批确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "review_comment": {
+                  "description": "主编对目标申报的审批意见",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "approved",
+                "review_comment",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "asOf": "2026-08-02T09:00:00Z",
+            "assertions": {
+              "$[\"advance_minor\"]": 1500,
+              "$[\"breach_penalty_minor\"]": 10000,
+              "$[\"column_id\"]": "column-cloud-native",
+              "$[\"id\"]": "editor-goal-and-weekly-review-sign-author",
+              "$[\"planned_chapters\"]": 24,
+              "$[\"royalty_rate_bps\"]": 3000,
+              "$[\"settlement_cycle_days\"]": 30,
+              "$[\"signed_at\"]": "2026-08-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_6_0": "$.id"
+            },
+            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "dependencies": [
+              "editor-goal-and-weekly-review#register-column"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-sign-author",
+            "inputs": {
+              "advance_minor": 1500,
+              "breach_penalty_minor": 10000,
+              "column_id": "column-cloud-native",
+              "planned_chapters": 24,
+              "royalty_rate_bps": 3000,
+              "settlement_cycle_days": 30
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/author-creations"
+            },
+            "parameters": {},
+            "ref": "editor-goal-and-weekly-review#sign-author",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject",
+              "ev:request-advance-payment",
+              "ev:request-royalty-settlement"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/author-creations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "advance_minor": 1500,
+                  "breach_penalty_minor": 10000,
+                  "column_id": "column-system-design",
+                  "editorial_approval_id": "approval-sd-01",
+                  "id": "author-onboarding-and-royalty-sign-author",
+                  "planned_chapters": 30,
+                  "royalty_rate_bps": 3000,
+                  "settlement_cycle_days": 30,
+                  "signed_at": "2026-08-06T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/author-creations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "advance_minor": 1500,
+                  "breach_penalty_minor": 10000,
+                  "column_id": "column-architecture",
+                  "id": "column-discontinued-refund-sign-author",
+                  "planned_chapters": 30,
+                  "royalty_rate_bps": 3000,
+                  "settlement_cycle_days": 30,
+                  "signed_at": "2026-07-08T08:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/author-creations/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "advance_minor": 1500,
+                  "breach_penalty_minor": 10000,
+                  "column_id": "column-cloud-native",
+                  "id": "editor-goal-and-weekly-review-sign-author",
+                  "planned_chapters": 24,
+                  "royalty_rate_bps": 3000,
+                  "settlement_cycle_days": 30,
+                  "signed_at": "2026-08-02T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "advance_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "预付稿费金额，单位为人民币分"
+                },
+                "breach_penalty_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "作者断更时的违约金金额，单位为人民币分"
+                },
+                "column_id": {
+                  "description": "签约专栏编号",
+                  "type": "string"
+                },
+                "editorial_approval_id": {
+                  "description": "立项评审凭证编号",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "planned_chapters": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "约定交稿总篇数"
+                },
+                "royalty_rate_bps": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）"
+                },
+                "settlement_cycle_days": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "专栏收入分成结算周期（天）"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "column_id",
+                "planned_chapters",
+                "advance_minor",
+                "royalty_rate_bps",
+                "breach_penalty_minor",
+                "settlement_cycle_days",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/author-creations"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+            "asOf": "2026-08-03T09:00:00Z",
+            "assertions": {
+              "$[\"chapter_id\"]": "chapter-cn-01",
+              "$[\"chapter_index\"]": 1,
+              "$[\"expired_at\"]": "2026-08-10T09:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-deliver-ch1-req",
+              "$[\"started_at\"]": "2026-08-03T09:00:00Z"
+            },
+            "captures": {
+              "capture_7_0": "$.id"
+            },
+            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "dependencies": [
+              "editor-goal-and-weekly-review#sign-author",
+              "editor-goal-and-weekly-review#register-chapter-01"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-deliver-ch1-req",
+            "inputs": {
+              "chapter_id": "chapter-cn-01",
+              "chapter_index": 1
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#sign-author",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-manuscript-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_6_0"
+            },
+            "ref": "editor-goal-and-weekly-review#deliver-ch1-req",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-sd-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-14T09:00:00Z",
+                  "id": "author-onboarding-and-royalty-request-ch1",
+                  "started_at": "2026-08-07T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-arch-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-07-15T09:00:00Z",
+                  "id": "column-discontinued-refund-deliver-ch2-req",
+                  "started_at": "2026-07-08T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-10T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                  "started_at": "2026-08-03T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-08-15T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                  "started_at": "2026-08-08T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "chapter_id": {
+                  "description": "约定交付的专栏章节编号",
+                  "type": "string"
+                },
+                "chapter_index": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "专栏章节顺序编号"
+                },
+                "expired_at": {
+                  "description": "本章文稿交付截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "chapter_id",
+                "chapter_index",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/author-creations/{contractId}/manuscript-deliveries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "asOf": "2026-08-05T15:00:00Z",
+            "assertions": {
+              "$[\"chapter_id\"]": "chapter-cn-01",
+              "$[\"chapter_index\"]": 1,
+              "$[\"confirmed_at\"]": "2026-08-05T15:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-deliver-ch1"
+            },
+            "captures": {},
+            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "dependencies": [
+              "editor-goal-and-weekly-review#deliver-ch1-req",
+              "editor-goal-and-weekly-review#register-chapter-01"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-deliver-ch1",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#deliver-ch1-req",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-manuscript-delivery"
+            },
+            "parameters": {
+              "manuscriptDeliveryRequestId": "capture_7_0"
+            },
+            "ref": "editor-goal-and-weekly-review#deliver-ch1",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-sd-01",
+                  "chapter_index": 1,
+                  "confirmed_at": "2026-08-08T15:00:00Z",
+                  "id": "author-onboarding-and-royalty-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "confirmed_at": "2026-08-05T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "confirmed_at": "2026-08-11T16:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "chapter_id": {
+                  "description": "实际交付的专栏章节编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "chapter_index": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际交付章节顺序编号",
+                  "readOnly": true
+                },
+                "confirmed_at": {
+                  "description": "交稿确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "chapter_id",
+                "chapter_index",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+            "asOf": "2026-08-08T09:00:00Z",
+            "assertions": {
+              "$[\"chapter_id\"]": "chapter-cn-02",
+              "$[\"chapter_index\"]": 2,
+              "$[\"expired_at\"]": "2026-08-15T09:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-deliver-ch2-req",
+              "$[\"started_at\"]": "2026-08-08T09:00:00Z"
+            },
+            "captures": {
+              "capture_9_0": "$.id"
+            },
+            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "dependencies": [
+              "editor-goal-and-weekly-review#sign-author",
+              "editor-goal-and-weekly-review#register-chapter-02"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-deliver-ch2-req",
+            "inputs": {
+              "chapter_id": "chapter-cn-02",
+              "chapter_index": 2
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#sign-author",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-manuscript-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_6_0"
+            },
+            "ref": "editor-goal-and-weekly-review#deliver-ch2-req",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-sd-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-14T09:00:00Z",
+                  "id": "author-onboarding-and-royalty-request-ch1",
+                  "started_at": "2026-08-07T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-arch-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-07-15T09:00:00Z",
+                  "id": "column-discontinued-refund-deliver-ch2-req",
+                  "started_at": "2026-07-08T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "expired_at": "2026-08-10T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                  "started_at": "2026-08-03T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "expired_at": "2026-08-15T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                  "started_at": "2026-08-08T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "chapter_id": {
+                  "description": "约定交付的专栏章节编号",
+                  "type": "string"
+                },
+                "chapter_index": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "专栏章节顺序编号"
+                },
+                "expired_at": {
+                  "description": "本章文稿交付截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "chapter_id",
+                "chapter_index",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/author-creations/{contractId}/manuscript-deliveries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "asOf": "2026-08-11T16:00:00Z",
+            "assertions": {
+              "$[\"chapter_id\"]": "chapter-cn-02",
+              "$[\"chapter_index\"]": 2,
+              "$[\"confirmed_at\"]": "2026-08-11T16:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-deliver-ch2"
+            },
+            "captures": {},
+            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "dependencies": [
+              "editor-goal-and-weekly-review#deliver-ch2-req",
+              "editor-goal-and-weekly-review#register-chapter-02"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-deliver-ch2",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#deliver-ch2-req",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-manuscript-delivery"
+            },
+            "parameters": {
+              "manuscriptDeliveryRequestId": "capture_9_0"
+            },
+            "ref": "editor-goal-and-weekly-review#deliver-ch2",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:subject"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-sd-01",
+                  "chapter_index": 1,
+                  "confirmed_at": "2026-08-08T15:00:00Z",
+                  "id": "author-onboarding-and-royalty-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-01",
+                  "chapter_index": 1,
+                  "confirmed_at": "2026-08-05T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch1"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "chapter_id": "chapter-cn-02",
+                  "chapter_index": 2,
+                  "confirmed_at": "2026-08-11T16:00:00Z",
+                  "id": "editor-goal-and-weekly-review-deliver-ch2"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "chapter_id": {
+                  "description": "实际交付的专栏章节编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "chapter_index": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际交付章节顺序编号",
+                  "readOnly": true
+                },
+                "confirmed_at": {
+                  "description": "交稿确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "chapter_id",
+                "chapter_index",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+            "asOf": "2026-08-14T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-08-17T09:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-weekly-review-req",
+              "$[\"started_at\"]": "2026-08-14T09:00:00Z",
+              "$[\"week_label\"]": "2026-W33"
+            },
+            "captures": {
+              "capture_11_0": "$.id"
+            },
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#agree-performance",
+              "editor-goal-and-weekly-review#goal-2-approved",
+              "editor-goal-and-weekly-review#deliver-ch1",
+              "editor-goal-and-weekly-review#deliver-ch2"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-weekly-review-req",
+            "inputs": {
+              "week_label": "2026-W33"
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#agree-performance",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-weekly-review"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "editor-goal-and-weekly-review#weekly-review-req",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-08-17T09:00:00Z",
+                  "id": "editor-goal-and-weekly-review-weekly-review-req",
+                  "started_at": "2026-08-14T09:00:00Z",
+                  "week_label": "2026-W33"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "expired_at": {
+                  "description": "核验截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "week_label": {
+                  "description": "周度进度检查周次标识（如 2026-W33）",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "week_label",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/editor-performances/{contractId}/weekly-reviews"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "91489615-bde4-5900-a033-1d89eca8a587",
+            "asOf": "2026-08-14T15:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-08-14T15:00:00Z",
+              "$[\"id\"]": "editor-goal-and-weekly-review-weekly-review-confirm",
+              "$[\"on_track\"]": true,
+              "$[\"verified_chapters_count\"]": 2
+            },
+            "captures": {},
+            "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+            "dependencies": [
+              "editor-goal-and-weekly-review#weekly-review-req",
+              "editor-goal-and-weekly-review#deliver-ch1",
+              "editor-goal-and-weekly-review#deliver-ch2"
+            ],
+            "generatedId": "editor-goal-and-weekly-review-weekly-review-confirm",
+            "inputs": {
+              "on_track": true,
+              "verified_chapters_count": 2
+            },
+            "navigation": {
+              "fromStepRef": "editor-goal-and-weekly-review#weekly-review-req",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-weekly-review"
+            },
+            "parameters": {
+              "weeklyReviewRequestId": "capture_11_0"
+            },
+            "ref": "editor-goal-and-weekly-review#weekly-review-confirm",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-08-14T15:00:00Z",
+                  "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+                  "on_track": true,
+                  "verified_chapters_count": 2
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "confirmed_at": {
+                  "description": "周度进度核验确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "on_track": {
+                  "description": "本周专栏推进进度是否符合目标",
+                  "type": "boolean"
+                },
+                "verified_chapters_count": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "引用交稿确认凭证核验的已交付章节数量"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "verified_chapters_count",
+                "on_track",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation"
             },
             "status": 201
           }

@@ -41,7 +41,27 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
+      "route_read_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+        "summary": "editor-goal-and-weekly-review#register-publisher",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      "route_read_party_publisher_subscribe-and-open_register-publisher_4": {
         "summary": "subscribe-and-open#register-publisher",
         "value": {
           "_links": {
@@ -61,7 +81,7 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_5": {
         "summary": "subscribe-with-prepaid#register-publisher",
         "value": {
           "_links": {
@@ -141,7 +161,47 @@
           "title": "第 1 讲：系统边界与演进"
         }
       },
-      "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
+      "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+        "summary": "editor-goal-and-weekly-review#register-chapter-01",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+        "summary": "editor-goal-and-weekly-review#register-chapter-02",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      "route_read_thing_chapter_subscribe-and-open_register-chapter_6": {
         "summary": "subscribe-and-open#register-chapter",
         "value": {
           "_links": {
@@ -161,7 +221,7 @@
           "title": "开篇"
         }
       },
-      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
         "summary": "subscribe-with-prepaid#register-chapter",
         "value": {
           "_links": {
@@ -225,7 +285,29 @@
           "title": "架构实战专栏"
         }
       },
-      "route_read_thing_column_subscribe-and-open_register-column_3": {
+      "route_read_thing_column_editor-goal-and-weekly-review_register-column_3": {
+        "summary": "editor-goal-and-weekly-review#register-column",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      "route_read_thing_column_subscribe-and-open_register-column_4": {
         "summary": "subscribe-and-open#register-column",
         "value": {
           "_links": {
@@ -245,7 +327,7 @@
           "title": "历史专栏"
         }
       },
-      "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
+      "route_read_thing_column_subscribe-with-prepaid_register-column_5": {
         "summary": "subscribe-with-prepaid#register-column",
         "value": {
           "_links": {
@@ -369,6 +451,23 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}",
+                "templated": true
+              }
+            },
+            "display_name": "内容平台",
+            "id": "publisher-main"
+          },
           {
             "_links": {
               "curies": [
@@ -585,6 +684,40 @@
                 "templated": true
               }
             },
+            "id": "chapter-cn-01",
+            "title": "第 1 讲：容器编排核心"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
+            "id": "chapter-cn-02",
+            "title": "第 2 讲：服务网格演进"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
             "id": "chapter-history-01",
             "title": "开篇"
           },
@@ -725,6 +858,25 @@
             "planned_chapters": 30,
             "status": "discontinued",
             "title": "架构实战专栏"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}",
+                "templated": true
+              }
+            },
+            "id": "column-cloud-native",
+            "planned_chapters": 24,
+            "status": "published",
+            "title": "云原生工程实践"
           },
           {
             "_links": {
@@ -975,7 +1127,46 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-and-open_register-publisher_3": {
+                  "route_list_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+                    "summary": "editor-goal-and-weekly-review#register-publisher",
+                    "value": {
+                      "_embedded": {
+                        "ev:publishers": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}",
+                                "templated": true
+                              }
+                            },
+                            "display_name": "内容平台",
+                            "id": "publisher-main"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers"
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_party_publisher_subscribe-and-open_register-publisher_4": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_embedded": {
@@ -1014,7 +1205,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_5": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_embedded": {
@@ -1137,7 +1328,31 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
+                  "route_read_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+                    "summary": "editor-goal-and-weekly-review#register-publisher",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-columns": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}",
+                          "templated": true
+                        }
+                      },
+                      "display_name": "内容平台",
+                      "id": "publisher-main"
+                    }
+                  },
+                  "route_read_party_publisher_subscribe-and-open_register-publisher_4": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
@@ -1161,7 +1376,7 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_5": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_links": {
@@ -1305,7 +1520,49 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-and-open_register-column_3": {
+                  "route_list_thing_column_editor-goal-and-weekly-review_register-column_3": {
+                    "summary": "editor-goal-and-weekly-review#register-column",
+                    "value": {
+                      "_embedded": {
+                        "ev:columns": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "column-cloud-native",
+                            "planned_chapters": 24,
+                            "status": "published",
+                            "title": "云原生工程实践"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_column_subscribe-and-open_register-column_4": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_embedded": {
@@ -1345,7 +1602,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-with-prepaid_register-column_4": {
+                  "route_list_thing_column_subscribe-with-prepaid_register-column_5": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_embedded": {
@@ -1481,7 +1738,33 @@
                       "title": "架构实战专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-and-open_register-column_3": {
+                  "route_read_thing_column_editor-goal-and-weekly-review_register-column_3": {
+                    "summary": "editor-goal-and-weekly-review#register-column",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "column-cloud-native",
+                      "planned_chapters": 24,
+                      "status": "published",
+                      "title": "云原生工程实践"
+                    }
+                  },
+                  "route_read_thing_column_subscribe-and-open_register-column_4": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_links": {
@@ -1505,7 +1788,7 @@
                       "title": "历史专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
+                  "route_read_thing_column_subscribe-with-prepaid_register-column_5": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_links": {
@@ -1693,7 +1976,87 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-and-open_register-chapter_4": {
+                  "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-01",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-cn-01",
+                            "title": "第 1 讲：容器编排核心"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-02",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-cn-02",
+                            "title": "第 2 讲：服务网格演进"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_subscribe-and-open_register-chapter_6": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_embedded": {
@@ -1733,7 +2096,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_embedded": {
@@ -1885,7 +2248,47 @@
                       "title": "第 1 讲：系统边界与演进"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
+                  "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-01",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-cn-01",
+                      "title": "第 1 讲：容器编排核心"
+                    }
+                  },
+                  "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-02",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-cn-02",
+                      "title": "第 2 讲：服务网格演进"
+                    }
+                  },
+                  "route_read_thing_chapter_subscribe-and-open_register-chapter_6": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
@@ -1905,7 +2308,7 @@
                       "title": "开篇"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_links": {

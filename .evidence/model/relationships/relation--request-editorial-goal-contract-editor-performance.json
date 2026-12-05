@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.editorial-goal-contract.editor-performance",
+  "kind": "references",
+  "sourceRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+  "targetRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+  "label": "依据编辑绩效约定提交季度运营目标申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

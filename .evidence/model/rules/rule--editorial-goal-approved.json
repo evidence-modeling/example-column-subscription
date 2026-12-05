@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.editorial-goal-approved",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+    "requestRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+  },
+  "label": "编辑目标须由主编在期限内明确同意方可执行",
+  "description": "目标审批回执须在期限内签发且 approved 为 true；若被驳回则需编辑重新发起目标申请",
+  "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+  "bindings": {
+    "req": {
+      "ref": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+    },
+    "confirmation": {
+      "ref": "cad591d4-03e1-5807-bd4d-c2e654684b00"
+    }
+  },
+  "expression": "confirmation.approved == true && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

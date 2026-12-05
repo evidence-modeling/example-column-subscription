@@ -156,6 +156,52 @@
           "refunded_minor": 3900
         }
       },
+      "route_read_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+        "description": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。",
+        "summary": "editor-goal-and-weekly-review#goal-1-rejected",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+              "templated": true
+            }
+          },
+          "approved": false,
+          "confirmed_at": "2026-08-01T14:00:00Z",
+          "id": "editor-goal-and-weekly-review-goal-1-rejected",
+          "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+        }
+      },
+      "route_read_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+        "description": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。",
+        "summary": "editor-goal-and-weekly-review#goal-2-approved",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+              "templated": true
+            }
+          },
+          "approved": true,
+          "confirmed_at": "2026-08-01T18:00:00Z",
+          "id": "editor-goal-and-weekly-review-goal-2-approved",
+          "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+        }
+      },
       "route_read_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1": {
         "description": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。",
         "summary": "author-onboarding-and-royalty#deliver-ch1",
@@ -177,6 +223,52 @@
           "chapter_index": 1,
           "confirmed_at": "2026-08-08T15:00:00Z",
           "id": "author-onboarding-and-royalty-deliver-ch1"
+        }
+      },
+      "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+        "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-01",
+          "chapter_index": 1,
+          "confirmed_at": "2026-08-05T15:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch1"
+        }
+      },
+      "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+        "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-02",
+          "chapter_index": 2,
+          "confirmed_at": "2026-08-11T16:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch2"
         }
       },
       "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
@@ -519,6 +611,29 @@
           "paid_minor": 3900
         }
       },
+      "route_read_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+        "description": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。",
+        "summary": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-08-14T15:00:00Z",
+          "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+          "on_track": true,
+          "verified_chapters_count": 2
+        }
+      },
       "route_read_contract_author-creation_author-onboarding-and-royalty_sign-author_1": {
         "description": "签约作者与平台签约方依照第2版试写评审结果签署《作者创作协议书》，约定预付稿费15元、分成比例30%、断更违约金100元。",
         "summary": "author-onboarding-and-royalty#sign-author",
@@ -572,6 +687,55 @@
           "royalty_rate_bps": 3000,
           "settlement_cycle_days": 30,
           "signed_at": "2026-07-08T08:00:00Z"
+        }
+      },
+      "route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3": {
+        "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+        "summary": "editor-goal-and-weekly-review#sign-author",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/author-creations/{contractId}",
+              "templated": true
+            }
+          },
+          "advance_minor": 1500,
+          "breach_penalty_minor": 10000,
+          "column_id": "column-cloud-native",
+          "id": "editor-goal-and-weekly-review-sign-author",
+          "planned_chapters": 24,
+          "royalty_rate_bps": 3000,
+          "settlement_cycle_days": 30,
+          "signed_at": "2026-08-02T09:00:00Z"
+        }
+      },
+      "route_read_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+        "description": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。",
+        "summary": "editor-goal-and-weekly-review#agree-performance",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editor-performances/{contractId}",
+              "templated": true
+            }
+          },
+          "cycle_label": "2026-Q3",
+          "id": "editor-goal-and-weekly-review-agree-performance",
+          "signed_at": "2026-08-01T10:00:00Z"
         }
       },
       "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
@@ -863,7 +1027,27 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
+      "route_read_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+        "summary": "editor-goal-and-weekly-review#register-publisher",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      "route_read_party_publisher_subscribe-and-open_register-publisher_4": {
         "summary": "subscribe-and-open#register-publisher",
         "value": {
           "_links": {
@@ -883,7 +1067,7 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_5": {
         "summary": "subscribe-with-prepaid#register-publisher",
         "value": {
           "_links": {
@@ -1112,6 +1296,54 @@
           "started_at": "2026-07-25T10:00:00Z"
         }
       },
+      "route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+        "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+        "summary": "editor-goal-and-weekly-review#goal-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-cloud-native",
+          "expired_at": "2026-08-04T10:30:00Z",
+          "id": "editor-goal-and-weekly-review-goal-1",
+          "started_at": "2026-08-01T10:30:00Z",
+          "target_launched_chapters": 24
+        }
+      },
+      "route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+        "description": "负责专栏编辑调整计划后重新提交《编辑季度目标申请》，将季度目标修订为上线12章。",
+        "summary": "editor-goal-and-weekly-review#goal-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-cloud-native",
+          "expired_at": "2026-08-04T15:00:00Z",
+          "id": "editor-goal-and-weekly-review-goal-2",
+          "started_at": "2026-08-01T15:00:00Z",
+          "target_launched_chapters": 12
+        }
+      },
       "route_read_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1": {
         "description": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。",
         "summary": "author-onboarding-and-royalty#request-ch1",
@@ -1158,6 +1390,54 @@
           "expired_at": "2026-07-15T09:00:00Z",
           "id": "column-discontinued-refund-deliver-ch2-req",
           "started_at": "2026-07-08T09:00:00Z"
+        }
+      },
+      "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+        "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-01",
+          "chapter_index": 1,
+          "expired_at": "2026-08-10T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+          "started_at": "2026-08-03T09:00:00Z"
+        }
+      },
+      "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+        "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+        "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "templated": true
+            }
+          },
+          "chapter_id": "chapter-cn-02",
+          "chapter_index": 2,
+          "expired_at": "2026-08-15T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+          "started_at": "2026-08-08T09:00:00Z"
         }
       },
       "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
@@ -1536,6 +1816,29 @@
           "started_at": "2026-07-01T11:00:00Z"
         }
       },
+      "route_read_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+        "description": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。",
+        "summary": "editor-goal-and-weekly-review#weekly-review-req",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-08-17T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-weekly-review-req",
+          "started_at": "2026-08-14T09:00:00Z",
+          "week_label": "2026-W33"
+        }
+      },
       "route_read_rfp_topic-proposal_author-onboarding-and-royalty_topic-proposal_1": {
         "description": "选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。",
         "summary": "author-onboarding-and-royalty#topic-proposal",
@@ -1620,7 +1923,47 @@
           "title": "第 1 讲：系统边界与演进"
         }
       },
-      "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
+      "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+        "summary": "editor-goal-and-weekly-review#register-chapter-01",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+        "summary": "editor-goal-and-weekly-review#register-chapter-02",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      "route_read_thing_chapter_subscribe-and-open_register-chapter_6": {
         "summary": "subscribe-and-open#register-chapter",
         "value": {
           "_links": {
@@ -1640,7 +1983,7 @@
           "title": "开篇"
         }
       },
-      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
         "summary": "subscribe-with-prepaid#register-chapter",
         "value": {
           "_links": {
@@ -1704,7 +2047,29 @@
           "title": "架构实战专栏"
         }
       },
-      "route_read_thing_column_subscribe-and-open_register-column_3": {
+      "route_read_thing_column_editor-goal-and-weekly-review_register-column_3": {
+        "summary": "editor-goal-and-weekly-review#register-column",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      "route_read_thing_column_subscribe-and-open_register-column_4": {
         "summary": "subscribe-and-open#register-column",
         "value": {
           "_links": {
@@ -1724,7 +2089,7 @@
           "title": "历史专栏"
         }
       },
-      "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
+      "route_read_thing_column_subscribe-with-prepaid_register-column_5": {
         "summary": "subscribe-with-prepaid#register-column",
         "value": {
           "_links": {
@@ -2172,6 +2537,82 @@
         ],
         "type": "object"
       },
+      "confirmation_editorial-goal": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                "templated": true
+              }
+            },
+            "approved": false,
+            "confirmed_at": "2026-08-01T14:00:00Z",
+            "id": "editor-goal-and-weekly-review-goal-1-rejected",
+            "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                "templated": true
+              }
+            },
+            "approved": true,
+            "confirmed_at": "2026-08-01T18:00:00Z",
+            "id": "editor-goal-and-weekly-review-goal-2-approved",
+            "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "approved": {
+            "description": "主编是否同意编辑申报的季度目标",
+            "type": "boolean"
+          },
+          "confirmed_at": {
+            "description": "审批确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "review_comment": {
+            "description": "主编对目标申报的审批意见",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "approved",
+          "review_comment",
+          "_links"
+        ],
+        "type": "object"
+      },
       "confirmation_manuscript-delivery": {
         "additionalProperties": false,
         "description": "读取资源详情",
@@ -2194,6 +2635,44 @@
             "chapter_index": 1,
             "confirmed_at": "2026-08-08T15:00:00Z",
             "id": "author-onboarding-and-royalty-deliver-ch1"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-01",
+            "chapter_index": 1,
+            "confirmed_at": "2026-08-05T15:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch1"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-02",
+            "chapter_index": 2,
+            "confirmed_at": "2026-08-11T16:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch2"
           }
         ],
         "properties": {
@@ -2757,6 +3236,73 @@
         ],
         "type": "object"
       },
+      "confirmation_weekly-review": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-08-14T15:00:00Z",
+            "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+            "on_track": true,
+            "verified_chapters_count": 2
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "周度进度核验确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "on_track": {
+            "description": "本周专栏推进进度是否符合目标",
+            "type": "boolean"
+          },
+          "verified_chapters_count": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "引用交稿确认凭证核验的已交付章节数量"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "verified_chapters_count",
+          "on_track",
+          "_links"
+        ],
+        "type": "object"
+      },
       "contract_author-creation": {
         "additionalProperties": false,
         "description": "读取资源详情",
@@ -2807,6 +3353,29 @@
             "royalty_rate_bps": 3000,
             "settlement_cycle_days": 30,
             "signed_at": "2026-07-08T08:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/author-creations/{contractId}",
+                "templated": true
+              }
+            },
+            "advance_minor": 1500,
+            "breach_penalty_minor": 10000,
+            "column_id": "column-cloud-native",
+            "id": "editor-goal-and-weekly-review-sign-author",
+            "planned_chapters": 24,
+            "royalty_rate_bps": 3000,
+            "settlement_cycle_days": 30,
+            "signed_at": "2026-08-02T09:00:00Z"
           }
         ],
         "properties": {
@@ -2912,6 +3481,57 @@
           "royalty_rate_bps",
           "breach_penalty_minor",
           "settlement_cycle_days",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "contract_editor-performance": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/editor-performances/{contractId}",
+                "templated": true
+              }
+            },
+            "cycle_label": "2026-Q3",
+            "id": "editor-goal-and-weekly-review-agree-performance",
+            "signed_at": "2026-08-01T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "cycle_label": {
+            "description": "编辑绩效考核周期标识（如 2026-Q3）",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "signed_at",
+          "cycle_label",
           "_links"
         ],
         "type": "object"
@@ -3264,6 +3884,23 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}",
+                "templated": true
+              }
+            },
+            "display_name": "内容平台",
+            "id": "publisher-main"
+          },
           {
             "_links": {
               "curies": [
@@ -3928,6 +4565,110 @@
         ],
         "type": "object"
       },
+      "request_editorial-goal": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                "templated": true
+              }
+            },
+            "column_id": "column-cloud-native",
+            "expired_at": "2026-08-04T10:30:00Z",
+            "id": "editor-goal-and-weekly-review-goal-1",
+            "started_at": "2026-08-01T10:30:00Z",
+            "target_launched_chapters": 24
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                "templated": true
+              }
+            },
+            "column_id": "column-cloud-native",
+            "expired_at": "2026-08-04T15:00:00Z",
+            "id": "editor-goal-and-weekly-review-goal-2",
+            "started_at": "2026-08-01T15:00:00Z",
+            "target_launched_chapters": 12
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "column_id": {
+            "description": "编辑负责推进的专栏编号",
+            "type": "string"
+          },
+          "expired_at": {
+            "description": "审批截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "target_launched_chapters": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "编辑自主设定的季度计划上线章节数"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "column_id",
+          "target_launched_chapters",
+          "_links"
+        ],
+        "type": "object"
+      },
       "request_manuscript-delivery": {
         "additionalProperties": false,
         "description": "读取资源详情",
@@ -3971,6 +4712,46 @@
             "expired_at": "2026-07-15T09:00:00Z",
             "id": "column-discontinued-refund-deliver-ch2-req",
             "started_at": "2026-07-08T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-01",
+            "chapter_index": 1,
+            "expired_at": "2026-08-10T09:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+            "started_at": "2026-08-03T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                "templated": true
+              }
+            },
+            "chapter_id": "chapter-cn-02",
+            "chapter_index": 2,
+            "expired_at": "2026-08-15T09:00:00Z",
+            "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+            "started_at": "2026-08-08T09:00:00Z"
           }
         ],
         "properties": {
@@ -4691,6 +5472,74 @@
         ],
         "type": "object"
       },
+      "request_weekly-review": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-08-17T09:00:00Z",
+            "id": "editor-goal-and-weekly-review-weekly-review-req",
+            "started_at": "2026-08-14T09:00:00Z",
+            "week_label": "2026-W33"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "核验截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "week_label": {
+            "description": "周度进度检查周次标识（如 2026-W33）",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "week_label",
+          "_links"
+        ],
+        "type": "object"
+      },
       "rfp_topic-proposal": {
         "additionalProperties": false,
         "description": "读取资源详情",
@@ -4820,6 +5669,40 @@
             },
             "id": "chapter-arch-02",
             "title": "第 2 讲：领域隔离实践"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
+            "id": "chapter-cn-01",
+            "title": "第 1 讲：容器编排核心"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
+            "id": "chapter-cn-02",
+            "title": "第 2 讲：服务网格演进"
           },
           {
             "_links": {
@@ -4975,6 +5858,25 @@
             "planned_chapters": 30,
             "status": "discontinued",
             "title": "架构实战专栏"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}",
+                "templated": true
+              }
+            },
+            "id": "column-cloud-native",
+            "planned_chapters": 24,
+            "status": "published",
+            "title": "云原生工程实践"
           },
           {
             "_links": {
@@ -5837,6 +6739,18 @@
                     "royalty_rate_bps": 3000,
                     "settlement_cycle_days": 30
                   }
+                },
+                "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
+                  "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                  "summary": "editor-goal-and-weekly-review#sign-author",
+                  "value": {
+                    "advance_minor": 1500,
+                    "breach_penalty_minor": 10000,
+                    "column_id": "column-cloud-native",
+                    "planned_chapters": 24,
+                    "royalty_rate_bps": 3000,
+                    "settlement_cycle_days": 30
+                  }
                 }
               },
               "schema": {
@@ -5984,6 +6898,52 @@
                       "royalty_rate_bps": 3000,
                       "settlement_cycle_days": 30,
                       "signed_at": "2026-07-08T08:00:00Z"
+                    }
+                  },
+                  "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
+                    "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                    "summary": "editor-goal-and-weekly-review#sign-author",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-advance-payment": {
+                          "href": "/author-creations/{contractId}/advance-payment",
+                          "templated": true
+                        },
+                        "ev:request-manuscript-delivery": {
+                          "href": "/author-creations/{contractId}/manuscript-deliveries",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "advance_minor": 1500,
+                      "breach_penalty_minor": 10000,
+                      "column_id": "column-cloud-native",
+                      "id": "editor-goal-and-weekly-review-sign-author",
+                      "planned_chapters": 24,
+                      "royalty_rate_bps": 3000,
+                      "settlement_cycle_days": 30,
+                      "signed_at": "2026-08-02T09:00:00Z"
                     }
                   }
                 },
@@ -6134,6 +7094,56 @@
                       "royalty_rate_bps": 3000,
                       "settlement_cycle_days": 30,
                       "signed_at": "2026-07-08T08:00:00Z"
+                    }
+                  },
+                  "route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3": {
+                    "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+                    "summary": "editor-goal-and-weekly-review#sign-author",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:proposal": {
+                          "href": "/sample-manuscripts/{sampleManuscriptId}",
+                          "templated": true
+                        },
+                        "ev:request-advance-payment": {
+                          "href": "/author-creations/{contractId}/advance-payment",
+                          "templated": true
+                        },
+                        "ev:request-manuscript-delivery": {
+                          "href": "/author-creations/{contractId}/manuscript-deliveries",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "advance_minor": 1500,
+                      "breach_penalty_minor": 10000,
+                      "column_id": "column-cloud-native",
+                      "id": "editor-goal-and-weekly-review-sign-author",
+                      "planned_chapters": 24,
+                      "royalty_rate_bps": 3000,
+                      "settlement_cycle_days": 30,
+                      "signed_at": "2026-08-02T09:00:00Z"
                     }
                   }
                 },
@@ -6402,6 +7412,22 @@
                     "chapter_id": "chapter-arch-02",
                     "chapter_index": 2
                   }
+                },
+                "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                  "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                  "value": {
+                    "chapter_id": "chapter-cn-01",
+                    "chapter_index": 1
+                  }
+                },
+                "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                  "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                  "value": {
+                    "chapter_id": "chapter-cn-02",
+                    "chapter_index": 2
+                  }
                 }
               },
               "schema": {
@@ -6509,6 +7535,76 @@
                       "expired_at": "2026-07-15T09:00:00Z",
                       "id": "column-discontinued-refund-deliver-ch2-req",
                       "started_at": "2026-07-08T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                    "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "expired_at": "2026-08-10T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                      "started_at": "2026-08-03T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                    "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "expired_at": "2026-08-15T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                      "started_at": "2026-08-08T09:00:00Z"
                     }
                   }
                 },
@@ -6965,6 +8061,828 @@
         ]
       }
     },
+    "/editor-performances": {
+      "post": {
+        "operationId": "signContractEditorPerformance",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+                  "description": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。",
+                  "summary": "editor-goal-and-weekly-review#agree-performance",
+                  "value": {
+                    "cycle_label": "2026-Q3"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "cycle_label": {
+                    "description": "编辑绩效考核周期标识（如 2026-Q3）",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cycle_label"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+                    "description": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。",
+                    "summary": "editor-goal-and-weekly-review#agree-performance",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-editorial-goal": {
+                          "href": "/editor-performances/{contractId}/editorial-goals",
+                          "templated": true
+                        },
+                        "ev:request-weekly-review": {
+                          "href": "/editor-performances/{contractId}/weekly-reviews",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "cycle_label": "2026-Q3",
+                      "id": "editor-goal-and-weekly-review-agree-performance",
+                      "signed_at": "2026-08-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_editor-performance"
+                }
+              }
+            },
+            "description": "签署编辑绩效约定书，双方权责自此成立",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "签署编辑绩效约定书，双方权责自此成立",
+        "tags": [
+          "flow:signing"
+        ]
+      }
+    },
+    "/editor-performances/{contractId}": {
+      "get": {
+        "operationId": "readContractEditorPerformance",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+                    "description": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。",
+                    "summary": "editor-goal-and-weekly-review#agree-performance",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-editorial-goal": {
+                          "href": "/editor-performances/{contractId}/editorial-goals",
+                          "templated": true
+                        },
+                        "ev:request-weekly-review": {
+                          "href": "/editor-performances/{contractId}/weekly-reviews",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "cycle_label": "2026-Q3",
+                      "id": "editor-goal-and-weekly-review-agree-performance",
+                      "signed_at": "2026-08-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_editor-performance"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/editor-performances/{contractId}/editorial-goals": {
+      "post": {
+        "operationId": "requestRequestEditorialGoal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+                  "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+                  "summary": "editor-goal-and-weekly-review#goal-1",
+                  "value": {
+                    "column_id": "column-cloud-native",
+                    "target_launched_chapters": 24
+                  }
+                },
+                "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+                  "description": "负责专栏编辑调整计划后重新提交《编辑季度目标申请》，将季度目标修订为上线12章。",
+                  "summary": "editor-goal-and-weekly-review#goal-2",
+                  "value": {
+                    "column_id": "column-cloud-native",
+                    "target_launched_chapters": 12
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "column_id": {
+                    "description": "编辑负责推进的专栏编号",
+                    "type": "string"
+                  },
+                  "target_launched_chapters": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "编辑自主设定的季度计划上线章节数"
+                  }
+                },
+                "required": [
+                  "column_id",
+                  "target_launched_chapters"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+                    "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+                    "summary": "editor-goal-and-weekly-review#goal-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-editorial-goal": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-cloud-native",
+                      "expired_at": "2026-08-04T10:30:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-1",
+                      "started_at": "2026-08-01T10:30:00Z",
+                      "target_launched_chapters": 24
+                    }
+                  },
+                  "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+                    "description": "负责专栏编辑调整计划后重新提交《编辑季度目标申请》，将季度目标修订为上线12章。",
+                    "summary": "editor-goal-and-weekly-review#goal-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-editorial-goal": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-cloud-native",
+                      "expired_at": "2026-08-04T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-2",
+                      "started_at": "2026-08-01T15:00:00Z",
+                      "target_launched_chapters": 12
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_editorial-goal"
+                }
+              }
+            },
+            "description": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
+    },
+    "/editor-performances/{contractId}/weekly-reviews": {
+      "post": {
+        "operationId": "requestRequestWeeklyReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+                  "description": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。",
+                  "summary": "editor-goal-and-weekly-review#weekly-review-req",
+                  "value": {
+                    "week_label": "2026-W33"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "week_label": {
+                    "description": "周度进度检查周次标识（如 2026-W33）",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "week_label"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+                    "description": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。",
+                    "summary": "editor-goal-and-weekly-review#weekly-review-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-08-17T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-weekly-review-req",
+                      "started_at": "2026-08-14T09:00:00Z",
+                      "week_label": "2026-W33"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_weekly-review"
+                }
+              }
+            },
+            "description": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
+    },
+    "/editorial-goal-confirmations/{editorialGoalConfirmationId}": {
+      "get": {
+        "operationId": "readConfirmationEditorialGoal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "editorialGoalConfirmationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+                    "description": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。",
+                    "summary": "editor-goal-and-weekly-review#goal-1-rejected",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                            "name": "request.editorial-goal",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "approved": false,
+                      "confirmed_at": "2026-08-01T14:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-1-rejected",
+                      "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+                    }
+                  },
+                  "route_read_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+                    "description": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。",
+                    "summary": "editor-goal-and-weekly-review#goal-2-approved",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                            "name": "request.editorial-goal",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "approved": true,
+                      "confirmed_at": "2026-08-01T18:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-2-approved",
+                      "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_editorial-goal"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/editorial-goal-requests/{editorialGoalRequestId}": {
+      "get": {
+        "operationId": "readRequestEditorialGoal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "editorialGoalRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+                    "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+                    "summary": "editor-goal-and-weekly-review#goal-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-editorial-goal": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "name": "confirmation.editorial-goal",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-cloud-native",
+                      "expired_at": "2026-08-04T10:30:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-1",
+                      "started_at": "2026-08-01T10:30:00Z",
+                      "target_launched_chapters": 24
+                    }
+                  },
+                  "route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+                    "description": "负责专栏编辑调整计划后重新提交《编辑季度目标申请》，将季度目标修订为上线12章。",
+                    "summary": "editor-goal-and-weekly-review#goal-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-editorial-goal": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "name": "confirmation.editorial-goal",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-cloud-native",
+                      "expired_at": "2026-08-04T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-2",
+                      "started_at": "2026-08-01T15:00:00Z",
+                      "target_launched_chapters": 12
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_editorial-goal"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/editorial-goal-requests/{editorialGoalRequestId}/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationEditorialGoal",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "editorialGoalRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+                  "description": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。",
+                  "summary": "editor-goal-and-weekly-review#goal-1-rejected",
+                  "value": {
+                    "approved": false,
+                    "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+                  }
+                },
+                "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+                  "description": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。",
+                  "summary": "editor-goal-and-weekly-review#goal-2-approved",
+                  "value": {
+                    "approved": true,
+                    "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "approved": {
+                    "description": "主编是否同意编辑申报的季度目标",
+                    "type": "boolean"
+                  },
+                  "review_comment": {
+                    "description": "主编对目标申报的审批意见",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "approved",
+                  "review_comment"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+                    "description": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。",
+                    "summary": "editor-goal-and-weekly-review#goal-1-rejected",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                            "name": "request.editorial-goal",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "approved": false,
+                      "confirmed_at": "2026-08-01T14:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-1-rejected",
+                      "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+                    }
+                  },
+                  "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+                    "description": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。",
+                    "summary": "editor-goal-and-weekly-review#goal-2-approved",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+                            "name": "request.editorial-goal",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "approved": true,
+                      "confirmed_at": "2026-08-01T18:00:00Z",
+                      "id": "editor-goal-and-weekly-review-goal-2-approved",
+                      "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_editorial-goal"
+                }
+              }
+            },
+            "description": "登记编辑目标审批回执",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记编辑目标审批回执",
+        "tags": [
+          "flow:fulfillment"
+        ]
+      }
+    },
     "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}": {
       "get": {
         "operationId": "readConfirmationManuscriptDelivery",
@@ -6995,6 +8913,10 @@
                             "templated": true
                           }
                         ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
                         "ev:contract": {
                           "href": "/author-creations/{contractId}",
                           "templated": true
@@ -7022,6 +8944,96 @@
                       "chapter_index": 1,
                       "confirmed_at": "2026-08-08T15:00:00Z",
                       "id": "author-onboarding-and-royalty-deliver-ch1"
+                    }
+                  },
+                  "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                    "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "confirmed_at": "2026-08-05T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1"
+                    }
+                  },
+                  "route_read_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                    "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "confirmed_at": "2026-08-11T16:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2"
                     }
                   }
                 },
@@ -7146,6 +9158,94 @@
                       "expired_at": "2026-07-15T09:00:00Z",
                       "id": "column-discontinued-refund-deliver-ch2-req",
                       "started_at": "2026-07-08T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                    "description": "平台签约方向签约作者发出第1章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "name": "confirmation.manuscript-delivery",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "expired_at": "2026-08-10T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+                      "started_at": "2026-08-03T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                    "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-manuscript-delivery": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/author-creations/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "name": "confirmation.manuscript-delivery",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "expired_at": "2026-08-15T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+                      "started_at": "2026-08-08T09:00:00Z"
                     }
                   }
                 },
@@ -7283,6 +9383,16 @@
                   "description": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。",
                   "summary": "author-onboarding-and-royalty#deliver-ch1",
                   "value": {}
+                },
+                "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                  "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                  "value": {}
+                },
+                "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                  "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                  "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                  "value": {}
                 }
               },
               "schema": {
@@ -7311,6 +9421,10 @@
                             "templated": true
                           }
                         ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
                         "ev:request": [
                           {
                             "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
@@ -7334,6 +9448,88 @@
                       "chapter_index": 1,
                       "confirmed_at": "2026-08-08T15:00:00Z",
                       "id": "author-onboarding-and-royalty-deliver-ch1"
+                    }
+                  },
+                  "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                    "description": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-01",
+                      "chapter_index": 1,
+                      "confirmed_at": "2026-08-05T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch1"
+                    }
+                  },
+                  "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                    "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+                    "summary": "editor-goal-and-weekly-review#deliver-ch2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+                            "name": "request.manuscript-delivery",
+                            "templated": true
+                          }
+                        ],
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                            "name": "thing.chapter",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "chapter_id": "chapter-cn-02",
+                      "chapter_index": 2,
+                      "confirmed_at": "2026-08-11T16:00:00Z",
+                      "id": "editor-goal-and-weekly-review-deliver-ch2"
                     }
                   }
                 },
@@ -10007,7 +12203,46 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-and-open_register-publisher_3": {
+                  "route_list_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+                    "summary": "editor-goal-and-weekly-review#register-publisher",
+                    "value": {
+                      "_embedded": {
+                        "ev:publishers": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}",
+                                "templated": true
+                              }
+                            },
+                            "display_name": "内容平台",
+                            "id": "publisher-main"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers"
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_party_publisher_subscribe-and-open_register-publisher_4": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_embedded": {
@@ -10046,7 +12281,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_5": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_embedded": {
@@ -10169,7 +12404,31 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
+                  "route_read_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
+                    "summary": "editor-goal-and-weekly-review#register-publisher",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-columns": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}",
+                          "templated": true
+                        }
+                      },
+                      "display_name": "内容平台",
+                      "id": "publisher-main"
+                    }
+                  },
+                  "route_read_party_publisher_subscribe-and-open_register-publisher_4": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
@@ -10193,7 +12452,7 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_5": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_links": {
@@ -10337,7 +12596,49 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-and-open_register-column_3": {
+                  "route_list_thing_column_editor-goal-and-weekly-review_register-column_3": {
+                    "summary": "editor-goal-and-weekly-review#register-column",
+                    "value": {
+                      "_embedded": {
+                        "ev:columns": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "column-cloud-native",
+                            "planned_chapters": 24,
+                            "status": "published",
+                            "title": "云原生工程实践"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_column_subscribe-and-open_register-column_4": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_embedded": {
@@ -10377,7 +12678,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-with-prepaid_register-column_4": {
+                  "route_list_thing_column_subscribe-with-prepaid_register-column_5": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_embedded": {
@@ -10513,7 +12814,33 @@
                       "title": "架构实战专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-and-open_register-column_3": {
+                  "route_read_thing_column_editor-goal-and-weekly-review_register-column_3": {
+                    "summary": "editor-goal-and-weekly-review#register-column",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "column-cloud-native",
+                      "planned_chapters": 24,
+                      "status": "published",
+                      "title": "云原生工程实践"
+                    }
+                  },
+                  "route_read_thing_column_subscribe-and-open_register-column_4": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_links": {
@@ -10537,7 +12864,7 @@
                       "title": "历史专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
+                  "route_read_thing_column_subscribe-with-prepaid_register-column_5": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_links": {
@@ -10725,7 +13052,87 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-and-open_register-chapter_4": {
+                  "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-01",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-cn-01",
+                            "title": "第 1 讲：容器编排核心"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-02",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-cn-02",
+                            "title": "第 2 讲：服务网格演进"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_subscribe-and-open_register-chapter_6": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_embedded": {
@@ -10765,7 +13172,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_embedded": {
@@ -10917,7 +13324,47 @@
                       "title": "第 1 讲：系统边界与演进"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
+                  "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-01",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-cn-01",
+                      "title": "第 1 讲：容器编排核心"
+                    }
+                  },
+                  "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                    "summary": "editor-goal-and-weekly-review#register-chapter-02",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-cn-02",
+                      "title": "第 2 讲：服务网格演进"
+                    }
+                  },
+                  "route_read_thing_chapter_subscribe-and-open_register-chapter_6": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
@@ -10937,7 +13384,7 @@
                       "title": "开篇"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
+                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_links": {
@@ -14577,6 +17024,272 @@
         "summary": "读取资源详情",
         "tags": [
           "flow:queries"
+        ]
+      }
+    },
+    "/weekly-review-confirmations/{weeklyReviewConfirmationId}": {
+      "get": {
+        "operationId": "readConfirmationWeeklyReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "weeklyReviewConfirmationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+                    "description": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。",
+                    "summary": "editor-goal-and-weekly-review#weekly-review-confirm",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                            "name": "request.weekly-review",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-14T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+                      "on_track": true,
+                      "verified_chapters_count": 2
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_weekly-review"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/weekly-review-requests/{weeklyReviewRequestId}": {
+      "get": {
+        "operationId": "readRequestWeeklyReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "weeklyReviewRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+                    "description": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。",
+                    "summary": "editor-goal-and-weekly-review#weekly-review-req",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-weekly-review": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/editor-performances/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+                          "name": "confirmation.weekly-review",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-08-17T09:00:00Z",
+                      "id": "editor-goal-and-weekly-review-weekly-review-req",
+                      "started_at": "2026-08-14T09:00:00Z",
+                      "week_label": "2026-W33"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_weekly-review"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/weekly-review-requests/{weeklyReviewRequestId}/confirmation": {
+      "post": {
+        "operationId": "confirmConfirmationWeeklyReview",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "weeklyReviewRequestId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+                  "description": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。",
+                  "summary": "editor-goal-and-weekly-review#weekly-review-confirm",
+                  "value": {
+                    "on_track": true,
+                    "verified_chapters_count": 2
+                  }
+                }
+              },
+              "schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "on_track": {
+                    "description": "本周专栏推进进度是否符合目标",
+                    "type": "boolean"
+                  },
+                  "verified_chapters_count": {
+                    "anyOf": [
+                      {
+                        "maximum": 9007199254740991,
+                        "minimum": -9007199254740991,
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                        "type": "string"
+                      }
+                    ],
+                    "description": "引用交稿确认凭证核验的已交付章节数量"
+                  }
+                },
+                "required": [
+                  "verified_chapters_count",
+                  "on_track"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+                    "description": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。",
+                    "summary": "editor-goal-and-weekly-review#weekly-review-confirm",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+                            "name": "request.weekly-review",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-14T15:00:00Z",
+                      "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+                      "on_track": true,
+                      "verified_chapters_count": 2
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_weekly-review"
+                }
+              }
+            },
+            "description": "登记周度进度核验确认",
+            "headers": {
+              "Location": {
+                "description": "新凭证地址",
+                "required": true,
+                "schema": {
+                  "format": "uri-reference",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "业务窗口已关闭或资源状态冲突"
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
+          }
+        },
+        "summary": "登记周度进度核验确认",
+        "tags": [
+          "flow:fulfillment"
         ]
       }
     }

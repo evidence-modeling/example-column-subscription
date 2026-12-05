@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.editorial-goal-request.editorial-goal",
+  "kind": "references",
+  "sourceRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+  "targetRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+  "label": "对本次季度目标申请出具主编审批回执",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}
