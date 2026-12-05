@@ -5,11 +5,13 @@
         "797a9303-c00e-5ed3-a409-40b147f9393f"
       ],
       "evidenceRefs": [
+        "089cd2f9-809f-595b-854c-105042cec326",
         "1066129f-0bbb-5624-90ce-244ad5841aa3",
         "7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "925f4273-ef12-5261-ae8c-54d5c612ce49",
-        "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
+        "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
       ],
       "id": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
       "kind": "fulfillment",
@@ -21,20 +23,26 @@
       "routePrefixes": [
         "/access-confirmations",
         "/access-requests",
+        "/discontinuation-refund-confirmations",
+        "/discontinuation-refund-requests",
         "/subscription-payment-confirmations",
         "/subscription-payment-requests",
         "/subscriptions"
       ],
       "routes": [
+        "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
         "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.read.089cd2f9-809f-595b-854c-105042cec326",
         "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
         "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
         "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
         "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
         "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
         "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
         "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
       ],
       "supplies": []
@@ -143,7 +151,7 @@
     }
   ],
   "limitations": [
-    "派生属性 confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

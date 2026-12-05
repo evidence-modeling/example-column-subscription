@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.discontinuation-refund-confirmation.subscription-payment",
+  "kind": "references",
+  "sourceRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+  "targetRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+  "label": "以原订阅款到账确认为全额退款依据",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

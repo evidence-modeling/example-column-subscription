@@ -1,11 +1,11 @@
 meta {
-  name: subscribe-and-open#mandate
+  name: column-discontinued-refund#open-account
   type: http
   seq: 3
 }
 
 post {
-  url: {{host}}/payment-mandates
+  url: {{host}}/prepaid-accounts
   body: json
   auth: none
 }
@@ -13,32 +13,28 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: b1c1650b-95cb-5b0b-9baf-cec6c8bb1215
+  x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
   x-evidence-asof: {{asOf_2}}
 }
 
 body:json {
   {
-    "amount_minor": 3900,
-    "bill_id": "subscribe-and-open-bill"
+    "balance_minor": 5000
   }
-}
-
-script:pre-request {
-  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_1_2")]]));
 }
 
 vars:post-response {
   capture_1_3_1: res.body?.id
   address_1_3: req.getUrl()
-  address_1_3_1: res.body?._links?.["ev:request-authorization"]
+  address_1_3_1: res.body?._links?.["ev:request-prepaid-funding"]
+  address_1_3_2: res.body?._links?.["ev:request-prepaid-deduction"]
   identity_1_3: res.body?.id
 }
 
 assert {
   res.status: eq 201
-  res.body?.amount_minor: eq 3900
-  res.body?.signed_at: eq "2026-07-01T10:00:00Z"
+  res.body?.balance_minor: eq 5000
+  res.body?.signed_at: eq "2026-07-15T09:10:00Z"
 }
 
 tests {
@@ -63,12 +59,9 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:request-transfer", function () {
-    const value = res.body?._links?.["ev:request-transfer"];
+  test("HAL link ev:request-prepaid-deduction", function () {
+    const value = res.body?._links?.["ev:request-prepaid-deduction"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("$[\"bill_id\"]", function () {
-    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_1_2"));
   });
 }
 

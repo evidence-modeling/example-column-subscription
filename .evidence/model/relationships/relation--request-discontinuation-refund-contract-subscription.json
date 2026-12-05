@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.discontinuation-refund-contract.subscription",
+  "kind": "references",
+  "sourceRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+  "targetRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+  "label": "依据已签订的专栏订阅合同申请断更退款",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

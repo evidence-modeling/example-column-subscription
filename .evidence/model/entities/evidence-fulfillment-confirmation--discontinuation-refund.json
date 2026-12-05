@@ -1,0 +1,50 @@
+{
+  "type": "entity",
+  "id": "089cd2f9-809f-595b-854c-105042cec326",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Discontinuation Refund Receipt",
+  "label": "断更退款及免付回执",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "responsibleRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "refunded_minor",
+      "label": "实退金额",
+      "meaning": "实退金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "free_reaccess_eligible",
+      "label": "再次上架免费阅读资格",
+      "meaning": "同专栏再次上架时是否免付订阅费",
+      "valueType": "bool",
+      "required": true
+    },
+    {
+      "name": "original_payment_id",
+      "label": "原订阅款到账确认编号",
+      "meaning": "原订阅款到账确认编号",
+      "valueType": "id",
+      "required": true
+    }
+  ],
+  "key": "confirmation.discontinuation-refund"
+}

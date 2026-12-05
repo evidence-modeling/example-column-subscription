@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.discontinuation-refund-amount",
+  "kind": "derivation",
+  "label": "断更应退金额等于读者实付订阅款",
+  "description": "断更应退金额取自订阅款到账确认中的实付金额",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "payment": {
+      "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+    }
+  },
+  "expression": "payment.paid_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "attribute": "refund_due_minor"
+  }
+}

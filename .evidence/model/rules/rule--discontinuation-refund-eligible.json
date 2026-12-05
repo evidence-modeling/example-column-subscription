@@ -1,0 +1,25 @@
+{
+  "type": "rule",
+  "id": "rule.discontinuation-refund-eligible",
+  "kind": "eligibility",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+  },
+  "label": "断更退款申请须对应已订阅专栏与真实到账确认",
+  "description": "断更退款申请须核对原订阅合同专栏编号与原订阅款到账确认编号",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "req": {
+      "ref": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    },
+    "subscription": {
+      "ref": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+    },
+    "payment": {
+      "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+    }
+  },
+  "expression": "req.column_id == subscription.column_id && req.payment_confirmation_id == payment.id",
+  "resultType": "bool"
+}

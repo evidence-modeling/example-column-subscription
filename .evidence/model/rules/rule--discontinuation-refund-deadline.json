@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.discontinuation-refund-deadline",
+  "kind": "derivation",
+  "label": "断更退款申请自发起起 7 天内完成退款",
+  "description": "断更退款申请自发起起 168 小时内完成退款",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "self": {
+      "ref": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "attribute": "expired_at"
+  }
+}

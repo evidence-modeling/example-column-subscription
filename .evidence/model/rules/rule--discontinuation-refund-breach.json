@@ -1,0 +1,26 @@
+{
+  "type": "rule",
+  "id": "rule.discontinuation-refund-breach",
+  "kind": "breach",
+  "trigger": {
+    "event": "on_deadline",
+    "subjectRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+  },
+  "label": "断更退款超过 7 天时限仍未履约即触及终极诉讼边界",
+  "description": "断更退款超期未完成触发违约；依终极履约原则不再追加后续违约履约项",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "req": {
+      "ref": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    },
+    "refunds": {
+      "ref": "089cd2f9-809f-595b-854c-105042cec326",
+      "cardinality": "many"
+    },
+    "asOf": {
+      "type": "timestamp"
+    }
+  },
+  "expression": "asOf > req.expired_at && !refunds.exists(r, r.confirmed_at >= req.started_at && r.confirmed_at <= req.expired_at && r.refunded_minor == req.refund_due_minor && r.free_reaccess_eligible == true)",
+  "resultType": "bool"
+}

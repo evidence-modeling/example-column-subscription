@@ -1,0 +1,26 @@
+{
+  "type": "rule",
+  "id": "rule.discontinuation-refund-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "089cd2f9-809f-595b-854c-105042cec326",
+    "requestRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+  },
+  "label": "在期限内全额退款并授予同专栏再次上架免付权益",
+  "description": "核验实退金额等于应退金额、在 7 天时限内确认且授予同专栏再次上架免费阅读权益",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "req": {
+      "ref": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    },
+    "confirmation": {
+      "ref": "089cd2f9-809f-595b-854c-105042cec326"
+    },
+    "payment": {
+      "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+    }
+  },
+  "expression": "confirmation.original_payment_id == payment.id && confirmation.refunded_minor == req.refund_due_minor && confirmation.free_reaccess_eligible == true && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}
