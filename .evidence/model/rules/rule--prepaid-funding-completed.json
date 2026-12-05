@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-funding-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+    "requestRef": "f02c5b12-b7f2-5803-b37d-199765e738eb"
+  },
+  "label": "缴存确认须足额并在缴存窗口内完成",
+  "description": "缴存确认须足额并在缴存窗口内完成",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "req": {
+      "ref": "f02c5b12-b7f2-5803-b37d-199765e738eb"
+    },
+    "confirmation": {
+      "ref": "35686bd3-15ff-5312-8cb3-83f3bfb9918e"
+    }
+  },
+  "expression": "confirmation.paid_minor == req.amount_due_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

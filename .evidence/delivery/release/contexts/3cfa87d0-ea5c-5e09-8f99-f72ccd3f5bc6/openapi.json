@@ -23,6 +23,28 @@
           "id": "subscribe-and-open-grant"
         }
       },
+      "route_read_confirmation_access_subscribe-with-prepaid_grant_2": {
+        "description": "内容提供方核验后向订阅方出具《阅读权限开通回执》，开通历史专栏阅读权限，验证两种支付协议对同一订阅凭证角色的无缝替换。",
+        "summary": "subscribe-with-prepaid#grant",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/access-confirmations/{accessConfirmationId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-history",
+          "confirmed_at": "2026-07-10T10:20:00Z",
+          "id": "subscribe-with-prepaid-grant"
+        }
+      },
       "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
         "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
         "summary": "subscribe-and-open#post",
@@ -44,6 +66,29 @@
           "id": "subscribe-and-open-post",
           "paid_minor": 3900,
           "receipt_id": "subscribe-and-open-transfer"
+        }
+      },
+      "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_2": {
+        "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
+        "summary": "subscribe-with-prepaid#post",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-07-10T10:15:00Z",
+          "id": "subscribe-with-prepaid-post",
+          "paid_minor": 3900,
+          "receipt_id": "subscribe-with-prepaid-deducted"
         }
       },
       "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
@@ -69,7 +114,30 @@
           "signed_at": "2026-07-01T09:00:00Z"
         }
       },
-      "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
+      "route_read_contract_subscription_subscribe-with-prepaid_subscribe_2": {
+        "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
+        "summary": "subscribe-with-prepaid#subscribe",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscriptions/{contractId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-history",
+          "id": "subscribe-with-prepaid-subscribe",
+          "price_minor": 3900,
+          "signed_at": "2026-07-10T09:00:00Z"
+        }
+      },
+      "route_read_contract_subscription_unpaid-at-deadline_subscribe_3": {
         "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
         "summary": "unpaid-at-deadline#subscribe",
         "value": {
@@ -114,6 +182,28 @@
           "started_at": "2026-07-01T12:00:00Z"
         }
       },
+      "route_read_request_access_subscribe-with-prepaid_open_2": {
+        "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通历史专栏阅读权限。",
+        "summary": "subscribe-with-prepaid#open",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/access-requests/{accessRequestId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-07-11T10:20:00Z",
+          "id": "subscribe-with-prepaid-open",
+          "started_at": "2026-07-10T10:20:00Z"
+        }
+      },
       "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
         "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
         "summary": "subscribe-and-open#bill",
@@ -137,7 +227,30 @@
           "started_at": "2026-07-01T09:00:00Z"
         }
       },
-      "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
+      "route_read_request_subscription-payment_subscribe-with-prepaid_bill_2": {
+        "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
+        "summary": "subscribe-with-prepaid#bill",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+              "templated": true
+            }
+          },
+          "amount_due_minor": 3900,
+          "expired_at": "2026-07-11T09:00:00Z",
+          "id": "subscribe-with-prepaid-bill",
+          "started_at": "2026-07-10T09:00:00Z"
+        }
+      },
+      "route_read_request_subscription-payment_unpaid-at-deadline_bill_3": {
         "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
         "summary": "unpaid-at-deadline#bill",
         "value": {
@@ -281,6 +394,24 @@
             "column_id": "column-history",
             "confirmed_at": "2026-07-01T12:00:00Z",
             "id": "subscribe-and-open-grant"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/access-confirmations/{accessConfirmationId}",
+                "templated": true
+              }
+            },
+            "column_id": "column-history",
+            "confirmed_at": "2026-07-10T10:20:00Z",
+            "id": "subscribe-with-prepaid-grant"
           }
         ],
         "properties": {
@@ -334,6 +465,25 @@
             "id": "subscribe-and-open-post",
             "paid_minor": 3900,
             "receipt_id": "subscribe-and-open-transfer"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-10T10:15:00Z",
+            "id": "subscribe-with-prepaid-post",
+            "paid_minor": 3900,
+            "receipt_id": "subscribe-with-prepaid-deducted"
           }
         ],
         "properties": {
@@ -419,6 +569,25 @@
               }
             },
             "column_id": "column-history",
+            "id": "subscribe-with-prepaid-subscribe",
+            "price_minor": 3900,
+            "signed_at": "2026-07-10T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscriptions/{contractId}",
+                "templated": true
+              }
+            },
+            "column_id": "column-history",
             "id": "unpaid-at-deadline-subscribe",
             "price_minor": 3900,
             "signed_at": "2026-07-06T09:00:00Z"
@@ -488,6 +657,24 @@
             "expired_at": "2026-07-02T12:00:00Z",
             "id": "subscribe-and-open-open",
             "started_at": "2026-07-01T12:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/access-requests/{accessRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-11T10:20:00Z",
+            "id": "subscribe-with-prepaid-open",
+            "started_at": "2026-07-10T10:20:00Z"
           }
         ],
         "properties": {
@@ -551,6 +738,25 @@
             "expired_at": "2026-07-02T09:00:00Z",
             "id": "subscribe-and-open-bill",
             "started_at": "2026-07-01T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                "templated": true
+              }
+            },
+            "amount_due_minor": 3900,
+            "expired_at": "2026-07-11T09:00:00Z",
+            "id": "subscribe-with-prepaid-bill",
+            "started_at": "2026-07-10T09:00:00Z"
           },
           {
             "_links": {
@@ -686,6 +892,39 @@
                       "confirmed_at": "2026-07-01T12:00:00Z",
                       "id": "subscribe-and-open-grant"
                     }
+                  },
+                  "route_read_confirmation_access_subscribe-with-prepaid_grant_2": {
+                    "description": "内容提供方核验后向订阅方出具《阅读权限开通回执》，开通历史专栏阅读权限，验证两种支付协议对同一订阅凭证角色的无缝替换。",
+                    "summary": "subscribe-with-prepaid#grant",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/access-requests/{accessRequestId}",
+                            "name": "request.access",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/access-confirmations/{accessConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-history",
+                      "confirmed_at": "2026-07-10T10:20:00Z",
+                      "id": "subscribe-with-prepaid-grant"
+                    }
                   }
                 },
                 "schema": {
@@ -757,6 +996,41 @@
                       "id": "subscribe-and-open-open",
                       "started_at": "2026-07-01T12:00:00Z"
                     }
+                  },
+                  "route_read_request_access_subscribe-with-prepaid_open_2": {
+                    "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通历史专栏阅读权限。",
+                    "summary": "subscribe-with-prepaid#open",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-access": {
+                          "href": "/subscriptions/{contractId}/access/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/access-confirmations/{accessConfirmationId}",
+                          "name": "confirmation.access",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/access-requests/{accessRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-11T10:20:00Z",
+                      "id": "subscribe-with-prepaid-open",
+                      "started_at": "2026-07-10T10:20:00Z"
+                    }
                   }
                 },
                 "schema": {
@@ -808,6 +1082,11 @@
                         ],
                         "ev:capability-payment-proof": [
                           {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
                             "href": "/transfer-confirmations/{transferConfirmationId}",
                             "name": "confirmation.transfer",
                             "templated": true
@@ -837,6 +1116,56 @@
                       "id": "subscribe-and-open-post",
                       "paid_minor": 3900,
                       "receipt_id": "subscribe-and-open-transfer"
+                    }
+                  },
+                  "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_2": {
+                    "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
+                    "summary": "subscribe-with-prepaid#post",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-07-10T10:15:00Z",
+                      "id": "subscribe-with-prepaid-post",
+                      "paid_minor": 3900,
+                      "receipt_id": "subscribe-with-prepaid-deducted"
                     }
                   }
                 },
@@ -911,7 +1240,43 @@
                       "started_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                  "route_read_request_subscription-payment_subscribe-with-prepaid_bill_2": {
+                    "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
+                    "summary": "subscribe-with-prepaid#bill",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "name": "confirmation.subscription-payment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-07-11T09:00:00Z",
+                      "id": "subscribe-with-prepaid-bill",
+                      "started_at": "2026-07-10T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_subscription-payment_unpaid-at-deadline_bill_3": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
@@ -981,7 +1346,15 @@
                     "price_minor": 3900
                   }
                 },
-                "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_2": {
+                  "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
+                  "summary": "subscribe-with-prepaid#subscribe",
+                  "value": {
+                    "column_id": "column-history",
+                    "price_minor": 3900
+                  }
+                },
+                "route_sign_contract_subscription_unpaid-at-deadline_subscribe_3": {
                   "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
@@ -1072,7 +1445,52 @@
                       "signed_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_sign_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                  "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_2": {
+                    "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
+                    "summary": "subscribe-with-prepaid#subscribe",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-history",
+                      "id": "subscribe-with-prepaid-subscribe",
+                      "price_minor": 3900,
+                      "signed_at": "2026-07-10T09:00:00Z"
+                    }
+                  },
+                  "route_sign_contract_subscription_unpaid-at-deadline_subscribe_3": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
@@ -1211,7 +1629,52 @@
                       "signed_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_read_contract_subscription_unpaid-at-deadline_subscribe_2": {
+                  "route_read_contract_subscription_subscribe-with-prepaid_subscribe_2": {
+                    "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
+                    "summary": "subscribe-with-prepaid#subscribe",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-history",
+                      "id": "subscribe-with-prepaid-subscribe",
+                      "price_minor": 3900,
+                      "signed_at": "2026-07-10T09:00:00Z"
+                    }
+                  },
+                  "route_read_contract_subscription_unpaid-at-deadline_subscribe_3": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
@@ -1295,6 +1758,11 @@
                   "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
                   "summary": "subscribe-and-open#open",
                   "value": {}
+                },
+                "route_request_request_access_subscribe-with-prepaid_open_2": {
+                  "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通历史专栏阅读权限。",
+                  "summary": "subscribe-with-prepaid#open",
+                  "value": {}
                 }
               },
               "schema": {
@@ -1335,6 +1803,32 @@
                       "expired_at": "2026-07-02T12:00:00Z",
                       "id": "subscribe-and-open-open",
                       "started_at": "2026-07-01T12:00:00Z"
+                    }
+                  },
+                  "route_request_request_access_subscribe-with-prepaid_open_2": {
+                    "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通历史专栏阅读权限。",
+                    "summary": "subscribe-with-prepaid#open",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-access": {
+                          "href": "/subscriptions/{contractId}/access/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/access-requests/{accessRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-11T10:20:00Z",
+                      "id": "subscribe-with-prepaid-open",
+                      "started_at": "2026-07-10T10:20:00Z"
                     }
                   }
                 },
@@ -1389,6 +1883,11 @@
                   "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
                   "summary": "subscribe-and-open#grant",
                   "value": {}
+                },
+                "route_confirm_confirmation_access_subscribe-with-prepaid_grant_2": {
+                  "description": "内容提供方核验后向订阅方出具《阅读权限开通回执》，开通历史专栏阅读权限，验证两种支付协议对同一订阅凭证角色的无缝替换。",
+                  "summary": "subscribe-with-prepaid#grant",
+                  "value": {}
                 }
               },
               "schema": {
@@ -1432,6 +1931,35 @@
                       "column_id": "column-history",
                       "confirmed_at": "2026-07-01T12:00:00Z",
                       "id": "subscribe-and-open-grant"
+                    }
+                  },
+                  "route_confirm_confirmation_access_subscribe-with-prepaid_grant_2": {
+                    "description": "内容提供方核验后向订阅方出具《阅读权限开通回执》，开通历史专栏阅读权限，验证两种支付协议对同一订阅凭证角色的无缝替换。",
+                    "summary": "subscribe-with-prepaid#grant",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/access-requests/{accessRequestId}",
+                            "name": "request.access",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/access-confirmations/{accessConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-history",
+                      "confirmed_at": "2026-07-10T10:20:00Z",
+                      "id": "subscribe-with-prepaid-grant"
                     }
                   }
                 },
@@ -1487,7 +2015,12 @@
                   "summary": "subscribe-and-open#bill",
                   "value": {}
                 },
-                "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                "route_request_request_subscription-payment_subscribe-with-prepaid_bill_2": {
+                  "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
+                  "summary": "subscribe-with-prepaid#bill",
+                  "value": {}
+                },
+                "route_request_request_subscription-payment_unpaid-at-deadline_bill_3": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                   "summary": "unpaid-at-deadline#bill",
                   "value": {}
@@ -1534,7 +2067,34 @@
                       "started_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                  "route_request_request_subscription-payment_subscribe-with-prepaid_bill_2": {
+                    "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
+                    "summary": "subscribe-with-prepaid#bill",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-07-11T09:00:00Z",
+                      "id": "subscribe-with-prepaid-bill",
+                      "started_at": "2026-07-10T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_subscription-payment_unpaid-at-deadline_bill_3": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
@@ -1614,7 +2174,12 @@
                   "summary": "subscribe-and-open#post",
                   "value": {}
                 },
-                "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_2": {
+                  "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
+                  "summary": "subscribe-with-prepaid#post",
+                  "value": {}
+                },
+                "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_3": {
                   "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                   "summary": "unpaid-at-deadline#expired-payment",
                   "value": {}
@@ -1648,6 +2213,11 @@
                         ],
                         "ev:capability-payment-proof": [
                           {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
                             "href": "/transfer-confirmations/{transferConfirmationId}",
                             "name": "confirmation.transfer",
                             "templated": true
@@ -1674,6 +2244,52 @@
                       "paid_minor": 3900,
                       "receipt_id": "subscribe-and-open-transfer"
                     }
+                  },
+                  "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_2": {
+                    "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
+                    "summary": "subscribe-with-prepaid#post",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-07-10T10:15:00Z",
+                      "id": "subscribe-with-prepaid-post",
+                      "paid_minor": 3900,
+                      "receipt_id": "subscribe-with-prepaid-deducted"
+                    }
                   }
                 },
                 "schema": {
@@ -1697,7 +2313,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
+                  "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_3": {
                     "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                     "summary": "unpaid-at-deadline#expired-payment",
                     "value": {

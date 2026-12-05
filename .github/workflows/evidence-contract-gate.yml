@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        context: ["3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]
+        context: ["17f25936-e4d9-527e-8b5f-5f053debe73c","3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
       - name: Check for removed context contracts
         env:
-          CURRENT_CONTEXTS: '["3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]'
+          CURRENT_CONTEXTS: '["17f25936-e4d9-527e-8b5f-5f053debe73c","3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","6e1f3e1e-7d22-5574-8628-0357373a9129","85fe38d7-592d-58c1-b742-015d970fd273"]'
         run: |
           shopt -s nullglob
           result=0

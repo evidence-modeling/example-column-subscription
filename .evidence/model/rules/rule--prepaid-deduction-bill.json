@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-deduction-bill",
+  "kind": "derivation",
+  "label": "预付费扣款凭证沿用扣款申请指定的订阅款申请编号",
+  "description": "预付费扣款凭证沿用扣款申请指定的订阅款申请编号",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "req": {
+      "ref": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    }
+  },
+  "expression": "req.bill_id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+    "attribute": "bill_id"
+  }
+}

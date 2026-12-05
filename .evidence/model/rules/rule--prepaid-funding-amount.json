@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-funding-amount",
+  "kind": "derivation",
+  "label": "应缴存金额等于预付费账户约定余额",
+  "description": "应缴存金额等于预付费账户约定余额",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "account": {
+      "ref": "6984198f-a156-5ee1-ac26-b777257264b9"
+    }
+  },
+  "expression": "account.balance_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+    "attribute": "amount_due_minor"
+  }
+}

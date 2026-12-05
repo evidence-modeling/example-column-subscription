@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "id": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Prepaid Deduction Request",
+  "label": "预付费扣款申请",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "responsibleRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+  "fulfillmentAction": "从预付账户余额中扣划专栏订阅款",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.prepaid-deduction-deadline"
+    },
+    {
+      "name": "bill_id",
+      "label": "对应订阅款申请编号",
+      "meaning": "对应订阅款申请编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "deduct_minor",
+      "label": "申请扣款金额",
+      "meaning": "申请扣款金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "request.prepaid-deduction"
+}

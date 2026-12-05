@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-balance-sufficient",
+  "kind": "eligibility",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+  },
+  "label": "扣款金额须为正且不超过预付账户可用余额",
+  "description": "扣款金额须为正且不超过预付账户可用余额，余额不足时拒绝扣款",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "req": {
+      "ref": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    },
+    "account": {
+      "ref": "6984198f-a156-5ee1-ac26-b777257264b9"
+    }
+  },
+  "expression": "req.deduct_minor > 0 && req.deduct_minor <= account.balance_minor",
+  "resultType": "bool"
+}

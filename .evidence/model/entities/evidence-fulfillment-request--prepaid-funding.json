@@ -1,0 +1,48 @@
+{
+  "type": "entity",
+  "id": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Prepaid Funding Request",
+  "label": "预付账户缴存申请",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "responsibleRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+  "fulfillmentAction": "按协议约定金额向预付账户缴存资金",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.prepaid-funding-deadline"
+    },
+    {
+      "name": "amount_due_minor",
+      "label": "应缴存金额",
+      "meaning": "应缴存金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.prepaid-funding-amount"
+    }
+  ],
+  "key": "request.prepaid-funding"
+}

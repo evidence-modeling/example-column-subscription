@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-deduction-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+    "requestRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+  },
+  "label": "扣款凭证须对应账单、足额且在扣款窗口内签发",
+  "description": "扣款凭证须对应账单、足额且在扣款窗口内签发",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "req": {
+      "ref": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    },
+    "confirmation": {
+      "ref": "61987c58-6813-585f-ab09-e5cff42129f3"
+    }
+  },
+  "expression": "confirmation.bill_id == req.bill_id && confirmation.paid_minor == req.deduct_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

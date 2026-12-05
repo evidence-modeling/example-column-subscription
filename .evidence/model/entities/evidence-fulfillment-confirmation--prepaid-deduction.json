@@ -1,0 +1,45 @@
+{
+  "type": "entity",
+  "id": "61987c58-6813-585f-ab09-e5cff42129f3",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Prepaid Deduction Confirmation",
+  "label": "预付费扣款凭证",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "responsibleRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "bill_id",
+      "label": "对应订阅款申请编号",
+      "meaning": "对应订阅款申请编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.prepaid-deduction-bill"
+    },
+    {
+      "name": "paid_minor",
+      "label": "实际扣款金额",
+      "meaning": "实际扣款金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.prepaid-deduction-amount"
+    }
+  ],
+  "key": "confirmation.prepaid-deduction"
+}

@@ -218,6 +218,25 @@
                     }
                   },
                   "column_id": "column-history",
+                  "id": "subscribe-with-prepaid-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-10T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscriptions/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
                   "id": "unpaid-at-deadline-subscribe",
                   "price_minor": 3900,
                   "signed_at": "2026-07-06T09:00:00Z"
@@ -427,6 +446,25 @@
                   "expired_at": "2026-07-02T09:00:00Z",
                   "id": "subscribe-and-open-bill",
                   "started_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-11T09:00:00Z",
+                  "id": "subscribe-with-prepaid-bill",
+                  "started_at": "2026-07-10T09:00:00Z"
                 },
                 {
                   "_links": {
@@ -1664,6 +1702,25 @@
                   "id": "subscribe-and-open-post",
                   "paid_minor": 3900,
                   "receipt_id": "subscribe-and-open-transfer"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T10:15:00Z",
+                  "id": "subscribe-with-prepaid-post",
+                  "paid_minor": 3900,
+                  "receipt_id": "subscribe-with-prepaid-deducted"
                 }
               ],
               "properties": {
@@ -1869,6 +1926,24 @@
                   "expired_at": "2026-07-02T12:00:00Z",
                   "id": "subscribe-and-open-open",
                   "started_at": "2026-07-01T12:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-requests/{accessRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-07-11T10:20:00Z",
+                  "id": "subscribe-with-prepaid-open",
+                  "started_at": "2026-07-10T10:20:00Z"
                 }
               ],
               "properties": {
@@ -2069,6 +2144,3046 @@
                   "column_id": "column-history",
                   "confirmed_at": "2026-07-01T12:00:00Z",
                   "id": "subscribe-and-open-grant"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-confirmations/{accessConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "confirmed_at": "2026-07-10T10:20:00Z",
+                  "id": "subscribe-with-prepaid-grant"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "column_id": {
+                  "description": "开通的专栏编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "column_id",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/access/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "domainSeeds": [
+          {
+            "captures": {},
+            "dependsOn": [],
+            "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "path": "/publishers/publisher-main",
+            "ref": "subscribe-with-prepaid#register-publisher",
+            "values": {
+              "display_name": "内容平台",
+              "id": "publisher-main"
+            }
+          },
+          {
+            "captures": {},
+            "dependsOn": [
+              "subscribe-with-prepaid#register-publisher"
+            ],
+            "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "path": "/publishers/publisher-main/columns/column-history",
+            "ref": "subscribe-with-prepaid#register-column",
+            "values": {
+              "id": "column-history",
+              "title": "历史专栏"
+            }
+          },
+          {
+            "captures": {},
+            "dependsOn": [
+              "subscribe-with-prepaid#register-column"
+            ],
+            "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+            "ref": "subscribe-with-prepaid#register-chapter",
+            "values": {
+              "id": "chapter-history-01",
+              "title": "开篇"
+            }
+          }
+        ],
+        "id": "subscribe-with-prepaid",
+        "steps": [
+          {
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+            "asOf": "2026-07-10T09:00:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-history",
+              "$[\"id\"]": "subscribe-with-prepaid-subscribe",
+              "$[\"price_minor\"]": 3900,
+              "$[\"signed_at\"]": "2026-07-10T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+            "dependencies": [
+              "subscribe-with-prepaid#register-column"
+            ],
+            "generatedId": "subscribe-with-prepaid-subscribe",
+            "inputs": {
+              "column_id": "column-history",
+              "price_minor": 3900
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/subscriptions"
+            },
+            "parameters": {},
+            "ref": "subscribe-with-prepaid#subscribe",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:party",
+              "ev:subject",
+              "ev:request-access"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscriptions/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "subscribe-and-open-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscriptions/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "subscribe-with-prepaid-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-10T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscriptions/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "unpaid-at-deadline-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "column_id": {
+                  "description": "订阅专栏编号",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "订阅标价，单位为人民币分"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "column_id",
+                "price_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+            "asOf": "2026-07-10T09:00:00Z",
+            "assertions": {
+              "$[\"amount_due_minor\"]": 3900,
+              "$[\"expired_at\"]": "2026-07-11T09:00:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-bill",
+              "$[\"started_at\"]": "2026-07-10T09:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+            "dependencies": [
+              "subscribe-with-prepaid#subscribe"
+            ],
+            "generatedId": "subscribe-with-prepaid-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#subscribe",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-subscription-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-with-prepaid#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-02T09:00:00Z",
+                  "id": "subscribe-and-open-bill",
+                  "started_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-11T09:00:00Z",
+                  "id": "subscribe-with-prepaid-bill",
+                  "started_at": "2026-07-10T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-07T09:00:00Z",
+                  "id": "unpaid-at-deadline-bill",
+                  "started_at": "2026-07-06T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "amount_due_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应付订阅款，单位为人民币分",
+                  "readOnly": true
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "amount_due_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T09:30:00Z",
+            "assertions": {
+              "$[\"balance_minor\"]": 2000,
+              "$[\"id\"]": "subscribe-with-prepaid-open-low-account",
+              "$[\"signed_at\"]": "2026-07-10T09:30:00Z"
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [],
+            "generatedId": "subscribe-with-prepaid-open-low-account",
+            "inputs": {
+              "balance_minor": 2000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/prepaid-accounts"
+            },
+            "parameters": {},
+            "ref": "subscribe-with-prepaid#open-low-account",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-prepaid-deduction"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-accounts/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "balance_minor": 2000,
+                  "id": "subscribe-with-prepaid-open-low-account",
+                  "signed_at": "2026-07-10T09:30:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-accounts/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "balance_minor": 5000,
+                  "id": "subscribe-with-prepaid-open-account",
+                  "signed_at": "2026-07-10T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "balance_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "账户可用余额，单位为人民币分"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "balance_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+            "asOf": "2026-07-10T09:30:00Z",
+            "assertions": {
+              "$[\"amount_due_minor\"]": 2000,
+              "$[\"expired_at\"]": "2026-07-11T09:30:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-request-low-funding",
+              "$[\"started_at\"]": "2026-07-10T09:30:00Z"
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#open-low-account"
+            ],
+            "generatedId": "subscribe-with-prepaid-request-low-funding",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#open-low-account",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-prepaid-funding"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-with-prepaid#request-low-funding",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 2000,
+                  "expired_at": "2026-07-11T09:30:00Z",
+                  "id": "subscribe-with-prepaid-request-low-funding",
+                  "started_at": "2026-07-10T09:30:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 5000,
+                  "expired_at": "2026-07-11T10:00:00Z",
+                  "id": "subscribe-with-prepaid-request-funding",
+                  "started_at": "2026-07-10T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "amount_due_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应缴存金额，单位为人民币分",
+                  "readOnly": true
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "amount_due_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T09:35:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-10T09:35:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-confirm-low-funding",
+              "$[\"paid_minor\"]": 2000
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#request-low-funding"
+            ],
+            "generatedId": "subscribe-with-prepaid-confirm-low-funding",
+            "inputs": {
+              "paid_minor": 2000
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#request-low-funding",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-prepaid-funding"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-with-prepaid#confirm-low-funding",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-prepaid-deduction"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T09:35:00Z",
+                  "id": "subscribe-with-prepaid-confirm-low-funding",
+                  "paid_minor": 2000
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T10:05:00Z",
+                  "id": "subscribe-with-prepaid-confirm-funding",
+                  "paid_minor": 5000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实缴金额，单位为人民币分"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T09:40:00Z",
+            "assertions": {
+              "$.code": "guard.rejected",
+              "$.failedRuleRef": "rule.prepaid-balance-sufficient"
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#open-low-account",
+              "subscribe-with-prepaid#confirm-low-funding",
+              "subscribe-with-prepaid#bill"
+            ],
+            "inputs": {
+              "bill_id": "subscribe-with-prepaid-bill",
+              "deduct_minor": 3900
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#open-low-account",
+              "kind": "follow-hal",
+              "rel": "ev:request-prepaid-deduction"
+            },
+            "parameters": {
+              "contractId": "capture_3_0"
+            },
+            "ref": "subscribe-with-prepaid#insufficient-deduction",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-deductions"
+            },
+            "status": 422
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T10:00:00Z",
+            "assertions": {
+              "$[\"balance_minor\"]": 5000,
+              "$[\"id\"]": "subscribe-with-prepaid-open-account",
+              "$[\"signed_at\"]": "2026-07-10T10:00:00Z"
+            },
+            "captures": {
+              "capture_7_0": "$.id"
+            },
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [],
+            "generatedId": "subscribe-with-prepaid-open-account",
+            "inputs": {
+              "balance_minor": 5000
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/prepaid-accounts"
+            },
+            "parameters": {},
+            "ref": "subscribe-with-prepaid#open-account",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-prepaid-deduction"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-accounts/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "balance_minor": 2000,
+                  "id": "subscribe-with-prepaid-open-low-account",
+                  "signed_at": "2026-07-10T09:30:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-accounts/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "balance_minor": 5000,
+                  "id": "subscribe-with-prepaid-open-account",
+                  "signed_at": "2026-07-10T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "balance_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "账户可用余额，单位为人民币分"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "balance_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+            "asOf": "2026-07-10T10:00:00Z",
+            "assertions": {
+              "$[\"amount_due_minor\"]": 5000,
+              "$[\"expired_at\"]": "2026-07-11T10:00:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-request-funding",
+              "$[\"started_at\"]": "2026-07-10T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#open-account"
+            ],
+            "generatedId": "subscribe-with-prepaid-request-funding",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#open-account",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-prepaid-funding"
+            },
+            "parameters": {
+              "contractId": "capture_7_0"
+            },
+            "ref": "subscribe-with-prepaid#request-funding",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 2000,
+                  "expired_at": "2026-07-11T09:30:00Z",
+                  "id": "subscribe-with-prepaid-request-low-funding",
+                  "started_at": "2026-07-10T09:30:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 5000,
+                  "expired_at": "2026-07-11T10:00:00Z",
+                  "id": "subscribe-with-prepaid-request-funding",
+                  "started_at": "2026-07-10T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "amount_due_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应缴存金额，单位为人民币分",
+                  "readOnly": true
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "amount_due_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T10:05:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-10T10:05:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-confirm-funding",
+              "$[\"paid_minor\"]": 5000
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#request-funding"
+            ],
+            "generatedId": "subscribe-with-prepaid-confirm-funding",
+            "inputs": {
+              "paid_minor": 5000
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#request-funding",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-prepaid-funding"
+            },
+            "parameters": {
+              "contractId": "capture_7_0"
+            },
+            "ref": "subscribe-with-prepaid#confirm-funding",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-prepaid-deduction"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T09:35:00Z",
+                  "id": "subscribe-with-prepaid-confirm-low-funding",
+                  "paid_minor": 2000
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T10:05:00Z",
+                  "id": "subscribe-with-prepaid-confirm-funding",
+                  "paid_minor": 5000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实缴金额，单位为人民币分"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+            "asOf": "2026-07-10T10:10:00Z",
+            "assertions": {
+              "$[\"bill_id\"]": "subscribe-with-prepaid-bill",
+              "$[\"deduct_minor\"]": 3900,
+              "$[\"expired_at\"]": "2026-07-11T10:10:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-deduct",
+              "$[\"started_at\"]": "2026-07-10T10:10:00Z"
+            },
+            "captures": {
+              "capture_10_0": "$.id"
+            },
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#open-account",
+              "subscribe-with-prepaid#confirm-funding",
+              "subscribe-with-prepaid#bill"
+            ],
+            "generatedId": "subscribe-with-prepaid-deduct",
+            "inputs": {
+              "bill_id": "subscribe-with-prepaid-bill",
+              "deduct_minor": 3900
+            },
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#open-account",
+              "kind": "follow-hal",
+              "rel": "ev:request-prepaid-deduction"
+            },
+            "parameters": {
+              "contractId": "capture_7_0"
+            },
+            "ref": "subscribe-with-prepaid#deduct",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "bill_id": "subscribe-with-prepaid-bill",
+                  "deduct_minor": 3900,
+                  "expired_at": "2026-07-11T10:10:00Z",
+                  "id": "subscribe-with-prepaid-deduct",
+                  "started_at": "2026-07-10T10:10:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "bill_id": {
+                  "description": "对应订阅款申请编号",
+                  "type": "string"
+                },
+                "deduct_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "申请扣款金额，单位为人民币分"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "bill_id",
+                "deduct_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-accounts/{contractId}/prepaid-deductions"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+            "asOf": "2026-07-10T10:10:00Z",
+            "assertions": {
+              "$[\"bill_id\"]": "subscribe-with-prepaid-bill",
+              "$[\"confirmed_at\"]": "2026-07-10T10:10:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-deducted",
+              "$[\"paid_minor\"]": 3900
+            },
+            "captures": {},
+            "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+            "dependencies": [
+              "subscribe-with-prepaid#deduct"
+            ],
+            "generatedId": "subscribe-with-prepaid-deducted",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#deduct",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-prepaid-deduction"
+            },
+            "parameters": {
+              "prepaidDeductionRequestId": "capture_10_0"
+            },
+            "ref": "subscribe-with-prepaid#deducted",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "bill_id": "subscribe-with-prepaid-bill",
+                  "confirmed_at": "2026-07-10T10:10:00Z",
+                  "id": "subscribe-with-prepaid-deducted",
+                  "paid_minor": 3900
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "bill_id": {
+                  "description": "对应订阅款申请编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际扣款金额，单位为人民币分",
+                  "readOnly": true
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "bill_id",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+            "asOf": "2026-07-10T10:15:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-10T10:15:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-post",
+              "$[\"paid_minor\"]": 3900,
+              "$[\"receipt_id\"]": "subscribe-with-prepaid-deducted"
+            },
+            "captures": {},
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+            "dependencies": [
+              "subscribe-with-prepaid#bill",
+              "subscribe-with-prepaid#deducted"
+            ],
+            "generatedId": "subscribe-with-prepaid-post",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-subscription-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-with-prepaid#post",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-access"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-01T11:00:00Z",
+                  "id": "subscribe-and-open-post",
+                  "paid_minor": 3900,
+                  "receipt_id": "subscribe-and-open-transfer"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "confirmed_at": "2026-07-10T10:15:00Z",
+                  "id": "subscribe-with-prepaid-post",
+                  "paid_minor": 3900,
+                  "receipt_id": "subscribe-with-prepaid-deducted"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "到账金额，单位为人民币分",
+                  "readOnly": true
+                },
+                "receipt_id": {
+                  "description": "原代付回执编号",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "receipt_id",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+            "asOf": "2026-07-10T10:20:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-11T10:20:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-open",
+              "$[\"started_at\"]": "2026-07-10T10:20:00Z"
+            },
+            "captures": {},
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+            "dependencies": [
+              "subscribe-with-prepaid#subscribe",
+              "subscribe-with-prepaid#post"
+            ],
+            "generatedId": "subscribe-with-prepaid-open",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#subscribe",
+              "kind": "follow-hal",
+              "rel": "ev:request-access"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-with-prepaid#open",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-requests/{accessRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-07-02T12:00:00Z",
+                  "id": "subscribe-and-open-open",
+                  "started_at": "2026-07-01T12:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-requests/{accessRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-07-11T10:20:00Z",
+                  "id": "subscribe-with-prepaid-open",
+                  "started_at": "2026-07-10T10:20:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/subscriptions/{contractId}/access"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+            "asOf": "2026-07-10T10:20:00Z",
+            "assertions": {
+              "$[\"column_id\"]": "column-history",
+              "$[\"confirmed_at\"]": "2026-07-10T10:20:00Z",
+              "$[\"id\"]": "subscribe-with-prepaid-grant"
+            },
+            "captures": {},
+            "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+            "dependencies": [
+              "subscribe-with-prepaid#open",
+              "subscribe-with-prepaid#register-chapter"
+            ],
+            "generatedId": "subscribe-with-prepaid-grant",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "subscribe-with-prepaid#open",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-access"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "subscribe-with-prepaid#grant",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-confirmations/{accessConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "confirmed_at": "2026-07-01T12:00:00Z",
+                  "id": "subscribe-and-open-grant"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/access-confirmations/{accessConfirmationId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "confirmed_at": "2026-07-10T10:20:00Z",
+                  "id": "subscribe-with-prepaid-grant"
                 }
               ],
               "properties": {
@@ -2267,6 +5382,25 @@
                   "id": "subscribe-and-open-subscribe",
                   "price_minor": 3900,
                   "signed_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscriptions/{contractId}",
+                      "templated": true
+                    }
+                  },
+                  "column_id": "column-history",
+                  "id": "subscribe-with-prepaid-subscribe",
+                  "price_minor": 3900,
+                  "signed_at": "2026-07-10T09:00:00Z"
                 },
                 {
                   "_links": {
@@ -2492,6 +5626,25 @@
                   "expired_at": "2026-07-02T09:00:00Z",
                   "id": "subscribe-and-open-bill",
                   "started_at": "2026-07-01T09:00:00Z"
+                },
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                      "templated": true
+                    }
+                  },
+                  "amount_due_minor": 3900,
+                  "expired_at": "2026-07-11T09:00:00Z",
+                  "id": "subscribe-with-prepaid-bill",
+                  "started_at": "2026-07-10T09:00:00Z"
                 },
                 {
                   "_links": {

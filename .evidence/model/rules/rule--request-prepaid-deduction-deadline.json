@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.prepaid-deduction-deadline",
+  "kind": "derivation",
+  "label": "预付费扣款申请自发起起 24 小时有效",
+  "description": "预付费扣款申请自发起起 24 小时有效",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "self": {
+      "ref": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+    "attribute": "expired_at"
+  }
+}

@@ -21,6 +21,26 @@
           "id": "publisher-main"
         }
       },
+      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_2": {
+        "summary": "subscribe-with-prepaid#register-publisher",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
       "route_read_thing_chapter_subscribe-and-open_register-chapter_1": {
         "summary": "subscribe-and-open#register-chapter",
         "value": {
@@ -41,8 +61,48 @@
           "title": "开篇"
         }
       },
+      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_2": {
+        "summary": "subscribe-with-prepaid#register-chapter",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-history-01",
+          "title": "开篇"
+        }
+      },
       "route_read_thing_column_subscribe-and-open_register-column_1": {
         "summary": "subscribe-and-open#register-column",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-history",
+          "title": "历史专栏"
+        }
+      },
+      "route_read_thing_column_subscribe-with-prepaid_register-column_2": {
+        "summary": "subscribe-with-prepaid#register-column",
         "value": {
           "_links": {
             "curies": [
@@ -181,6 +241,23 @@
             },
             "display_name": "内容平台",
             "id": "publisher-main"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}",
+                "templated": true
+              }
+            },
+            "display_name": "内容平台",
+            "id": "publisher-main"
           }
         ],
         "properties": {
@@ -281,6 +358,23 @@
             },
             "id": "chapter-history-01",
             "title": "开篇"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
+            "id": "chapter-history-01",
+            "title": "开篇"
           }
         ],
         "properties": {
@@ -365,6 +459,23 @@
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}",
+                "templated": true
+              }
+            },
+            "id": "column-history",
+            "title": "历史专栏"
+          },
           {
             "_links": {
               "curies": [
@@ -517,6 +628,45 @@
                       },
                       "total": 1
                     }
+                  },
+                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_2": {
+                    "summary": "subscribe-with-prepaid#register-publisher",
+                    "value": {
+                      "_embedded": {
+                        "ev:publishers": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}",
+                                "templated": true
+                              }
+                            },
+                            "display_name": "内容平台",
+                            "id": "publisher-main"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers"
+                        }
+                      },
+                      "total": 1
+                    }
                   }
                 },
                 "schema": {
@@ -577,6 +727,30 @@
                       "display_name": "内容平台",
                       "id": "publisher-main"
                     }
+                  },
+                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_2": {
+                    "summary": "subscribe-with-prepaid#register-publisher",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-columns": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}",
+                          "templated": true
+                        }
+                      },
+                      "display_name": "内容平台",
+                      "id": "publisher-main"
+                    }
                   }
                 },
                 "schema": {
@@ -616,6 +790,46 @@
                 "examples": {
                   "route_list_thing_column_subscribe-and-open_register-column_1": {
                     "summary": "subscribe-and-open#register-column",
+                    "value": {
+                      "_embedded": {
+                        "ev:columns": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "column-history",
+                            "title": "历史专栏"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_column_subscribe-with-prepaid_register-column_2": {
+                    "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_embedded": {
                         "ev:columns": [
@@ -721,6 +935,30 @@
                       "id": "column-history",
                       "title": "历史专栏"
                     }
+                  },
+                  "route_read_thing_column_subscribe-with-prepaid_register-column_2": {
+                    "summary": "subscribe-with-prepaid#register-column",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "column-history",
+                      "title": "历史专栏"
+                    }
                   }
                 },
                 "schema": {
@@ -768,6 +1006,46 @@
                 "examples": {
                   "route_list_thing_chapter_subscribe-and-open_register-chapter_1": {
                     "summary": "subscribe-and-open#register-chapter",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-history-01",
+                            "title": "开篇"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_2": {
+                    "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_embedded": {
                         "ev:chapters": [
@@ -860,6 +1138,26 @@
                 "examples": {
                   "route_read_thing_chapter_subscribe-and-open_register-chapter_1": {
                     "summary": "subscribe-and-open#register-chapter",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-history-01",
+                      "title": "开篇"
+                    }
+                  },
+                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_2": {
+                    "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_links": {
                         "curies": [

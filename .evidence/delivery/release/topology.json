@@ -41,6 +41,45 @@
     },
     {
       "consumes": [],
+      "evidenceRefs": [
+        "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+        "61987c58-6813-585f-ab09-e5cff42129f3",
+        "6984198f-a156-5ee1-ac26-b777257264b9",
+        "f02c5b12-b7f2-5803-b37d-199765e738eb"
+      ],
+      "id": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "kind": "capability",
+      "name": "预付费账户协议",
+      "notes": "能力支撑上下文：以确认凭证扮演其他合同的履约能力插槽，供应商可整体替换。",
+      "rootRefs": [
+        "6984198f-a156-5ee1-ac26-b777257264b9"
+      ],
+      "routePrefixes": [
+        "/prepaid-accounts",
+        "/prepaid-deduction-confirmations",
+        "/prepaid-deduction-requests",
+        "/prepaid-funding-confirmations",
+        "/prepaid-funding-requests"
+      ],
+      "routes": [
+        "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+        "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+        "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+        "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
+        "route.read.6984198f-a156-5ee1-ac26-b777257264b9",
+        "route.read.f02c5b12-b7f2-5803-b37d-199765e738eb",
+        "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
+        "route.sign.6984198f-a156-5ee1-ac26-b777257264b9"
+      ],
+      "supplies": [
+        "797a9303-c00e-5ed3-a409-40b147f9393f"
+      ]
+    },
+    {
+      "consumes": [],
       "evidenceRefs": [],
       "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "kind": "domain",
@@ -104,9 +143,18 @@
     }
   ],
   "limitations": [
-    "派生属性 confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
+    {
+      "from": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "id": "link.capability.17f25936-e4d9-527e-8b5f-5f053debe73c.797a9303-c00e-5ed3-a409-40b147f9393f",
+      "kind": "capability",
+      "label": "扮演订阅到账依据",
+      "mode": "async",
+      "to": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "viaRef": "797a9303-c00e-5ed3-a409-40b147f9393f"
+    },
     {
       "from": "85fe38d7-592d-58c1-b742-015d970fd273",
       "id": "link.capability.85fe38d7-592d-58c1-b742-015d970fd273.797a9303-c00e-5ed3-a409-40b147f9393f",

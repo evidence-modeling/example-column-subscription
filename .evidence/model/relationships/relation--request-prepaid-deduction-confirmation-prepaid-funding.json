@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.prepaid-deduction-confirmation.prepaid-funding",
+  "kind": "references",
+  "sourceRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+  "targetRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+  "label": "凭已到账的预付缴存确认申请扣款",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

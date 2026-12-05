@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.prepaid-funding-request.prepaid-funding",
+  "kind": "references",
+  "sourceRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+  "targetRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+  "label": "对本次缴存申请出具确认",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

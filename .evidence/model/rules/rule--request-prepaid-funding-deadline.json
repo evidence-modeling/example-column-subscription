@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.prepaid-funding-deadline",
+  "kind": "derivation",
+  "label": "预付账户缴存申请自发起起 24 小时有效",
+  "description": "预付账户缴存申请自发起起 24 小时有效",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "self": {
+      "ref": "f02c5b12-b7f2-5803-b37d-199765e738eb"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+    "attribute": "expired_at"
+  }
+}

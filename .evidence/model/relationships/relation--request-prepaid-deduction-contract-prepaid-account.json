@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.prepaid-deduction-contract.prepaid-account",
+  "kind": "references",
+  "sourceRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+  "targetRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+  "label": "依据预付费账户协议申请余额扣款",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

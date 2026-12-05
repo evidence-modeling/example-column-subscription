@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.prepaid-deduction-amount",
+  "kind": "derivation",
+  "label": "实扣金额取自预付费扣款申请金额",
+  "description": "实扣金额取自预付费扣款申请金额",
+  "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "bindings": {
+    "req": {
+      "ref": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    }
+  },
+  "expression": "req.deduct_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+    "attribute": "paid_minor"
+  }
+}
