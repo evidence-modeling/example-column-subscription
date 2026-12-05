@@ -24,6 +24,11 @@
       "routes": [
         "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+        "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
         "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
         "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
         "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298"
@@ -76,6 +81,11 @@
       "routes": [
         "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
         "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
         "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036"
@@ -86,7 +96,7 @@
     }
   ],
   "limitations": [
-    "派生属性 column_id、receipt_id、paid_minor、expired_at、expired_at、amount_due_minor、bill_id、paid_minor、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 column_id、receipt_id、paid_minor、column_id、receipt_id、paid_minor、expired_at、expired_at、amount_due_minor、expired_at、expired_at、amount_due_minor、bill_id、paid_minor、bill_id、paid_minor、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

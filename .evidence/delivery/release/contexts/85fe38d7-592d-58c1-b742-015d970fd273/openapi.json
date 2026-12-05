@@ -1,6 +1,118 @@
 {
   "components": {
-    "examples": {},
+    "examples": {
+      "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
+        "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
+        "summary": "subscribe-and-open#authorize",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-07-01T10:00:00Z",
+          "id": "subscribe-and-open-authorize"
+        }
+      },
+      "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
+        "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
+        "summary": "subscribe-and-open#transfer",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+              "templated": true
+            }
+          },
+          "bill_id": "subscribe-and-open-bill",
+          "confirmed_at": "2026-07-01T11:00:00Z",
+          "id": "subscribe-and-open-transfer",
+          "paid_minor": 3900
+        }
+      },
+      "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
+        "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+        "summary": "subscribe-and-open#mandate",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/payment-mandates/{contractId}",
+              "templated": true
+            }
+          },
+          "amount_minor": 3900,
+          "bill_id": "subscribe-and-open-bill",
+          "id": "subscribe-and-open-mandate",
+          "signed_at": "2026-07-01T10:00:00Z"
+        }
+      },
+      "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
+        "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
+        "summary": "subscribe-and-open#authorize-debit",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/payment-mandates/{contractId}/authorization",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-07-02T10:00:00Z",
+          "id": "subscribe-and-open-authorize-debit",
+          "started_at": "2026-07-01T10:00:00Z"
+        }
+      },
+      "route_read_request_transfer_subscribe-and-open_instruct_1": {
+        "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
+        "summary": "subscribe-and-open#instruct",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/payment-mandates/{contractId}/transfer",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-07-02T11:00:00Z",
+          "id": "subscribe-and-open-instruct",
+          "started_at": "2026-07-01T11:00:00Z"
+        }
+      }
+    },
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -102,7 +214,7 @@
       },
       "confirmation_authorization": {
         "additionalProperties": false,
-        "description": "登记扣款授权回执",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -146,7 +258,7 @@
       },
       "confirmation_transfer": {
         "additionalProperties": false,
-        "description": "登记代付支付凭证",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -214,7 +326,7 @@
       },
       "contract_payment-mandate": {
         "additionalProperties": false,
-        "description": "签署代付委托书，双方权责自此成立",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -280,7 +392,7 @@
       },
       "request_authorization": {
         "additionalProperties": false,
-        "description": "发起扣款授权申请，开启一个有截止时间的履约窗口",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -341,7 +453,7 @@
       },
       "request_transfer": {
         "additionalProperties": false,
-        "description": "发起代付指令，开启一个有截止时间的履约窗口",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -531,7 +643,139 @@
         ]
       }
     },
+    "/payment-mandates/{contractId}": {
+      "get": {
+        "operationId": "readContractPaymentMandate",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
+                    "description": "付款委托方（订阅用户）向代付服务方（支付机构）签署《代付委托书》，委托其支付订阅费。委托书指明了对应的《订阅款申请》，代付金额为39元。",
+                    "summary": "subscribe-and-open#mandate",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-authorization": {
+                          "href": "/payment-mandates/{contractId}/authorization",
+                          "templated": true
+                        },
+                        "ev:request-transfer": {
+                          "href": "/payment-mandates/{contractId}/transfer",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/payment-mandates/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_minor": 3900,
+                      "bill_id": "subscribe-and-open-bill",
+                      "id": "subscribe-and-open-mandate",
+                      "signed_at": "2026-07-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/contract_payment-mandate"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
     "/payment-mandates/{contractId}/authorization": {
+      "get": {
+        "operationId": "readRequestAuthorization",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
+                    "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
+                    "summary": "subscribe-and-open#authorize-debit",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-authorization": {
+                          "href": "/payment-mandates/{contractId}/authorization/confirmation",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                          "name": "confirmation.authorization",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/payment-mandates/{contractId}/authorization",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-02T10:00:00Z",
+                      "id": "subscribe-and-open-authorize-debit",
+                      "started_at": "2026-07-01T10:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_authorization"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
       "post": {
         "operationId": "requestRequestAuthorization",
         "parameters": [
@@ -694,6 +938,13 @@
                             "templated": true
                           }
                         ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/authorization",
+                            "name": "request.authorization",
+                            "templated": true
+                          }
+                        ],
                         "ev:request-transfer": {
                           "href": "/payment-mandates/{contractId}/transfer",
                           "templated": true
@@ -738,7 +989,222 @@
         ]
       }
     },
+    "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}": {
+      "get": {
+        "operationId": "readConfirmationAuthorization",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "authorizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
+                    "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
+                    "summary": "subscribe-and-open#authorize",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/authorization",
+                            "name": "request.authorization",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-transfer": {
+                          "href": "/payment-mandates/{contractId}/transfer",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-07-01T10:00:00Z",
+                      "id": "subscribe-and-open-authorize"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_authorization"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/payment-mandates/{contractId}/confirmations/transfers/{transferId}": {
+      "get": {
+        "operationId": "readConfirmationTransfer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "transferId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
+                    "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
+                    "summary": "subscribe-and-open#transfer",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/transfer",
+                            "name": "request.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "subscribe-and-open-bill",
+                      "confirmed_at": "2026-07-01T11:00:00Z",
+                      "id": "subscribe-and-open-transfer",
+                      "paid_minor": 3900
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/confirmation_transfer"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
     "/payment-mandates/{contractId}/transfer": {
+      "get": {
+        "operationId": "readRequestTransfer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "contractId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_request_transfer_subscribe-and-open_instruct_1": {
+                    "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
+                    "summary": "subscribe-and-open#instruct",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-transfer": {
+                          "href": "/payment-mandates/{contractId}/transfer/confirmation",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                          "name": "confirmation.transfer",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/payment-mandates/{contractId}/transfer",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-02T11:00:00Z",
+                      "id": "subscribe-and-open-instruct",
+                      "started_at": "2026-07-01T11:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/request_transfer"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
       "post": {
         "operationId": "requestRequestTransfer",
         "parameters": [
@@ -901,6 +1367,13 @@
                             "templated": true
                           }
                         ],
+                        "ev:request": [
+                          {
+                            "href": "/payment-mandates/{contractId}/transfer",
+                            "name": "request.transfer",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
                           "templated": true
@@ -954,6 +1427,11 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
     }
   ],
   "x-tagGroups": [
@@ -962,6 +1440,12 @@
       "tags": [
         "flow:signing",
         "flow:fulfillment"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
       ]
     }
   ]
