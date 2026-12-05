@@ -96,7 +96,7 @@
     }
   ],
   "limitations": [
-    "派生属性 column_id、receipt_id、paid_minor、column_id、receipt_id、paid_minor、expired_at、expired_at、amount_due_minor、expired_at、expired_at、amount_due_minor、bill_id、paid_minor、bill_id、paid_minor、expired_at、expired_at、expired_at、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
