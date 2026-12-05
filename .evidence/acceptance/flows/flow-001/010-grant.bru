@@ -18,9 +18,7 @@ headers {
 }
 
 body:json {
-  {
-    "id": "subscribe-and-open-grant"
-  }
+  {}
 }
 
 script:pre-request {
@@ -49,11 +47,14 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
 }
 
+vars:post-response {
+  identity_1_10: res.body?.id
+}
+
 assert {
   res.status: eq 201
   res.body?.column_id: eq "column-history"
   res.body?.confirmed_at: eq "2026-07-01T12:00:00Z"
-  res.body?.id: eq "subscribe-and-open-grant"
 }
 
 tests {
@@ -62,6 +63,13 @@ tests {
   });
   test("201 requires a non-empty Location header", function () {
     expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];

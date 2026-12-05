@@ -300,6 +300,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -347,6 +348,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "paid_minor": {
@@ -432,6 +434,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "price_minor": {
@@ -499,6 +502,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -595,6 +599,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -625,7 +630,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "内容订阅协议",
     "version": "1.0.0"
   },
@@ -973,7 +978,6 @@
                   "summary": "subscribe-and-open#subscribe",
                   "value": {
                     "column_id": "column-history",
-                    "id": "subscribe-and-open-subscribe",
                     "price_minor": 3900
                   }
                 },
@@ -982,7 +986,6 @@
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
                     "column_id": "column-history",
-                    "id": "unpaid-at-deadline-subscribe",
                     "price_minor": 3900
                   }
                 }
@@ -992,10 +995,6 @@
                 "properties": {
                   "column_id": {
                     "description": "订阅专栏编号",
-                    "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
                     "type": "string"
                   },
                   "price_minor": {
@@ -1014,7 +1013,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "column_id",
                   "price_minor"
                 ],
@@ -1296,22 +1294,12 @@
                 "route_request_request_access_subscribe-and-open_open_1": {
                   "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
                   "summary": "subscribe-and-open#open",
-                  "value": {
-                    "id": "subscribe-and-open-open"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1400,22 +1388,12 @@
                 "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
                   "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
                   "summary": "subscribe-and-open#grant",
-                  "value": {
-                    "id": "subscribe-and-open-grant"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1507,29 +1485,17 @@
                 "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                   "summary": "subscribe-and-open#bill",
-                  "value": {
-                    "id": "subscribe-and-open-bill"
-                  }
+                  "value": {}
                 },
                 "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                   "summary": "unpaid-at-deadline#bill",
-                  "value": {
-                    "id": "unpaid-at-deadline-bill"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1646,29 +1612,17 @@
                 "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
                   "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                   "summary": "subscribe-and-open#post",
-                  "value": {
-                    "id": "subscribe-and-open-post"
-                  }
+                  "value": {}
                 },
                 "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
                   "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                   "summary": "unpaid-at-deadline#expired-payment",
-                  "value": {
-                    "id": "unpaid-at-deadline-expired-payment"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }

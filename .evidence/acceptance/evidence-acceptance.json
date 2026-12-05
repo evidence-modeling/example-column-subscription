@@ -59,9 +59,9 @@
             "dependencies": [
               "subscribe-and-open#register-column"
             ],
+            "generatedId": "subscribe-and-open-subscribe",
             "inputs": {
               "column_id": "column-history",
-              "id": "subscribe-and-open-subscribe",
               "price_minor": 3900
             },
             "navigation": {
@@ -233,6 +233,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "price_minor": {
@@ -285,9 +286,8 @@
             "dependencies": [
               "subscribe-and-open#subscribe"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-bill"
-            },
+            "generatedId": "subscribe-and-open-bill",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#subscribe",
               "kind": "follow-hal",
@@ -475,6 +475,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -524,10 +525,10 @@
             "dependencies": [
               "subscribe-and-open#bill"
             ],
+            "generatedId": "subscribe-and-open-mandate",
             "inputs": {
               "amount_minor": 3900,
-              "bill_id": "subscribe-and-open-bill",
-              "id": "subscribe-and-open-mandate"
+              "bill_id": "subscribe-and-open-bill"
             },
             "navigation": {
               "kind": "entry",
@@ -691,6 +692,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "signed_at": {
@@ -728,9 +730,8 @@
             "dependencies": [
               "subscribe-and-open#mandate"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-authorize-debit"
-            },
+            "generatedId": "subscribe-and-open-authorize-debit",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#mandate",
               "kind": "follow-hal",
@@ -883,6 +884,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -927,9 +929,8 @@
             "dependencies": [
               "subscribe-and-open#authorize-debit"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-authorize"
-            },
+            "generatedId": "subscribe-and-open-authorize",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#authorize-debit",
               "kind": "follow-hal",
@@ -1082,6 +1083,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1111,9 +1113,8 @@
             "dependencies": [
               "subscribe-and-open#authorize"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-instruct"
-            },
+            "generatedId": "subscribe-and-open-instruct",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#authorize",
               "kind": "follow-hal",
@@ -1265,6 +1266,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1311,9 +1313,8 @@
             "dependencies": [
               "subscribe-and-open#instruct"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-transfer"
-            },
+            "generatedId": "subscribe-and-open-transfer",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#instruct",
               "kind": "follow-hal",
@@ -1472,6 +1473,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -1520,9 +1522,8 @@
               "subscribe-and-open#bill",
               "subscribe-and-open#transfer"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-post"
-            },
+            "generatedId": "subscribe-and-open-post",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#bill",
               "kind": "follow-hal",
@@ -1677,6 +1678,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -1728,9 +1730,8 @@
             "dependencies": [
               "subscribe-and-open#post"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-open"
-            },
+            "generatedId": "subscribe-and-open-open",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#post",
               "kind": "follow-hal",
@@ -1882,6 +1883,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1927,9 +1929,8 @@
             "dependencies": [
               "subscribe-and-open#open"
             ],
-            "inputs": {
-              "id": "subscribe-and-open-grant"
-            },
+            "generatedId": "subscribe-and-open-grant",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "subscribe-and-open#open",
               "kind": "follow-hal",
@@ -2087,6 +2088,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -2124,9 +2126,9 @@
             },
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [],
+            "generatedId": "unpaid-at-deadline-subscribe",
             "inputs": {
               "column_id": "column-history",
-              "id": "unpaid-at-deadline-subscribe",
               "price_minor": 3900
             },
             "navigation": {
@@ -2296,6 +2298,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "price_minor": {
@@ -2348,9 +2351,8 @@
             "dependencies": [
               "unpaid-at-deadline#subscribe"
             ],
-            "inputs": {
-              "id": "unpaid-at-deadline-bill"
-            },
+            "generatedId": "unpaid-at-deadline-bill",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "unpaid-at-deadline#subscribe",
               "kind": "follow-hal",
@@ -2538,6 +2540,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -2582,9 +2585,7 @@
             "dependencies": [
               "unpaid-at-deadline#bill"
             ],
-            "inputs": {
-              "id": "unpaid-at-deadline-expired-payment"
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "unpaid-at-deadline#bill",
               "kind": "follow-hal",

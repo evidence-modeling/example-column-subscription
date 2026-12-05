@@ -56,9 +56,7 @@
         "confirmed_at": "2026-07-07T10:00:00Z"
       },
       "expectedStatus": 409,
-      "inputs": {
-        "id": "unpaid-at-deadline-expired-payment"
-      },
+      "inputs": {},
       "expect": {
         "$.code": "state.conflict"
       },

@@ -2,13 +2,7 @@
   "affordances": [
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-transfer",
       "sourceRouteId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "target": "/payment-mandates/{contractId}/transfer",
@@ -18,13 +12,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-access",
       "sourceRouteId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "target": "/subscriptions/{contractId}/access",
@@ -34,13 +22,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-transfer",
       "sourceRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "target": "/payment-mandates/{contractId}/transfer",
@@ -50,13 +32,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-access",
       "sourceRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "target": "/subscriptions/{contractId}/access",
@@ -66,13 +42,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-authorization",
       "sourceRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
       "target": "/payment-mandates/{contractId}/authorization",
@@ -82,13 +52,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-transfer",
       "sourceRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
       "target": "/payment-mandates/{contractId}/transfer",
@@ -98,13 +62,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-access",
       "sourceRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "target": "/subscriptions/{contractId}/access",
@@ -114,13 +72,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-subscription-payment",
       "sourceRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "target": "/subscriptions/{contractId}/subscription-payment",
@@ -130,13 +82,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-access",
       "sourceRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "target": "/subscriptions/{contractId}/access/confirmation",
@@ -146,13 +92,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-authorization",
       "sourceRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "target": "/payment-mandates/{contractId}/authorization/confirmation",
@@ -162,13 +102,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-subscription-payment",
       "sourceRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "target": "/subscriptions/{contractId}/subscription-payment/confirmation",
@@ -178,13 +112,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-transfer",
       "sourceRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "target": "/payment-mandates/{contractId}/transfer/confirmation",
@@ -194,13 +122,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-access",
       "sourceRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "target": "/subscriptions/{contractId}/access/confirmation",
@@ -210,13 +132,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-authorization",
       "sourceRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "target": "/payment-mandates/{contractId}/authorization/confirmation",
@@ -226,13 +142,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-subscription-payment",
       "sourceRouteId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "target": "/subscriptions/{contractId}/subscription-payment/confirmation",
@@ -242,13 +152,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-transfer",
       "sourceRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "target": "/payment-mandates/{contractId}/transfer/confirmation",
@@ -258,13 +162,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-authorization",
       "sourceRouteId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
       "target": "/payment-mandates/{contractId}/authorization",
@@ -274,13 +172,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-transfer",
       "sourceRouteId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
       "target": "/payment-mandates/{contractId}/transfer",
@@ -290,13 +182,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-access",
       "sourceRouteId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "target": "/subscriptions/{contractId}/access",
@@ -306,13 +192,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-subscription-payment",
       "sourceRouteId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "target": "/subscriptions/{contractId}/subscription-payment",
@@ -428,7 +308,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:1a787331885cda225e8570cd240df61fe41fe9f995903cf79c9384226b7d1ade"
+    "model": "sha256:c52c0a595fd180069578ec66980471a11a22183e1e0d961886e50ca12ffac2c0"
   },
   "hypermedia": [
     {
@@ -1526,6 +1406,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1571,6 +1452,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1617,6 +1499,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "paid_minor": {
@@ -1690,6 +1573,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "paid_minor": {
@@ -1765,6 +1649,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "signed_at": {
@@ -1836,6 +1721,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "price_minor": {
@@ -1896,10 +1782,12 @@
             },
             "display_name": {
               "description": "平台名称",
+              "readOnly": true,
               "type": "string"
             },
             "id": {
               "description": "平台编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1951,10 +1839,12 @@
             },
             "display_name": {
               "description": "平台名称",
+              "readOnly": true,
               "type": "string"
             },
             "id": {
               "description": "平台编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1999,6 +1889,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2060,6 +1951,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2156,6 +2048,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2218,6 +2111,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2272,10 +2166,12 @@
             },
             "id": {
               "description": "章节编号",
+              "readOnly": true,
               "type": "string"
             },
             "title": {
               "description": "章节标题",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2327,10 +2223,12 @@
             },
             "id": {
               "description": "章节编号",
+              "readOnly": true,
               "type": "string"
             },
             "title": {
               "description": "章节标题",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2368,10 +2266,12 @@
             },
             "id": {
               "description": "专栏编号",
+              "readOnly": true,
               "type": "string"
             },
             "title": {
               "description": "专栏标题",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2423,10 +2323,12 @@
             },
             "id": {
               "description": "专栏编号",
+              "readOnly": true,
               "type": "string"
             },
             "title": {
               "description": "专栏标题",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -2439,7 +2341,7 @@
       }
     },
     "info": {
-      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
       "title": "内容专栏订阅与第三方代付",
       "version": "1.0.0"
     },
@@ -2741,8 +2643,7 @@
                     "summary": "subscribe-and-open#mandate",
                     "value": {
                       "amount_minor": 3900,
-                      "bill_id": "subscribe-and-open-bill",
-                      "id": "subscribe-and-open-mandate"
+                      "bill_id": "subscribe-and-open-bill"
                     }
                   }
                 },
@@ -2766,14 +2667,9 @@
                     "bill_id": {
                       "description": "委托支付的订阅款申请编号",
                       "type": "string"
-                    },
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
                     }
                   },
                   "required": [
-                    "id",
                     "bill_id",
                     "amount_minor"
                   ],
@@ -2937,22 +2833,12 @@
                   "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
                     "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
                     "summary": "subscribe-and-open#authorize-debit",
-                    "value": {
-                      "id": "subscribe-and-open-authorize-debit"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3041,22 +2927,12 @@
                   "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
                     "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
                     "summary": "subscribe-and-open#authorize",
-                    "value": {
-                      "id": "subscribe-and-open-authorize"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3151,22 +3027,12 @@
                   "route_request_request_transfer_subscribe-and-open_instruct_1": {
                     "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
                     "summary": "subscribe-and-open#instruct",
-                    "value": {
-                      "id": "subscribe-and-open-instruct"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3255,22 +3121,12 @@
                   "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
                     "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                     "summary": "subscribe-and-open#transfer",
-                    "value": {
-                      "id": "subscribe-and-open-transfer"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3971,7 +3827,6 @@
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
                       "column_id": "column-history",
-                      "id": "subscribe-and-open-subscribe",
                       "price_minor": 3900
                     }
                   },
@@ -3980,7 +3835,6 @@
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
                       "column_id": "column-history",
-                      "id": "unpaid-at-deadline-subscribe",
                       "price_minor": 3900
                     }
                   }
@@ -3990,10 +3844,6 @@
                   "properties": {
                     "column_id": {
                       "description": "订阅专栏编号",
-                      "type": "string"
-                    },
-                    "id": {
-                      "description": "凭证编号",
                       "type": "string"
                     },
                     "price_minor": {
@@ -4012,7 +3862,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "column_id",
                     "price_minor"
                   ],
@@ -4294,22 +4143,12 @@
                   "route_request_request_access_subscribe-and-open_open_1": {
                     "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
                     "summary": "subscribe-and-open#open",
-                    "value": {
-                      "id": "subscribe-and-open-open"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4398,22 +4237,12 @@
                   "route_confirm_confirmation_access_subscribe-and-open_grant_1": {
                     "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
                     "summary": "subscribe-and-open#grant",
-                    "value": {
-                      "id": "subscribe-and-open-grant"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4505,29 +4334,17 @@
                   "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                     "summary": "subscribe-and-open#bill",
-                    "value": {
-                      "id": "subscribe-and-open-bill"
-                    }
+                    "value": {}
                   },
                   "route_request_request_subscription-payment_unpaid-at-deadline_bill_2": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
-                    "value": {
-                      "id": "unpaid-at-deadline-bill"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4644,29 +4461,17 @@
                   "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
                     "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                     "summary": "subscribe-and-open#post",
-                    "value": {
-                      "id": "subscribe-and-open-post"
-                    }
+                    "value": {}
                   },
                   "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_2": {
                     "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                     "summary": "unpaid-at-deadline#expired-payment",
-                    "value": {
-                      "id": "unpaid-at-deadline-expired-payment"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4978,16 +4783,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "itemPath": "/access-confirmations/{accessConfirmationId}",
       "method": "POST",
@@ -5007,7 +4803,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5068,6 +4864,16 @@
             "attribute": "column_id",
             "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5137,9 +4943,7 @@
             "$.code": "state.conflict"
           },
           "expectedStatus": 409,
-          "inputs": {
-            "id": "unpaid-at-deadline-expired-payment"
-          },
+          "inputs": {},
           "label": "unpaid-at-deadline#expired-payment",
           "stepId": "expired-payment",
           "storyId": "unpaid-at-deadline",
@@ -5151,16 +4955,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "itemPath": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "method": "POST",
@@ -5183,7 +4978,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5293,6 +5088,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -5366,7 +5171,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5422,6 +5227,16 @@
             "attribute": "column_id",
             "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5511,7 +5326,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5616,6 +5431,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -5691,7 +5516,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5739,6 +5564,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -5812,7 +5647,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5868,6 +5703,16 @@
             "attribute": "expired_at",
             "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5971,7 +5816,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6076,6 +5921,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -6128,16 +5983,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "itemPath": "/access-requests/{accessRequestId}",
       "method": "POST",
@@ -6157,7 +6003,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6218,6 +6064,16 @@
             "attribute": "expired_at",
             "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6297,16 +6153,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "itemPath": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "method": "POST",
@@ -6329,7 +6176,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6439,6 +6286,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -6498,14 +6355,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "订阅专栏编号",
           "meaning": "订阅专栏编号",
           "name": "column_id",
@@ -6539,7 +6388,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6591,6 +6440,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -6647,7 +6506,7 @@
           "label": "平台编号",
           "meaning": "平台编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6655,7 +6514,7 @@
           "label": "平台名称",
           "meaning": "平台名称",
           "name": "display_name",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -6679,7 +6538,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "平台编号",
+          "meaning": "平台编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "平台名称",
+          "meaning": "平台名称",
+          "name": "display_name",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源集合"
@@ -6726,7 +6604,7 @@
           "label": "章节编号",
           "meaning": "章节编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6734,7 +6612,7 @@
           "label": "章节标题",
           "meaning": "章节标题",
           "name": "title",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -6760,7 +6638,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "章节编号",
+          "meaning": "章节编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "章节标题",
+          "meaning": "章节标题",
+          "name": "title",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源集合"
@@ -6807,7 +6704,7 @@
           "label": "专栏编号",
           "meaning": "专栏编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6815,7 +6712,7 @@
           "label": "专栏标题",
           "meaning": "专栏标题",
           "name": "title",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -6840,7 +6737,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "专栏编号",
+          "meaning": "专栏编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "专栏标题",
+          "meaning": "专栏标题",
+          "name": "title",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源集合"
@@ -6886,7 +6802,7 @@
           "label": "平台编号",
           "meaning": "平台编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6894,7 +6810,7 @@
           "label": "平台名称",
           "meaning": "平台名称",
           "name": "display_name",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -6918,7 +6834,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "平台编号",
+          "meaning": "平台编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "平台名称",
+          "meaning": "平台名称",
+          "name": "display_name",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源详情"
@@ -6964,7 +6899,7 @@
           "label": "章节编号",
           "meaning": "章节编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6972,7 +6907,7 @@
           "label": "章节标题",
           "meaning": "章节标题",
           "name": "title",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -6998,7 +6933,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "章节编号",
+          "meaning": "章节编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "章节标题",
+          "meaning": "章节标题",
+          "name": "title",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源详情"
@@ -7044,7 +6998,7 @@
           "label": "专栏编号",
           "meaning": "专栏编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7052,7 +7006,7 @@
           "label": "专栏标题",
           "meaning": "专栏标题",
           "name": "title",
-          "reason": "caller",
+          "reason": "service-value",
           "required": true,
           "valueType": "string"
         }
@@ -7077,7 +7031,26 @@
         }
       ],
       "rules": [],
-      "serviceValues": [],
+      "serviceIds": [
+        {
+          "label": "专栏编号",
+          "meaning": "专栏编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "serviceValues": [
+        {
+          "label": "专栏标题",
+          "meaning": "专栏标题",
+          "name": "title",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "string"
+        }
+      ],
       "shape": "collection",
       "stamped": [],
       "summary": "读取资源详情"
@@ -7108,16 +7081,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "itemPath": "/authorization-confirmations/{authorizationConfirmationId}",
       "method": "POST",
@@ -7135,7 +7099,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7172,6 +7136,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -7235,16 +7209,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
       "itemPath": "/transfer-confirmations/{transferConfirmationId}",
       "method": "POST",
@@ -7265,7 +7230,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7353,6 +7318,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -7412,7 +7387,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7444,6 +7419,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7529,7 +7514,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7612,6 +7597,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7673,7 +7668,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7721,6 +7716,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7794,7 +7799,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7850,6 +7855,16 @@
             "attribute": "expired_at",
             "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -7925,7 +7940,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7983,6 +7998,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -8035,16 +8060,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "itemPath": "/authorization-requests/{authorizationRequestId}",
       "method": "POST",
@@ -8064,7 +8080,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8127,6 +8143,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -8179,16 +8205,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "itemPath": "/transfer-requests/{transferRequestId}",
       "method": "POST",
@@ -8208,7 +8225,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8271,6 +8288,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -8316,14 +8343,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "委托支付的订阅款申请编号",
           "meaning": "委托支付的订阅款申请编号",
           "name": "bill_id",
@@ -8357,7 +8376,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8409,6 +8428,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [

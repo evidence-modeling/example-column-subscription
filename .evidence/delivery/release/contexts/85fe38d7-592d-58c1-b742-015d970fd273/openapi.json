@@ -246,6 +246,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -297,6 +298,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "paid_minor": {
@@ -372,6 +374,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "signed_at": {
@@ -425,6 +428,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -486,6 +490,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -515,7 +520,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "第三方代付协议",
     "version": "1.0.0"
   },
@@ -677,8 +682,7 @@
                   "summary": "subscribe-and-open#mandate",
                   "value": {
                     "amount_minor": 3900,
-                    "bill_id": "subscribe-and-open-bill",
-                    "id": "subscribe-and-open-mandate"
+                    "bill_id": "subscribe-and-open-bill"
                   }
                 }
               },
@@ -702,14 +706,9 @@
                   "bill_id": {
                     "description": "委托支付的订阅款申请编号",
                     "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "bill_id",
                   "amount_minor"
                 ],
@@ -873,22 +872,12 @@
                 "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
                   "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
                   "summary": "subscribe-and-open#authorize-debit",
-                  "value": {
-                    "id": "subscribe-and-open-authorize-debit"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -977,22 +966,12 @@
                 "route_confirm_confirmation_authorization_subscribe-and-open_authorize_1": {
                   "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
                   "summary": "subscribe-and-open#authorize",
-                  "value": {
-                    "id": "subscribe-and-open-authorize"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1087,22 +1066,12 @@
                 "route_request_request_transfer_subscribe-and-open_instruct_1": {
                   "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
                   "summary": "subscribe-and-open#instruct",
-                  "value": {
-                    "id": "subscribe-and-open-instruct"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1191,22 +1160,12 @@
                 "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
                   "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
                   "summary": "subscribe-and-open#transfer",
-                  "value": {
-                    "id": "subscribe-and-open-transfer"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
