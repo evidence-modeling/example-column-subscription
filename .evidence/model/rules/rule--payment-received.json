@@ -2,12 +2,12 @@
   "type": "rule",
   "id": "rule.payment-received",
   "kind": "derivation",
-  "label": "到账金额取自代付凭证的实付金额",
-  "description": "到账金额取自代付凭证的实付金额",
+  "label": "到账金额取自支付凭证角色的实付金额",
+  "description": "到账金额取自支付凭证角色的实付金额",
   "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
   "bindings": {
     "receipt": {
-      "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+      "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
     }
   },
   "expression": "receipt.paid_minor",

@@ -308,7 +308,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:c52c0a595fd180069578ec66980471a11a22183e1e0d961886e50ca12ffac2c0"
+    "model": "sha256:f4d87a73f3ea17377b77dbc8af0b54999d132ecceae5141a91d406ae65ffce80"
   },
   "hypermedia": [
     {
@@ -5044,7 +5044,7 @@
               "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
             },
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
@@ -5060,7 +5060,7 @@
         {
           "bindings": {
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.id",
@@ -5075,7 +5075,7 @@
         {
           "bindings": {
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.paid_minor",
@@ -5387,7 +5387,7 @@
               "ref": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
             },
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.bill_id == bill.id && posting.receipt_id == receipt.id && posting.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && posting.confirmed_at >= receipt.confirmed_at && posting.confirmed_at <= bill.expired_at",
@@ -5403,7 +5403,7 @@
         {
           "bindings": {
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.id",
@@ -5418,7 +5418,7 @@
         {
           "bindings": {
             "receipt": {
-              "ref": "a610bd19-2d1f-5054-8911-8edd4572337f"
+              "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
             }
           },
           "expression": "receipt.paid_minor",

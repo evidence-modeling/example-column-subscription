@@ -6,5 +6,35 @@
   "name": "Subscription Payment Proof",
   "label": "订阅到账依据",
   "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-  "key": "role.payment-proof"
+  "key": "role.payment-proof",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "支付凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "bill_id",
+      "label": "对应订阅款申请编号",
+      "meaning": "对应订阅款申请编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "paid_minor",
+      "label": "实付金额",
+      "meaning": "实付金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "支付完成确认时间",
+      "valueType": "timestamp",
+      "required": true
+    }
+  ]
 }
