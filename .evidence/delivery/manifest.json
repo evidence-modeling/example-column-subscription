@@ -1,0 +1,51 @@
+{
+  "mode": "draft",
+  "modelId": "column-subscription",
+  "outputs": {
+    "contexts/3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6/.context-manifest.json": {
+      "bytes": 333,
+      "sha256": "ba6aae73ff90ca82a6a6596d6549bfef07ca9b40ecf36a04b73b763b368c40f7"
+    },
+    "contexts/3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6/README.md": {
+      "bytes": 154,
+      "sha256": "6c14fa6a8e23841e1a3674b692071b4e505481526b68afe38e472d8e4f639d83"
+    },
+    "contexts/3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6/openapi.json": {
+      "bytes": 63929,
+      "sha256": "96cf20e39c0d77de5469b6d298adf340690d64dca2fff4b825a1a4b5e9ee8dec"
+    },
+    "contexts/6e1f3e1e-7d22-5574-8628-0357373a9129/.context-manifest.json": {
+      "bytes": 333,
+      "sha256": "cb9ac3a0f64cb393d151caadb0edf9e15a6bb942ec85f0a74a5736188cd2f6f5"
+    },
+    "contexts/6e1f3e1e-7d22-5574-8628-0357373a9129/README.md": {
+      "bytes": 148,
+      "sha256": "a9c9770e0723a052642a8acccd0d0f5b5a753095dfffc5079fcfc26782d30d27"
+    },
+    "contexts/6e1f3e1e-7d22-5574-8628-0357373a9129/openapi.json": {
+      "bytes": 26427,
+      "sha256": "609d91852fdfb6e430b9b580efe422b3be509b8240b7bd73593aca4acb1ef358"
+    },
+    "contexts/85fe38d7-592d-58c1-b742-015d970fd273/.context-manifest.json": {
+      "bytes": 333,
+      "sha256": "e3691a19f3ecf144ae3e514c34cb1333b658ea18d220cf7a6a72fabdd2dc841a"
+    },
+    "contexts/85fe38d7-592d-58c1-b742-015d970fd273/README.md": {
+      "bytes": 157,
+      "sha256": "f2523d50ec32e37fae5e0b30b4783128c14d97c0f0689b249a847b911909881d"
+    },
+    "contexts/85fe38d7-592d-58c1-b742-015d970fd273/openapi.json": {
+      "bytes": 48560,
+      "sha256": "1dd3011f79a665fd66e0ad4bcf029b481e337bcc3ccfca21e48bf89a8e9904db"
+    },
+    "openapi.json": {
+      "bytes": 132098,
+      "sha256": "80fc045f14b850d957f5acfc63339f981c5793d5a250e5f4c96c263464a34559"
+    }
+  },
+  "runtime": {
+    "dependencies": {
+      "ajv": "8.20.0"
+    }
+  }
+}
