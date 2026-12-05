@@ -2,546 +2,47 @@
   "projection": {
     "flows": [
       {
-        "id": "subscribe-and-open",
-        "steps": [
+        "domainSeeds": [
           {
-            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-07-01T09:00:00Z",
-            "assertions": {
-              "$[\"display_name\"]": "内容平台",
-              "$[\"id\"]": "publisher-main"
-            },
-            "captures": {
-              "capture_1_0": "$.id"
-            },
-            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-            "dependencies": [],
-            "inputs": {
+            "captures": {},
+            "dependsOn": [],
+            "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "path": "/publishers/publisher-main",
+            "ref": "subscribe-and-open#register-publisher",
+            "values": {
               "display_name": "内容平台",
               "id": "publisher-main"
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/publishers"
-            },
-            "parameters": {},
-            "ref": "subscribe-and-open#register-publisher",
-            "requiredLinkRels": [
-              "self",
-              "curies"
-            ],
-            "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "建档内容平台",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/publishers/{publisherId}",
-                      "templated": true
-                    }
-                  },
-                  "display_name": "内容平台",
-                  "id": "publisher-main"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "display_name": {
-                  "description": "平台名称",
-                  "type": "string"
-                },
-                "id": {
-                  "description": "平台编号",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "display_name",
-                "_links"
-              ],
-              "type": "object"
-            },
-            "route": {
-              "method": "POST",
-              "path": "/publishers"
-            },
-            "status": 201
+            }
           },
           {
-            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-07-01T09:00:00Z",
-            "assertions": {
-              "$[\"id\"]": "column-history",
-              "$[\"title\"]": "历史专栏"
-            },
-            "captures": {
-              "capture_2_0": "$.id"
-            },
-            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-            "dependencies": [
+            "captures": {},
+            "dependsOn": [
               "subscribe-and-open#register-publisher"
             ],
-            "inputs": {
+            "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "path": "/publishers/publisher-main/columns/column-history",
+            "ref": "subscribe-and-open#register-column",
+            "values": {
               "id": "column-history",
               "title": "历史专栏"
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/publishers/{publisherId}/columns"
-            },
-            "parameters": {
-              "publisherId": "capture_1_0"
-            },
-            "ref": "subscribe-and-open#register-column",
-            "requiredLinkRels": [
-              "self",
-              "curies"
-            ],
-            "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "建档专栏",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/publishers/{publisherId}/columns/{columnId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "column-history",
-                  "title": "历史专栏"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "id": {
-                  "description": "专栏编号",
-                  "type": "string"
-                },
-                "title": {
-                  "description": "专栏标题",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "title",
-                "_links"
-              ],
-              "type": "object"
-            },
-            "route": {
-              "method": "POST",
-              "path": "/publishers/{publisherId}/columns"
-            },
-            "status": 201
+            }
           },
           {
-            "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-07-01T09:00:00Z",
-            "assertions": {
-              "$[\"id\"]": "chapter-history-01",
-              "$[\"title\"]": "开篇"
-            },
             "captures": {},
-            "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-            "dependencies": [
+            "dependsOn": [
               "subscribe-and-open#register-column"
             ],
-            "inputs": {
+            "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+            "ref": "subscribe-and-open#register-chapter",
+            "values": {
               "id": "chapter-history-01",
               "title": "开篇"
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
-            },
-            "parameters": {
-              "columnId": "capture_2_0",
-              "publisherId": "capture_1_0"
-            },
-            "ref": "subscribe-and-open#register-chapter",
-            "requiredLinkRels": [
-              "self",
-              "curies"
-            ],
-            "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "建档章节",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "chapter-history-01",
-                  "title": "开篇"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "id": {
-                  "description": "章节编号",
-                  "type": "string"
-                },
-                "title": {
-                  "description": "章节标题",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "title",
-                "_links"
-              ],
-              "type": "object"
-            },
-            "route": {
-              "method": "POST",
-              "path": "/publishers/{publisherId}/columns/{columnId}/chapters"
-            },
-            "status": 201
-          },
+            }
+          }
+        ],
+        "id": "subscribe-and-open",
+        "steps": [
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
             "asOf": "2026-07-01T09:00:00Z",
@@ -552,7 +53,7 @@
               "$[\"signed_at\"]": "2026-07-01T09:00:00Z"
             },
             "captures": {
-              "capture_4_0": "$.id"
+              "capture_1_0": "$.id"
             },
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
             "dependencies": [
@@ -572,6 +73,8 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "ev:party",
+              "ev:subject",
               "ev:request-access"
             ],
             "requiresLocation": true,
@@ -792,7 +295,7 @@
               "rel": "ev:request-subscription-payment"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "subscribe-and-open#bill",
             "requiredLinkRels": [
@@ -1015,7 +518,7 @@
               "$[\"signed_at\"]": "2026-07-01T10:00:00Z"
             },
             "captures": {
-              "capture_6_0": "$.id"
+              "capture_3_0": "$.id"
             },
             "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
             "dependencies": [
@@ -1235,7 +738,7 @@
               "rel": "ev:request-authorization"
             },
             "parameters": {
-              "contractId": "capture_6_0"
+              "contractId": "capture_3_0"
             },
             "ref": "subscribe-and-open#authorize-debit",
             "requiredLinkRels": [
@@ -1434,7 +937,7 @@
               "rel": "ev:confirm-authorization"
             },
             "parameters": {
-              "contractId": "capture_6_0"
+              "contractId": "capture_3_0"
             },
             "ref": "subscribe-and-open#authorize",
             "requiredLinkRels": [
@@ -1617,7 +1120,7 @@
               "rel": "ev:request-transfer"
             },
             "parameters": {
-              "contractId": "capture_6_0"
+              "contractId": "capture_3_0"
             },
             "ref": "subscribe-and-open#instruct",
             "requiredLinkRels": [
@@ -1818,7 +1321,7 @@
               "rel": "ev:confirm-transfer"
             },
             "parameters": {
-              "contractId": "capture_6_0"
+              "contractId": "capture_3_0"
             },
             "ref": "subscribe-and-open#transfer",
             "requiredLinkRels": [
@@ -2027,7 +1530,7 @@
               "rel": "ev:confirm-subscription-payment"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "subscribe-and-open#post",
             "requiredLinkRels": [
@@ -2234,7 +1737,7 @@
               "rel": "ev:request-access"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "subscribe-and-open#open",
             "requiredLinkRels": [
@@ -2434,7 +1937,7 @@
               "rel": "ev:confirm-access"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_1_0"
             },
             "ref": "subscribe-and-open#grant",
             "requiredLinkRels": [
@@ -2604,6 +2107,7 @@
         ]
       },
       {
+        "domainSeeds": [],
         "id": "unpaid-at-deadline",
         "steps": [
           {
@@ -3104,5 +2608,5 @@
     "hypermediaFormat": "hal",
     "modelId": "column-subscription"
   },
-  "version": 11
+  "version": 12
 }

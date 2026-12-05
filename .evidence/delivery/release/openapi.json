@@ -1,6 +1,67 @@
 {
   "components": {
-    "examples": {},
+    "examples": {
+      "route_read_party_publisher_subscribe-and-open_register-publisher_1": {
+        "summary": "subscribe-and-open#register-publisher",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      "route_read_thing_chapter_subscribe-and-open_register-chapter_1": {
+        "summary": "subscribe-and-open#register-chapter",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-history-01",
+          "title": "开篇"
+        }
+      },
+      "route_read_thing_column_subscribe-and-open_register-column_1": {
+        "summary": "subscribe-and-open#register-column",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-history",
+          "title": "历史专栏"
+        }
+      }
+    },
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -484,7 +545,7 @@
       },
       "party_publisher": {
         "additionalProperties": false,
-        "description": "建档内容平台",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -521,6 +582,60 @@
           "id",
           "display_name",
           "_links"
+        ],
+        "type": "object"
+      },
+      "party_publisherCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:publishers": {
+                "items": {
+                  "$ref": "#/components/schemas/party_publisherSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:publishers"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "party_publisherSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "display_name": {
+            "description": "平台名称",
+            "type": "string"
+          },
+          "id": {
+            "description": "平台编号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
         ],
         "type": "object"
       },
@@ -806,7 +921,7 @@
       },
       "thing_chapter": {
         "additionalProperties": false,
-        "description": "建档章节",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -846,9 +961,63 @@
         ],
         "type": "object"
       },
+      "thing_chapterCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:chapters": {
+                "items": {
+                  "$ref": "#/components/schemas/thing_chapterSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:chapters"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "thing_chapterSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "章节编号",
+            "type": "string"
+          },
+          "title": {
+            "description": "章节标题",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
+      },
       "thing_column": {
         "additionalProperties": false,
-        "description": "建档专栏",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -887,11 +1056,65 @@
           "_links"
         ],
         "type": "object"
+      },
+      "thing_columnCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:columns": {
+                "items": {
+                  "$ref": "#/components/schemas/thing_columnSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:columns"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "thing_columnSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "专栏编号",
+            "type": "string"
+          },
+          "title": {
+            "description": "专栏标题",
+            "type": "string"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
       }
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文路径对应持久化主体与标的物聚合资源。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
     "title": "内容专栏订阅与第三方代付",
     "version": "1.0.0"
   },
@@ -1432,49 +1655,90 @@
       }
     },
     "/publishers": {
-      "post": {
-        "operationId": "registerPartyPublisher",
+      "get": {
+        "operationId": "listPartyPublisher",
         "parameters": [],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "examples": {
-                "route_register_party_publisher_subscribe-and-open_register-publisher_1": {
-                  "summary": "subscribe-and-open#register-publisher",
-                  "value": {
-                    "display_name": "内容平台",
-                    "id": "publisher-main"
-                  }
-                }
-              },
-              "schema": {
-                "additionalProperties": false,
-                "properties": {
-                  "display_name": {
-                    "description": "平台名称",
-                    "type": "string"
-                  },
-                  "id": {
-                    "description": "平台编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "display_name"
-                ],
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_register_party_publisher_subscribe-and-open_register-publisher_1": {
+                  "route_list_party_publisher_subscribe-and-open_register-publisher_1": {
+                    "summary": "subscribe-and-open#register-publisher",
+                    "value": {
+                      "_embedded": {
+                        "ev:publishers": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}",
+                                "templated": true
+                              }
+                            },
+                            "display_name": "内容平台",
+                            "id": "publisher-main"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers"
+                        }
+                      },
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/party_publisherCollection"
+                }
+              }
+            },
+            "description": "读取资源集合"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/publishers/{publisherId}": {
+      "get": {
+        "operationId": "readPartyPublisher",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "publisherId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_party_publisher_subscribe-and-open_register-publisher_1": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
@@ -1485,6 +1749,10 @@
                             "templated": true
                           }
                         ],
+                        "ev:child-columns": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/publishers/{publisherId}",
                           "templated": true
@@ -1500,34 +1768,21 @@
                 }
               }
             },
-            "description": "建档内容平台",
-            "headers": {
-              "Location": {
-                "description": "新凭证地址",
-                "required": true,
-                "schema": {
-                  "format": "uri-reference",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "读取资源详情"
           },
-          "409": {
-            "description": "业务窗口已关闭或资源状态冲突"
-          },
-          "422": {
-            "description": "输入内容或业务角色不成立"
+          "404": {
+            "description": "资源不存在"
           }
         },
-        "summary": "建档内容平台",
+        "summary": "读取资源详情",
         "tags": [
-          "flow:registration"
+          "flow:queries"
         ]
       }
     },
     "/publishers/{publisherId}/columns": {
-      "post": {
-        "operationId": "registerThingColumn",
+      "get": {
+        "operationId": "listThingColumn",
         "parameters": [
           {
             "in": "path",
@@ -1538,48 +1793,35 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "examples": {
-                "route_register_thing_column_subscribe-and-open_register-column_1": {
-                  "summary": "subscribe-and-open#register-column",
-                  "value": {
-                    "id": "column-history",
-                    "title": "历史专栏"
-                  }
-                }
-              },
-              "schema": {
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "专栏编号",
-                    "type": "string"
-                  },
-                  "title": {
-                    "description": "专栏标题",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "title"
-                ],
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_register_thing_column_subscribe-and-open_register-column_1": {
+                  "route_list_thing_column_subscribe-and-open_register-column_1": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
+                      "_embedded": {
+                        "ev:columns": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "column-history",
+                            "title": "历史专栏"
+                          }
+                        ]
+                      },
                       "_links": {
                         "curies": [
                           {
@@ -1589,48 +1831,34 @@
                           }
                         ],
                         "self": {
-                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "href": "/publishers/{publisherId}/columns",
                           "templated": true
                         }
                       },
-                      "id": "column-history",
-                      "title": "历史专栏"
+                      "total": 1
                     }
                   }
                 },
                 "schema": {
-                  "$ref": "#/components/schemas/thing_column"
+                  "$ref": "#/components/schemas/thing_columnCollection"
                 }
               }
             },
-            "description": "建档专栏",
-            "headers": {
-              "Location": {
-                "description": "新凭证地址",
-                "required": true,
-                "schema": {
-                  "format": "uri-reference",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "读取资源集合"
           },
-          "409": {
-            "description": "业务窗口已关闭或资源状态冲突"
-          },
-          "422": {
-            "description": "输入内容或业务角色不成立"
+          "404": {
+            "description": "资源不存在"
           }
         },
-        "summary": "建档专栏",
+        "summary": "读取资源集合",
         "tags": [
-          "flow:registration"
+          "flow:queries"
         ]
       }
     },
-    "/publishers/{publisherId}/columns/{columnId}/chapters": {
-      "post": {
-        "operationId": "registerThingChapter",
+    "/publishers/{publisherId}/columns/{columnId}": {
+      "get": {
+        "operationId": "readThingColumn",
         "parameters": [
           {
             "in": "path",
@@ -1649,46 +1877,172 @@
             }
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "examples": {
-                "route_register_thing_chapter_subscribe-and-open_register-chapter_1": {
-                  "summary": "subscribe-and-open#register-chapter",
-                  "value": {
-                    "id": "chapter-history-01",
-                    "title": "开篇"
-                  }
-                }
-              },
-              "schema": {
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "章节编号",
-                    "type": "string"
-                  },
-                  "title": {
-                    "description": "章节标题",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id",
-                  "title"
-                ],
-                "type": "object"
-              }
-            }
-          },
-          "required": true
-        },
         "responses": {
-          "201": {
+          "200": {
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_register_thing_chapter_subscribe-and-open_register-chapter_1": {
+                  "route_read_thing_column_subscribe-and-open_register-column_1": {
+                    "summary": "subscribe-and-open#register-column",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "column-history",
+                      "title": "历史专栏"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/thing_column"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/publishers/{publisherId}/columns/{columnId}/chapters": {
+      "get": {
+        "operationId": "listThingChapter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "publisherId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "columnId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_list_thing_chapter_subscribe-and-open_register-chapter_1": {
+                    "summary": "subscribe-and-open#register-chapter",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-history-01",
+                            "title": "开篇"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/thing_chapterCollection"
+                }
+              }
+            },
+            "description": "读取资源集合"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}": {
+      "get": {
+        "operationId": "readThingChapter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "publisherId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "columnId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "chapterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_thing_chapter_subscribe-and-open_register-chapter_1": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
@@ -1714,28 +2068,15 @@
                 }
               }
             },
-            "description": "建档章节",
-            "headers": {
-              "Location": {
-                "description": "新凭证地址",
-                "required": true,
-                "schema": {
-                  "format": "uri-reference",
-                  "type": "string"
-                }
-              }
-            }
+            "description": "读取资源详情"
           },
-          "409": {
-            "description": "业务窗口已关闭或资源状态冲突"
-          },
-          "422": {
-            "description": "输入内容或业务角色不成立"
+          "404": {
+            "description": "资源不存在"
           }
         },
-        "summary": "建档章节",
+        "summary": "读取资源详情",
         "tags": [
-          "flow:registration"
+          "flow:queries"
         ]
       }
     },
@@ -1820,6 +2161,13 @@
                             "templated": true
                           }
                         ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
                         "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
                           "templated": true
@@ -1828,6 +2176,13 @@
                           "href": "/subscriptions/{contractId}/subscription-payment",
                           "templated": true
                         },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
                           "templated": true
@@ -1851,6 +2206,13 @@
                             "templated": true
                           }
                         ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
                         "ev:request-access": {
                           "href": "/subscriptions/{contractId}/access",
                           "templated": true
@@ -1859,6 +2221,13 @@
                           "href": "/subscriptions/{contractId}/subscription-payment",
                           "templated": true
                         },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/subscriptions/{contractId}",
                           "templated": true
@@ -2373,11 +2742,6 @@
   },
   "tags": [
     {
-      "description": "登记系统管理的主体与标的物。",
-      "name": "flow:registration",
-      "x-displayName": "领域资源建档"
-    },
-    {
       "description": "签署契约，确立双方权责。",
       "name": "flow:signing",
       "x-displayName": "契约签署"
@@ -2386,15 +2750,25 @@
       "description": "发起履约请求与登记确认凭证。",
       "name": "flow:fulfillment",
       "x-displayName": "正常履约"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
     }
   ],
   "x-tagGroups": [
     {
       "name": "正常业务流（Primary Flow）",
       "tags": [
-        "flow:registration",
         "flow:signing",
         "flow:fulfillment"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
       ]
     }
   ]

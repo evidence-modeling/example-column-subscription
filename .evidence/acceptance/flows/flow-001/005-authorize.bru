@@ -1,7 +1,7 @@
 meta {
-  name: subscribe-and-open#transfer
+  name: subscribe-and-open#authorize
   type: http
-  seq: 10
+  seq: 5
 }
 
 post {
@@ -13,32 +13,32 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 2ab3eaa8-9965-5541-b1a1-bab842905ab8
-  x-evidence-asof: {{asOf_3}}
+  x-evidence-role: b1c1650b-95cb-5b0b-9baf-cec6c8bb1215
+  x-evidence-asof: {{asOf_2}}
 }
 
 body:json {
   {
-    "id": "subscribe-and-open-transfer"
+    "id": "subscribe-and-open-authorize"
   }
 }
 
 script:pre-request {
-  const value = bru.getVar("address_1_9_1");
+  const value = bru.getVar("address_1_4_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
-  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/payment-mandates/{contractId}/transfer/confirmation";
-  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-transfer target");
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/payment-mandates/{contractId}/authorization/confirmation";
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-authorization target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_1_6_1"};
+    const parameters = {"contractId":"capture_1_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_1_9");
+  const base = bru.getVar("address_1_4");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -49,12 +49,15 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
 }
 
+vars:post-response {
+  address_1_5: req.getUrl()
+  address_1_5_1: res.body?._links?.["ev:request-transfer"]
+}
+
 assert {
   res.status: eq 201
-  res.body?.bill_id: eq "subscribe-and-open-bill"
-  res.body?.confirmed_at: eq "2026-07-01T11:00:00Z"
-  res.body?.id: eq "subscribe-and-open-transfer"
-  res.body?.paid_minor: eq 3900
+  res.body?.confirmed_at: eq "2026-07-01T10:00:00Z"
+  res.body?.id: eq "subscribe-and-open-authorize"
 }
 
 tests {
@@ -71,6 +74,10 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:request-transfer", function () {
+    const value = res.body?._links?.["ev:request-transfer"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 

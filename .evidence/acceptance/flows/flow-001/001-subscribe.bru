@@ -1,11 +1,11 @@
 meta {
-  name: subscribe-and-open#mandate
+  name: subscribe-and-open#subscribe
   type: http
-  seq: 6
+  seq: 1
 }
 
 post {
-  url: {{host}}/payment-mandates
+  url: {{host}}/subscriptions
   body: json
   auth: none
 }
@@ -13,30 +13,30 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: b1c1650b-95cb-5b0b-9baf-cec6c8bb1215
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
+  x-evidence-asof: {{asOf}}
 }
 
 body:json {
   {
-    "amount_minor": 3900,
-    "bill_id": "subscribe-and-open-bill",
-    "id": "subscribe-and-open-mandate"
+    "column_id": "column-history",
+    "id": "subscribe-and-open-subscribe",
+    "price_minor": 3900
   }
 }
 
 vars:post-response {
-  capture_1_6_1: res.body?.id
-  address_1_6: req.getUrl()
-  address_1_6_1: res.body?._links?.["ev:request-authorization"]
+  capture_1_1_1: res.body?.id
+  address_1_1: req.getUrl()
+  address_1_1_1: res.body?._links?.["ev:request-subscription-payment"]
 }
 
 assert {
   res.status: eq 201
-  res.body?.amount_minor: eq 3900
-  res.body?.bill_id: eq "subscribe-and-open-bill"
-  res.body?.id: eq "subscribe-and-open-mandate"
-  res.body?.signed_at: eq "2026-07-01T10:00:00Z"
+  res.body?.column_id: eq "column-history"
+  res.body?.id: eq "subscribe-and-open-subscribe"
+  res.body?.price_minor: eq 3900
+  res.body?.signed_at: eq "2026-07-01T09:00:00Z"
 }
 
 tests {
@@ -54,8 +54,16 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:request-transfer", function () {
-    const value = res.body?._links?.["ev:request-transfer"];
+  test("HAL link ev:party", function () {
+    const value = res.body?._links?.["ev:party"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-access", function () {
+    const value = res.body?._links?.["ev:request-access"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
