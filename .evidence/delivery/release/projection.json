@@ -342,6 +342,10 @@
         "84ada3a1-7c62-58ac-b6a7-ac699c065298"
       ],
       "routePrefixes": [
+        "/access-confirmations",
+        "/access-requests",
+        "/subscription-payment-confirmations",
+        "/subscription-payment-requests",
         "/subscriptions"
       ],
       "routes": [
@@ -399,7 +403,11 @@
         "33aba223-16cb-5551-95e3-9a7657fe9036"
       ],
       "routePrefixes": [
-        "/payment-mandates"
+        "/authorization-confirmations",
+        "/authorization-requests",
+        "/payment-mandates",
+        "/transfer-confirmations",
+        "/transfer-requests"
       ],
       "routes": [
         "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -425,7 +433,7 @@
   "hypermedia": [
     {
       "cardinality": "many",
-      "href": "/subscriptions/{contractId}/access",
+      "href": "/access-requests/{accessRequestId}",
       "name": "request.access",
       "rel": "ev:request",
       "sourceRouteId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
@@ -434,7 +442,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "href": "/access-confirmations/{accessConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "targetRouteId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
@@ -442,7 +450,7 @@
     },
     {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/authorization",
+      "href": "/authorization-requests/{authorizationRequestId}",
       "name": "request.authorization",
       "rel": "ev:request",
       "sourceRouteId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -451,7 +459,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "href": "/authorization-confirmations/{authorizationConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "targetRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -459,7 +467,7 @@
     },
     {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "href": "/transfer-confirmations/{transferConfirmationId}",
       "name": "confirmation.transfer",
       "rel": "ev:capability-payment-proof",
       "sourceRouteId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -468,7 +476,7 @@
     },
     {
       "cardinality": "many",
-      "href": "/subscriptions/{contractId}/subscription-payment",
+      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "name": "request.subscription-payment",
       "rel": "ev:request",
       "sourceRouteId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -477,7 +485,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "targetRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -485,7 +493,7 @@
     },
     {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/transfer",
+      "href": "/transfer-requests/{transferRequestId}",
       "name": "request.transfer",
       "rel": "ev:request",
       "sourceRouteId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -494,7 +502,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "href": "/transfer-confirmations/{transferConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
       "targetRouteId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -525,8 +533,16 @@
       "templated": true
     },
     {
+      "cardinality": "single",
+      "href": "/subscriptions/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "targetRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "templated": true
+    },
+    {
       "cardinality": "many",
-      "href": "/subscriptions/{contractId}/access",
+      "href": "/access-requests/{accessRequestId}",
       "name": "request.access",
       "rel": "ev:request",
       "sourceRouteId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
@@ -535,15 +551,23 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "href": "/access-confirmations/{accessConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "targetRouteId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "templated": true
     },
     {
+      "cardinality": "single",
+      "href": "/payment-mandates/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "targetRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "templated": true
+    },
+    {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/authorization",
+      "href": "/authorization-requests/{authorizationRequestId}",
       "name": "request.authorization",
       "rel": "ev:request",
       "sourceRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -552,7 +576,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "href": "/authorization-confirmations/{authorizationConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "targetRouteId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
@@ -560,7 +584,7 @@
     },
     {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "href": "/transfer-confirmations/{transferConfirmationId}",
       "name": "confirmation.transfer",
       "rel": "ev:capability-payment-proof",
       "sourceRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -568,8 +592,16 @@
       "templated": true
     },
     {
+      "cardinality": "single",
+      "href": "/subscriptions/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "targetRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "templated": true
+    },
+    {
       "cardinality": "many",
-      "href": "/subscriptions/{contractId}/subscription-payment",
+      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "name": "request.subscription-payment",
       "rel": "ev:request",
       "sourceRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -578,15 +610,23 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "targetRouteId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "templated": true
     },
     {
+      "cardinality": "single",
+      "href": "/payment-mandates/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "targetRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "templated": true
+    },
+    {
       "cardinality": "many",
-      "href": "/payment-mandates/{contractId}/transfer",
+      "href": "/transfer-requests/{transferRequestId}",
       "name": "request.transfer",
       "rel": "ev:request",
       "sourceRouteId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -595,7 +635,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "href": "/transfer-confirmations/{transferConfirmationId}",
       "rel": "self",
       "sourceRouteId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
       "targetRouteId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -653,7 +693,15 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "href": "/subscriptions/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "targetRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/access-confirmations/{accessConfirmationId}",
       "name": "confirmation.access",
       "rel": "ev:result",
       "sourceRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
@@ -662,7 +710,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/access",
+      "href": "/access-requests/{accessRequestId}",
       "rel": "self",
       "sourceRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "targetRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
@@ -670,7 +718,15 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "href": "/payment-mandates/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "targetRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/authorization-confirmations/{authorizationConfirmationId}",
       "name": "confirmation.authorization",
       "rel": "ev:result",
       "sourceRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
@@ -679,7 +735,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/authorization",
+      "href": "/authorization-requests/{authorizationRequestId}",
       "rel": "self",
       "sourceRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "targetRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
@@ -687,7 +743,15 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "href": "/subscriptions/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "targetRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "name": "confirmation.subscription-payment",
       "rel": "ev:result",
       "sourceRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
@@ -696,7 +760,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/subscription-payment",
+      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "rel": "self",
       "sourceRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "targetRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
@@ -704,7 +768,15 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "href": "/payment-mandates/{contractId}",
+      "rel": "ev:contract",
+      "sourceRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "targetRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/transfer-confirmations/{transferConfirmationId}",
       "name": "confirmation.transfer",
       "rel": "ev:result",
       "sourceRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
@@ -713,7 +785,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/transfer",
+      "href": "/transfer-requests/{transferRequestId}",
       "rel": "self",
       "sourceRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "targetRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
@@ -745,7 +817,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/access",
+      "href": "/access-requests/{accessRequestId}",
       "rel": "self",
       "sourceRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "targetRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
@@ -753,7 +825,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/authorization",
+      "href": "/authorization-requests/{authorizationRequestId}",
       "rel": "self",
       "sourceRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "targetRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
@@ -761,7 +833,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/subscriptions/{contractId}/subscription-payment",
+      "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "rel": "self",
       "sourceRouteId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "targetRouteId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
@@ -769,7 +841,7 @@
     },
     {
       "cardinality": "single",
-      "href": "/payment-mandates/{contractId}/transfer",
+      "href": "/transfer-requests/{transferRequestId}",
       "rel": "self",
       "sourceRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "targetRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
@@ -997,7 +1069,7 @@
                 }
               ],
               "self": {
-                "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                "href": "/access-confirmations/{accessConfirmationId}",
                 "templated": true
               }
             },
@@ -1019,7 +1091,7 @@
                 }
               ],
               "self": {
-                "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                "href": "/authorization-confirmations/{authorizationConfirmationId}",
                 "templated": true
               }
             },
@@ -1040,7 +1112,7 @@
                 }
               ],
               "self": {
-                "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                 "templated": true
               }
             },
@@ -1063,7 +1135,7 @@
                 }
               ],
               "self": {
-                "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                "href": "/transfer-confirmations/{transferConfirmationId}",
                 "templated": true
               }
             },
@@ -1175,7 +1247,7 @@
                 }
               ],
               "self": {
-                "href": "/subscriptions/{contractId}/access",
+                "href": "/access-requests/{accessRequestId}",
                 "templated": true
               }
             },
@@ -1197,7 +1269,7 @@
                 }
               ],
               "self": {
-                "href": "/payment-mandates/{contractId}/authorization",
+                "href": "/authorization-requests/{authorizationRequestId}",
                 "templated": true
               }
             },
@@ -1219,7 +1291,7 @@
                 }
               ],
               "self": {
-                "href": "/subscriptions/{contractId}/subscription-payment",
+                "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                 "templated": true
               }
             },
@@ -1242,7 +1314,7 @@
                 }
               ],
               "self": {
-                "href": "/subscriptions/{contractId}/subscription-payment",
+                "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                 "templated": true
               }
             },
@@ -1265,7 +1337,7 @@
                 }
               ],
               "self": {
-                "href": "/payment-mandates/{contractId}/transfer",
+                "href": "/transfer-requests/{transferRequestId}",
                 "templated": true
               }
             },
@@ -1428,7 +1500,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                  "href": "/access-confirmations/{accessConfirmationId}",
                   "templated": true
                 }
               },
@@ -1479,7 +1551,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                  "href": "/authorization-confirmations/{authorizationConfirmationId}",
                   "templated": true
                 }
               },
@@ -1523,7 +1595,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                  "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                   "templated": true
                 }
               },
@@ -1591,7 +1663,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                  "href": "/transfer-confirmations/{transferConfirmationId}",
                   "templated": true
                 }
               },
@@ -1906,7 +1978,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/subscriptions/{contractId}/access",
+                  "href": "/access-requests/{accessRequestId}",
                   "templated": true
                 }
               },
@@ -1967,7 +2039,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/payment-mandates/{contractId}/authorization",
+                  "href": "/authorization-requests/{authorizationRequestId}",
                   "templated": true
                 }
               },
@@ -2028,7 +2100,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/subscriptions/{contractId}/subscription-payment",
+                  "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                   "templated": true
                 }
               },
@@ -2047,7 +2119,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/subscriptions/{contractId}/subscription-payment",
+                  "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                   "templated": true
                 }
               },
@@ -2125,7 +2197,7 @@
                   }
                 ],
                 "self": {
-                  "href": "/payment-mandates/{contractId}/transfer",
+                  "href": "/transfer-requests/{transferRequestId}",
                   "templated": true
                 }
               },
@@ -2373,6 +2445,289 @@
     },
     "openapi": "3.1.0",
     "paths": {
+      "/access-confirmations/{accessConfirmationId}": {
+        "get": {
+          "operationId": "readConfirmationAccess",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "accessConfirmationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_access_subscribe-and-open_grant_1": {
+                      "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
+                      "summary": "subscribe-and-open#grant",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:contract": {
+                            "href": "/subscriptions/{contractId}",
+                            "templated": true
+                          },
+                          "ev:request": [
+                            {
+                              "href": "/access-requests/{accessRequestId}",
+                              "name": "request.access",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/access-confirmations/{accessConfirmationId}",
+                            "templated": true
+                          }
+                        },
+                        "column_id": "column-history",
+                        "confirmed_at": "2026-07-01T12:00:00Z",
+                        "id": "subscribe-and-open-grant"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_access"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/access-requests/{accessRequestId}": {
+        "get": {
+          "operationId": "readRequestAccess",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "accessRequestId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_access_subscribe-and-open_open_1": {
+                      "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
+                      "summary": "subscribe-and-open#open",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-access": {
+                            "href": "/subscriptions/{contractId}/access/confirmation",
+                            "templated": true
+                          },
+                          "ev:contract": {
+                            "href": "/subscriptions/{contractId}",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/access-confirmations/{accessConfirmationId}",
+                            "name": "confirmation.access",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/access-requests/{accessRequestId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-02T12:00:00Z",
+                        "id": "subscribe-and-open-open",
+                        "started_at": "2026-07-01T12:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_access"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/authorization-confirmations/{authorizationConfirmationId}": {
+        "get": {
+          "operationId": "readConfirmationAuthorization",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "authorizationConfirmationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
+                      "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
+                      "summary": "subscribe-and-open#authorize",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:contract": {
+                            "href": "/payment-mandates/{contractId}",
+                            "templated": true
+                          },
+                          "ev:request": [
+                            {
+                              "href": "/authorization-requests/{authorizationRequestId}",
+                              "name": "request.authorization",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-transfer": {
+                            "href": "/payment-mandates/{contractId}/transfer",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/authorization-confirmations/{authorizationConfirmationId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-01T10:00:00Z",
+                        "id": "subscribe-and-open-authorize"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_authorization"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/authorization-requests/{authorizationRequestId}": {
+        "get": {
+          "operationId": "readRequestAuthorization",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "authorizationRequestId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
+                      "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
+                      "summary": "subscribe-and-open#authorize-debit",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-authorization": {
+                            "href": "/payment-mandates/{contractId}/authorization/confirmation",
+                            "templated": true
+                          },
+                          "ev:contract": {
+                            "href": "/payment-mandates/{contractId}",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/authorization-confirmations/{authorizationConfirmationId}",
+                            "name": "confirmation.authorization",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/authorization-requests/{authorizationRequestId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-02T10:00:00Z",
+                        "id": "subscribe-and-open-authorize-debit",
+                        "started_at": "2026-07-01T10:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_authorization"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
       "/payment-mandates": {
         "post": {
           "operationId": "signContractPaymentMandate",
@@ -2563,71 +2918,6 @@
         }
       },
       "/payment-mandates/{contractId}/authorization": {
-        "get": {
-          "operationId": "readRequestAuthorization",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
-                      "description": "代付服务方凭《代付委托书》向付款委托方提交《扣款授权申请》，请求授权扣款。申请有效至7月2日 10:00（UTC）。",
-                      "summary": "subscribe-and-open#authorize-debit",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:confirm-authorization": {
-                            "href": "/payment-mandates/{contractId}/authorization/confirmation",
-                            "templated": true
-                          },
-                          "ev:result": {
-                            "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
-                            "name": "confirmation.authorization",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/payment-mandates/{contractId}/authorization",
-                            "templated": true
-                          }
-                        },
-                        "expired_at": "2026-07-02T10:00:00Z",
-                        "id": "subscribe-and-open-authorize-debit",
-                        "started_at": "2026-07-01T10:00:00Z"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/request_authorization"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        },
         "post": {
           "operationId": "requestRequestAuthorization",
           "parameters": [
@@ -2691,7 +2981,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/payment-mandates/{contractId}/authorization",
+                            "href": "/authorization-requests/{authorizationRequestId}",
                             "templated": true
                           }
                         },
@@ -2792,7 +3082,7 @@
                           ],
                           "ev:request": [
                             {
-                              "href": "/payment-mandates/{contractId}/authorization",
+                              "href": "/authorization-requests/{authorizationRequestId}",
                               "name": "request.authorization",
                               "templated": true
                             }
@@ -2802,7 +3092,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+                            "href": "/authorization-confirmations/{authorizationConfirmationId}",
                             "templated": true
                           }
                         },
@@ -2841,222 +3131,7 @@
           ]
         }
       },
-      "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}": {
-        "get": {
-          "operationId": "readConfirmationAuthorization",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            },
-            {
-              "in": "path",
-              "name": "authorizationId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
-                      "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
-                      "summary": "subscribe-and-open#authorize",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request": [
-                            {
-                              "href": "/payment-mandates/{contractId}/authorization",
-                              "name": "request.authorization",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request-transfer": {
-                            "href": "/payment-mandates/{contractId}/transfer",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
-                            "templated": true
-                          }
-                        },
-                        "confirmed_at": "2026-07-01T10:00:00Z",
-                        "id": "subscribe-and-open-authorize"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/confirmation_authorization"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        }
-      },
-      "/payment-mandates/{contractId}/confirmations/transfers/{transferId}": {
-        "get": {
-          "operationId": "readConfirmationTransfer",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            },
-            {
-              "in": "path",
-              "name": "transferId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
-                      "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
-                      "summary": "subscribe-and-open#transfer",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request": [
-                            {
-                              "href": "/payment-mandates/{contractId}/transfer",
-                              "name": "request.transfer",
-                              "templated": true
-                            }
-                          ],
-                          "self": {
-                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                            "templated": true
-                          }
-                        },
-                        "bill_id": "subscribe-and-open-bill",
-                        "confirmed_at": "2026-07-01T11:00:00Z",
-                        "id": "subscribe-and-open-transfer",
-                        "paid_minor": 3900
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/confirmation_transfer"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        }
-      },
       "/payment-mandates/{contractId}/transfer": {
-        "get": {
-          "operationId": "readRequestTransfer",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_request_transfer_subscribe-and-open_instruct_1": {
-                      "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
-                      "summary": "subscribe-and-open#instruct",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:confirm-transfer": {
-                            "href": "/payment-mandates/{contractId}/transfer/confirmation",
-                            "templated": true
-                          },
-                          "ev:result": {
-                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                            "name": "confirmation.transfer",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/payment-mandates/{contractId}/transfer",
-                            "templated": true
-                          }
-                        },
-                        "expired_at": "2026-07-02T11:00:00Z",
-                        "id": "subscribe-and-open-instruct",
-                        "started_at": "2026-07-01T11:00:00Z"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/request_transfer"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        },
         "post": {
           "operationId": "requestRequestTransfer",
           "parameters": [
@@ -3120,7 +3195,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/payment-mandates/{contractId}/transfer",
+                            "href": "/transfer-requests/{transferRequestId}",
                             "templated": true
                           }
                         },
@@ -3221,13 +3296,13 @@
                           ],
                           "ev:request": [
                             {
-                              "href": "/payment-mandates/{contractId}/transfer",
+                              "href": "/transfer-requests/{transferRequestId}",
                               "name": "request.transfer",
                               "templated": true
                             }
                           ],
                           "self": {
-                            "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
                             "templated": true
                           }
                         },
@@ -3694,6 +3769,195 @@
           ]
         }
       },
+      "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}": {
+        "get": {
+          "operationId": "readConfirmationSubscriptionPayment",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "subscriptionPaymentConfirmationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                      "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
+                      "summary": "subscribe-and-open#post",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:capability-payment-proof": [
+                            {
+                              "href": "/transfer-confirmations/{transferConfirmationId}",
+                              "name": "confirmation.transfer",
+                              "templated": true
+                            }
+                          ],
+                          "ev:contract": {
+                            "href": "/subscriptions/{contractId}",
+                            "templated": true
+                          },
+                          "ev:request": [
+                            {
+                              "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                              "name": "request.subscription-payment",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-access": {
+                            "href": "/subscriptions/{contractId}/access",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-01T11:00:00Z",
+                        "id": "subscribe-and-open-post",
+                        "paid_minor": 3900,
+                        "receipt_id": "subscribe-and-open-transfer"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_subscription-payment"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/subscription-payment-requests/{subscriptionPaymentRequestId}": {
+        "get": {
+          "operationId": "readRequestSubscriptionPayment",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "subscriptionPaymentRequestId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
+                      "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
+                      "summary": "subscribe-and-open#bill",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-subscription-payment": {
+                            "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                            "templated": true
+                          },
+                          "ev:contract": {
+                            "href": "/subscriptions/{contractId}",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                            "name": "confirmation.subscription-payment",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "templated": true
+                          }
+                        },
+                        "amount_due_minor": 3900,
+                        "expired_at": "2026-07-02T09:00:00Z",
+                        "id": "subscribe-and-open-bill",
+                        "started_at": "2026-07-01T09:00:00Z"
+                      }
+                    },
+                    "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
+                      "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
+                      "summary": "unpaid-at-deadline#bill",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-subscription-payment": {
+                            "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                            "templated": true
+                          },
+                          "ev:contract": {
+                            "href": "/subscriptions/{contractId}",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                            "name": "confirmation.subscription-payment",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "templated": true
+                          }
+                        },
+                        "amount_due_minor": 3900,
+                        "expired_at": "2026-07-07T09:00:00Z",
+                        "id": "unpaid-at-deadline-bill",
+                        "started_at": "2026-07-06T09:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_subscription-payment"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
       "/subscriptions": {
         "post": {
           "operationId": "signContractSubscription",
@@ -4011,71 +4275,6 @@
         }
       },
       "/subscriptions/{contractId}/access": {
-        "get": {
-          "operationId": "readRequestAccess",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_request_access_subscribe-and-open_open_1": {
-                      "description": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通阅读权限。申请有效至7月2日 12:00（UTC）。",
-                      "summary": "subscribe-and-open#open",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:confirm-access": {
-                            "href": "/subscriptions/{contractId}/access/confirmation",
-                            "templated": true
-                          },
-                          "ev:result": {
-                            "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                            "name": "confirmation.access",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/subscriptions/{contractId}/access",
-                            "templated": true
-                          }
-                        },
-                        "expired_at": "2026-07-02T12:00:00Z",
-                        "id": "subscribe-and-open-open",
-                        "started_at": "2026-07-01T12:00:00Z"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/request_access"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        },
         "post": {
           "operationId": "requestRequestAccess",
           "parameters": [
@@ -4139,7 +4338,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/subscriptions/{contractId}/access",
+                            "href": "/access-requests/{accessRequestId}",
                             "templated": true
                           }
                         },
@@ -4240,13 +4439,13 @@
                           ],
                           "ev:request": [
                             {
-                              "href": "/subscriptions/{contractId}/access",
+                              "href": "/access-requests/{accessRequestId}",
                               "name": "request.access",
                               "templated": true
                             }
                           ],
                           "self": {
-                            "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+                            "href": "/access-confirmations/{accessConfirmationId}",
                             "templated": true
                           }
                         },
@@ -4286,263 +4485,7 @@
           ]
         }
       },
-      "/subscriptions/{contractId}/confirmations/accesses/{accessId}": {
-        "get": {
-          "operationId": "readConfirmationAccess",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            },
-            {
-              "in": "path",
-              "name": "accessId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_confirmation_access_subscribe-and-open_grant_1": {
-                      "description": "内容提供方按《专栏开通申请》为订阅方开通历史专栏。发给订阅方的《阅读权限开通回执》记载了专栏和开通时间7月1日 12:00（UTC）。",
-                      "summary": "subscribe-and-open#grant",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request": [
-                            {
-                              "href": "/subscriptions/{contractId}/access",
-                              "name": "request.access",
-                              "templated": true
-                            }
-                          ],
-                          "self": {
-                            "href": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
-                            "templated": true
-                          }
-                        },
-                        "column_id": "column-history",
-                        "confirmed_at": "2026-07-01T12:00:00Z",
-                        "id": "subscribe-and-open-grant"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/confirmation_access"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        }
-      },
-      "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}": {
-        "get": {
-          "operationId": "readConfirmationSubscriptionPayment",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            },
-            {
-              "in": "path",
-              "name": "subscriptionPaymentId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                      "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
-                      "summary": "subscribe-and-open#post",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:capability-payment-proof": [
-                            {
-                              "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
-                              "name": "confirmation.transfer",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request": [
-                            {
-                              "href": "/subscriptions/{contractId}/subscription-payment",
-                              "name": "request.subscription-payment",
-                              "templated": true
-                            }
-                          ],
-                          "ev:request-access": {
-                            "href": "/subscriptions/{contractId}/access",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                            "templated": true
-                          }
-                        },
-                        "confirmed_at": "2026-07-01T11:00:00Z",
-                        "id": "subscribe-and-open-post",
-                        "paid_minor": 3900,
-                        "receipt_id": "subscribe-and-open-transfer"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/confirmation_subscription-payment"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        }
-      },
       "/subscriptions/{contractId}/subscription-payment": {
-        "get": {
-          "operationId": "readRequestSubscriptionPayment",
-          "parameters": [
-            {
-              "in": "path",
-              "name": "contractId",
-              "required": true,
-              "schema": {
-                "type": "string"
-              }
-            }
-          ],
-          "responses": {
-            "200": {
-              "content": {
-                "application/hal+json": {
-                  "examples": {
-                    "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
-                      "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
-                      "summary": "subscribe-and-open#bill",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:confirm-subscription-payment": {
-                            "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                            "templated": true
-                          },
-                          "ev:result": {
-                            "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                            "name": "confirmation.subscription-payment",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
-                            "templated": true
-                          }
-                        },
-                        "amount_due_minor": 3900,
-                        "expired_at": "2026-07-02T09:00:00Z",
-                        "id": "subscribe-and-open-bill",
-                        "started_at": "2026-07-01T09:00:00Z"
-                      }
-                    },
-                    "route_read_request_subscription-payment_unpaid-at-deadline_bill_2": {
-                      "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
-                      "summary": "unpaid-at-deadline#bill",
-                      "value": {
-                        "_links": {
-                          "curies": [
-                            {
-                              "href": "https://evidence.local/rels/{rel}",
-                              "name": "ev",
-                              "templated": true
-                            }
-                          ],
-                          "ev:confirm-subscription-payment": {
-                            "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
-                            "templated": true
-                          },
-                          "ev:result": {
-                            "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
-                            "name": "confirmation.subscription-payment",
-                            "templated": true
-                          },
-                          "self": {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
-                            "templated": true
-                          }
-                        },
-                        "amount_due_minor": 3900,
-                        "expired_at": "2026-07-07T09:00:00Z",
-                        "id": "unpaid-at-deadline-bill",
-                        "started_at": "2026-07-06T09:00:00Z"
-                      }
-                    }
-                  },
-                  "schema": {
-                    "$ref": "#/components/schemas/request_subscription-payment"
-                  }
-                }
-              },
-              "description": "读取资源详情"
-            },
-            "404": {
-              "description": "资源不存在"
-            }
-          },
-          "summary": "读取资源详情",
-          "tags": [
-            "flow:queries"
-          ]
-        },
         "post": {
           "operationId": "requestRequestSubscriptionPayment",
           "parameters": [
@@ -4613,7 +4556,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                             "templated": true
                           }
                         },
@@ -4640,7 +4583,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/subscriptions/{contractId}/subscription-payment",
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                             "templated": true
                           }
                         },
@@ -4749,14 +4692,14 @@
                           ],
                           "ev:capability-payment-proof": [
                             {
-                              "href": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+                              "href": "/transfer-confirmations/{transferConfirmationId}",
                               "name": "confirmation.transfer",
                               "templated": true
                             }
                           ],
                           "ev:request": [
                             {
-                              "href": "/subscriptions/{contractId}/subscription-payment",
+                              "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
                               "name": "request.subscription-payment",
                               "templated": true
                             }
@@ -4766,7 +4709,7 @@
                             "templated": true
                           },
                           "self": {
-                            "href": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+                            "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                             "templated": true
                           }
                         },
@@ -4818,6 +4761,147 @@
           "summary": "登记订阅款到账确认",
           "tags": [
             "flow:fulfillment"
+          ]
+        }
+      },
+      "/transfer-confirmations/{transferConfirmationId}": {
+        "get": {
+          "operationId": "readConfirmationTransfer",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "transferConfirmationId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
+                      "description": "代付服务方依《代付指令》划款，向付款委托方出具《代付支付凭证》。这份凭证作为《订阅款申请》的《订阅到账依据》，载明本次实付39元。",
+                      "summary": "subscribe-and-open#transfer",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:contract": {
+                            "href": "/payment-mandates/{contractId}",
+                            "templated": true
+                          },
+                          "ev:request": [
+                            {
+                              "href": "/transfer-requests/{transferRequestId}",
+                              "name": "request.transfer",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "templated": true
+                          }
+                        },
+                        "bill_id": "subscribe-and-open-bill",
+                        "confirmed_at": "2026-07-01T11:00:00Z",
+                        "id": "subscribe-and-open-transfer",
+                        "paid_minor": 3900
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_transfer"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/transfer-requests/{transferRequestId}": {
+        "get": {
+          "operationId": "readRequestTransfer",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "transferRequestId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_transfer_subscribe-and-open_instruct_1": {
+                      "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
+                      "summary": "subscribe-and-open#instruct",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-transfer": {
+                            "href": "/payment-mandates/{contractId}/transfer/confirmation",
+                            "templated": true
+                          },
+                          "ev:contract": {
+                            "href": "/payment-mandates/{contractId}",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/transfer-requests/{transferRequestId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-02T11:00:00Z",
+                        "id": "subscribe-and-open-instruct",
+                        "started_at": "2026-07-01T11:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_transfer"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
           ]
         }
       }
@@ -4905,7 +4989,7 @@
         }
       ],
       "id": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-      "itemPath": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "itemPath": "/access-confirmations/{accessConfirmationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.access",
       "operation": {
@@ -4947,7 +5031,7 @@
         }
       ],
       "parameterEntityRefs": {
-        "accessId": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "accessConfirmationId": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
         "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
       },
       "path": "/subscriptions/{contractId}/access/confirmation",
@@ -4987,7 +5071,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "collection",
+      "shape": "singleton",
       "stamped": [
         {
           "label": "确认时间",
@@ -5078,7 +5162,7 @@
         }
       ],
       "id": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
-      "itemPath": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "itemPath": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.subscription-payment",
       "operation": {
@@ -5134,7 +5218,7 @@
       ],
       "parameterEntityRefs": {
         "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "subscriptionPaymentId": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+        "subscriptionPaymentConfirmationId": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
       },
       "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
       "purpose": "confirm",
@@ -5210,7 +5294,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "collection",
+      "shape": "singleton",
       "stamped": [
         {
           "label": "确认时间",
@@ -5264,7 +5348,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-      "itemPath": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "itemPath": "/access-confirmations/{accessConfirmationId}",
       "method": "GET",
       "namingId": "route.read.confirmation.access",
       "operation": {
@@ -5306,10 +5390,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "accessId": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+        "accessConfirmationId": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
       },
-      "path": "/subscriptions/{contractId}/confirmations/accesses/{accessId}",
+      "path": "/access-confirmations/{accessConfirmationId}",
       "purpose": "read",
       "requestRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
       "responseShape": "item",
@@ -5407,7 +5490,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
-      "itemPath": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "itemPath": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "method": "GET",
       "namingId": "route.read.confirmation.subscription-payment",
       "operation": {
@@ -5462,10 +5545,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "subscriptionPaymentId": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+        "subscriptionPaymentConfirmationId": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
       },
-      "path": "/subscriptions/{contractId}/confirmations/subscription-payments/{subscriptionPaymentId}",
+      "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
       "purpose": "read",
       "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
       "responseShape": "item",
@@ -5712,7 +5794,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "itemPath": "/subscriptions/{contractId}/access",
+      "itemPath": "/access-requests/{accessRequestId}",
       "method": "GET",
       "namingId": "route.read.request.access",
       "operation": {
@@ -5754,9 +5836,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+        "accessRequestId": "925f4273-ef12-5261-ae8c-54d5c612ce49"
       },
-      "path": "/subscriptions/{contractId}/access",
+      "path": "/access-requests/{accessRequestId}",
       "purpose": "read",
       "requestRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
       "responseShape": "item",
@@ -5789,7 +5871,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "singleton",
+      "shape": "collection",
       "stamped": [
         {
           "label": "发起时间",
@@ -5868,7 +5950,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
-      "itemPath": "/subscriptions/{contractId}/subscription-payment",
+      "itemPath": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "method": "GET",
       "namingId": "route.read.request.subscription-payment",
       "operation": {
@@ -5923,9 +6005,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+        "subscriptionPaymentRequestId": "1066129f-0bbb-5624-90ce-244ad5841aa3"
       },
-      "path": "/subscriptions/{contractId}/subscription-payment",
+      "path": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "purpose": "read",
       "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
       "responseShape": "item",
@@ -5995,7 +6077,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "singleton",
+      "shape": "collection",
       "stamped": [
         {
           "label": "发起时间",
@@ -6057,7 +6139,7 @@
         }
       ],
       "id": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "itemPath": "/subscriptions/{contractId}/access",
+      "itemPath": "/access-requests/{accessRequestId}",
       "method": "POST",
       "namingId": "route.request.request.access",
       "operation": {
@@ -6099,6 +6181,7 @@
         }
       ],
       "parameterEntityRefs": {
+        "accessRequestId": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
       },
       "path": "/subscriptions/{contractId}/access",
@@ -6225,7 +6308,7 @@
         }
       ],
       "id": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
-      "itemPath": "/subscriptions/{contractId}/subscription-payment",
+      "itemPath": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
       "method": "POST",
       "namingId": "route.request.request.subscription-payment",
       "operation": {
@@ -6280,7 +6363,8 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+        "contractId": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+        "subscriptionPaymentRequestId": "1066129f-0bbb-5624-90ce-244ad5841aa3"
       },
       "path": "/subscriptions/{contractId}/subscription-payment",
       "purpose": "request",
@@ -7035,7 +7119,7 @@
         }
       ],
       "id": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-      "itemPath": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "itemPath": "/authorization-confirmations/{authorizationConfirmationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.authorization",
       "operation": {
@@ -7065,7 +7149,7 @@
         }
       ],
       "parameterEntityRefs": {
-        "authorizationId": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+        "authorizationConfirmationId": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
       },
       "path": "/payment-mandates/{contractId}/authorization/confirmation",
@@ -7089,7 +7173,7 @@
       ],
       "rules": [],
       "serviceValues": [],
-      "shape": "collection",
+      "shape": "singleton",
       "stamped": [
         {
           "label": "确认时间",
@@ -7162,7 +7246,7 @@
         }
       ],
       "id": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
-      "itemPath": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "itemPath": "/transfer-confirmations/{transferConfirmationId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.transfer",
       "operation": {
@@ -7216,7 +7300,7 @@
       ],
       "parameterEntityRefs": {
         "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "transferId": "a610bd19-2d1f-5054-8911-8edd4572337f"
+        "transferConfirmationId": "a610bd19-2d1f-5054-8911-8edd4572337f"
       },
       "path": "/payment-mandates/{contractId}/transfer/confirmation",
       "purpose": "confirm",
@@ -7270,7 +7354,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "collection",
+      "shape": "singleton",
       "stamped": [
         {
           "label": "确认时间",
@@ -7312,7 +7396,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-      "itemPath": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "itemPath": "/authorization-confirmations/{authorizationConfirmationId}",
       "method": "GET",
       "namingId": "route.read.confirmation.authorization",
       "operation": {
@@ -7342,10 +7426,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "authorizationId": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
+        "authorizationConfirmationId": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
       },
-      "path": "/payment-mandates/{contractId}/confirmations/authorizations/{authorizationId}",
+      "path": "/authorization-confirmations/{authorizationConfirmationId}",
       "purpose": "read",
       "requestRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
       "responseShape": "item",
@@ -7427,7 +7510,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
-      "itemPath": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "itemPath": "/transfer-confirmations/{transferConfirmationId}",
       "method": "GET",
       "namingId": "route.read.confirmation.transfer",
       "operation": {
@@ -7480,10 +7563,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036",
-        "transferId": "a610bd19-2d1f-5054-8911-8edd4572337f"
+        "transferConfirmationId": "a610bd19-2d1f-5054-8911-8edd4572337f"
       },
-      "path": "/payment-mandates/{contractId}/confirmations/transfers/{transferId}",
+      "path": "/transfer-confirmations/{transferConfirmationId}",
       "purpose": "read",
       "requestRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "responseShape": "item",
@@ -7694,7 +7776,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "itemPath": "/payment-mandates/{contractId}/authorization",
+      "itemPath": "/authorization-requests/{authorizationRequestId}",
       "method": "GET",
       "namingId": "route.read.request.authorization",
       "operation": {
@@ -7736,9 +7818,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
+        "authorizationRequestId": "e7363222-73e0-58e5-9a8b-cb67942e1925"
       },
-      "path": "/payment-mandates/{contractId}/authorization",
+      "path": "/authorization-requests/{authorizationRequestId}",
       "purpose": "read",
       "requestRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
       "responseShape": "item",
@@ -7771,7 +7853,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "singleton",
+      "shape": "collection",
       "stamped": [
         {
           "label": "发起时间",
@@ -7825,7 +7907,7 @@
       "exposure": "external",
       "fields": [],
       "id": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
-      "itemPath": "/payment-mandates/{contractId}/transfer",
+      "itemPath": "/transfer-requests/{transferRequestId}",
       "method": "GET",
       "namingId": "route.read.request.transfer",
       "operation": {
@@ -7867,9 +7949,9 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
+        "transferRequestId": "d2fdd125-dc52-5365-ac87-3d09eee11e88"
       },
-      "path": "/payment-mandates/{contractId}/transfer",
+      "path": "/transfer-requests/{transferRequestId}",
       "purpose": "read",
       "requestRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "responseShape": "item",
@@ -7902,7 +7984,7 @@
         }
       ],
       "serviceValues": [],
-      "shape": "singleton",
+      "shape": "collection",
       "stamped": [
         {
           "label": "发起时间",
@@ -7964,7 +8046,7 @@
         }
       ],
       "id": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "itemPath": "/payment-mandates/{contractId}/authorization",
+      "itemPath": "/authorization-requests/{authorizationRequestId}",
       "method": "POST",
       "namingId": "route.request.request.authorization",
       "operation": {
@@ -8006,6 +8088,7 @@
         }
       ],
       "parameterEntityRefs": {
+        "authorizationRequestId": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
       },
       "path": "/payment-mandates/{contractId}/authorization",
@@ -8107,7 +8190,7 @@
         }
       ],
       "id": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
-      "itemPath": "/payment-mandates/{contractId}/transfer",
+      "itemPath": "/transfer-requests/{transferRequestId}",
       "method": "POST",
       "namingId": "route.request.request.transfer",
       "operation": {
@@ -8149,7 +8232,8 @@
         }
       ],
       "parameterEntityRefs": {
-        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036"
+        "contractId": "33aba223-16cb-5551-95e3-9a7657fe9036",
+        "transferRequestId": "d2fdd125-dc52-5365-ac87-3d09eee11e88"
       },
       "path": "/payment-mandates/{contractId}/transfer",
       "purpose": "request",

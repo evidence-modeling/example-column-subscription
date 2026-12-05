@@ -19,6 +19,10 @@
         "84ada3a1-7c62-58ac-b6a7-ac699c065298"
       ],
       "routePrefixes": [
+        "/access-confirmations",
+        "/access-requests",
+        "/subscription-payment-confirmations",
+        "/subscription-payment-requests",
         "/subscriptions"
       ],
       "routes": [
@@ -76,7 +80,11 @@
         "33aba223-16cb-5551-95e3-9a7657fe9036"
       ],
       "routePrefixes": [
-        "/payment-mandates"
+        "/authorization-confirmations",
+        "/authorization-requests",
+        "/payment-mandates",
+        "/transfer-confirmations",
+        "/transfer-requests"
       ],
       "routes": [
         "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
