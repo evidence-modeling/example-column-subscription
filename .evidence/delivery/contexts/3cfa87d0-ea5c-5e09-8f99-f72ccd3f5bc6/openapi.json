@@ -19,7 +19,7 @@
             }
           },
           "column_id": "column-architecture",
-          "confirmed_at": "2026-07-15T09:30:00Z",
+          "confirmed_at": "2026-07-10T09:30:00Z",
           "id": "column-discontinued-refund-grant"
         }
       },
@@ -68,7 +68,7 @@
         }
       },
       "route_read_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-        "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，同时确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
+        "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
         "summary": "column-discontinued-refund#refunded",
         "value": {
           "_links": {
@@ -91,7 +91,53 @@
           "refunded_minor": 3900
         }
       },
-      "route_read_confirmation_subscription-payment_column-discontinued-refund_paid_1": {
+      "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+        "description": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。",
+        "summary": "author-onboarding-and-royalty#paid-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-08-10T10:15:00Z",
+          "id": "author-onboarding-and-royalty-paid-1",
+          "paid_minor": 3900,
+          "receipt_id": "author-onboarding-and-royalty-deducted-1"
+        }
+      },
+      "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+        "description": "订阅方登记第二笔《订阅款到账确认》，确认8月周期内第2笔实收39元。",
+        "summary": "author-onboarding-and-royalty#paid-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-08-15T10:15:00Z",
+          "id": "author-onboarding-and-royalty-paid-2",
+          "paid_minor": 3900,
+          "receipt_id": "author-onboarding-and-royalty-deducted-2"
+        }
+      },
+      "route_read_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
         "description": "订阅方凭《预付费扣款凭证》登记《订阅款到账确认》，实付39元。",
         "summary": "column-discontinued-refund#paid",
         "value": {
@@ -108,13 +154,13 @@
               "templated": true
             }
           },
-          "confirmed_at": "2026-07-15T09:25:00Z",
+          "confirmed_at": "2026-07-10T09:25:00Z",
           "id": "column-discontinued-refund-paid",
           "paid_minor": 3900,
           "receipt_id": "column-discontinued-refund-deducted"
         }
       },
-      "route_read_confirmation_subscription-payment_subscribe-and-open_post_2": {
+      "route_read_confirmation_subscription-payment_subscribe-and-open_post_4": {
         "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
         "summary": "subscribe-and-open#post",
         "value": {
@@ -137,7 +183,7 @@
           "receipt_id": "subscribe-and-open-transfer"
         }
       },
-      "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_3": {
+      "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
         "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
         "summary": "subscribe-with-prepaid#post",
         "value": {
@@ -160,7 +206,53 @@
           "receipt_id": "subscribe-with-prepaid-deducted"
         }
       },
-      "route_read_contract_subscription_column-discontinued-refund_subscribe_1": {
+      "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+        "description": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。",
+        "summary": "author-onboarding-and-royalty#subscribe-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscriptions/{contractId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-system-design",
+          "id": "author-onboarding-and-royalty-subscribe-1",
+          "price_minor": 3900,
+          "signed_at": "2026-08-10T09:00:00Z"
+        }
+      },
+      "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+        "description": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。",
+        "summary": "author-onboarding-and-royalty#subscribe-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscriptions/{contractId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-system-design",
+          "id": "author-onboarding-and-royalty-subscribe-2",
+          "price_minor": 3900,
+          "signed_at": "2026-08-15T09:00:00Z"
+        }
+      },
+      "route_read_contract_subscription_column-discontinued-refund_subscribe_3": {
         "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，订阅架构实战专栏，标价为39元。",
         "summary": "column-discontinued-refund#subscribe",
         "value": {
@@ -180,10 +272,10 @@
           "column_id": "column-architecture",
           "id": "column-discontinued-refund-subscribe",
           "price_minor": 3900,
-          "signed_at": "2026-07-15T09:00:00Z"
+          "signed_at": "2026-07-10T09:00:00Z"
         }
       },
-      "route_read_contract_subscription_subscribe-and-open_subscribe_2": {
+      "route_read_contract_subscription_subscribe-and-open_subscribe_4": {
         "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
         "summary": "subscribe-and-open#subscribe",
         "value": {
@@ -206,7 +298,7 @@
           "signed_at": "2026-07-01T09:00:00Z"
         }
       },
-      "route_read_contract_subscription_subscribe-with-prepaid_subscribe_3": {
+      "route_read_contract_subscription_subscribe-with-prepaid_subscribe_5": {
         "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
         "summary": "subscribe-with-prepaid#subscribe",
         "value": {
@@ -229,7 +321,7 @@
           "signed_at": "2026-07-10T09:00:00Z"
         }
       },
-      "route_read_contract_subscription_unpaid-at-deadline_subscribe_4": {
+      "route_read_contract_subscription_unpaid-at-deadline_subscribe_6": {
         "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
         "summary": "unpaid-at-deadline#subscribe",
         "value": {
@@ -269,9 +361,9 @@
               "templated": true
             }
           },
-          "expired_at": "2026-07-16T09:30:00Z",
+          "expired_at": "2026-07-11T09:30:00Z",
           "id": "column-discontinued-refund-open",
-          "started_at": "2026-07-15T09:30:00Z"
+          "started_at": "2026-07-10T09:30:00Z"
         }
       },
       "route_read_request_access_subscribe-and-open_open_2": {
@@ -319,7 +411,7 @@
         }
       },
       "route_read_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-        "description": "因架构实战专栏发生断更下架，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
+        "description": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
         "summary": "column-discontinued-refund#request-refund",
         "value": {
           "_links": {
@@ -339,13 +431,59 @@
           "expired_at": "2026-08-01T10:00:00Z",
           "id": "column-discontinued-refund-request-refund",
           "payment_confirmation_id": "column-discontinued-refund-paid",
-          "reason": "专栏断更下架",
+          "reason": "作者交稿超期触发专栏断更下架",
           "refund_due_minor": 3900,
           "started_at": "2026-07-25T10:00:00Z"
         }
       },
-      "route_read_request_subscription-payment_column-discontinued-refund_bill_1": {
-        "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月16日 09:00（UTC）。",
+      "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+        "description": "内容提供方就首笔订阅发出39元的《订阅款申请》。",
+        "summary": "author-onboarding-and-royalty#bill-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+              "templated": true
+            }
+          },
+          "amount_due_minor": 3900,
+          "expired_at": "2026-08-11T09:00:00Z",
+          "id": "author-onboarding-and-royalty-bill-1",
+          "started_at": "2026-08-10T09:00:00Z"
+        }
+      },
+      "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+        "description": "内容提供方就第二笔订阅发出39元的《订阅款申请》。",
+        "summary": "author-onboarding-and-royalty#bill-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+              "templated": true
+            }
+          },
+          "amount_due_minor": 3900,
+          "expired_at": "2026-08-16T09:00:00Z",
+          "id": "author-onboarding-and-royalty-bill-2",
+          "started_at": "2026-08-15T09:00:00Z"
+        }
+      },
+      "route_read_request_subscription-payment_column-discontinued-refund_bill_3": {
+        "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月11日 09:00（UTC）。",
         "summary": "column-discontinued-refund#bill",
         "value": {
           "_links": {
@@ -362,12 +500,12 @@
             }
           },
           "amount_due_minor": 3900,
-          "expired_at": "2026-07-16T09:00:00Z",
+          "expired_at": "2026-07-11T09:00:00Z",
           "id": "column-discontinued-refund-bill",
-          "started_at": "2026-07-15T09:00:00Z"
+          "started_at": "2026-07-10T09:00:00Z"
         }
       },
-      "route_read_request_subscription-payment_subscribe-and-open_bill_2": {
+      "route_read_request_subscription-payment_subscribe-and-open_bill_4": {
         "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
         "summary": "subscribe-and-open#bill",
         "value": {
@@ -390,7 +528,7 @@
           "started_at": "2026-07-01T09:00:00Z"
         }
       },
-      "route_read_request_subscription-payment_subscribe-with-prepaid_bill_3": {
+      "route_read_request_subscription-payment_subscribe-with-prepaid_bill_5": {
         "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
         "summary": "subscribe-with-prepaid#bill",
         "value": {
@@ -413,7 +551,7 @@
           "started_at": "2026-07-10T09:00:00Z"
         }
       },
-      "route_read_request_subscription-payment_unpaid-at-deadline_bill_4": {
+      "route_read_request_subscription-payment_unpaid-at-deadline_bill_6": {
         "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
         "summary": "unpaid-at-deadline#bill",
         "value": {
@@ -555,7 +693,7 @@
               }
             },
             "column_id": "column-architecture",
-            "confirmed_at": "2026-07-15T09:30:00Z",
+            "confirmed_at": "2026-07-10T09:30:00Z",
             "id": "column-discontinued-refund-grant"
           },
           {
@@ -715,7 +853,45 @@
                 "templated": true
               }
             },
-            "confirmed_at": "2026-07-15T09:25:00Z",
+            "confirmed_at": "2026-08-10T10:15:00Z",
+            "id": "author-onboarding-and-royalty-paid-1",
+            "paid_minor": 3900,
+            "receipt_id": "author-onboarding-and-royalty-deducted-1"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-08-15T10:15:00Z",
+            "id": "author-onboarding-and-royalty-paid-2",
+            "paid_minor": 3900,
+            "receipt_id": "author-onboarding-and-royalty-deducted-2"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-10T09:25:00Z",
             "id": "column-discontinued-refund-paid",
             "paid_minor": 3900,
             "receipt_id": "column-discontinued-refund-deducted"
@@ -822,10 +998,48 @@
                 "templated": true
               }
             },
+            "column_id": "column-system-design",
+            "id": "author-onboarding-and-royalty-subscribe-1",
+            "price_minor": 3900,
+            "signed_at": "2026-08-10T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscriptions/{contractId}",
+                "templated": true
+              }
+            },
+            "column_id": "column-system-design",
+            "id": "author-onboarding-and-royalty-subscribe-2",
+            "price_minor": 3900,
+            "signed_at": "2026-08-15T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscriptions/{contractId}",
+                "templated": true
+              }
+            },
             "column_id": "column-architecture",
             "id": "column-discontinued-refund-subscribe",
             "price_minor": 3900,
-            "signed_at": "2026-07-15T09:00:00Z"
+            "signed_at": "2026-07-10T09:00:00Z"
           },
           {
             "_links": {
@@ -946,9 +1160,9 @@
                 "templated": true
               }
             },
-            "expired_at": "2026-07-16T09:30:00Z",
+            "expired_at": "2026-07-11T09:30:00Z",
             "id": "column-discontinued-refund-open",
-            "started_at": "2026-07-15T09:30:00Z"
+            "started_at": "2026-07-10T09:30:00Z"
           },
           {
             "_links": {
@@ -1048,7 +1262,7 @@
             "expired_at": "2026-08-01T10:00:00Z",
             "id": "column-discontinued-refund-request-refund",
             "payment_confirmation_id": "column-discontinued-refund-paid",
-            "reason": "专栏断更下架",
+            "reason": "作者交稿超期触发专栏断更下架",
             "refund_due_minor": 3900,
             "started_at": "2026-07-25T10:00:00Z"
           }
@@ -1142,9 +1356,47 @@
               }
             },
             "amount_due_minor": 3900,
-            "expired_at": "2026-07-16T09:00:00Z",
+            "expired_at": "2026-08-11T09:00:00Z",
+            "id": "author-onboarding-and-royalty-bill-1",
+            "started_at": "2026-08-10T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                "templated": true
+              }
+            },
+            "amount_due_minor": 3900,
+            "expired_at": "2026-08-16T09:00:00Z",
+            "id": "author-onboarding-and-royalty-bill-2",
+            "started_at": "2026-08-15T09:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                "templated": true
+              }
+            },
+            "amount_due_minor": 3900,
+            "expired_at": "2026-07-11T09:00:00Z",
             "id": "column-discontinued-refund-bill",
-            "started_at": "2026-07-15T09:00:00Z"
+            "started_at": "2026-07-10T09:00:00Z"
           },
           {
             "_links": {
@@ -1315,7 +1567,7 @@
                         }
                       },
                       "column_id": "column-architecture",
-                      "confirmed_at": "2026-07-15T09:30:00Z",
+                      "confirmed_at": "2026-07-10T09:30:00Z",
                       "id": "column-discontinued-refund-grant"
                     }
                   },
@@ -1451,9 +1703,9 @@
                           "templated": true
                         }
                       },
-                      "expired_at": "2026-07-16T09:30:00Z",
+                      "expired_at": "2026-07-11T09:30:00Z",
                       "id": "column-discontinued-refund-open",
-                      "started_at": "2026-07-15T09:30:00Z"
+                      "started_at": "2026-07-10T09:30:00Z"
                     }
                   },
                   "route_read_request_access_subscribe-and-open_open_2": {
@@ -1563,7 +1815,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                    "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，同时确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
+                    "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
                     "summary": "column-discontinued-refund#refunded",
                     "value": {
                       "_links": {
@@ -1634,7 +1886,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-                    "description": "因架构实战专栏发生断更下架，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
+                    "description": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
                     "summary": "column-discontinued-refund#request-refund",
                     "value": {
                       "_links": {
@@ -1667,7 +1919,7 @@
                       "expired_at": "2026-08-01T10:00:00Z",
                       "id": "column-discontinued-refund-request-refund",
                       "payment_confirmation_id": "column-discontinued-refund-paid",
-                      "reason": "专栏断更下架",
+                      "reason": "作者交稿超期触发专栏断更下架",
                       "refund_due_minor": 3900,
                       "started_at": "2026-07-25T10:00:00Z"
                     }
@@ -1708,7 +1960,123 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_confirmation_subscription-payment_column-discontinued-refund_paid_1": {
+                  "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+                    "description": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。",
+                    "summary": "author-onboarding-and-royalty#paid-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-10T10:15:00Z",
+                      "id": "author-onboarding-and-royalty-paid-1",
+                      "paid_minor": 3900,
+                      "receipt_id": "author-onboarding-and-royalty-deducted-1"
+                    }
+                  },
+                  "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+                    "description": "订阅方登记第二笔《订阅款到账确认》，确认8月周期内第2笔实收39元。",
+                    "summary": "author-onboarding-and-royalty#paid-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-15T10:15:00Z",
+                      "id": "author-onboarding-and-royalty-paid-2",
+                      "paid_minor": 3900,
+                      "receipt_id": "author-onboarding-and-royalty-deducted-2"
+                    }
+                  },
+                  "route_read_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
                     "description": "订阅方凭《预付费扣款凭证》登记《订阅款到账确认》，实付39元。",
                     "summary": "column-discontinued-refund#paid",
                     "value": {
@@ -1751,18 +2119,22 @@
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
                           "templated": true
                         },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                           "templated": true
                         }
                       },
-                      "confirmed_at": "2026-07-15T09:25:00Z",
+                      "confirmed_at": "2026-07-10T09:25:00Z",
                       "id": "column-discontinued-refund-paid",
                       "paid_minor": 3900,
                       "receipt_id": "column-discontinued-refund-deducted"
                     }
                   },
-                  "route_read_confirmation_subscription-payment_subscribe-and-open_post_2": {
+                  "route_read_confirmation_subscription-payment_subscribe-and-open_post_4": {
                     "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                     "summary": "subscribe-and-open#post",
                     "value": {
@@ -1805,6 +2177,10 @@
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
                           "templated": true
                         },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                           "templated": true
@@ -1816,7 +2192,7 @@
                       "receipt_id": "subscribe-and-open-transfer"
                     }
                   },
-                  "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_3": {
+                  "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
                     "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
                     "summary": "subscribe-with-prepaid#post",
                     "value": {
@@ -1857,6 +2233,10 @@
                         },
                         "ev:request-discontinuation-refund": {
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
                           "templated": true
                         },
                         "self": {
@@ -1906,8 +2286,80 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_request_subscription-payment_column-discontinued-refund_bill_1": {
-                    "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月16日 09:00（UTC）。",
+                  "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+                    "description": "内容提供方就首笔订阅发出39元的《订阅款申请》。",
+                    "summary": "author-onboarding-and-royalty#bill-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "name": "confirmation.subscription-payment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-08-11T09:00:00Z",
+                      "id": "author-onboarding-and-royalty-bill-1",
+                      "started_at": "2026-08-10T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+                    "description": "内容提供方就第二笔订阅发出39元的《订阅款申请》。",
+                    "summary": "author-onboarding-and-royalty#bill-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "name": "confirmation.subscription-payment",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-08-16T09:00:00Z",
+                      "id": "author-onboarding-and-royalty-bill-2",
+                      "started_at": "2026-08-15T09:00:00Z"
+                    }
+                  },
+                  "route_read_request_subscription-payment_column-discontinued-refund_bill_3": {
+                    "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月11日 09:00（UTC）。",
                     "summary": "column-discontinued-refund#bill",
                     "value": {
                       "_links": {
@@ -1937,12 +2389,12 @@
                         }
                       },
                       "amount_due_minor": 3900,
-                      "expired_at": "2026-07-16T09:00:00Z",
+                      "expired_at": "2026-07-11T09:00:00Z",
                       "id": "column-discontinued-refund-bill",
-                      "started_at": "2026-07-15T09:00:00Z"
+                      "started_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_read_request_subscription-payment_subscribe-and-open_bill_2": {
+                  "route_read_request_subscription-payment_subscribe-and-open_bill_4": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                     "summary": "subscribe-and-open#bill",
                     "value": {
@@ -1978,7 +2430,7 @@
                       "started_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_read_request_subscription-payment_subscribe-with-prepaid_bill_3": {
+                  "route_read_request_subscription-payment_subscribe-with-prepaid_bill_5": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
                     "summary": "subscribe-with-prepaid#bill",
                     "value": {
@@ -2014,7 +2466,7 @@
                       "started_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_read_request_subscription-payment_unpaid-at-deadline_bill_4": {
+                  "route_read_request_subscription-payment_unpaid-at-deadline_bill_6": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
@@ -2076,7 +2528,23 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_sign_contract_subscription_column-discontinued-refund_subscribe_1": {
+                "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+                  "description": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。",
+                  "summary": "author-onboarding-and-royalty#subscribe-1",
+                  "value": {
+                    "column_id": "column-system-design",
+                    "price_minor": 3900
+                  }
+                },
+                "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+                  "description": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。",
+                  "summary": "author-onboarding-and-royalty#subscribe-2",
+                  "value": {
+                    "column_id": "column-system-design",
+                    "price_minor": 3900
+                  }
+                },
+                "route_sign_contract_subscription_column-discontinued-refund_subscribe_3": {
                   "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，订阅架构实战专栏，标价为39元。",
                   "summary": "column-discontinued-refund#subscribe",
                   "value": {
@@ -2084,7 +2552,7 @@
                     "price_minor": 3900
                   }
                 },
-                "route_sign_contract_subscription_subscribe-and-open_subscribe_2": {
+                "route_sign_contract_subscription_subscribe-and-open_subscribe_4": {
                   "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "subscribe-and-open#subscribe",
                   "value": {
@@ -2092,7 +2560,7 @@
                     "price_minor": 3900
                   }
                 },
-                "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_3": {
+                "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5": {
                   "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
                   "summary": "subscribe-with-prepaid#subscribe",
                   "value": {
@@ -2100,7 +2568,7 @@
                     "price_minor": 3900
                   }
                 },
-                "route_sign_contract_subscription_unpaid-at-deadline_subscribe_4": {
+                "route_sign_contract_subscription_unpaid-at-deadline_subscribe_6": {
                   "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                   "summary": "unpaid-at-deadline#subscribe",
                   "value": {
@@ -2146,7 +2614,105 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_sign_contract_subscription_column-discontinued-refund_subscribe_1": {
+                  "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+                    "description": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。",
+                    "summary": "author-onboarding-and-royalty#subscribe-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-system-design",
+                      "id": "author-onboarding-and-royalty-subscribe-1",
+                      "price_minor": 3900,
+                      "signed_at": "2026-08-10T09:00:00Z"
+                    }
+                  },
+                  "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+                    "description": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。",
+                    "summary": "author-onboarding-and-royalty#subscribe-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-system-design",
+                      "id": "author-onboarding-and-royalty-subscribe-2",
+                      "price_minor": 3900,
+                      "signed_at": "2026-08-15T09:00:00Z"
+                    }
+                  },
+                  "route_sign_contract_subscription_column-discontinued-refund_subscribe_3": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，订阅架构实战专栏，标价为39元。",
                     "summary": "column-discontinued-refund#subscribe",
                     "value": {
@@ -2192,10 +2758,10 @@
                       "column_id": "column-architecture",
                       "id": "column-discontinued-refund-subscribe",
                       "price_minor": 3900,
-                      "signed_at": "2026-07-15T09:00:00Z"
+                      "signed_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_sign_contract_subscription_subscribe-and-open_subscribe_2": {
+                  "route_sign_contract_subscription_subscribe-and-open_subscribe_4": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
@@ -2244,7 +2810,7 @@
                       "signed_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_3": {
+                  "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
                     "summary": "subscribe-with-prepaid#subscribe",
                     "value": {
@@ -2293,7 +2859,7 @@
                       "signed_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_sign_contract_subscription_unpaid-at-deadline_subscribe_4": {
+                  "route_sign_contract_subscription_unpaid-at-deadline_subscribe_6": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
@@ -2391,7 +2957,105 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_contract_subscription_column-discontinued-refund_subscribe_1": {
+                  "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+                    "description": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。",
+                    "summary": "author-onboarding-and-royalty#subscribe-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-system-design",
+                      "id": "author-onboarding-and-royalty-subscribe-1",
+                      "price_minor": 3900,
+                      "signed_at": "2026-08-10T09:00:00Z"
+                    }
+                  },
+                  "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+                    "description": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。",
+                    "summary": "author-onboarding-and-royalty#subscribe-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:party": [
+                          {
+                            "href": "/publishers/{publisherId}",
+                            "name": "party.publisher",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment",
+                          "templated": true
+                        },
+                        "ev:subject": [
+                          {
+                            "href": "/publishers/{publisherId}/columns/{columnId}",
+                            "name": "thing.column",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/subscriptions/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "column_id": "column-system-design",
+                      "id": "author-onboarding-and-royalty-subscribe-2",
+                      "price_minor": 3900,
+                      "signed_at": "2026-08-15T09:00:00Z"
+                    }
+                  },
+                  "route_read_contract_subscription_column-discontinued-refund_subscribe_3": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，订阅架构实战专栏，标价为39元。",
                     "summary": "column-discontinued-refund#subscribe",
                     "value": {
@@ -2437,10 +3101,10 @@
                       "column_id": "column-architecture",
                       "id": "column-discontinued-refund-subscribe",
                       "price_minor": 3900,
-                      "signed_at": "2026-07-15T09:00:00Z"
+                      "signed_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_read_contract_subscription_subscribe-and-open_subscribe_2": {
+                  "route_read_contract_subscription_subscribe-and-open_subscribe_4": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "subscribe-and-open#subscribe",
                     "value": {
@@ -2489,7 +3153,7 @@
                       "signed_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_read_contract_subscription_subscribe-with-prepaid_subscribe_3": {
+                  "route_read_contract_subscription_subscribe-with-prepaid_subscribe_5": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。",
                     "summary": "subscribe-with-prepaid#subscribe",
                     "value": {
@@ -2538,7 +3202,7 @@
                       "signed_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_read_contract_subscription_unpaid-at-deadline_subscribe_4": {
+                  "route_read_contract_subscription_unpaid-at-deadline_subscribe_6": {
                     "description": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏。本次订阅价格为39元。",
                     "summary": "unpaid-at-deadline#subscribe",
                     "value": {
@@ -2673,9 +3337,9 @@
                           "templated": true
                         }
                       },
-                      "expired_at": "2026-07-16T09:30:00Z",
+                      "expired_at": "2026-07-11T09:30:00Z",
                       "id": "column-discontinued-refund-open",
-                      "started_at": "2026-07-15T09:30:00Z"
+                      "started_at": "2026-07-10T09:30:00Z"
                     }
                   },
                   "route_request_request_access_subscribe-and-open_open_2": {
@@ -2833,7 +3497,7 @@
                         }
                       },
                       "column_id": "column-architecture",
-                      "confirmed_at": "2026-07-15T09:30:00Z",
+                      "confirmed_at": "2026-07-10T09:30:00Z",
                       "id": "column-discontinued-refund-grant"
                     }
                   },
@@ -2944,12 +3608,12 @@
             "application/json": {
               "examples": {
                 "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-                  "description": "因架构实战专栏发生断更下架，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
+                  "description": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
                   "summary": "column-discontinued-refund#request-refund",
                   "value": {
                     "column_id": "column-architecture",
                     "payment_confirmation_id": "column-discontinued-refund-paid",
-                    "reason": "专栏断更下架"
+                    "reason": "作者交稿超期触发专栏断更下架"
                   }
                 }
               },
@@ -2986,7 +3650,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-                    "description": "因架构实战专栏发生断更下架，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
+                    "description": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
                     "summary": "column-discontinued-refund#request-refund",
                     "value": {
                       "_links": {
@@ -3010,7 +3674,7 @@
                       "expired_at": "2026-08-01T10:00:00Z",
                       "id": "column-discontinued-refund-request-refund",
                       "payment_confirmation_id": "column-discontinued-refund-paid",
-                      "reason": "专栏断更下架",
+                      "reason": "作者交稿超期触发专栏断更下架",
                       "refund_due_minor": 3900,
                       "started_at": "2026-07-25T10:00:00Z"
                     }
@@ -3064,7 +3728,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                  "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，同时确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
+                  "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
                   "summary": "column-discontinued-refund#refunded",
                   "value": {
                     "free_reaccess_eligible": true,
@@ -3116,7 +3780,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                    "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，同时确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
+                    "description": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。",
                     "summary": "column-discontinued-refund#refunded",
                     "value": {
                       "_links": {
@@ -3194,22 +3858,32 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_request_request_subscription-payment_column-discontinued-refund_bill_1": {
-                  "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月16日 09:00（UTC）。",
+                "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+                  "description": "内容提供方就首笔订阅发出39元的《订阅款申请》。",
+                  "summary": "author-onboarding-and-royalty#bill-1",
+                  "value": {}
+                },
+                "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+                  "description": "内容提供方就第二笔订阅发出39元的《订阅款申请》。",
+                  "summary": "author-onboarding-and-royalty#bill-2",
+                  "value": {}
+                },
+                "route_request_request_subscription-payment_column-discontinued-refund_bill_3": {
+                  "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月11日 09:00（UTC）。",
                   "summary": "column-discontinued-refund#bill",
                   "value": {}
                 },
-                "route_request_request_subscription-payment_subscribe-and-open_bill_2": {
+                "route_request_request_subscription-payment_subscribe-and-open_bill_4": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                   "summary": "subscribe-and-open#bill",
                   "value": {}
                 },
-                "route_request_request_subscription-payment_subscribe-with-prepaid_bill_3": {
+                "route_request_request_subscription-payment_subscribe-with-prepaid_bill_5": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
                   "summary": "subscribe-with-prepaid#bill",
                   "value": {}
                 },
-                "route_request_request_subscription-payment_unpaid-at-deadline_bill_4": {
+                "route_request_request_subscription-payment_unpaid-at-deadline_bill_6": {
                   "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                   "summary": "unpaid-at-deadline#bill",
                   "value": {}
@@ -3229,8 +3903,62 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_request_request_subscription-payment_column-discontinued-refund_bill_1": {
-                    "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月16日 09:00（UTC）。",
+                  "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+                    "description": "内容提供方就首笔订阅发出39元的《订阅款申请》。",
+                    "summary": "author-onboarding-and-royalty#bill-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-08-11T09:00:00Z",
+                      "id": "author-onboarding-and-royalty-bill-1",
+                      "started_at": "2026-08-10T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+                    "description": "内容提供方就第二笔订阅发出39元的《订阅款申请》。",
+                    "summary": "author-onboarding-and-royalty#bill-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-subscription-payment": {
+                          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 3900,
+                      "expired_at": "2026-08-16T09:00:00Z",
+                      "id": "author-onboarding-and-royalty-bill-2",
+                      "started_at": "2026-08-15T09:00:00Z"
+                    }
+                  },
+                  "route_request_request_subscription-payment_column-discontinued-refund_bill_3": {
+                    "description": "内容提供方按《专栏订阅合同》向订阅方发出39元的《订阅款申请》，有效至7月11日 09:00（UTC）。",
                     "summary": "column-discontinued-refund#bill",
                     "value": {
                       "_links": {
@@ -3251,12 +3979,12 @@
                         }
                       },
                       "amount_due_minor": 3900,
-                      "expired_at": "2026-07-16T09:00:00Z",
+                      "expired_at": "2026-07-11T09:00:00Z",
                       "id": "column-discontinued-refund-bill",
-                      "started_at": "2026-07-15T09:00:00Z"
+                      "started_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_request_request_subscription-payment_subscribe-and-open_bill_2": {
+                  "route_request_request_subscription-payment_subscribe-and-open_bill_4": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月2日 09:00（UTC）。",
                     "summary": "subscribe-and-open#bill",
                     "value": {
@@ -3283,7 +4011,7 @@
                       "started_at": "2026-07-01T09:00:00Z"
                     }
                   },
-                  "route_request_request_subscription-payment_subscribe-with-prepaid_bill_3": {
+                  "route_request_request_subscription-payment_subscribe-with-prepaid_bill_5": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
                     "summary": "subscribe-with-prepaid#bill",
                     "value": {
@@ -3310,7 +4038,7 @@
                       "started_at": "2026-07-10T09:00:00Z"
                     }
                   },
-                  "route_request_request_subscription-payment_unpaid-at-deadline_bill_4": {
+                  "route_request_request_subscription-payment_unpaid-at-deadline_bill_6": {
                     "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》。这张账单自发起起24小时有效，付款截止时间为7月7日 09:00（UTC）。",
                     "summary": "unpaid-at-deadline#bill",
                     "value": {
@@ -3385,22 +4113,32 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_1": {
+                "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+                  "description": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。",
+                  "summary": "author-onboarding-and-royalty#paid-1",
+                  "value": {}
+                },
+                "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+                  "description": "订阅方登记第二笔《订阅款到账确认》，确认8月周期内第2笔实收39元。",
+                  "summary": "author-onboarding-and-royalty#paid-2",
+                  "value": {}
+                },
+                "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
                   "description": "订阅方凭《预付费扣款凭证》登记《订阅款到账确认》，实付39元。",
                   "summary": "column-discontinued-refund#paid",
                   "value": {}
                 },
-                "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_2": {
+                "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
                   "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                   "summary": "subscribe-and-open#post",
                   "value": {}
                 },
-                "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_3": {
+                "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
                   "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
                   "summary": "subscribe-with-prepaid#post",
                   "value": {}
                 },
-                "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_4": {
+                "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
                   "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                   "summary": "unpaid-at-deadline#expired-payment",
                   "value": {}
@@ -3420,7 +4158,115 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_1": {
+                  "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+                    "description": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。",
+                    "summary": "author-onboarding-and-royalty#paid-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-10T10:15:00Z",
+                      "id": "author-onboarding-and-royalty-paid-1",
+                      "paid_minor": 3900,
+                      "receipt_id": "author-onboarding-and-royalty-deducted-1"
+                    }
+                  },
+                  "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+                    "description": "订阅方登记第二笔《订阅款到账确认》，确认8月周期内第2笔实收39元。",
+                    "summary": "author-onboarding-and-royalty#paid-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:capability-payment-proof": [
+                          {
+                            "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                            "name": "confirmation.prepaid-deduction",
+                            "templated": true
+                          },
+                          {
+                            "href": "/transfer-confirmations/{transferConfirmationId}",
+                            "name": "confirmation.transfer",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+                            "name": "request.subscription-payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-access": {
+                          "href": "/subscriptions/{contractId}/access",
+                          "templated": true
+                        },
+                        "ev:request-discontinuation-refund": {
+                          "href": "/subscriptions/{contractId}/discontinuation-refund",
+                          "templated": true
+                        },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-15T10:15:00Z",
+                      "id": "author-onboarding-and-royalty-paid-2",
+                      "paid_minor": 3900,
+                      "receipt_id": "author-onboarding-and-royalty-deducted-2"
+                    }
+                  },
+                  "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
                     "description": "订阅方凭《预付费扣款凭证》登记《订阅款到账确认》，实付39元。",
                     "summary": "column-discontinued-refund#paid",
                     "value": {
@@ -3459,18 +4305,22 @@
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
                           "templated": true
                         },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                           "templated": true
                         }
                       },
-                      "confirmed_at": "2026-07-15T09:25:00Z",
+                      "confirmed_at": "2026-07-10T09:25:00Z",
                       "id": "column-discontinued-refund-paid",
                       "paid_minor": 3900,
                       "receipt_id": "column-discontinued-refund-deducted"
                     }
                   },
-                  "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_2": {
+                  "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
                     "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
                     "summary": "subscribe-and-open#post",
                     "value": {
@@ -3509,6 +4359,10 @@
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
                           "templated": true
                         },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                           "templated": true
@@ -3520,7 +4374,7 @@
                       "receipt_id": "subscribe-and-open-transfer"
                     }
                   },
-                  "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_3": {
+                  "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
                     "description": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。",
                     "summary": "subscribe-with-prepaid#post",
                     "value": {
@@ -3559,6 +4413,10 @@
                           "href": "/subscriptions/{contractId}/discontinuation-refund",
                           "templated": true
                         },
+                        "ev:request-royalty-settlement": {
+                          "href": "/author-creations/{contractId}/royalty-settlements",
+                          "templated": true
+                        },
                         "self": {
                           "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
                           "templated": true
@@ -3592,7 +4450,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_4": {
+                  "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
                     "description": "订阅方在《订阅款申请》发出25小时后，尝试向内容提供方登记《订阅款到账确认》。账单的24小时付款窗口已关闭，这次登记预期不予受理。",
                     "summary": "unpaid-at-deadline#expired-payment",
                     "value": {

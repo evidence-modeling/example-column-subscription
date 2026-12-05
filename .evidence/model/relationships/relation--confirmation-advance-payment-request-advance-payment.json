@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.advance-payment-request.advance-payment",
+  "kind": "references",
+  "sourceRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+  "targetRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+  "label": "对预付稿费申请出具支付凭证",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

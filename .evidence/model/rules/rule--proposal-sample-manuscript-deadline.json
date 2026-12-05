@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.sample-manuscript-deadline",
+  "kind": "derivation",
+  "label": "试写大纲与样稿自提交起 7 天有效",
+  "description": "试写大纲与样稿自提交起 168 小时有效",
+  "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "bindings": {
+    "self": {
+      "ref": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "attribute": "expired_at"
+  }
+}

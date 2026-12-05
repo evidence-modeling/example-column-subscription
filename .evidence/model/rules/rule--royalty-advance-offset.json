@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.royalty-advance-offset",
+  "kind": "derivation",
+  "label": "按已付预付款金额对毛分成执行先抵扣",
+  "description": "当期预付款抵扣金额取毛分成与已付预付稿费中的较小值",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    },
+    "advance": {
+      "ref": "052d19e6-cf20-5983-b576-c86b86b5be5d"
+    }
+  },
+  "expression": "req.gross_royalty_minor > advance.paid_minor ? advance.paid_minor : req.gross_royalty_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "attribute": "advance_offset_minor"
+  }
+}

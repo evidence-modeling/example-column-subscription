@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.manuscript-delivery-index",
+  "kind": "derivation",
+  "label": "交稿确认沿用申请指定的章节序号",
+  "description": "交稿确认沿用章节交稿申请指定的章节序号",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "8e037162-f67a-523a-bef6-583816db1dea"
+    }
+  },
+  "expression": "req.chapter_index",
+  "resultType": "int",
+  "target": {
+    "entityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "attribute": "chapter_index"
+  }
+}

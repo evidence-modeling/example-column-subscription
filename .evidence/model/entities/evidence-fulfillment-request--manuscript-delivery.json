@@ -1,0 +1,54 @@
+{
+  "type": "entity",
+  "id": "8e037162-f67a-523a-bef6-583816db1dea",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Manuscript Delivery Request",
+  "label": "章节交稿申请",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+  "fulfillmentAction": "按约定周期向平台交付专栏章节文稿",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "交稿截止时间",
+      "meaning": "本章文稿交付截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.manuscript-delivery-deadline"
+    },
+    {
+      "name": "chapter_id",
+      "label": "约定章节编号",
+      "meaning": "约定交付的专栏章节编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "chapter_index",
+      "label": "章节序号",
+      "meaning": "专栏章节顺序编号",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "request.manuscript-delivery"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.author-creation-evidence.editorial-approval",
+  "kind": "references",
+  "sourceRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "targetRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+  "label": "承接立项评审通过凭证并保留审计追溯",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 0,
+    "max": 1
+  }
+}

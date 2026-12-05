@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.royalty-settlement-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "requestRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+  },
+  "label": "分成实付金额须等于净应付分成并在结算窗口内确认",
+  "description": "核验分成结算回执的实付金额等于盈余实付分成金额且在窗口内确认",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    },
+    "confirmation": {
+      "ref": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea"
+    }
+  },
+  "expression": "confirmation.paid_minor == req.net_payout_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

@@ -1,5 +1,5 @@
 {
-  "aggregateDigest": "ddb3e3067c52a88cd1274d4b50f57153bbe07f7576b2b331d344ca424ad10df5",
+  "aggregateDigest": "5b9781a2cb294bd686d66f814fb68d8191a3088e3b5bd54e59314dfa86c6b511",
   "contexts": [
     {
       "contextId": "17f25936-e4d9-527e-8b5f-5f053debe73c",
@@ -8,6 +8,16 @@
     },
     {
       "contextId": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
       "issues": [],
       "status": "synced"
     },
@@ -23,7 +33,7 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:854392585666a10249e40a05468ccf8f566321f5dcdaacae38edc9c25ef69c73",
+  "modelDigest": "sha256:eda0d5f56bf401da2e412a1f01815b27887b4902f8025cb7e4877419c779530e",
   "modelId": "column-subscription",
   "releaseAuthorized": false,
   "schemaVersion": 1,

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.author-breach-penalty-missed",
+  "kind": "derivation",
+  "label": "断更违约金申请关联超期的章节交稿申请编号",
+  "description": "断更违约金申请自动记录违约的章节交稿申请编号",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "missed": {
+      "ref": "8e037162-f67a-523a-bef6-583816db1dea"
+    }
+  },
+  "expression": "missed.id",
+  "resultType": "id",
+  "target": {
+    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+    "attribute": "missed_request_id"
+  }
+}

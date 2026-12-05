@@ -1,0 +1,53 @@
+{
+  "type": "entity",
+  "id": "5f5bb769-3754-5080-938a-96f71b415ada",
+  "category": "evidence",
+  "kind": "rfp",
+  "name": "Topic Proposal",
+  "label": "专栏选题意向",
+  "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "responsibleRoleRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.rfp.topic-proposal-deadline"
+    },
+    {
+      "name": "topic_title",
+      "label": "选题名称",
+      "meaning": "拟定专栏选题标题",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "target_chapters",
+      "label": "约定文章数",
+      "meaning": "拟定的专栏计划章节数",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "rfp.topic-proposal"
+}

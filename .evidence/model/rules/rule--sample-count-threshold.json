@@ -1,0 +1,20 @@
+{
+  "type": "rule",
+  "id": "rule.sample-count-threshold",
+  "kind": "eligibility",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  },
+  "label": "经试写立项签约须满足累计至少 3 篇样稿门槛",
+  "description": "通过试写立项渠道签署作者创作协议时，累计试写样稿篇数须达到 3 篇门槛",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "samples": {
+      "ref": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "cardinality": "many"
+    }
+  },
+  "expression": "size(samples) == 0 || samples.exists(s, s.sample_chapter_count >= 3)",
+  "resultType": "bool"
+}

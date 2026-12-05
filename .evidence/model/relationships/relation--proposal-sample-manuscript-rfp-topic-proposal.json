@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.sample-manuscript-rfp.topic-proposal",
+  "kind": "references",
+  "sourceRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+  "targetRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+  "label": "围绕选题意向提交并打磨大纲与样稿",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

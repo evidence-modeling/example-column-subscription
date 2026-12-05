@@ -1,7 +1,27 @@
 {
   "components": {
     "examples": {
-      "route_read_party_publisher_column-discontinued-refund_register-publisher_1": {
+      "route_read_party_publisher_author-onboarding-and-royalty_register-publisher_1": {
+        "summary": "author-onboarding-and-royalty#register-publisher",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      "route_read_party_publisher_column-discontinued-refund_register-publisher_2": {
         "summary": "column-discontinued-refund#register-publisher",
         "value": {
           "_links": {
@@ -21,7 +41,7 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-and-open_register-publisher_2": {
+      "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
         "summary": "subscribe-and-open#register-publisher",
         "value": {
           "_links": {
@@ -41,7 +61,7 @@
           "id": "publisher-main"
         }
       },
-      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_3": {
+      "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
         "summary": "subscribe-with-prepaid#register-publisher",
         "value": {
           "_links": {
@@ -61,7 +81,47 @@
           "id": "publisher-main"
         }
       },
-      "route_read_thing_chapter_column-discontinued-refund_register-chapter_1": {
+      "route_read_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
+        "summary": "author-onboarding-and-royalty#register-chapter",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      "route_read_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
+        "summary": "column-discontinued-refund#register-chapter-02",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-arch-02",
+          "title": "第 2 讲：领域隔离实践"
+        }
+      },
+      "route_read_thing_chapter_column-discontinued-refund_register-chapter_2": {
         "summary": "column-discontinued-refund#register-chapter",
         "value": {
           "_links": {
@@ -81,7 +141,7 @@
           "title": "第 1 讲：系统边界与演进"
         }
       },
-      "route_read_thing_chapter_subscribe-and-open_register-chapter_2": {
+      "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
         "summary": "subscribe-and-open#register-chapter",
         "value": {
           "_links": {
@@ -101,7 +161,7 @@
           "title": "开篇"
         }
       },
-      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_3": {
+      "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
         "summary": "subscribe-with-prepaid#register-chapter",
         "value": {
           "_links": {
@@ -121,7 +181,29 @@
           "title": "开篇"
         }
       },
-      "route_read_thing_column_column-discontinued-refund_register-column_1": {
+      "route_read_thing_column_author-onboarding-and-royalty_register-column_1": {
+        "summary": "author-onboarding-and-royalty#register-column",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      "route_read_thing_column_column-discontinued-refund_register-column_2": {
         "summary": "column-discontinued-refund#register-column",
         "value": {
           "_links": {
@@ -138,10 +220,12 @@
             }
           },
           "id": "column-architecture",
+          "planned_chapters": 30,
+          "status": "discontinued",
           "title": "架构实战专栏"
         }
       },
-      "route_read_thing_column_subscribe-and-open_register-column_2": {
+      "route_read_thing_column_subscribe-and-open_register-column_3": {
         "summary": "subscribe-and-open#register-column",
         "value": {
           "_links": {
@@ -161,7 +245,7 @@
           "title": "历史专栏"
         }
       },
-      "route_read_thing_column_subscribe-with-prepaid_register-column_3": {
+      "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
         "summary": "subscribe-with-prepaid#register-column",
         "value": {
           "_links": {
@@ -335,6 +419,23 @@
             },
             "display_name": "内容平台",
             "id": "publisher-main"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}",
+                "templated": true
+              }
+            },
+            "display_name": "内容平台",
+            "id": "publisher-main"
           }
         ],
         "properties": {
@@ -433,8 +534,42 @@
                 "templated": true
               }
             },
+            "id": "chapter-sd-01",
+            "title": "第 1 讲：业务建模起点"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
             "id": "chapter-arch-01",
             "title": "第 1 讲：系统边界与演进"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                "templated": true
+              }
+            },
+            "id": "chapter-arch-02",
+            "title": "第 2 讲：领域隔离实践"
           },
           {
             "_links": {
@@ -567,7 +702,28 @@
                 "templated": true
               }
             },
+            "id": "column-system-design",
+            "planned_chapters": 30,
+            "status": "published",
+            "title": "系统设计内功"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/publishers/{publisherId}/columns/{columnId}",
+                "templated": true
+              }
+            },
             "id": "column-architecture",
+            "planned_chapters": 30,
+            "status": "discontinued",
             "title": "架构实战专栏"
           },
           {
@@ -611,6 +767,26 @@
           },
           "id": {
             "description": "专栏编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planned_chapters": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "专栏计划发布的总章节篇数",
+            "readOnly": true
+          },
+          "status": {
+            "description": "专栏出版状态（draft、published 或 discontinued）",
             "readOnly": true,
             "type": "string"
           },
@@ -671,6 +847,26 @@
             "readOnly": true,
             "type": "string"
           },
+          "planned_chapters": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "专栏计划发布的总章节篇数",
+            "readOnly": true
+          },
+          "status": {
+            "description": "专栏出版状态（draft、published 或 discontinued）",
+            "readOnly": true,
+            "type": "string"
+          },
           "title": {
             "description": "专栏标题",
             "readOnly": true,
@@ -701,7 +897,46 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_list_party_publisher_column-discontinued-refund_register-publisher_1": {
+                  "route_list_party_publisher_author-onboarding-and-royalty_register-publisher_1": {
+                    "summary": "author-onboarding-and-royalty#register-publisher",
+                    "value": {
+                      "_embedded": {
+                        "ev:publishers": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}",
+                                "templated": true
+                              }
+                            },
+                            "display_name": "内容平台",
+                            "id": "publisher-main"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers"
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_party_publisher_column-discontinued-refund_register-publisher_2": {
                     "summary": "column-discontinued-refund#register-publisher",
                     "value": {
                       "_embedded": {
@@ -740,7 +975,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-and-open_register-publisher_2": {
+                  "route_list_party_publisher_subscribe-and-open_register-publisher_3": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_embedded": {
@@ -779,7 +1014,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_3": {
+                  "route_list_party_publisher_subscribe-with-prepaid_register-publisher_4": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_embedded": {
@@ -854,7 +1089,31 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_party_publisher_column-discontinued-refund_register-publisher_1": {
+                  "route_read_party_publisher_author-onboarding-and-royalty_register-publisher_1": {
+                    "summary": "author-onboarding-and-royalty#register-publisher",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-columns": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}",
+                          "templated": true
+                        }
+                      },
+                      "display_name": "内容平台",
+                      "id": "publisher-main"
+                    }
+                  },
+                  "route_read_party_publisher_column-discontinued-refund_register-publisher_2": {
                     "summary": "column-discontinued-refund#register-publisher",
                     "value": {
                       "_links": {
@@ -878,7 +1137,7 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-and-open_register-publisher_2": {
+                  "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
                     "summary": "subscribe-and-open#register-publisher",
                     "value": {
                       "_links": {
@@ -902,7 +1161,7 @@
                       "id": "publisher-main"
                     }
                   },
-                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_3": {
+                  "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
                     "summary": "subscribe-with-prepaid#register-publisher",
                     "value": {
                       "_links": {
@@ -962,7 +1221,49 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_list_thing_column_column-discontinued-refund_register-column_1": {
+                  "route_list_thing_column_author-onboarding-and-royalty_register-column_1": {
+                    "summary": "author-onboarding-and-royalty#register-column",
+                    "value": {
+                      "_embedded": {
+                        "ev:columns": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "column-system-design",
+                            "planned_chapters": 30,
+                            "status": "published",
+                            "title": "系统设计内功"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_column_column-discontinued-refund_register-column_2": {
                     "summary": "column-discontinued-refund#register-column",
                     "value": {
                       "_embedded": {
@@ -982,6 +1283,8 @@
                               }
                             },
                             "id": "column-architecture",
+                            "planned_chapters": 30,
+                            "status": "discontinued",
                             "title": "架构实战专栏"
                           }
                         ]
@@ -1002,7 +1305,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-and-open_register-column_2": {
+                  "route_list_thing_column_subscribe-and-open_register-column_3": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_embedded": {
@@ -1042,7 +1345,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_column_subscribe-with-prepaid_register-column_3": {
+                  "route_list_thing_column_subscribe-with-prepaid_register-column_4": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_embedded": {
@@ -1126,7 +1429,33 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_thing_column_column-discontinued-refund_register-column_1": {
+                  "route_read_thing_column_author-onboarding-and-royalty_register-column_1": {
+                    "summary": "author-onboarding-and-royalty#register-column",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:child-chapters": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "column-system-design",
+                      "planned_chapters": 30,
+                      "status": "published",
+                      "title": "系统设计内功"
+                    }
+                  },
+                  "route_read_thing_column_column-discontinued-refund_register-column_2": {
                     "summary": "column-discontinued-refund#register-column",
                     "value": {
                       "_links": {
@@ -1147,10 +1476,12 @@
                         }
                       },
                       "id": "column-architecture",
+                      "planned_chapters": 30,
+                      "status": "discontinued",
                       "title": "架构实战专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-and-open_register-column_2": {
+                  "route_read_thing_column_subscribe-and-open_register-column_3": {
                     "summary": "subscribe-and-open#register-column",
                     "value": {
                       "_links": {
@@ -1174,7 +1505,7 @@
                       "title": "历史专栏"
                     }
                   },
-                  "route_read_thing_column_subscribe-with-prepaid_register-column_3": {
+                  "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
                     "summary": "subscribe-with-prepaid#register-column",
                     "value": {
                       "_links": {
@@ -1242,7 +1573,87 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_list_thing_chapter_column-discontinued-refund_register-chapter_1": {
+                  "route_list_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
+                    "summary": "author-onboarding-and-royalty#register-chapter",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-sd-01",
+                            "title": "第 1 讲：业务建模起点"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
+                    "summary": "column-discontinued-refund#register-chapter-02",
+                    "value": {
+                      "_embedded": {
+                        "ev:chapters": [
+                          {
+                            "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
+                              "self": {
+                                "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                                "templated": true
+                              }
+                            },
+                            "id": "chapter-arch-02",
+                            "title": "第 2 讲：领域隔离实践"
+                          }
+                        ]
+                      },
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+                          "templated": true
+                        }
+                      },
+                      "total": 1
+                    }
+                  },
+                  "route_list_thing_chapter_column-discontinued-refund_register-chapter_2": {
                     "summary": "column-discontinued-refund#register-chapter",
                     "value": {
                       "_embedded": {
@@ -1282,7 +1693,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-and-open_register-chapter_2": {
+                  "route_list_thing_chapter_subscribe-and-open_register-chapter_4": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_embedded": {
@@ -1322,7 +1733,7 @@
                       "total": 1
                     }
                   },
-                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_3": {
+                  "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_embedded": {
@@ -1414,7 +1825,47 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_thing_chapter_column-discontinued-refund_register-chapter_1": {
+                  "route_read_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
+                    "summary": "author-onboarding-and-royalty#register-chapter",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-sd-01",
+                      "title": "第 1 讲：业务建模起点"
+                    }
+                  },
+                  "route_read_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
+                    "summary": "column-discontinued-refund#register-chapter-02",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+                          "templated": true
+                        }
+                      },
+                      "id": "chapter-arch-02",
+                      "title": "第 2 讲：领域隔离实践"
+                    }
+                  },
+                  "route_read_thing_chapter_column-discontinued-refund_register-chapter_2": {
                     "summary": "column-discontinued-refund#register-chapter",
                     "value": {
                       "_links": {
@@ -1434,7 +1885,7 @@
                       "title": "第 1 讲：系统边界与演进"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-and-open_register-chapter_2": {
+                  "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
                     "summary": "subscribe-and-open#register-chapter",
                     "value": {
                       "_links": {
@@ -1454,7 +1905,7 @@
                       "title": "开篇"
                     }
                   },
-                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_3": {
+                  "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_5": {
                     "summary": "subscribe-with-prepaid#register-chapter",
                     "value": {
                       "_links": {

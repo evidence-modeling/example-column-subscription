@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.royalty-settlement-deadline",
+  "kind": "derivation",
+  "label": "专栏分成结算申请自发起起 7 天内完成支付",
+  "description": "专栏分成结算申请自发起起 168 小时内完成结算支付",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "self": {
+      "ref": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.author-breach-penalty-deadline",
+  "kind": "derivation",
+  "label": "断更违约金申请自发起起 72 小时有效",
+  "description": "断更违约金申请自发起起 72 小时有效",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "self": {
+      "ref": "43924237-1329-5945-b9ae-d69b9a04be81"
+    }
+  },
+  "expression": "self.started_at + duration(\"72h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "entity",
+  "id": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Author Breach Penalty Receipt",
+  "label": "作者断更违约金回执",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "paid_minor",
+      "label": "实付违约金",
+      "meaning": "实付违约金金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "confirmation.author-breach-penalty"
+}

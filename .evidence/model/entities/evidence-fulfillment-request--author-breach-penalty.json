@@ -1,0 +1,56 @@
+{
+  "type": "entity",
+  "id": "43924237-1329-5945-b9ae-d69b9a04be81",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Author Breach Penalty Request",
+  "label": "作者断更违约金申请",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+  "fulfillmentAction": "因专栏交稿超期断更向平台赔付违约金",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.author-breach-penalty-deadline"
+    },
+    {
+      "name": "missed_request_id",
+      "label": "违约交稿申请编号",
+      "meaning": "触发断更的章节交稿申请编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.author-breach-penalty-missed"
+    },
+    {
+      "name": "penalty_due_minor",
+      "label": "应付违约金",
+      "meaning": "应付违约金金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.author-breach-penalty-amount"
+    }
+  ],
+  "key": "request.author-breach-penalty"
+}

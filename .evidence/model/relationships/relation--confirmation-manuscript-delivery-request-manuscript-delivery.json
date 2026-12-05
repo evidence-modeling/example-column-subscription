@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.manuscript-delivery-request.manuscript-delivery",
+  "kind": "references",
+  "sourceRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+  "targetRef": "8e037162-f67a-523a-bef6-583816db1dea",
+  "label": "对本次章节交稿申请出具交稿确认",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

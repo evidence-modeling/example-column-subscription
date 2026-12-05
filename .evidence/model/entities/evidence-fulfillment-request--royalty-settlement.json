@@ -1,0 +1,85 @@
+{
+  "type": "entity",
+  "id": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "name": "Royalty Settlement Request",
+  "label": "专栏分成结算申请",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+  "fulfillmentAction": "汇总读者订阅到账并抵扣预付款后结算作者分成",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.royalty-settlement-deadline"
+    },
+    {
+      "name": "period_start",
+      "label": "结算周期起始时间",
+      "meaning": "分成核算周期起始时间",
+      "valueType": "timestamp",
+      "required": true
+    },
+    {
+      "name": "period_end",
+      "label": "结算周期结束时间",
+      "meaning": "分成核算周期结束时间",
+      "valueType": "timestamp",
+      "required": true
+    },
+    {
+      "name": "gross_subscription_minor",
+      "label": "周期订阅实收总额",
+      "meaning": "周期内读者订阅实收总额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "gross_royalty_minor",
+      "label": "税前毛分成金额",
+      "meaning": "按分成比例核算的毛分成金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.royalty-gross"
+    },
+    {
+      "name": "advance_offset_minor",
+      "label": "预付款抵扣金额",
+      "meaning": "本次用于抵扣已付预付稿费的金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.royalty-advance-offset"
+    },
+    {
+      "name": "net_payout_minor",
+      "label": "盈余实付分成金额",
+      "meaning": "扣除预付抵扣后的实际应付分成金额，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.royalty-net-payout"
+    }
+  ],
+  "key": "request.royalty-settlement"
+}

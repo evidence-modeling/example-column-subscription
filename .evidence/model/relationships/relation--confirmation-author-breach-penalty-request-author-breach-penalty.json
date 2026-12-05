@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.author-breach-penalty-request.author-breach-penalty",
+  "kind": "references",
+  "sourceRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+  "targetRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+  "label": "对断更违约金申请出具赔付回执",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

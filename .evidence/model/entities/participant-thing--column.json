@@ -20,6 +20,20 @@
       "meaning": "专栏标题",
       "valueType": "string",
       "required": true
+    },
+    {
+      "name": "planned_chapters",
+      "label": "计划总篇数",
+      "meaning": "专栏计划发布的总章节篇数",
+      "valueType": "int",
+      "required": false
+    },
+    {
+      "name": "status",
+      "label": "专栏状态",
+      "meaning": "专栏出版状态（draft、published 或 discontinued）",
+      "valueType": "string",
+      "required": false
     }
   ],
   "key": "thing.column"

@@ -1,0 +1,81 @@
+{
+  "type": "entity",
+  "id": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "category": "evidence",
+  "kind": "contract",
+  "name": "Author Creation Agreement",
+  "label": "作者创作协议书",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "roleRefs": [
+    "0a3d30d1-8b0d-5947-827e-087e487c0003",
+    "11f5265c-d1c6-566f-a963-c40e60f64626"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "column_id",
+      "label": "签约专栏编号",
+      "meaning": "签约专栏编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "editorial_approval_id",
+      "label": "立项评审凭证编号",
+      "meaning": "立项评审凭证编号",
+      "valueType": "id",
+      "required": false
+    },
+    {
+      "name": "planned_chapters",
+      "label": "约定交稿总篇数",
+      "meaning": "约定交稿总篇数",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "advance_minor",
+      "label": "预付稿费",
+      "meaning": "预付稿费金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "royalty_rate_bps",
+      "label": "分成比例基点",
+      "meaning": "作者订阅分成比例，按万分比计（如 3000 表示 30%）",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "breach_penalty_minor",
+      "label": "断更违约金",
+      "meaning": "作者断更时的违约金金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "settlement_cycle_days",
+      "label": "分成结算周期天数",
+      "meaning": "专栏收入分成结算周期（天）",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "contract.author-creation"
+}

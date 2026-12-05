@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.royalty-settlement-contract.author-creation",
+  "kind": "references",
+  "sourceRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+  "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "label": "依据作者创作协议申请结算专栏收入分成",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

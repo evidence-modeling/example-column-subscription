@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.manuscript-delivery-contract.author-creation",
+  "kind": "references",
+  "sourceRef": "8e037162-f67a-523a-bef6-583816db1dea",
+  "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "label": "依据作者创作协议发起章节交稿申请",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

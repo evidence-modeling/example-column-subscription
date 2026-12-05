@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.author-breach-penalty-amount",
+  "kind": "derivation",
+  "label": "应付断更违约金等于作者创作协议约定金额",
+  "description": "应付断更违约金取自作者创作协议约定的断更违约金金额",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "contract": {
+      "ref": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    }
+  },
+  "expression": "contract.breach_penalty_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+    "attribute": "penalty_due_minor"
+  }
+}

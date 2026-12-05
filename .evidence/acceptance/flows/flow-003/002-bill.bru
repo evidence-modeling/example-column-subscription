@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-with-prepaid#bill
+  name: subscribe-and-open#bill
   type: http
   seq: 2
 }
@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
-  x-evidence-asof: {{asOf_13}}
+  x-evidence-asof: {{asOf_32}}
 }
 
 body:json {
@@ -56,8 +56,8 @@ vars:post-response {
 assert {
   res.status: eq 201
   res.body?.amount_due_minor: eq 3900
-  res.body?.expired_at: eq "2026-07-11T09:00:00Z"
-  res.body?.started_at: eq "2026-07-10T09:00:00Z"
+  res.body?.expired_at: eq "2026-07-02T09:00:00Z"
+  res.body?.started_at: eq "2026-07-01T09:00:00Z"
 }
 
 tests {

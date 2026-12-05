@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.manuscript-delivery-deadline",
+  "kind": "derivation",
+  "label": "章节交稿申请自发起起 7 天内交稿",
+  "description": "章节交稿申请自发起起 168 小时内须完成交稿",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "self": {
+      "ref": "8e037162-f67a-523a-bef6-583816db1dea"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.author-breach-penalty-contract.author-creation",
+  "kind": "references",
+  "sourceRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+  "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "label": "依据作者创作协议主张断更违约金",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "type": "entity",
+  "id": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+  "category": "evidence",
+  "kind": "proposal",
+  "name": "Sample Manuscript",
+  "label": "试写大纲与样稿",
+  "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "responsibleRoleRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.sample-manuscript-deadline"
+    },
+    {
+      "name": "outline_version",
+      "label": "大纲版本",
+      "meaning": "试写大纲与目录修订版本号",
+      "valueType": "string",
+      "required": true
+    },
+    {
+      "name": "sample_chapter_count",
+      "label": "累计试写篇数",
+      "meaning": "累计完成并提交评审的试写样稿篇数",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "proposal.sample-manuscript"
+}

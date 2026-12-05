@@ -1,0 +1,45 @@
+{
+  "type": "entity",
+  "id": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Manuscript Delivery Confirmation",
+  "label": "章节交稿确认",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "交稿确认时间",
+      "meaning": "交稿确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "chapter_id",
+      "label": "交付章节编号",
+      "meaning": "实际交付的专栏章节编号",
+      "valueType": "id",
+      "required": true,
+      "derivedByRuleRef": "rule.manuscript-delivery-chapter"
+    },
+    {
+      "name": "chapter_index",
+      "label": "交付章节序号",
+      "meaning": "实际交付章节顺序编号",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.manuscript-delivery-index"
+    }
+  ],
+  "key": "confirmation.manuscript-delivery"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.royalty-settlement-confirmation.subscription-payment",
+  "kind": "references",
+  "sourceRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+  "targetRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+  "label": "跨合同引用读者订阅款到账确认作为分成核算依据",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": "many"
+  }
+}

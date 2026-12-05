@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.advance-payment-contract.author-creation",
+  "kind": "references",
+  "sourceRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+  "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "label": "依据作者创作协议申请预付稿费",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

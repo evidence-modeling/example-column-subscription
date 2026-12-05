@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.manuscript-delivery-thing.chapter",
+  "kind": "references",
+  "sourceRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+  "targetRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+  "label": "将交付章节文稿落入内容发布章节标的",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

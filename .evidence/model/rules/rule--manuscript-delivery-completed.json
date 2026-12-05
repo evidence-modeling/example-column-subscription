@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.manuscript-delivery-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "requestRef": "8e037162-f67a-523a-bef6-583816db1dea"
+  },
+  "label": "作者按约定章节在截止时间前完成交稿",
+  "description": "作者须在交稿截止时间前完成约定章节的交稿确认",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "8e037162-f67a-523a-bef6-583816db1dea"
+    },
+    "confirmation": {
+      "ref": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+    }
+  },
+  "expression": "confirmation.chapter_id == req.chapter_id && confirmation.chapter_index == req.chapter_index && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

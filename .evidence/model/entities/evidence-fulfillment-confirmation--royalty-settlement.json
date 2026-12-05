@@ -1,0 +1,36 @@
+{
+  "type": "entity",
+  "id": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Royalty Settlement Confirmation",
+  "label": "专栏分成结算回执",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "paid_minor",
+      "label": "实付分成金额",
+      "meaning": "实付作者分成金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "confirmation.royalty-settlement"
+}

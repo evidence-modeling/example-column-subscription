@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.advance-payment-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+    "requestRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+  },
+  "label": "预付稿费须足额并在付款窗口内到账",
+  "description": "预付稿费支付凭证须足额且在付款截止时间前确认",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+    },
+    "confirmation": {
+      "ref": "052d19e6-cf20-5983-b576-c86b86b5be5d"
+    }
+  },
+  "expression": "confirmation.paid_minor == req.amount_due_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

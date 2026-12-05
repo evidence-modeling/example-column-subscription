@@ -1,0 +1,36 @@
+{
+  "type": "entity",
+  "id": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "name": "Advance Payment Confirmation",
+  "label": "预付稿费支付凭证",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "responsibleRoleRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "paid_minor",
+      "label": "实付预付稿费",
+      "meaning": "实付预付稿费金额，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ],
+  "key": "confirmation.advance-payment"
+}

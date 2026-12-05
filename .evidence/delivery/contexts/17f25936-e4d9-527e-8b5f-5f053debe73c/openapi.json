@@ -1,7 +1,53 @@
 {
   "components": {
     "examples": {
-      "route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_1": {
+      "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+        "description": "预付账户发行方出具首笔39元的《预付费扣款凭证》。",
+        "summary": "author-onboarding-and-royalty#deducted-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "templated": true
+            }
+          },
+          "bill_id": "author-onboarding-and-royalty-bill-1",
+          "confirmed_at": "2026-08-10T09:30:00Z",
+          "id": "author-onboarding-and-royalty-deducted-1",
+          "paid_minor": 3900
+        }
+      },
+      "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+        "description": "预付账户发行方出具第二笔39元的《预付费扣款凭证》。",
+        "summary": "author-onboarding-and-royalty#deducted-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "templated": true
+            }
+          },
+          "bill_id": "author-onboarding-and-royalty-bill-2",
+          "confirmed_at": "2026-08-15T09:30:00Z",
+          "id": "author-onboarding-and-royalty-deducted-2",
+          "paid_minor": 3900
+        }
+      },
+      "route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
         "description": "预付账户发行方出具39元的《预付费扣款凭证》，作为《订阅到账依据》。",
         "summary": "column-discontinued-refund#deducted",
         "value": {
@@ -19,12 +65,12 @@
             }
           },
           "bill_id": "column-discontinued-refund-bill",
-          "confirmed_at": "2026-07-15T09:20:00Z",
+          "confirmed_at": "2026-07-10T09:20:00Z",
           "id": "column-discontinued-refund-deducted",
           "paid_minor": 3900
         }
       },
-      "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_2": {
+      "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
         "description": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。",
         "summary": "subscribe-with-prepaid#deducted",
         "value": {
@@ -47,7 +93,29 @@
           "paid_minor": 3900
         }
       },
-      "route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_1": {
+      "route_read_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+        "description": "预付账户持有人缴存100元并签发《预付账户缴存确认》。",
+        "summary": "author-onboarding-and-royalty#confirm-funding",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+              "templated": true
+            }
+          },
+          "confirmed_at": "2026-08-10T08:45:00Z",
+          "id": "author-onboarding-and-royalty-confirm-funding",
+          "paid_minor": 10000
+        }
+      },
+      "route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
         "description": "预付账户持有人完成50元缴存并签发《预付账户缴存确认》。",
         "summary": "column-discontinued-refund#confirm-funding",
         "value": {
@@ -64,12 +132,12 @@
               "templated": true
             }
           },
-          "confirmed_at": "2026-07-15T09:15:00Z",
+          "confirmed_at": "2026-07-10T09:15:00Z",
           "id": "column-discontinued-refund-confirm-funding",
           "paid_minor": 5000
         }
       },
-      "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_3": {
+      "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
         "description": "预付账户持有人缴存50元并签发《预付账户缴存确认》，账户可用余额达到50元。",
         "summary": "subscribe-with-prepaid#confirm-funding",
         "value": {
@@ -91,7 +159,7 @@
           "paid_minor": 5000
         }
       },
-      "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_2": {
+      "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
         "description": "预付账户持有人完成20元缴存并签发《预付账户缴存确认》，账户余额到账。",
         "summary": "subscribe-with-prepaid#confirm-low-funding",
         "value": {
@@ -113,7 +181,29 @@
           "paid_minor": 2000
         }
       },
-      "route_read_contract_prepaid-account_column-discontinued-refund_open-account_1": {
+      "route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
+        "description": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。",
+        "summary": "author-onboarding-and-royalty#open-account",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-accounts/{contractId}",
+              "templated": true
+            }
+          },
+          "balance_minor": 10000,
+          "id": "author-onboarding-and-royalty-open-account",
+          "signed_at": "2026-08-10T08:30:00Z"
+        }
+      },
+      "route_read_contract_prepaid-account_column-discontinued-refund_open-account_2": {
         "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署50元额度的《预付费账户协议书》。",
         "summary": "column-discontinued-refund#open-account",
         "value": {
@@ -132,10 +222,10 @@
           },
           "balance_minor": 5000,
           "id": "column-discontinued-refund-open-account",
-          "signed_at": "2026-07-15T09:10:00Z"
+          "signed_at": "2026-07-10T09:10:00Z"
         }
       },
-      "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_3": {
+      "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
         "description": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。",
         "summary": "subscribe-with-prepaid#open-account",
         "value": {
@@ -157,7 +247,7 @@
           "signed_at": "2026-07-10T10:00:00Z"
         }
       },
-      "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_2": {
+      "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
         "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署首份《预付费账户协议书》，约定初始账户可用余额为20元。",
         "summary": "subscribe-with-prepaid#open-low-account",
         "value": {
@@ -179,7 +269,55 @@
           "signed_at": "2026-07-10T09:30:00Z"
         }
       },
-      "route_read_request_prepaid-deduction_column-discontinued-refund_deduct_1": {
+      "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+        "description": "预付账户持有人提交首笔39元的《预付费扣款申请》。",
+        "summary": "author-onboarding-and-royalty#deduct-1",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+              "templated": true
+            }
+          },
+          "bill_id": "author-onboarding-and-royalty-bill-1",
+          "deduct_minor": 3900,
+          "expired_at": "2026-08-11T09:30:00Z",
+          "id": "author-onboarding-and-royalty-deduct-1",
+          "started_at": "2026-08-10T09:30:00Z"
+        }
+      },
+      "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+        "description": "预付账户持有人提交第二笔39元的《预付费扣款申请》。",
+        "summary": "author-onboarding-and-royalty#deduct-2",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+              "templated": true
+            }
+          },
+          "bill_id": "author-onboarding-and-royalty-bill-2",
+          "deduct_minor": 3900,
+          "expired_at": "2026-08-16T09:30:00Z",
+          "id": "author-onboarding-and-royalty-deduct-2",
+          "started_at": "2026-08-15T09:30:00Z"
+        }
+      },
+      "route_read_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
         "description": "预付账户持有人提交39元的《预付费扣款申请》，核销专栏订阅账单。",
         "summary": "column-discontinued-refund#deduct",
         "value": {
@@ -198,12 +336,12 @@
           },
           "bill_id": "column-discontinued-refund-bill",
           "deduct_minor": 3900,
-          "expired_at": "2026-07-16T09:20:00Z",
+          "expired_at": "2026-07-11T09:20:00Z",
           "id": "column-discontinued-refund-deduct",
-          "started_at": "2026-07-15T09:20:00Z"
+          "started_at": "2026-07-10T09:20:00Z"
         }
       },
-      "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_2": {
+      "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_4": {
         "description": "预付账户持有人向预付账户发行方提交39元的《预付费扣款申请》，指定核销《订阅款申请》。申请有效至7月11日 10:10（UTC）。",
         "summary": "subscribe-with-prepaid#deduct",
         "value": {
@@ -227,7 +365,30 @@
           "started_at": "2026-07-10T10:10:00Z"
         }
       },
-      "route_read_request_prepaid-funding_column-discontinued-refund_request-funding_1": {
+      "route_read_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+        "description": "预付账户发行方发出100元的《预付账户缴存申请》。",
+        "summary": "author-onboarding-and-royalty#request-funding",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+              "templated": true
+            }
+          },
+          "amount_due_minor": 10000,
+          "expired_at": "2026-08-11T08:30:00Z",
+          "id": "author-onboarding-and-royalty-request-funding",
+          "started_at": "2026-08-10T08:30:00Z"
+        }
+      },
+      "route_read_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
         "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》。",
         "summary": "column-discontinued-refund#request-funding",
         "value": {
@@ -245,12 +406,12 @@
             }
           },
           "amount_due_minor": 5000,
-          "expired_at": "2026-07-16T09:10:00Z",
+          "expired_at": "2026-07-11T09:10:00Z",
           "id": "column-discontinued-refund-request-funding",
-          "started_at": "2026-07-15T09:10:00Z"
+          "started_at": "2026-07-10T09:10:00Z"
         }
       },
-      "route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_3": {
+      "route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
         "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》，有效至7月11日 10:00（UTC）。",
         "summary": "subscribe-with-prepaid#request-funding",
         "value": {
@@ -273,7 +434,7 @@
           "started_at": "2026-07-10T10:00:00Z"
         }
       },
-      "route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_2": {
+      "route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
         "description": "预付账户发行方依协议向预付账户持有人发出20元的《预付账户缴存申请》，有效至7月11日 09:30（UTC）。",
         "summary": "subscribe-with-prepaid#request-low-funding",
         "value": {
@@ -414,8 +575,46 @@
                 "templated": true
               }
             },
+            "bill_id": "author-onboarding-and-royalty-bill-1",
+            "confirmed_at": "2026-08-10T09:30:00Z",
+            "id": "author-onboarding-and-royalty-deducted-1",
+            "paid_minor": 3900
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                "templated": true
+              }
+            },
+            "bill_id": "author-onboarding-and-royalty-bill-2",
+            "confirmed_at": "2026-08-15T09:30:00Z",
+            "id": "author-onboarding-and-royalty-deducted-2",
+            "paid_minor": 3900
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                "templated": true
+              }
+            },
             "bill_id": "column-discontinued-refund-bill",
-            "confirmed_at": "2026-07-15T09:20:00Z",
+            "confirmed_at": "2026-07-10T09:20:00Z",
             "id": "column-discontinued-refund-deducted",
             "paid_minor": 3900
           },
@@ -502,7 +701,25 @@
                 "templated": true
               }
             },
-            "confirmed_at": "2026-07-15T09:15:00Z",
+            "confirmed_at": "2026-08-10T08:45:00Z",
+            "id": "author-onboarding-and-royalty-confirm-funding",
+            "paid_minor": 10000
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-10T09:15:00Z",
             "id": "column-discontinued-refund-confirm-funding",
             "paid_minor": 5000
           },
@@ -599,9 +816,27 @@
                 "templated": true
               }
             },
+            "balance_minor": 10000,
+            "id": "author-onboarding-and-royalty-open-account",
+            "signed_at": "2026-08-10T08:30:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-accounts/{contractId}",
+                "templated": true
+              }
+            },
             "balance_minor": 5000,
             "id": "column-discontinued-refund-open-account",
-            "signed_at": "2026-07-15T09:10:00Z"
+            "signed_at": "2026-07-10T09:10:00Z"
           },
           {
             "_links": {
@@ -696,11 +931,51 @@
                 "templated": true
               }
             },
+            "bill_id": "author-onboarding-and-royalty-bill-1",
+            "deduct_minor": 3900,
+            "expired_at": "2026-08-11T09:30:00Z",
+            "id": "author-onboarding-and-royalty-deduct-1",
+            "started_at": "2026-08-10T09:30:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                "templated": true
+              }
+            },
+            "bill_id": "author-onboarding-and-royalty-bill-2",
+            "deduct_minor": 3900,
+            "expired_at": "2026-08-16T09:30:00Z",
+            "id": "author-onboarding-and-royalty-deduct-2",
+            "started_at": "2026-08-15T09:30:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                "templated": true
+              }
+            },
             "bill_id": "column-discontinued-refund-bill",
             "deduct_minor": 3900,
-            "expired_at": "2026-07-16T09:20:00Z",
+            "expired_at": "2026-07-11T09:20:00Z",
             "id": "column-discontinued-refund-deduct",
-            "started_at": "2026-07-15T09:20:00Z"
+            "started_at": "2026-07-10T09:20:00Z"
           },
           {
             "_links": {
@@ -800,10 +1075,29 @@
                 "templated": true
               }
             },
+            "amount_due_minor": 10000,
+            "expired_at": "2026-08-11T08:30:00Z",
+            "id": "author-onboarding-and-royalty-request-funding",
+            "started_at": "2026-08-10T08:30:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                "templated": true
+              }
+            },
             "amount_due_minor": 5000,
-            "expired_at": "2026-07-16T09:10:00Z",
+            "expired_at": "2026-07-11T09:10:00Z",
             "id": "column-discontinued-refund-request-funding",
-            "started_at": "2026-07-15T09:10:00Z"
+            "started_at": "2026-07-10T09:10:00Z"
           },
           {
             "_links": {
@@ -916,21 +1210,28 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_1": {
+                "route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
+                  "description": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。",
+                  "summary": "author-onboarding-and-royalty#open-account",
+                  "value": {
+                    "balance_minor": 10000
+                  }
+                },
+                "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2": {
                   "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署50元额度的《预付费账户协议书》。",
                   "summary": "column-discontinued-refund#open-account",
                   "value": {
                     "balance_minor": 5000
                   }
                 },
-                "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_3": {
+                "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
                   "description": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。",
                   "summary": "subscribe-with-prepaid#open-account",
                   "value": {
                     "balance_minor": 5000
                   }
                 },
-                "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_2": {
+                "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
                   "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署首份《预付费账户协议书》，约定初始账户可用余额为20元。",
                   "summary": "subscribe-with-prepaid#open-low-account",
                   "value": {
@@ -970,7 +1271,37 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_1": {
+                  "route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
+                    "description": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。",
+                    "summary": "author-onboarding-and-royalty#open-account",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-prepaid-deduction": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
+                          "templated": true
+                        },
+                        "ev:request-prepaid-funding": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-funding",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "balance_minor": 10000,
+                      "id": "author-onboarding-and-royalty-open-account",
+                      "signed_at": "2026-08-10T08:30:00Z"
+                    }
+                  },
+                  "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2": {
                     "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署50元额度的《预付费账户协议书》。",
                     "summary": "column-discontinued-refund#open-account",
                     "value": {
@@ -997,10 +1328,10 @@
                       },
                       "balance_minor": 5000,
                       "id": "column-discontinued-refund-open-account",
-                      "signed_at": "2026-07-15T09:10:00Z"
+                      "signed_at": "2026-07-10T09:10:00Z"
                     }
                   },
-                  "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_3": {
+                  "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
                     "description": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。",
                     "summary": "subscribe-with-prepaid#open-account",
                     "value": {
@@ -1030,7 +1361,7 @@
                       "signed_at": "2026-07-10T10:00:00Z"
                     }
                   },
-                  "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_2": {
+                  "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
                     "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署首份《预付费账户协议书》，约定初始账户可用余额为20元。",
                     "summary": "subscribe-with-prepaid#open-low-account",
                     "value": {
@@ -1109,7 +1440,37 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_contract_prepaid-account_column-discontinued-refund_open-account_1": {
+                  "route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
+                    "description": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。",
+                    "summary": "author-onboarding-and-royalty#open-account",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-prepaid-deduction": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
+                          "templated": true
+                        },
+                        "ev:request-prepaid-funding": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-funding",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        }
+                      },
+                      "balance_minor": 10000,
+                      "id": "author-onboarding-and-royalty-open-account",
+                      "signed_at": "2026-08-10T08:30:00Z"
+                    }
+                  },
+                  "route_read_contract_prepaid-account_column-discontinued-refund_open-account_2": {
                     "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署50元额度的《预付费账户协议书》。",
                     "summary": "column-discontinued-refund#open-account",
                     "value": {
@@ -1136,10 +1497,10 @@
                       },
                       "balance_minor": 5000,
                       "id": "column-discontinued-refund-open-account",
-                      "signed_at": "2026-07-15T09:10:00Z"
+                      "signed_at": "2026-07-10T09:10:00Z"
                     }
                   },
-                  "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_3": {
+                  "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
                     "description": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。",
                     "summary": "subscribe-with-prepaid#open-account",
                     "value": {
@@ -1169,7 +1530,7 @@
                       "signed_at": "2026-07-10T10:00:00Z"
                     }
                   },
-                  "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_2": {
+                  "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
                     "description": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署首份《预付费账户协议书》，约定初始账户可用余额为20元。",
                     "summary": "subscribe-with-prepaid#open-low-account",
                     "value": {
@@ -1234,7 +1595,23 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_1": {
+                "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+                  "description": "预付账户持有人提交首笔39元的《预付费扣款申请》。",
+                  "summary": "author-onboarding-and-royalty#deduct-1",
+                  "value": {
+                    "bill_id": "author-onboarding-and-royalty-bill-1",
+                    "deduct_minor": 3900
+                  }
+                },
+                "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+                  "description": "预付账户持有人提交第二笔39元的《预付费扣款申请》。",
+                  "summary": "author-onboarding-and-royalty#deduct-2",
+                  "value": {
+                    "bill_id": "author-onboarding-and-royalty-bill-2",
+                    "deduct_minor": 3900
+                  }
+                },
+                "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
                   "description": "预付账户持有人提交39元的《预付费扣款申请》，核销专栏订阅账单。",
                   "summary": "column-discontinued-refund#deduct",
                   "value": {
@@ -1242,7 +1619,7 @@
                     "deduct_minor": 3900
                   }
                 },
-                "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_3": {
+                "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
                   "description": "预付账户持有人向预付账户发行方提交39元的《预付费扣款申请》，指定核销《订阅款申请》。申请有效至7月11日 10:10（UTC）。",
                   "summary": "subscribe-with-prepaid#deduct",
                   "value": {
@@ -1250,7 +1627,7 @@
                     "deduct_minor": 3900
                   }
                 },
-                "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_2": {
+                "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
                   "description": "预付账户持有人尝试从仅有20元余额的账户提交39元的《预付费扣款申请》。因余额不足以覆盖订阅款，这次申请预期被资格规则拦截并返回拒绝响应。",
                   "summary": "subscribe-with-prepaid#insufficient-deduction",
                   "value": {
@@ -1296,7 +1673,63 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_1": {
+                  "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+                    "description": "预付账户持有人提交首笔39元的《预付费扣款申请》。",
+                    "summary": "author-onboarding-and-royalty#deduct-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-deduction": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-1",
+                      "deduct_minor": 3900,
+                      "expired_at": "2026-08-11T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deduct-1",
+                      "started_at": "2026-08-10T09:30:00Z"
+                    }
+                  },
+                  "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+                    "description": "预付账户持有人提交第二笔39元的《预付费扣款申请》。",
+                    "summary": "author-onboarding-and-royalty#deduct-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-deduction": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-2",
+                      "deduct_minor": 3900,
+                      "expired_at": "2026-08-16T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deduct-2",
+                      "started_at": "2026-08-15T09:30:00Z"
+                    }
+                  },
+                  "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
                     "description": "预付账户持有人提交39元的《预付费扣款申请》，核销专栏订阅账单。",
                     "summary": "column-discontinued-refund#deduct",
                     "value": {
@@ -1319,12 +1752,12 @@
                       },
                       "bill_id": "column-discontinued-refund-bill",
                       "deduct_minor": 3900,
-                      "expired_at": "2026-07-16T09:20:00Z",
+                      "expired_at": "2026-07-11T09:20:00Z",
                       "id": "column-discontinued-refund-deduct",
-                      "started_at": "2026-07-15T09:20:00Z"
+                      "started_at": "2026-07-10T09:20:00Z"
                     }
                   },
-                  "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_3": {
+                  "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
                     "description": "预付账户持有人向预付账户发行方提交39元的《预付费扣款申请》，指定核销《订阅款申请》。申请有效至7月11日 10:10（UTC）。",
                     "summary": "subscribe-with-prepaid#deduct",
                     "value": {
@@ -1377,7 +1810,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_2": {
+                  "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
                     "description": "预付账户持有人尝试从仅有20元余额的账户提交39元的《预付费扣款申请》。因余额不足以覆盖订阅款，这次申请预期被资格规则拦截并返回拒绝响应。",
                     "summary": "subscribe-with-prepaid#insufficient-deduction",
                     "value": {
@@ -1415,17 +1848,22 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_1": {
+                "route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+                  "description": "预付账户发行方发出100元的《预付账户缴存申请》。",
+                  "summary": "author-onboarding-and-royalty#request-funding",
+                  "value": {}
+                },
+                "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
                   "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》。",
                   "summary": "column-discontinued-refund#request-funding",
                   "value": {}
                 },
-                "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_3": {
+                "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
                   "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》，有效至7月11日 10:00（UTC）。",
                   "summary": "subscribe-with-prepaid#request-funding",
                   "value": {}
                 },
-                "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_2": {
+                "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
                   "description": "预付账户发行方依协议向预付账户持有人发出20元的《预付账户缴存申请》，有效至7月11日 09:30（UTC）。",
                   "summary": "subscribe-with-prepaid#request-low-funding",
                   "value": {}
@@ -1445,7 +1883,34 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_1": {
+                  "route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+                    "description": "预付账户发行方发出100元的《预付账户缴存申请》。",
+                    "summary": "author-onboarding-and-royalty#request-funding",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-funding": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 10000,
+                      "expired_at": "2026-08-11T08:30:00Z",
+                      "id": "author-onboarding-and-royalty-request-funding",
+                      "started_at": "2026-08-10T08:30:00Z"
+                    }
+                  },
+                  "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
                     "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》。",
                     "summary": "column-discontinued-refund#request-funding",
                     "value": {
@@ -1467,12 +1932,12 @@
                         }
                       },
                       "amount_due_minor": 5000,
-                      "expired_at": "2026-07-16T09:10:00Z",
+                      "expired_at": "2026-07-11T09:10:00Z",
                       "id": "column-discontinued-refund-request-funding",
-                      "started_at": "2026-07-15T09:10:00Z"
+                      "started_at": "2026-07-10T09:10:00Z"
                     }
                   },
-                  "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_3": {
+                  "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
                     "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》，有效至7月11日 10:00（UTC）。",
                     "summary": "subscribe-with-prepaid#request-funding",
                     "value": {
@@ -1499,7 +1964,7 @@
                       "started_at": "2026-07-10T10:00:00Z"
                     }
                   },
-                  "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_2": {
+                  "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
                     "description": "预付账户发行方依协议向预付账户持有人发出20元的《预付账户缴存申请》，有效至7月11日 09:30（UTC）。",
                     "summary": "subscribe-with-prepaid#request-low-funding",
                     "value": {
@@ -1574,21 +2039,28 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_1": {
+                "route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+                  "description": "预付账户持有人缴存100元并签发《预付账户缴存确认》。",
+                  "summary": "author-onboarding-and-royalty#confirm-funding",
+                  "value": {
+                    "paid_minor": 10000
+                  }
+                },
+                "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
                   "description": "预付账户持有人完成50元缴存并签发《预付账户缴存确认》。",
                   "summary": "column-discontinued-refund#confirm-funding",
                   "value": {
                     "paid_minor": 5000
                   }
                 },
-                "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_3": {
+                "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
                   "description": "预付账户持有人缴存50元并签发《预付账户缴存确认》，账户可用余额达到50元。",
                   "summary": "subscribe-with-prepaid#confirm-funding",
                   "value": {
                     "paid_minor": 5000
                   }
                 },
-                "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_2": {
+                "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
                   "description": "预付账户持有人完成20元缴存并签发《预付账户缴存确认》，账户余额到账。",
                   "summary": "subscribe-with-prepaid#confirm-low-funding",
                   "value": {
@@ -1628,7 +2100,40 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_1": {
+                  "route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+                    "description": "预付账户持有人缴存100元并签发《预付账户缴存确认》。",
+                    "summary": "author-onboarding-and-royalty#confirm-funding",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                            "name": "request.prepaid-funding",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-prepaid-deduction": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-10T08:45:00Z",
+                      "id": "author-onboarding-and-royalty-confirm-funding",
+                      "paid_minor": 10000
+                    }
+                  },
+                  "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
                     "description": "预付账户持有人完成50元缴存并签发《预付账户缴存确认》。",
                     "summary": "column-discontinued-refund#confirm-funding",
                     "value": {
@@ -1656,12 +2161,12 @@
                           "templated": true
                         }
                       },
-                      "confirmed_at": "2026-07-15T09:15:00Z",
+                      "confirmed_at": "2026-07-10T09:15:00Z",
                       "id": "column-discontinued-refund-confirm-funding",
                       "paid_minor": 5000
                     }
                   },
-                  "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_3": {
+                  "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
                     "description": "预付账户持有人缴存50元并签发《预付账户缴存确认》，账户可用余额达到50元。",
                     "summary": "subscribe-with-prepaid#confirm-funding",
                     "value": {
@@ -1694,7 +2199,7 @@
                       "paid_minor": 5000
                     }
                   },
-                  "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_2": {
+                  "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
                     "description": "预付账户持有人完成20元缴存并签发《预付账户缴存确认》，账户余额到账。",
                     "summary": "subscribe-with-prepaid#confirm-low-funding",
                     "value": {
@@ -1776,7 +2281,75 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_1": {
+                  "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+                    "description": "预付账户发行方出具首笔39元的《预付费扣款凭证》。",
+                    "summary": "author-onboarding-and-royalty#deducted-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                            "name": "request.prepaid-deduction",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-1",
+                      "confirmed_at": "2026-08-10T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deducted-1",
+                      "paid_minor": 3900
+                    }
+                  },
+                  "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+                    "description": "预付账户发行方出具第二笔39元的《预付费扣款凭证》。",
+                    "summary": "author-onboarding-and-royalty#deducted-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                            "name": "request.prepaid-deduction",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-2",
+                      "confirmed_at": "2026-08-15T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deducted-2",
+                      "paid_minor": 3900
+                    }
+                  },
+                  "route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
                     "description": "预付账户发行方出具39元的《预付费扣款凭证》，作为《订阅到账依据》。",
                     "summary": "column-discontinued-refund#deducted",
                     "value": {
@@ -1805,12 +2378,12 @@
                         }
                       },
                       "bill_id": "column-discontinued-refund-bill",
-                      "confirmed_at": "2026-07-15T09:20:00Z",
+                      "confirmed_at": "2026-07-10T09:20:00Z",
                       "id": "column-discontinued-refund-deducted",
                       "paid_minor": 3900
                     }
                   },
-                  "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_2": {
+                  "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
                     "description": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。",
                     "summary": "subscribe-with-prepaid#deducted",
                     "value": {
@@ -1880,7 +2453,81 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_request_prepaid-deduction_column-discontinued-refund_deduct_1": {
+                  "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+                    "description": "预付账户持有人提交首笔39元的《预付费扣款申请》。",
+                    "summary": "author-onboarding-and-royalty#deduct-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-deduction": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "name": "confirmation.prepaid-deduction",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-1",
+                      "deduct_minor": 3900,
+                      "expired_at": "2026-08-11T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deduct-1",
+                      "started_at": "2026-08-10T09:30:00Z"
+                    }
+                  },
+                  "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+                    "description": "预付账户持有人提交第二笔39元的《预付费扣款申请》。",
+                    "summary": "author-onboarding-and-royalty#deduct-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-deduction": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "name": "confirmation.prepaid-deduction",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-2",
+                      "deduct_minor": 3900,
+                      "expired_at": "2026-08-16T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deduct-2",
+                      "started_at": "2026-08-15T09:30:00Z"
+                    }
+                  },
+                  "route_read_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
                     "description": "预付账户持有人提交39元的《预付费扣款申请》，核销专栏订阅账单。",
                     "summary": "column-discontinued-refund#deduct",
                     "value": {
@@ -1912,12 +2559,12 @@
                       },
                       "bill_id": "column-discontinued-refund-bill",
                       "deduct_minor": 3900,
-                      "expired_at": "2026-07-16T09:20:00Z",
+                      "expired_at": "2026-07-11T09:20:00Z",
                       "id": "column-discontinued-refund-deduct",
-                      "started_at": "2026-07-15T09:20:00Z"
+                      "started_at": "2026-07-10T09:20:00Z"
                     }
                   },
-                  "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_2": {
+                  "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_4": {
                     "description": "预付账户持有人向预付账户发行方提交39元的《预付费扣款申请》，指定核销《订阅款申请》。申请有效至7月11日 10:10（UTC）。",
                     "summary": "subscribe-with-prepaid#deduct",
                     "value": {
@@ -1989,12 +2636,22 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_1": {
+                "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+                  "description": "预付账户发行方出具首笔39元的《预付费扣款凭证》。",
+                  "summary": "author-onboarding-and-royalty#deducted-1",
+                  "value": {}
+                },
+                "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+                  "description": "预付账户发行方出具第二笔39元的《预付费扣款凭证》。",
+                  "summary": "author-onboarding-and-royalty#deducted-2",
+                  "value": {}
+                },
+                "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
                   "description": "预付账户发行方出具39元的《预付费扣款凭证》，作为《订阅到账依据》。",
                   "summary": "column-discontinued-refund#deducted",
                   "value": {}
                 },
-                "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_2": {
+                "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
                   "description": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。",
                   "summary": "subscribe-with-prepaid#deducted",
                   "value": {}
@@ -2014,7 +2671,67 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_1": {
+                  "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+                    "description": "预付账户发行方出具首笔39元的《预付费扣款凭证》。",
+                    "summary": "author-onboarding-and-royalty#deducted-1",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                            "name": "request.prepaid-deduction",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-1",
+                      "confirmed_at": "2026-08-10T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deducted-1",
+                      "paid_minor": 3900
+                    }
+                  },
+                  "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+                    "description": "预付账户发行方出具第二笔39元的《预付费扣款凭证》。",
+                    "summary": "author-onboarding-and-royalty#deducted-2",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+                            "name": "request.prepaid-deduction",
+                            "templated": true
+                          }
+                        ],
+                        "self": {
+                          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "bill_id": "author-onboarding-and-royalty-bill-2",
+                      "confirmed_at": "2026-08-15T09:30:00Z",
+                      "id": "author-onboarding-and-royalty-deducted-2",
+                      "paid_minor": 3900
+                    }
+                  },
+                  "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
                     "description": "预付账户发行方出具39元的《预付费扣款凭证》，作为《订阅到账依据》。",
                     "summary": "column-discontinued-refund#deducted",
                     "value": {
@@ -2039,12 +2756,12 @@
                         }
                       },
                       "bill_id": "column-discontinued-refund-bill",
-                      "confirmed_at": "2026-07-15T09:20:00Z",
+                      "confirmed_at": "2026-07-10T09:20:00Z",
                       "id": "column-discontinued-refund-deducted",
                       "paid_minor": 3900
                     }
                   },
-                  "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_2": {
+                  "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
                     "description": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。",
                     "summary": "subscribe-with-prepaid#deducted",
                     "value": {
@@ -2123,7 +2840,44 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_1": {
+                  "route_read_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+                    "description": "预付账户持有人缴存100元并签发《预付账户缴存确认》。",
+                    "summary": "author-onboarding-and-royalty#confirm-funding",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:request": [
+                          {
+                            "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                            "name": "request.prepaid-funding",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-prepaid-deduction": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                          "templated": true
+                        }
+                      },
+                      "confirmed_at": "2026-08-10T08:45:00Z",
+                      "id": "author-onboarding-and-royalty-confirm-funding",
+                      "paid_minor": 10000
+                    }
+                  },
+                  "route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
                     "description": "预付账户持有人完成50元缴存并签发《预付账户缴存确认》。",
                     "summary": "column-discontinued-refund#confirm-funding",
                     "value": {
@@ -2155,12 +2909,12 @@
                           "templated": true
                         }
                       },
-                      "confirmed_at": "2026-07-15T09:15:00Z",
+                      "confirmed_at": "2026-07-10T09:15:00Z",
                       "id": "column-discontinued-refund-confirm-funding",
                       "paid_minor": 5000
                     }
                   },
-                  "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_3": {
+                  "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
                     "description": "预付账户持有人缴存50元并签发《预付账户缴存确认》，账户可用余额达到50元。",
                     "summary": "subscribe-with-prepaid#confirm-funding",
                     "value": {
@@ -2197,7 +2951,7 @@
                       "paid_minor": 5000
                     }
                   },
-                  "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_2": {
+                  "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
                     "description": "预付账户持有人完成20元缴存并签发《预付账户缴存确认》，账户余额到账。",
                     "summary": "subscribe-with-prepaid#confirm-low-funding",
                     "value": {
@@ -2270,7 +3024,43 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_read_request_prepaid-funding_column-discontinued-refund_request-funding_1": {
+                  "route_read_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+                    "description": "预付账户发行方发出100元的《预付账户缴存申请》。",
+                    "summary": "author-onboarding-and-royalty#request-funding",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-prepaid-funding": {
+                          "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+                          "templated": true
+                        },
+                        "ev:contract": {
+                          "href": "/prepaid-accounts/{contractId}",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+                          "name": "confirmation.prepaid-funding",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+                          "templated": true
+                        }
+                      },
+                      "amount_due_minor": 10000,
+                      "expired_at": "2026-08-11T08:30:00Z",
+                      "id": "author-onboarding-and-royalty-request-funding",
+                      "started_at": "2026-08-10T08:30:00Z"
+                    }
+                  },
+                  "route_read_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
                     "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》。",
                     "summary": "column-discontinued-refund#request-funding",
                     "value": {
@@ -2301,12 +3091,12 @@
                         }
                       },
                       "amount_due_minor": 5000,
-                      "expired_at": "2026-07-16T09:10:00Z",
+                      "expired_at": "2026-07-11T09:10:00Z",
                       "id": "column-discontinued-refund-request-funding",
-                      "started_at": "2026-07-15T09:10:00Z"
+                      "started_at": "2026-07-10T09:10:00Z"
                     }
                   },
-                  "route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_3": {
+                  "route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
                     "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》，有效至7月11日 10:00（UTC）。",
                     "summary": "subscribe-with-prepaid#request-funding",
                     "value": {
@@ -2342,7 +3132,7 @@
                       "started_at": "2026-07-10T10:00:00Z"
                     }
                   },
-                  "route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_2": {
+                  "route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
                     "description": "预付账户发行方依协议向预付账户持有人发出20元的《预付账户缴存申请》，有效至7月11日 09:30（UTC）。",
                     "summary": "subscribe-with-prepaid#request-low-funding",
                     "value": {

@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.royalty-gross",
+  "kind": "derivation",
+  "label": "按订阅实收总额与分成比例核算税前毛分成",
+  "description": "按周期内读者订阅实收总额乘以协议分成比例万分比计算毛分成金额",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    },
+    "contract": {
+      "ref": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    }
+  },
+  "expression": "req.gross_subscription_minor * contract.royalty_rate_bps / 10000",
+  "resultType": "int",
+  "target": {
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "attribute": "gross_royalty_minor"
+  }
+}

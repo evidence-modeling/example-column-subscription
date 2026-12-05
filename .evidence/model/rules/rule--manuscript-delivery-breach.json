@@ -1,0 +1,26 @@
+{
+  "type": "rule",
+  "id": "rule.manuscript-delivery-breach",
+  "kind": "breach",
+  "trigger": {
+    "event": "on_deadline",
+    "subjectRef": "8e037162-f67a-523a-bef6-583816db1dea"
+  },
+  "label": "超过交稿截止时间仍无对应章节交稿确认即判定断更违约",
+  "description": "交稿窗口截止时未收到对应章节的按期交稿确认，判定作者断更违约",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "8e037162-f67a-523a-bef6-583816db1dea"
+    },
+    "deliveries": {
+      "ref": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "cardinality": "many"
+    },
+    "asOf": {
+      "type": "timestamp"
+    }
+  },
+  "expression": "asOf > req.expired_at && !deliveries.exists(d, d.chapter_id == req.chapter_id && d.confirmed_at >= req.started_at && d.confirmed_at <= req.expired_at)",
+  "resultType": "bool"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.rfp.topic-proposal-deadline",
+  "kind": "derivation",
+  "label": "专栏选题意向自发起起 7 天有效",
+  "description": "专栏选题意向自发起起 168 小时有效",
+  "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "bindings": {
+    "self": {
+      "ref": "5f5bb769-3754-5080-938a-96f71b415ada"
+    }
+  },
+  "expression": "self.started_at + duration(\"168h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+    "attribute": "expired_at"
+  }
+}

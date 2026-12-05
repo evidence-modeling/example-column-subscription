@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.royalty-net-payout",
+  "kind": "derivation",
+  "label": "扣除预付抵扣后计算作者盈余实付分成金额",
+  "description": "毛分成超过预付款抵扣额时按差额结算盈余分成，否则本期实付为 0",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    }
+  },
+  "expression": "req.gross_royalty_minor > req.advance_offset_minor ? req.gross_royalty_minor - req.advance_offset_minor : 0",
+  "resultType": "int",
+  "target": {
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "attribute": "net_payout_minor"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "rule",
+  "id": "rule.author-breach-penalty-completed",
+  "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "requestRef": "43924237-1329-5945-b9ae-d69b9a04be81"
+  },
+  "label": "作者须在期限内足额赔付断更违约金",
+  "description": "作者断更违约金回执须足额并在付款窗口内确认",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "req": {
+      "ref": "43924237-1329-5945-b9ae-d69b9a04be81"
+    },
+    "confirmation": {
+      "ref": "86de5e6b-ae2b-5598-b526-6dd50f93f300"
+    }
+  },
+  "expression": "confirmation.paid_minor == req.penalty_due_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

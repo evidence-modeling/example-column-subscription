@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.contract.author-creation-thing.column",
+  "kind": "references",
+  "sourceRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+  "targetRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+  "label": "绑定约定的专栏标的",
+  "sourceCardinality": {
+    "min": 0,
+    "max": "many"
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

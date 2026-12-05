@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.advance-payment-deadline",
+  "kind": "derivation",
+  "label": "预付稿费申请自发起起 72 小时有效",
+  "description": "预付稿费申请自发起起 72 小时有效",
+  "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "bindings": {
+    "self": {
+      "ref": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+    }
+  },
+  "expression": "self.started_at + duration(\"72h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+    "attribute": "expired_at"
+  }
+}

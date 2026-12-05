@@ -1,0 +1,557 @@
+{
+  "type": "story",
+  "id": "author-onboarding-and-royalty",
+  "title": "作者立项签约交稿与分成抵扣结算",
+  "kind": "primary",
+  "fixtures": [
+    {
+      "id": "register-publisher",
+      "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "values": {
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
+      },
+      "dependsOn": [
+        "register-publisher"
+      ],
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-sd-01",
+        "title": "第 1 讲：业务建模起点"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "topic-proposal",
+      "sequence": 1,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "author-onboarding-and-royalty-topic-proposal",
+        "topic_title": "系统设计内功",
+        "target_chapters": 30,
+        "started_at": "2026-08-01T09:00:00Z",
+        "expired_at": "2026-08-08T09:00:00Z"
+      },
+      "narration": "选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。"
+    },
+    {
+      "id": "sample-draft",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-03T09:00:00Z",
+      "basedOn": [
+        "topic-proposal"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-draft",
+        "outline_version": "v1",
+        "sample_chapter_count": 1,
+        "started_at": "2026-08-03T09:00:00Z",
+        "expired_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "选题提案作者围绕选题意向提交第1版《试写大纲与样稿》，此时累计试写样稿为1篇。"
+    },
+    {
+      "id": "reject-insufficient-samples",
+      "sequence": 3,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "签署",
+      "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-04T09:00:00Z",
+      "basedOn": [
+        "sample-draft",
+        "register-column"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-reject-insufficient-samples",
+        "column_id": "column-system-design",
+        "editorial_approval_id": "approval-sd-01",
+        "planned_chapters": 30,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30,
+        "signed_at": "2026-08-04T09:00:00Z"
+      },
+      "expectedStatus": 422,
+      "inputs": {
+        "column_id": "column-system-design",
+        "editorial_approval_id": "approval-sd-01",
+        "planned_chapters": 30,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30
+      },
+      "expect": {
+        "$.code": "guard.rejected",
+        "$.failedRuleRef": "rule.sample-count-threshold"
+      },
+      "narration": "签约作者尝试凭只有1篇样稿的第1版试写大纲提前签署《作者创作协议书》。因未达到累计3篇样稿的开课评审门槛，这次签约预期不予受理。"
+    },
+    {
+      "id": "sample-approved",
+      "sequence": 4,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "修订",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-05T09:00:00Z",
+      "basedOn": [
+        "topic-proposal",
+        "sample-draft"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-approved",
+        "outline_version": "v2",
+        "sample_chapter_count": 3,
+        "started_at": "2026-08-05T09:00:00Z",
+        "expired_at": "2026-08-12T09:00:00Z"
+      },
+      "narration": "选题提案作者根据策划编辑建议打磨大纲并补充试写，提交第2版《试写大纲与样稿》，累计试写样稿达到3篇，通过立项评审。"
+    },
+    {
+      "id": "sign-author",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "签署",
+      "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-06T09:00:00Z",
+      "basedOn": [
+        "sample-approved",
+        "register-column"
+      ],
+      "pathParameters": {
+        "sampleManuscriptId": {
+          "stepRef": "sample-approved",
+          "jsonpath": "$.id"
+        }
+      },
+      "values": {
+        "id": "author-onboarding-and-royalty-sign-author",
+        "column_id": "column-system-design",
+        "editorial_approval_id": "approval-sd-01",
+        "planned_chapters": 30,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30,
+        "signed_at": "2026-08-06T09:00:00Z"
+      },
+      "narration": "签约作者与平台签约方依照第2版试写评审结果签署《作者创作协议书》，约定预付稿费15元、分成比例30%、断更违约金100元。"
+    },
+    {
+      "id": "request-advance",
+      "sequence": 6,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "提交",
+      "workObjectRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-06T10:00:00Z",
+      "basedOn": [
+        "sign-author"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-advance",
+        "amount_due_minor": 1500,
+        "started_at": "2026-08-06T10:00:00Z",
+        "expired_at": "2026-08-09T10:00:00Z"
+      },
+      "narration": "签约作者依协议向平台签约方提交《预付稿费申请》，应收预付款自动核算为15元。"
+    },
+    {
+      "id": "pay-advance",
+      "sequence": 7,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "出具",
+      "workObjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-06T12:00:00Z",
+      "basedOn": [
+        "request-advance"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-pay-advance",
+        "paid_minor": 1500,
+        "confirmed_at": "2026-08-06T12:00:00Z"
+      },
+      "narration": "平台签约方向签约作者支付15元预付稿费并出具《预付稿费支付凭证》，后续结算分成时须先抵扣该笔预付款。"
+    },
+    {
+      "id": "request-ch1",
+      "sequence": 8,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "发出",
+      "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-07T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "started_at": "2026-08-07T09:00:00Z",
+        "expired_at": "2026-08-14T09:00:00Z"
+      },
+      "narration": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。"
+    },
+    {
+      "id": "deliver-ch1",
+      "sequence": 9,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "出具",
+      "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-08T15:00:00Z",
+      "basedOn": [
+        "request-ch1",
+        "register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deliver-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "confirmed_at": "2026-08-08T15:00:00Z"
+      },
+      "narration": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。"
+    },
+    {
+      "id": "open-account",
+      "sequence": 10,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "签署",
+      "workObjectRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-10T08:30:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "author-onboarding-and-royalty-open-account",
+        "balance_minor": 10000,
+        "signed_at": "2026-08-10T08:30:00Z"
+      },
+      "narration": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。"
+    },
+    {
+      "id": "request-funding",
+      "sequence": 11,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "activity": "发出",
+      "workObjectRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "asOf": "2026-08-10T08:30:00Z",
+      "basedOn": [
+        "open-account"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-funding",
+        "amount_due_minor": 10000,
+        "started_at": "2026-08-10T08:30:00Z",
+        "expired_at": "2026-08-11T08:30:00Z"
+      },
+      "narration": "预付账户发行方发出100元的《预付账户缴存申请》。"
+    },
+    {
+      "id": "confirm-funding",
+      "sequence": 12,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "签发",
+      "workObjectRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-10T08:45:00Z",
+      "basedOn": [
+        "request-funding"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-confirm-funding",
+        "paid_minor": 10000,
+        "confirmed_at": "2026-08-10T08:45:00Z"
+      },
+      "narration": "预付账户持有人缴存100元并签发《预付账户缴存确认》。"
+    },
+    {
+      "id": "subscribe-1",
+      "sequence": 13,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "签署",
+      "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-10T09:00:00Z",
+      "basedOn": [
+        "register-column"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-subscribe-1",
+        "column_id": "column-system-design",
+        "price_minor": 3900,
+        "signed_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
+    },
+    {
+      "id": "bill-1",
+      "sequence": 14,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "activity": "发出",
+      "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "asOf": "2026-08-10T09:00:00Z",
+      "basedOn": [
+        "subscribe-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-bill-1",
+        "amount_due_minor": 3900,
+        "started_at": "2026-08-10T09:00:00Z",
+        "expired_at": "2026-08-11T09:00:00Z"
+      },
+      "narration": "内容提供方就首笔订阅发出39元的《订阅款申请》。"
+    },
+    {
+      "id": "deduct-1",
+      "sequence": 15,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "提交",
+      "workObjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-10T09:30:00Z",
+      "basedOn": [
+        "open-account",
+        "confirm-funding",
+        "bill-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deduct-1",
+        "bill_id": "author-onboarding-and-royalty-bill-1",
+        "deduct_minor": 3900,
+        "started_at": "2026-08-10T09:30:00Z",
+        "expired_at": "2026-08-11T09:30:00Z"
+      },
+      "narration": "预付账户持有人提交首笔39元的《预付费扣款申请》。"
+    },
+    {
+      "id": "deducted-1",
+      "sequence": 16,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "activity": "出具",
+      "workObjectRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "asOf": "2026-08-10T09:30:00Z",
+      "basedOn": [
+        "deduct-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deducted-1",
+        "bill_id": "author-onboarding-and-royalty-bill-1",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-08-10T09:30:00Z"
+      },
+      "narration": "预付账户发行方出具首笔39元的《预付费扣款凭证》。"
+    },
+    {
+      "id": "paid-1",
+      "sequence": 17,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "登记",
+      "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-10T10:15:00Z",
+      "basedOn": [
+        "bill-1",
+        "deducted-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-paid-1",
+        "receipt_id": "author-onboarding-and-royalty-deducted-1",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-08-10T10:15:00Z"
+      },
+      "narration": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。"
+    },
+    {
+      "id": "subscribe-2",
+      "sequence": 18,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "签署",
+      "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-15T09:00:00Z",
+      "basedOn": [
+        "register-column"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-subscribe-2",
+        "column_id": "column-system-design",
+        "price_minor": 3900,
+        "signed_at": "2026-08-15T09:00:00Z"
+      },
+      "narration": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。"
+    },
+    {
+      "id": "bill-2",
+      "sequence": 19,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "activity": "发出",
+      "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "asOf": "2026-08-15T09:00:00Z",
+      "basedOn": [
+        "subscribe-2"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-bill-2",
+        "amount_due_minor": 3900,
+        "started_at": "2026-08-15T09:00:00Z",
+        "expired_at": "2026-08-16T09:00:00Z"
+      },
+      "narration": "内容提供方就第二笔订阅发出39元的《订阅款申请》。"
+    },
+    {
+      "id": "deduct-2",
+      "sequence": 20,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "提交",
+      "workObjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-15T09:30:00Z",
+      "basedOn": [
+        "open-account",
+        "confirm-funding",
+        "bill-2"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deduct-2",
+        "bill_id": "author-onboarding-and-royalty-bill-2",
+        "deduct_minor": 3900,
+        "started_at": "2026-08-15T09:30:00Z",
+        "expired_at": "2026-08-16T09:30:00Z"
+      },
+      "narration": "预付账户持有人提交第二笔39元的《预付费扣款申请》。"
+    },
+    {
+      "id": "deducted-2",
+      "sequence": 21,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "activity": "出具",
+      "workObjectRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "asOf": "2026-08-15T09:30:00Z",
+      "basedOn": [
+        "deduct-2"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deducted-2",
+        "bill_id": "author-onboarding-and-royalty-bill-2",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-08-15T09:30:00Z"
+      },
+      "narration": "预付账户发行方出具第二笔39元的《预付费扣款凭证》。"
+    },
+    {
+      "id": "paid-2",
+      "sequence": 22,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "登记",
+      "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-15T10:15:00Z",
+      "basedOn": [
+        "bill-2",
+        "deducted-2"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-paid-2",
+        "receipt_id": "author-onboarding-and-royalty-deducted-2",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-08-15T10:15:00Z"
+      },
+      "narration": "订阅方登记第二笔《订阅款到账确认》，确认8月周期内第2笔实收39元。"
+    },
+    {
+      "id": "request-royalty",
+      "sequence": 23,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "提交",
+      "workObjectRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-09-01T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "pay-advance",
+        "paid-1",
+        "paid-2"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-royalty",
+        "period_start": "2026-08-01T00:00:00Z",
+        "period_end": "2026-08-31T23:59:59Z",
+        "gross_subscription_minor": 7800,
+        "gross_royalty_minor": 2340,
+        "advance_offset_minor": 1500,
+        "net_payout_minor": 840,
+        "started_at": "2026-09-01T09:00:00Z",
+        "expired_at": "2026-09-08T09:00:00Z"
+      },
+      "narration": "签约作者汇总8月两笔共计78元的《订阅款到账确认》并关联已付15元预付稿费凭证，提交《专栏分成结算申请》。系统按30%分成率自动核算毛分成23.40元，先抵扣15元预付款后得出盈余实付8.40元。"
+    },
+    {
+      "id": "settle-royalty",
+      "sequence": 24,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "出具",
+      "workObjectRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-09-02T10:00:00Z",
+      "basedOn": [
+        "request-royalty"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-settle-royalty",
+        "paid_minor": 840,
+        "confirmed_at": "2026-09-02T10:00:00Z"
+      },
+      "narration": "平台签约方在结算窗口内向签约作者支付8.40元盈余分成，并出具《专栏分成结算回执》闭合本期收益结算。"
+    }
+  ]
+}
