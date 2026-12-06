@@ -1,0 +1,39 @@
+meta {
+  name: column-discontinued-refund__neg__refunded__input-missing-required-refunded_minor#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_177_3_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-asof: {{asOf_28}}
+}
+
+body:json {
+  {
+    "free_reaccess_eligible": true,
+    "original_payment_id": "column-discontinued-refund-paid"
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_177_10")]]));
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

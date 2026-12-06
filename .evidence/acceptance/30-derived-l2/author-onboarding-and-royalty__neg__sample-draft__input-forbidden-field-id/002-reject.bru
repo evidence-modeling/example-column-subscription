@@ -1,0 +1,36 @@
+meta {
+  name: author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/topic-proposals/{{capture_41_1_1}}/sample-manuscripts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: db6fc3af-2923-59dd-8d9a-4f2f62b0586e
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "id": "forged-value",
+    "outline_version": "v1",
+    "sample_chapter_count": 1
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

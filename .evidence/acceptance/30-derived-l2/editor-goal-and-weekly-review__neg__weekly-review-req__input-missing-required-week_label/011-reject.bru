@@ -1,0 +1,32 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__weekly-review-req__input-missing-required-week_label#reject
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/editor-performances/{{capture_148_1_1}}/weekly-reviews
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 60b7d85d-04da-500d-81c7-b9f0056cb5aa
+  x-evidence-asof: {{asOf_15}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

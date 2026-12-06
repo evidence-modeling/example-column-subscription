@@ -1,0 +1,34 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track#reject
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/weekly-review-requests/{{capture_156_11_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_16}}
+}
+
+body:json {
+  {
+    "verified_chapters_count": 2
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,34 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-id#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/manuscript-delivery-requests/{{capture_122_7_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

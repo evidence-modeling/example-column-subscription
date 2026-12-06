@@ -1,0 +1,99 @@
+meta {
+  name: column-discontinued-refund#request-refund
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
+  x-evidence-asof: {{asOf_27}}
+}
+
+body:json {
+  {
+    "column_id": "column-architecture",
+    "payment_confirmation_id": "column-discontinued-refund-paid",
+    "reason": "作者交稿超期触发专栏断更下架"
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-architecture\"")], ["payment_confirmation_id", bru.getVar("identity_178_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+  const value = bru.getVar("address_178_3_3");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:request-discontinuation-refund target");
+  if (templated) {
+    const parameters = {"contractId":"capture_178_3_1"};
+    href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+      if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
+      return encodeURIComponent(value);
+    });
+  }
+  const base = bru.getVar("address_178_3");
+  const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+  if (!origin) throw new Error("Missing upstream request URL");
+  if (/^https?:\/\//i.test(href)) req.setUrl(href);
+  else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+  else if (href.startsWith("/")) req.setUrl(origin + href);
+  else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+  else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+}
+
+vars:post-response {
+  identity_178_15: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.column_id: eq "column-architecture"
+  res.body?.expired_at: eq "2026-08-01T10:00:00Z"
+  res.body?.refund_due_minor: eq 3900
+  res.body?.started_at: eq "2026-07-25T10:00:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("$[\"payment_confirmation_id\"]", function () {
+    expect(res.body?.payment_confirmation_id).to.deep.equal(bru.getVar("identity_178_10"));
+  });
+  test("$[\"reason\"]", function () {
+    expect(res.body?.reason).to.equal("作者交稿超期触发专栏断更下架");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

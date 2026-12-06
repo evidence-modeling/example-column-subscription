@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__deliver-ch1-req__auth-forbidden-role#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_106_6_1}}/manuscript-deliveries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "chapter_id": "chapter-cn-01",
+    "chapter_index": 1
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

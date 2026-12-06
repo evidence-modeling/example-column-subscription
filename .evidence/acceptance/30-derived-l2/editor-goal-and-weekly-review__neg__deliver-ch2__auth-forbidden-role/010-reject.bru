@@ -1,0 +1,32 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__deliver-ch2__auth-forbidden-role#reject
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/manuscript-delivery-requests/{{capture_138_9_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

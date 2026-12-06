@@ -1,0 +1,36 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__deliver-ch1-req__input-forbidden-field-id#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_112_6_1}}/manuscript-deliveries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "chapter_id": "chapter-cn-01",
+    "chapter_index": 1,
+    "id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

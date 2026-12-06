@@ -1,0 +1,35 @@
+meta {
+  name: column-discontinued-refund__neg__refunded__input-missing-required-original_payment_id#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_176_3_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-asof: {{asOf_28}}
+}
+
+body:json {
+  {
+    "free_reaccess_eligible": true,
+    "refunded_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

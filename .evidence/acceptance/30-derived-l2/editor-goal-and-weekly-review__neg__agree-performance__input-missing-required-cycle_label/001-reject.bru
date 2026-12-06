@@ -1,0 +1,32 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__agree-performance__input-missing-required-cycle_label#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/editor-performances
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

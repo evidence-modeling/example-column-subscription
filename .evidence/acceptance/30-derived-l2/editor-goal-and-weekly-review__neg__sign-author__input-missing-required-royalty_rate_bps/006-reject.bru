@@ -1,0 +1,38 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__sign-author__input-missing-required-royalty_rate_bps#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/author-creations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-cloud-native",
+    "planned_chapters": 24,
+    "settlement_cycle_days": 30
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

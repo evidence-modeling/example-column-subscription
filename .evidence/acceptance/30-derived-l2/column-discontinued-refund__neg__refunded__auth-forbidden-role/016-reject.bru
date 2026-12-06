@@ -1,0 +1,40 @@
+meta {
+  name: column-discontinued-refund__neg__refunded__auth-forbidden-role#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_174_3_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
+  x-evidence-asof: {{asOf_28}}
+}
+
+body:json {
+  {
+    "free_reaccess_eligible": true,
+    "original_payment_id": "column-discontinued-refund-paid",
+    "refunded_minor": 3900
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_174_10")], ["refunded_minor", JSON.parse("3900")]]));
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
