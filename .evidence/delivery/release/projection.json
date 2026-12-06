@@ -5543,6 +5543,49 @@
         }
       },
       "schemas": {
+        "ErrorResponse": {
+          "properties": {
+            "capabilityRef": {
+              "additionalProperties": false,
+              "properties": {
+                "errorCode": {
+                  "type": "string"
+                },
+                "operation": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                },
+                "roleRef": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "roleRef",
+                "operation"
+              ],
+              "type": "object"
+            },
+            "code": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "failedRuleRef": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        },
         "HALLink": {
           "additionalProperties": false,
           "properties": {
@@ -9597,7 +9640,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -9738,7 +9798,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -9811,7 +9888,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -9883,7 +9977,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -9952,7 +10063,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -10025,7 +10153,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -10139,13 +10284,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -10399,13 +10585,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -10592,7 +10819,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -10684,13 +10928,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -10808,13 +11093,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -11069,13 +11395,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -11206,13 +11573,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -11284,7 +11692,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -11355,7 +11780,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -11426,7 +11868,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -11501,7 +11960,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -11597,13 +12073,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -11669,7 +12186,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -11838,13 +12372,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -11946,13 +12521,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -12056,7 +12672,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -12180,7 +12813,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -12329,13 +12979,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -12506,7 +13197,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -12718,7 +13426,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -12811,13 +13536,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13015,13 +13781,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13134,13 +13941,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13207,7 +14055,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -13298,13 +14163,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13401,13 +14307,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13498,13 +14445,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13599,13 +14587,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13822,13 +14851,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -13984,7 +15054,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -14219,10 +15306,44 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
@@ -14238,7 +15359,9 @@
                       }
                     }
                   },
-                  "schema": {}
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
                 }
               },
               "description": "输入内容或业务角色不成立"
@@ -14428,13 +15551,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -14672,13 +15836,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -14850,7 +16055,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -15034,7 +16256,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -15234,13 +16473,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -15424,7 +16704,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -15604,7 +16901,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -15827,6 +17141,13 @@
               "description": "读取资源集合"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -15983,6 +17304,13 @@
               "description": "读取资源详情"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -16225,6 +17553,13 @@
               "description": "读取资源集合"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -16395,6 +17730,13 @@
               "description": "读取资源详情"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -16719,6 +18061,13 @@
               "description": "读取资源集合"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -16911,6 +18260,13 @@
               "description": "读取资源详情"
             },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -16979,7 +18335,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -17056,7 +18429,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -17170,13 +18560,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -17276,7 +18707,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -17496,10 +18944,44 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
@@ -17515,7 +18997,9 @@
                       }
                     }
                   },
-                  "schema": {}
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
                 }
               },
               "description": "输入内容或业务角色不成立"
@@ -17843,7 +19327,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -18095,7 +19596,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -18511,13 +20029,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -18847,7 +20406,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -19000,13 +20576,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -19168,13 +20785,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -19291,13 +20949,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -19425,13 +21124,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -19683,13 +21423,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -20049,8 +21830,35 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
+            },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
             },
             "409": {
               "content": {
@@ -20064,12 +21872,21 @@
                       }
                     }
                   },
-                  "schema": {}
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
                 }
               },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -20179,10 +21996,44 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -20246,7 +22097,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -20401,13 +22269,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -20477,7 +22386,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -20548,7 +22474,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -20618,7 +22561,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -20690,7 +22650,24 @@
               },
               "description": "读取资源详情"
             },
+            "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "调用方业务角色无权执行此操作"
+            },
             "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "资源不存在"
             }
           },
@@ -20811,13 +22788,54 @@
                 }
               }
             },
+            "400": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "请求语法或媒体类型无效"
+            },
             "403": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "调用方业务角色无权执行此操作"
             },
+            "404": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
+              "description": "资源不存在"
+            },
             "409": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "业务窗口已关闭或资源状态冲突"
             },
             "422": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorResponse"
+                  }
+                }
+              },
               "description": "输入内容或业务角色不成立"
             }
           },
@@ -21025,16 +23043,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -21200,16 +23226,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -21349,16 +23383,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -21554,16 +23596,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -21733,16 +23783,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -21871,6 +23929,10 @@
           "description": "读取资源详情",
           "entityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -22003,6 +24065,10 @@
           "description": "读取资源详情",
           "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -22202,6 +24268,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -22362,6 +24432,10 @@
           "description": "读取资源详情",
           "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -22586,6 +24660,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -22748,6 +24826,10 @@
           "description": "读取资源详情",
           "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -22948,6 +25030,10 @@
           "description": "读取资源详情",
           "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -23184,6 +25270,10 @@
           "description": "读取资源详情",
           "entityRef": "8e037162-f67a-523a-bef6-583816db1dea",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -23444,6 +25534,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -23680,16 +25774,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -23926,16 +26028,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -24217,16 +26327,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -24570,16 +26688,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -24835,16 +26961,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -25019,12 +27153,20 @@
           "status": 201
         },
         {
-          "description": "输入内容或业务角色不成立",
-          "status": 422
+          "description": "请求语法或媒体类型无效",
+          "status": 400
         },
         {
           "description": "调用方业务角色无权执行此操作",
           "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
         }
       ],
       "rules": [
@@ -25214,16 +27356,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -25396,6 +27546,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -25553,6 +27707,10 @@
           "description": "读取资源详情",
           "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -25722,16 +27880,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -25901,16 +28067,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -26153,16 +28327,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -26365,6 +28547,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -26509,6 +28695,10 @@
           "description": "读取资源详情",
           "entityRef": "089cd2f9-809f-595b-854c-105042cec326",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -26737,6 +28927,10 @@
           "description": "读取资源详情",
           "entityRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -26981,6 +29175,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -27130,6 +29328,10 @@
           "description": "读取资源详情",
           "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -27324,6 +29526,10 @@
           "description": "读取资源详情",
           "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -27619,6 +29825,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -27823,16 +30033,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -28050,16 +30268,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -28351,16 +30577,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -28618,16 +30852,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [],
@@ -28778,16 +31020,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -28944,16 +31194,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -29111,6 +31369,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -29252,6 +31514,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -29384,6 +31650,10 @@
           "description": "读取资源详情",
           "entityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -29544,6 +31814,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -29692,6 +31966,10 @@
           "description": "读取资源详情",
           "entityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -29885,16 +32163,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -30052,16 +32338,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -30195,16 +32489,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [],
@@ -30394,16 +32696,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -30612,16 +32922,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -30831,6 +33149,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -31032,6 +33354,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -31199,6 +33525,10 @@
           "description": "读取资源详情",
           "entityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -31389,6 +33719,10 @@
           "description": "读取资源详情",
           "entityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -31612,6 +33946,10 @@
           "description": "读取资源详情",
           "entityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -31875,16 +34213,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -32106,16 +34452,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -32303,16 +34657,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [],
@@ -33387,16 +35749,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [],
@@ -33542,16 +35912,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -33680,6 +36058,10 @@
           "description": "读取资源详情",
           "entityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -33827,6 +36209,10 @@
           "description": "读取资源详情",
           "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -33979,6 +36365,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -34102,6 +36492,10 @@
           "description": "读取资源详情",
           "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
           "status": 200
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
         },
         {
           "description": "资源不存在",
@@ -34245,6 +36639,10 @@
           "status": 200
         },
         {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
           "description": "资源不存在",
           "status": 404
         }
@@ -34386,16 +36784,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -34535,16 +36941,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [
@@ -34695,16 +37109,24 @@
           "status": 201
         },
         {
+          "description": "请求语法或媒体类型无效",
+          "status": 400
+        },
+        {
+          "description": "调用方业务角色无权执行此操作",
+          "status": 403
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        },
+        {
           "description": "业务窗口已关闭或资源状态冲突",
           "status": 409
         },
         {
           "description": "输入内容或业务角色不成立",
           "status": 422
-        },
-        {
-          "description": "调用方业务角色无权执行此操作",
-          "status": 403
         }
       ],
       "rules": [],
