@@ -1,0 +1,36 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/editor-performances/{{capture_104_1_1}}/editorial-goals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_33}}
+}
+
+body:json {
+  {
+    "column_id": "column-cloud-native",
+    "id": "forged-value",
+    "target_launched_chapters": 24
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

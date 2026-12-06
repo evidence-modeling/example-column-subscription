@@ -1,0 +1,98 @@
+meta {
+  name: editor-goal-and-weekly-review#goal-2
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_35}}
+}
+
+body:json {
+  {
+    "column_id": "column-cloud-native",
+    "target_launched_chapters": 12
+  }
+}
+
+script:pre-request {
+  const value = bru.getVar("address_91_1_1");
+  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
+  const templated = link?.templated === true;
+  let href = link?.href;
+  if (typeof href !== "string" || !href) throw new Error("Missing ev:request-editorial-goal target");
+  if (templated) {
+    const parameters = {"contractId":"capture_91_1_1"};
+    href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
+      const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
+      if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
+      return encodeURIComponent(value);
+    });
+  }
+  const base = bru.getVar("address_91_1");
+  const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
+  if (!origin) throw new Error("Missing upstream request URL");
+  if (/^https?:\/\//i.test(href)) req.setUrl(href);
+  else if (href.startsWith("//")) req.setUrl(origin.split(":")[0] + ":" + href);
+  else if (href.startsWith("/")) req.setUrl(origin + href);
+  else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
+  else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
+  else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+}
+
+vars:post-response {
+  capture_91_4_1: res.body?.id
+  address_91_4: req.getUrl()
+  address_91_4_1: res.body?._links?.["ev:confirm-editorial-goal"]
+  identity_91_4: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.column_id: eq "column-cloud-native"
+  res.body?.expired_at: eq "2026-08-04T15:00:00Z"
+  res.body?.started_at: eq "2026-08-01T15:00:00Z"
+  res.body?.target_launched_chapters: eq 12
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

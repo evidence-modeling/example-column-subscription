@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton#reject
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/weekly-review-requests/{{capture_128_11_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_42}}
+}
+
+body:json {
+  {
+    "on_track": true,
+    "verified_chapters_count": 2
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

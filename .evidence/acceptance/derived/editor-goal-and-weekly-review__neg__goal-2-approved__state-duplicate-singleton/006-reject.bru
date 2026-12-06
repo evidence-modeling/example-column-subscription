@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__goal-2-approved__state-duplicate-singleton#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/editorial-goal-requests/{{capture_111_4_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 60b7d85d-04da-500d-81c7-b9f0056cb5aa
+  x-evidence-asof: {{asOf_36}}
+}
+
+body:json {
+  {
+    "approved": true,
+    "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

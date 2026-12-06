@@ -1,0 +1,35 @@
+meta {
+  name: author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/topic-proposals/{{capture_7_1_1}}/sample-manuscripts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 02bc0b92-4ba9-5fb9-91ed-0e11a40f9688
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "outline_version": "v1",
+    "sample_chapter_count": 1
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

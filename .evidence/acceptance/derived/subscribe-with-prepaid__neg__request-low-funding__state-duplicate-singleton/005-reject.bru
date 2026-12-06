@@ -1,0 +1,32 @@
+meta {
+  name: subscribe-with-prepaid__neg__request-low-funding__state-duplicate-singleton#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/prepaid-accounts/{{capture_176_3_1}}/prepaid-funding
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b6dce689-1812-5587-91fb-5e8f6539b7e1
+  x-evidence-asof: {{asOf_27}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
