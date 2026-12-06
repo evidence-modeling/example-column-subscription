@@ -1,0 +1,26 @@
+{
+  "type": "entity",
+  "id": "ec8968eb-f5ef-5260-bda5-114958056e6c",
+  "category": "participant",
+  "kind": "party",
+  "name": "User",
+  "label": "用户",
+  "key": "party.user",
+  "contextRef": "4e3de34d-e8d6-5653-9829-671b305fc70a",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "用户编号",
+      "meaning": "唯一标识用户的编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "用户名称",
+      "meaning": "用户对业务人员展示的名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "entity",
+  "id": "da7ed5d2-aba3-520b-9bac-264e7e2f9117",
+  "category": "context",
+  "kind": "domain",
+  "name": "Payment Provider",
+  "label": "支付服务商",
+  "rootRefs": [
+    "03c5354f-e594-507c-8b97-f32f1c8499f4"
+  ],
+  "key": "context.payment-provider"
+}

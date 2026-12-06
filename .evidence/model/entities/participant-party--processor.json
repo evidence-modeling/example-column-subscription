@@ -5,5 +5,22 @@
   "kind": "party",
   "name": "Payment Institution",
   "label": "支付机构",
-  "key": "party.processor"
+  "key": "party.processor",
+  "contextRef": "da7ed5d2-aba3-520b-9bac-264e7e2f9117",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "支付机构编号",
+      "meaning": "唯一标识支付机构的编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "display_name",
+      "label": "支付机构名称",
+      "meaning": "支付机构对业务人员展示的名称",
+      "valueType": "string",
+      "required": true
+    }
+  ]
 }

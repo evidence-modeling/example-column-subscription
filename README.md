@@ -15,6 +15,8 @@
 | `contract`            | `context.author-creation`      | 签约作者、出版平台         | 支付创作预付款、按章交稿并关联编辑审稿结果，触发作者断更违约赔付（`breach_compensation`），最终跨合同核算版税抵扣。 |
 | `contract`            | `context.editor-performance`   | 专栏编辑、出版主编         | 编辑季度目标自主审批与驳回重提，以及引用作者《章节交稿凭证》的周度编辑进度核验。                                 |
 | `domain`              | `context.publishing`           | 出版平台、专栏、章节、主题 | 声明领域数据种子与嵌套资源路由（`/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}` 等）。       |
+| `domain`              | `context.account`              | 用户                       | `party.user` 在各业务上下文中分别扮演订阅方、预付账户持有人、作者和编辑。                                             |
+| `domain`              | `context.payment-provider`     | 支付机构                   | `party.processor` 在代付协议中扮演代付服务方。                                                                     |
 
 - **依赖倒置与双支付渠道替换**：订阅合同的《订阅付款申请》及金额、到账规则统一绑定凭证角色 `role.payment-proof`。第三方代付（`subscribe-and-open` 中的 `confirmation.transfer`）与预付费账户（`subscribe-with-prepaid` 中的 `confirmation.prepaid-deduction`）各自通过 `plays_role` 扮演同一角色，实现不改订阅核心规则即可切换支付通道；预付费余额不足时由 `eligibility` 规则触发 HTTP 422 拦截，24 小时付款窗口超时则由 `unpaid-at-deadline` 触发 HTTP 409 `state.conflict` 拒绝。
 - **立项门禁、样稿交付与跨合同版税结算**：`author-onboarding-and-royalty` 从 `pre_contract` 上下文的选题提案开始，作者交付两篇样稿并取得《主编立项核准》后满足门槛规则进而签订《作者创作与版税合同》；随后经历预付款支付与多章节交稿，最终在 `royalty-settlement` 中跨合同引用读者订阅到账与作者预付款凭证完成版税抵扣结算。
