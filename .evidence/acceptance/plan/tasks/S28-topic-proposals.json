@@ -1,0 +1,185 @@
+{
+  "id": "S28",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /topic-proposals",
+  "dependsOn": [
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "author-onboarding-and-royalty",
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 1,
+    "stepRef": "author-onboarding-and-royalty#topic-proposal",
+    "bruFile": "00-smoke/flow-004/001-topic-proposal.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
+    "method": "POST",
+    "path": "/topic-proposals",
+    "itemPath": "/topic-proposals/{proposalId}",
+    "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+    "purpose": "open",
+    "shape": "collection",
+    "summary": "发起专栏选题意向，向对方征询方案",
+    "allowedRoles": [
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ],
+    "callerFields": [
+      {
+        "name": "topic_title",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "target_chapters",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+    "method": "GET",
+    "path": "/topic-proposals/{proposalId}",
+    "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+    "responseShape": "item",
+    "allowedRoles": [
+      "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:propose-sample-manuscript"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
+      "targetRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "rel": "ev:propose-sample-manuscript",
+      "templateKey": "propose-sample-manuscript",
+      "title": "提交试写大纲与样稿，回应专栏选题意向",
+      "target": "/topic-proposals/{proposalId}/sample-manuscripts",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "outline_version",
+          "prompt": "大纲版本",
+          "required": true
+        },
+        {
+          "name": "sample_chapter_count",
+          "prompt": "累计试写篇数",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+      "targetRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "rel": "ev:propose-sample-manuscript",
+      "templateKey": "propose-sample-manuscript",
+      "title": "提交试写大纲与样稿，回应专栏选题意向",
+      "target": "/topic-proposals/{proposalId}/sample-manuscripts",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "outline_version",
+          "prompt": "大纲版本",
+          "required": true
+        },
+        {
+          "name": "sample_chapter_count",
+          "prompt": "累计试写篇数",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.rfp.topic-proposal-deadline",
+      "kind": "derivation",
+      "label": "专栏选题意向自发起起 7 天有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-004",
+    "prefixFiles": [
+      "00-smoke/flow-004/001-topic-proposal.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "author-onboarding-and-royalty__neg__topic-proposal__auth-forbidden-role",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-target_chapters",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-target_chapters",
+        "rule": "input.missing_required",
+        "key": "target_chapters",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-target_chapters --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title",
+        "rule": "input.missing_required",
+        "key": "topic_title",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

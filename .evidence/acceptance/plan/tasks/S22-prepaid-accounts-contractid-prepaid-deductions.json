@@ -1,0 +1,179 @@
+{
+  "id": "S22",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /prepaid-accounts/{contractId}/prepaid-deductions",
+  "dependsOn": [
+    "S19",
+    "S21",
+    "S02"
+  ],
+  "introducedIn": {
+    "flowId": "column-discontinued-refund",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 8,
+    "stepRef": "column-discontinued-refund#deduct",
+    "bruFile": "00-smoke/flow-003/008-deduct.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+    "method": "POST",
+    "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+    "itemPath": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+    "entityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+    "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+    "purpose": "request",
+    "shape": "collection",
+    "summary": "发起预付费扣款申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "460a00e3-220a-54de-92eb-b71ef5a84d48"
+    ],
+    "callerFields": [
+      {
+        "name": "bill_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "deduct_minor",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+    "method": "GET",
+    "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+    "entityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+    "responseShape": "item",
+    "allowedRoles": [
+      "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "b6dce689-1812-5587-91fb-5e8f6539b7e1"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-prepaid-deduction"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "targetRouteId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+      "rel": "ev:confirm-prepaid-deduction",
+      "templateKey": "confirm-prepaid-deduction",
+      "title": "登记预付费扣款凭证",
+      "target": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "targetRouteId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+      "rel": "ev:confirm-prepaid-deduction",
+      "templateKey": "confirm-prepaid-deduction",
+      "title": "登记预付费扣款凭证",
+      "target": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.prepaid-balance-sufficient",
+      "kind": "eligibility",
+      "label": "扣款金额须为正且不超过预付账户可用余额",
+      "targetAttr": null,
+      "expression": "req.deduct_minor > 0 && req.deduct_minor <= account.balance_minor"
+    },
+    {
+      "id": "rule.request.prepaid-deduction-deadline",
+      "kind": "derivation",
+      "label": "预付费扣款申请自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-003",
+    "prefixFiles": [
+      "00-smoke/flow-003/001-sign-author.bru",
+      "00-smoke/flow-003/002-deliver-ch2-req.bru",
+      "00-smoke/flow-003/003-subscribe.bru",
+      "00-smoke/flow-003/004-bill.bru",
+      "00-smoke/flow-003/005-open-account.bru",
+      "00-smoke/flow-003/006-request-funding.bru",
+      "00-smoke/flow-003/007-confirm-funding.bru",
+      "00-smoke/flow-003/008-deduct.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru 00-smoke/flow-003/008-deduct.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "column-discontinued-refund__neg__deduct__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#deduct",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__deduct__input-missing-required-bill_id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-bill_id",
+        "rule": "input.missing_required",
+        "key": "bill_id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#deduct",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-bill_id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__deduct__input-missing-required-deduct_minor",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-deduct_minor",
+        "rule": "input.missing_required",
+        "key": "deduct_minor",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#deduct",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-deduct_minor --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__deduct__input-forbidden-field-id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#deduct",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

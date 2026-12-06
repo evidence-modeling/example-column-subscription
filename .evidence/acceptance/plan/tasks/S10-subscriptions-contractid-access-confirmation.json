@@ -1,0 +1,158 @@
+{
+  "id": "S10",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /subscriptions/{contractId}/access/confirmation",
+  "dependsOn": [
+    "S09"
+  ],
+  "introducedIn": {
+    "flowId": "subscribe-and-open",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 10,
+    "stepRef": "subscribe-and-open#grant",
+    "bruFile": "00-smoke/flow-001/010-grant.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+    "method": "POST",
+    "path": "/subscriptions/{contractId}/access/confirmation",
+    "itemPath": "/access-confirmations/{accessConfirmationId}",
+    "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记阅读权限开通回执",
+    "allowedRoles": [
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "column_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+    "method": "GET",
+    "path": "/access-confirmations/{accessConfirmationId}",
+    "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+    "responseShape": "item",
+    "allowedRoles": [
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.access-column",
+      "kind": "derivation",
+      "label": "开通订阅合同指定的专栏",
+      "targetAttr": "column_id",
+      "expression": "subscription.column_id"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-subscribe.bru",
+      "00-smoke/flow-001/002-bill.bru",
+      "00-smoke/flow-001/003-mandate.bru",
+      "00-smoke/flow-001/004-authorize-debit.bru",
+      "00-smoke/flow-001/005-authorize.bru",
+      "00-smoke/flow-001/006-instruct.bru",
+      "00-smoke/flow-001/007-transfer.bru",
+      "00-smoke/flow-001/008-post.bru",
+      "00-smoke/flow-001/009-open.bru",
+      "00-smoke/flow-001/010-grant.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-subscribe.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-mandate.bru 00-smoke/flow-001/004-authorize-debit.bru 00-smoke/flow-001/005-authorize.bru 00-smoke/flow-001/006-instruct.bru 00-smoke/flow-001/007-transfer.bru 00-smoke/flow-001/008-post.bru 00-smoke/flow-001/009-open.bru 00-smoke/flow-001/010-grant.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "subscribe-and-open__neg__grant__auth-forbidden-role",
+        "folder": "30-derived-neg/subscribe-and-open__neg__grant__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#grant",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__grant__input-forbidden-field-id",
+        "folder": "30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#grant",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__grant__state-duplicate-singleton",
+        "folder": "30-derived-neg/subscribe-and-open__neg__grant__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#grant",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "column-discontinued-refund__neg__grant__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#grant",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__grant__input-forbidden-field-id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#grant",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__grant__state-duplicate-singleton",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#grant",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__state-duplicate-singleton --env test --bail)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "S25",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+  "dependsOn": [
+    "S24"
+  ],
+  "introducedIn": {
+    "flowId": "column-discontinued-refund",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 14,
+    "stepRef": "column-discontinued-refund#breach-penalty-paid",
+    "bruFile": "00-smoke/flow-003/014-breach-penalty-paid.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "method": "POST",
+    "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+    "itemPath": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+    "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记作者断更违约金回执",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003"
+    ],
+    "callerFields": [
+      {
+        "name": "paid_minor",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "method": "GET",
+    "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+    "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "responseShape": "item",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.author-breach-penalty-completed",
+      "kind": "completion",
+      "label": "作者须在期限内足额赔付断更违约金",
+      "targetAttr": null,
+      "expression": "confirmation.paid_minor == req.penalty_due_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-003",
+    "prefixFiles": [
+      "00-smoke/flow-003/001-sign-author.bru",
+      "00-smoke/flow-003/002-deliver-ch2-req.bru",
+      "00-smoke/flow-003/003-subscribe.bru",
+      "00-smoke/flow-003/004-bill.bru",
+      "00-smoke/flow-003/005-open-account.bru",
+      "00-smoke/flow-003/006-request-funding.bru",
+      "00-smoke/flow-003/007-confirm-funding.bru",
+      "00-smoke/flow-003/008-deduct.bru",
+      "00-smoke/flow-003/009-deducted.bru",
+      "00-smoke/flow-003/010-paid.bru",
+      "00-smoke/flow-003/011-open.bru",
+      "00-smoke/flow-003/012-grant.bru",
+      "00-smoke/flow-003/013-breach-penalty.bru",
+      "00-smoke/flow-003/014-breach-penalty-paid.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru 00-smoke/flow-003/008-deduct.bru 00-smoke/flow-003/009-deducted.bru 00-smoke/flow-003/010-paid.bru 00-smoke/flow-003/011-open.bru 00-smoke/flow-003/012-grant.bru 00-smoke/flow-003/013-breach-penalty.bru 00-smoke/flow-003/014-breach-penalty-paid.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "column-discontinued-refund__neg__breach-penalty-paid__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "11f5265c-d1c6-566f-a963-c40e60f64626",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#breach-penalty-paid",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__breach-penalty-paid__input-missing-required-paid_minor",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__input-missing-required-paid_minor",
+        "rule": "input.missing_required",
+        "key": "paid_minor",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#breach-penalty-paid",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__input-missing-required-paid_minor --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__breach-penalty-paid__input-forbidden-field-id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#breach-penalty-paid",
+        "stepCount": 14,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__breach-penalty-paid__state-duplicate-singleton",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#breach-penalty-paid",
+        "stepCount": 15,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

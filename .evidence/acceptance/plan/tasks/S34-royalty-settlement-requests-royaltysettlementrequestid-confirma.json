@@ -1,0 +1,112 @@
+{
+  "id": "S34",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+  "dependsOn": [
+    "S33"
+  ],
+  "introducedIn": {
+    "flowId": "author-onboarding-and-royalty",
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 24,
+    "stepRef": "author-onboarding-and-royalty#settle-royalty",
+    "bruFile": "00-smoke/flow-004/024-settle-royalty.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "method": "POST",
+    "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+    "itemPath": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+    "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记专栏分成结算回执",
+    "allowedRoles": [
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "callerFields": [
+      {
+        "name": "paid_minor",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "method": "GET",
+    "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+    "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "responseShape": "item",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.royalty-settlement-completed",
+      "kind": "completion",
+      "label": "分成实付金额须等于净应付分成并在结算窗口内确认",
+      "targetAttr": null,
+      "expression": "confirmation.paid_minor == req.net_payout_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-004",
+    "prefixFiles": [
+      "00-smoke/flow-004/001-topic-proposal.bru",
+      "00-smoke/flow-004/002-sample-draft.bru",
+      "00-smoke/flow-004/003-reject-insufficient-samples.bru",
+      "00-smoke/flow-004/004-sample-approved.bru",
+      "00-smoke/flow-004/005-sign-author.bru",
+      "00-smoke/flow-004/006-request-advance.bru",
+      "00-smoke/flow-004/007-pay-advance.bru",
+      "00-smoke/flow-004/008-request-ch1.bru",
+      "00-smoke/flow-004/009-deliver-ch1.bru",
+      "00-smoke/flow-004/010-open-account.bru",
+      "00-smoke/flow-004/011-request-funding.bru",
+      "00-smoke/flow-004/012-confirm-funding.bru",
+      "00-smoke/flow-004/013-subscribe-1.bru",
+      "00-smoke/flow-004/014-bill-1.bru",
+      "00-smoke/flow-004/015-deduct-1.bru",
+      "00-smoke/flow-004/016-deducted-1.bru",
+      "00-smoke/flow-004/017-paid-1.bru",
+      "00-smoke/flow-004/018-subscribe-2.bru",
+      "00-smoke/flow-004/019-bill-2.bru",
+      "00-smoke/flow-004/020-deduct-2.bru",
+      "00-smoke/flow-004/021-deducted-2.bru",
+      "00-smoke/flow-004/022-paid-2.bru",
+      "00-smoke/flow-004/023-request-royalty.bru",
+      "00-smoke/flow-004/024-settle-royalty.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru 00-smoke/flow-004/002-sample-draft.bru 00-smoke/flow-004/003-reject-insufficient-samples.bru 00-smoke/flow-004/004-sample-approved.bru 00-smoke/flow-004/005-sign-author.bru 00-smoke/flow-004/006-request-advance.bru 00-smoke/flow-004/007-pay-advance.bru 00-smoke/flow-004/008-request-ch1.bru 00-smoke/flow-004/009-deliver-ch1.bru 00-smoke/flow-004/010-open-account.bru 00-smoke/flow-004/011-request-funding.bru 00-smoke/flow-004/012-confirm-funding.bru 00-smoke/flow-004/013-subscribe-1.bru 00-smoke/flow-004/014-bill-1.bru 00-smoke/flow-004/015-deduct-1.bru 00-smoke/flow-004/016-deducted-1.bru 00-smoke/flow-004/017-paid-1.bru 00-smoke/flow-004/018-subscribe-2.bru 00-smoke/flow-004/019-bill-2.bru 00-smoke/flow-004/020-deduct-2.bru 00-smoke/flow-004/021-deducted-2.bru 00-smoke/flow-004/022-paid-2.bru 00-smoke/flow-004/023-request-royalty.bru 00-smoke/flow-004/024-settle-royalty.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

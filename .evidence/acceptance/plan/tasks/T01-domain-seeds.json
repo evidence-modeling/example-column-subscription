@@ -1,0 +1,373 @@
+{
+  "id": "T01",
+  "kind": "domain_seed",
+  "title": "Implement read-only domain resources and seed fixtures",
+  "dependsOn": [
+    "T00"
+  ],
+  "contexts": [
+    {
+      "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "name": "专栏出版",
+      "rootRefs": [
+        "58c06595-1b31-5eb1-bbfa-655ee648ec13",
+        "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "method": "GET",
+      "path": "/publishers",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "responseShape": "collection",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    },
+    {
+      "id": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "responseShape": "collection",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    },
+    {
+      "id": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "responseShape": "collection",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    },
+    {
+      "id": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "method": "GET",
+      "path": "/publishers/{publisherId}",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "responseShape": "item",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "ev:child-columns",
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    },
+    {
+      "id": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "responseShape": "item",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    },
+    {
+      "id": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "responseShape": "item",
+      "allowedRoles": [],
+      "outgoingLinks": [
+        "ev:child-chapters",
+        "self"
+      ],
+      "outgoingTemplates": [],
+      "outgoingAffordances": []
+    }
+  ],
+  "seeds": [
+    {
+      "ref": "subscribe-and-open#register-publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "path": "/publishers/publisher-main",
+      "dependsOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      },
+      "instanceId": "publisher-main",
+      "flowIds": [
+        "subscribe-and-open"
+      ]
+    },
+    {
+      "ref": "subscribe-and-open#register-column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "path": "/publishers/publisher-main/columns/column-history",
+      "dependsOn": [
+        "subscribe-and-open#register-publisher"
+      ],
+      "values": {
+        "id": "column-history",
+        "title": "历史专栏"
+      },
+      "instanceId": "column-history",
+      "flowIds": [
+        "subscribe-and-open"
+      ]
+    },
+    {
+      "ref": "subscribe-and-open#register-chapter",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+      "dependsOn": [
+        "subscribe-and-open#register-column"
+      ],
+      "values": {
+        "id": "chapter-history-01",
+        "title": "开篇"
+      },
+      "instanceId": "chapter-history-01",
+      "flowIds": [
+        "subscribe-and-open"
+      ]
+    },
+    {
+      "ref": "editor-goal-and-weekly-review#register-publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "path": "/publishers/publisher-main",
+      "dependsOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      },
+      "instanceId": "publisher-main",
+      "flowIds": [
+        "editor-goal-and-weekly-review"
+      ]
+    },
+    {
+      "ref": "editor-goal-and-weekly-review#register-column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "path": "/publishers/publisher-main/columns/column-cloud-native",
+      "dependsOn": [
+        "editor-goal-and-weekly-review#register-publisher"
+      ],
+      "values": {
+        "id": "column-cloud-native",
+        "title": "云原生工程实践",
+        "planned_chapters": 24,
+        "status": "published"
+      },
+      "instanceId": "column-cloud-native",
+      "flowIds": [
+        "editor-goal-and-weekly-review"
+      ]
+    },
+    {
+      "ref": "editor-goal-and-weekly-review#register-chapter-01",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+      "dependsOn": [
+        "editor-goal-and-weekly-review#register-column"
+      ],
+      "values": {
+        "id": "chapter-cn-01",
+        "title": "第 1 讲：容器编排核心"
+      },
+      "instanceId": "chapter-cn-01",
+      "flowIds": [
+        "editor-goal-and-weekly-review"
+      ]
+    },
+    {
+      "ref": "editor-goal-and-weekly-review#register-chapter-02",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+      "dependsOn": [
+        "editor-goal-and-weekly-review#register-column"
+      ],
+      "values": {
+        "id": "chapter-cn-02",
+        "title": "第 2 讲：服务网格演进"
+      },
+      "instanceId": "chapter-cn-02",
+      "flowIds": [
+        "editor-goal-and-weekly-review"
+      ]
+    },
+    {
+      "ref": "column-discontinued-refund#register-publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "path": "/publishers/publisher-main",
+      "dependsOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      },
+      "instanceId": "publisher-main",
+      "flowIds": [
+        "column-discontinued-refund"
+      ]
+    },
+    {
+      "ref": "column-discontinued-refund#register-column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "path": "/publishers/publisher-main/columns/column-architecture",
+      "dependsOn": [
+        "column-discontinued-refund#register-publisher"
+      ],
+      "values": {
+        "id": "column-architecture",
+        "title": "架构实战专栏",
+        "planned_chapters": 30,
+        "status": "discontinued"
+      },
+      "instanceId": "column-architecture",
+      "flowIds": [
+        "column-discontinued-refund"
+      ]
+    },
+    {
+      "ref": "column-discontinued-refund#register-chapter",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-01",
+      "dependsOn": [
+        "column-discontinued-refund#register-column"
+      ],
+      "values": {
+        "id": "chapter-arch-01",
+        "title": "第 1 讲：系统边界与演进"
+      },
+      "instanceId": "chapter-arch-01",
+      "flowIds": [
+        "column-discontinued-refund"
+      ]
+    },
+    {
+      "ref": "column-discontinued-refund#register-chapter-02",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-02",
+      "dependsOn": [
+        "column-discontinued-refund#register-column"
+      ],
+      "values": {
+        "id": "chapter-arch-02",
+        "title": "第 2 讲：领域隔离实践"
+      },
+      "instanceId": "chapter-arch-02",
+      "flowIds": [
+        "column-discontinued-refund"
+      ]
+    },
+    {
+      "ref": "author-onboarding-and-royalty#register-publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "path": "/publishers/publisher-main",
+      "dependsOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      },
+      "instanceId": "publisher-main",
+      "flowIds": [
+        "author-onboarding-and-royalty"
+      ]
+    },
+    {
+      "ref": "author-onboarding-and-royalty#register-column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "path": "/publishers/publisher-main/columns/column-system-design",
+      "dependsOn": [
+        "author-onboarding-and-royalty#register-publisher"
+      ],
+      "values": {
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
+      },
+      "instanceId": "column-system-design",
+      "flowIds": [
+        "author-onboarding-and-royalty"
+      ]
+    },
+    {
+      "ref": "author-onboarding-and-royalty#register-chapter",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+      "dependsOn": [
+        "author-onboarding-and-royalty#register-column"
+      ],
+      "values": {
+        "id": "chapter-sd-01",
+        "title": "第 1 讲：业务建模起点"
+      },
+      "instanceId": "chapter-sd-01",
+      "flowIds": [
+        "author-onboarding-and-royalty"
+      ]
+    },
+    {
+      "ref": "subscribe-with-prepaid#register-publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "path": "/publishers/publisher-main",
+      "dependsOn": [],
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      },
+      "instanceId": "publisher-main",
+      "flowIds": [
+        "subscribe-with-prepaid"
+      ]
+    },
+    {
+      "ref": "subscribe-with-prepaid#register-column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "path": "/publishers/publisher-main/columns/column-history",
+      "dependsOn": [
+        "subscribe-with-prepaid#register-publisher"
+      ],
+      "values": {
+        "id": "column-history",
+        "title": "历史专栏"
+      },
+      "instanceId": "column-history",
+      "flowIds": [
+        "subscribe-with-prepaid"
+      ]
+    },
+    {
+      "ref": "subscribe-with-prepaid#register-chapter",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+      "dependsOn": [
+        "subscribe-with-prepaid#register-column"
+      ],
+      "values": {
+        "id": "chapter-history-01",
+        "title": "开篇"
+      },
+      "instanceId": "chapter-history-01",
+      "flowIds": [
+        "subscribe-with-prepaid"
+      ]
+    }
+  ],
+  "doneCriteria": [
+    "Load the fixtures for each flow in dependency order and serve the listed read-only routes."
+  ]
+}

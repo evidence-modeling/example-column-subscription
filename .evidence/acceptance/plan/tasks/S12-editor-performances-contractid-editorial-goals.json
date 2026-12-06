@@ -1,0 +1,229 @@
+{
+  "id": "S12",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /editor-performances/{contractId}/editorial-goals",
+  "dependsOn": [
+    "S11",
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "editor-goal-and-weekly-review",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 2,
+    "stepRef": "editor-goal-and-weekly-review#goal-1",
+    "bruFile": "00-smoke/flow-002/002-goal-1.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+    "method": "POST",
+    "path": "/editor-performances/{contractId}/editorial-goals",
+    "itemPath": "/editorial-goal-requests/{editorialGoalRequestId}",
+    "entityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+    "purpose": "request",
+    "shape": "collection",
+    "summary": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ],
+    "callerFields": [
+      {
+        "name": "column_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "target_launched_chapters",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+    "method": "GET",
+    "path": "/editorial-goal-requests/{editorialGoalRequestId}",
+    "entityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+    "responseShape": "item",
+    "allowedRoles": [
+      "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:subject",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-editorial-goal"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "targetRouteId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "rel": "ev:confirm-editorial-goal",
+      "templateKey": "confirm-editorial-goal",
+      "title": "登记编辑目标审批回执",
+      "target": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "approved",
+          "prompt": "是否同意目标",
+          "required": true
+        },
+        {
+          "name": "review_comment",
+          "prompt": "主编审批意见",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "targetRouteId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "rel": "ev:confirm-editorial-goal",
+      "templateKey": "confirm-editorial-goal",
+      "title": "登记编辑目标审批回执",
+      "target": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "approved",
+          "prompt": "是否同意目标",
+          "required": true
+        },
+        {
+          "name": "review_comment",
+          "prompt": "主编审批意见",
+          "required": true
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.editorial-goal-deadline",
+      "kind": "derivation",
+      "label": "编辑季度目标申请自发起起 72 小时内审批",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"72h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-agree-performance.bru",
+      "00-smoke/flow-002/002-goal-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-1__auth-forbidden-role",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-1__input-missing-required-column_id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters",
+        "rule": "input.missing_required",
+        "key": "target_launched_chapters",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters",
+        "rule": "input.missing_required",
+        "key": "target_launched_chapters",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id --env test --bail)"
+      }
+    ]
+  }
+}

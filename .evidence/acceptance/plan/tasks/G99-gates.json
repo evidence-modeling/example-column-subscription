@@ -1,0 +1,52 @@
+{
+  "id": "G99",
+  "kind": "gate",
+  "title": "Run the layered acceptance gates",
+  "dependsOn": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34"
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "authoredNegative": "(cd .evidence/acceptance && npx @usebruno/cli run 20-authored-neg -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-authored-neg 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、rfp.topic-proposal.expired_at、proposal.sample-manuscript.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、request.editorial-goal.expired_at、request.weekly-review.expired_at、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}

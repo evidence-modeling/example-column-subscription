@@ -1,0 +1,311 @@
+{
+  "id": "S01",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /subscriptions",
+  "dependsOn": [
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "subscribe-and-open",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 1,
+    "stepRef": "subscribe-and-open#subscribe",
+    "bruFile": "00-smoke/flow-001/001-subscribe.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+    "method": "POST",
+    "path": "/subscriptions",
+    "itemPath": "/subscriptions/{contractId}",
+    "entityRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+    "purpose": "sign",
+    "shape": "collection",
+    "summary": "签署专栏订阅合同，双方权责自此成立",
+    "allowedRoles": [
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ],
+    "callerFields": [
+      {
+        "name": "column_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "price_minor",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+    "method": "GET",
+    "path": "/subscriptions/{contractId}",
+    "entityRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+    "responseShape": "item",
+    "allowedRoles": [
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:party",
+    "ev:subject",
+    "ev:request-access",
+    "ev:request-discontinuation-refund",
+    "ev:request-subscription-payment"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "rel": "ev:request-access",
+      "templateKey": "request-access",
+      "title": "发起专栏开通申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/access",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "rel": "ev:request-discontinuation-refund",
+      "templateKey": "request-discontinuation-refund",
+      "title": "发起专栏断更退款申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/discontinuation-refund",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "column_id",
+          "prompt": "断更专栏编号",
+          "required": true
+        },
+        {
+          "name": "payment_confirmation_id",
+          "prompt": "原订阅款到账确认编号",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "prompt": "断更退款原因",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "rel": "ev:request-subscription-payment",
+      "templateKey": "request-subscription-payment",
+      "title": "发起订阅款申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/subscription-payment",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "rel": "ev:request-access",
+      "templateKey": "request-access",
+      "title": "发起专栏开通申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/access",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "rel": "ev:request-discontinuation-refund",
+      "templateKey": "request-discontinuation-refund",
+      "title": "发起专栏断更退款申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/discontinuation-refund",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "column_id",
+          "prompt": "断更专栏编号",
+          "required": true
+        },
+        {
+          "name": "payment_confirmation_id",
+          "prompt": "原订阅款到账确认编号",
+          "required": true
+        },
+        {
+          "name": "reason",
+          "prompt": "断更退款原因",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetRouteId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "rel": "ev:request-subscription-payment",
+      "templateKey": "request-subscription-payment",
+      "title": "发起订阅款申请，开启一个有截止时间的履约窗口",
+      "target": "/subscriptions/{contractId}/subscription-payment",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-subscribe.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-subscribe.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "subscribe-and-open__neg__subscribe__auth-forbidden-role",
+        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__subscribe__input-missing-required-column_id",
+        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__subscribe__input-missing-required-price_minor",
+        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-price_minor",
+        "rule": "input.missing_required",
+        "key": "price_minor",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-price_minor --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__subscribe__input-forbidden-field-id",
+        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "subscribe-with-prepaid__neg__subscribe__auth-forbidden-role",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor",
+        "rule": "input.missing_required",
+        "key": "price_minor",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor --env test --bail)"
+      },
+      {
+        "id": "subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#subscribe",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__subscribe__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#subscribe",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__subscribe__input-missing-required-column_id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#subscribe",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__subscribe__input-missing-required-price_minor",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-price_minor",
+        "rule": "input.missing_required",
+        "key": "price_minor",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#subscribe",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-price_minor --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__subscribe__input-forbidden-field-id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#subscribe",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-forbidden-field-id --env test --bail)"
+      }
+    ]
+  }
+}

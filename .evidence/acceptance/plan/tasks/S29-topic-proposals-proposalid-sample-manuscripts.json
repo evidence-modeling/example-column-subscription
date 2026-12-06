@@ -1,0 +1,245 @@
+{
+  "id": "S29",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /topic-proposals/{proposalId}/sample-manuscripts",
+  "dependsOn": [
+    "S28"
+  ],
+  "introducedIn": {
+    "flowId": "author-onboarding-and-royalty",
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 2,
+    "stepRef": "author-onboarding-and-royalty#sample-draft",
+    "bruFile": "00-smoke/flow-004/002-sample-draft.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "method": "POST",
+    "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+    "itemPath": "/sample-manuscripts/{sampleManuscriptId}",
+    "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+    "purpose": "propose",
+    "shape": "collection",
+    "summary": "提交试写大纲与样稿，回应专栏选题意向",
+    "allowedRoles": [
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ],
+    "callerFields": [
+      {
+        "name": "outline_version",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "sample_chapter_count",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "method": "GET",
+    "path": "/sample-manuscripts/{sampleManuscriptId}",
+    "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "responseShape": "item",
+    "allowedRoles": [
+      "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:rfp",
+    "ev:sign-author-creation"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetRouteId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "rel": "ev:sign-author-creation",
+      "templateKey": "sign-author-creation",
+      "title": "接受试写大纲与样稿并签署作者创作协议书",
+      "target": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "column_id",
+          "prompt": "签约专栏编号",
+          "required": true
+        },
+        {
+          "name": "editorial_approval_id",
+          "prompt": "立项评审凭证编号",
+          "required": false
+        },
+        {
+          "name": "planned_chapters",
+          "prompt": "约定交稿总篇数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "advance_minor",
+          "prompt": "预付稿费",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "royalty_rate_bps",
+          "prompt": "分成比例基点",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "breach_penalty_minor",
+          "prompt": "断更违约金",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "settlement_cycle_days",
+          "prompt": "分成结算周期天数",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetRouteId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "rel": "ev:sign-author-creation",
+      "templateKey": "sign-author-creation",
+      "title": "接受试写大纲与样稿并签署作者创作协议书",
+      "target": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "column_id",
+          "prompt": "签约专栏编号",
+          "required": true
+        },
+        {
+          "name": "editorial_approval_id",
+          "prompt": "立项评审凭证编号",
+          "required": false
+        },
+        {
+          "name": "planned_chapters",
+          "prompt": "约定交稿总篇数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "advance_minor",
+          "prompt": "预付稿费",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "royalty_rate_bps",
+          "prompt": "分成比例基点",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "breach_penalty_minor",
+          "prompt": "断更违约金",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "settlement_cycle_days",
+          "prompt": "分成结算周期天数",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.proposal.sample-manuscript-deadline",
+      "kind": "derivation",
+      "label": "试写大纲与样稿自提交起 7 天有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-004",
+    "prefixFiles": [
+      "00-smoke/flow-004/001-topic-proposal.bru",
+      "00-smoke/flow-004/002-sample-draft.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru 00-smoke/flow-004/002-sample-draft.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version",
+        "rule": "input.missing_required",
+        "key": "outline_version",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count",
+        "rule": "input.missing_required",
+        "key": "sample_chapter_count",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count --env test --bail)"
+      },
+      {
+        "id": "author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "author-onboarding-and-royalty",
+        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

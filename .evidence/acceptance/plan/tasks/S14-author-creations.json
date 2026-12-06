@@ -1,0 +1,415 @@
+{
+  "id": "S14",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /author-creations",
+  "dependsOn": [
+    "T01"
+  ],
+  "introducedIn": {
+    "flowId": "editor-goal-and-weekly-review",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 6,
+    "stepRef": "editor-goal-and-weekly-review#sign-author",
+    "bruFile": "00-smoke/flow-002/006-sign-author.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "method": "POST",
+    "path": "/author-creations",
+    "itemPath": "/author-creations/{contractId}",
+    "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "sign",
+    "shape": "collection",
+    "summary": "签署作者创作协议书，双方权责自此成立",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "callerFields": [
+      {
+        "name": "column_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "editorial_approval_id",
+        "required": false,
+        "type": "id"
+      },
+      {
+        "name": "planned_chapters",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "advance_minor",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "royalty_rate_bps",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "breach_penalty_minor",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "settlement_cycle_days",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "method": "GET",
+    "path": "/author-creations/{contractId}",
+    "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "responseShape": "item",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:subject",
+    "ev:request-advance-payment",
+    "ev:request-royalty-settlement",
+    "ev:proposal",
+    "ev:request-manuscript-delivery"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "rel": "ev:request-advance-payment",
+      "templateKey": "request-advance-payment",
+      "title": "发起预付稿费申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/advance-payment",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
+      "rel": "ev:request-manuscript-delivery",
+      "templateKey": "request-manuscript-delivery",
+      "title": "发起章节交稿申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/manuscript-deliveries",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "chapter_id",
+          "prompt": "约定章节编号",
+          "required": true
+        },
+        {
+          "name": "chapter_index",
+          "prompt": "章节序号",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "rel": "ev:request-royalty-settlement",
+      "templateKey": "request-royalty-settlement",
+      "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/royalty-settlements",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "period_start",
+          "prompt": "结算周期起始时间",
+          "required": true
+        },
+        {
+          "name": "period_end",
+          "prompt": "结算周期结束时间",
+          "required": true
+        },
+        {
+          "name": "gross_subscription_minor",
+          "prompt": "周期订阅实收总额",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "rel": "ev:request-advance-payment",
+      "templateKey": "request-advance-payment",
+      "title": "发起预付稿费申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/advance-payment",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
+      "rel": "ev:request-manuscript-delivery",
+      "templateKey": "request-manuscript-delivery",
+      "title": "发起章节交稿申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/manuscript-deliveries",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "chapter_id",
+          "prompt": "约定章节编号",
+          "required": true
+        },
+        {
+          "name": "chapter_index",
+          "prompt": "章节序号",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "rel": "ev:request-royalty-settlement",
+      "templateKey": "request-royalty-settlement",
+      "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
+      "target": "/author-creations/{contractId}/royalty-settlements",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "period_start",
+          "prompt": "结算周期起始时间",
+          "required": true
+        },
+        {
+          "name": "period_end",
+          "prompt": "结算周期结束时间",
+          "required": true
+        },
+        {
+          "name": "gross_subscription_minor",
+          "prompt": "周期订阅实收总额",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.sample-count-threshold",
+      "kind": "eligibility",
+      "label": "经试写立项签约须满足累计至少 3 篇样稿门槛",
+      "targetAttr": null,
+      "expression": "size(samples) == 0 || samples.exists(s, s.sample_chapter_count >= 3)"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-agree-performance.bru",
+      "00-smoke/flow-002/002-goal-1.bru",
+      "00-smoke/flow-002/003-goal-1-rejected.bru",
+      "00-smoke/flow-002/004-goal-2.bru",
+      "00-smoke/flow-002/005-goal-2-approved.bru",
+      "00-smoke/flow-002/006-sign-author.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__auth-forbidden-role",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-advance_minor",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-advance_minor",
+        "rule": "input.missing_required",
+        "key": "advance_minor",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-advance_minor --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-breach_penalty_minor",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-breach_penalty_minor",
+        "rule": "input.missing_required",
+        "key": "breach_penalty_minor",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-breach_penalty_minor --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-column_id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-planned_chapters",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-planned_chapters",
+        "rule": "input.missing_required",
+        "key": "planned_chapters",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-planned_chapters --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-royalty_rate_bps",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-royalty_rate_bps",
+        "rule": "input.missing_required",
+        "key": "royalty_rate_bps",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-royalty_rate_bps --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-missing-required-settlement_cycle_days",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-settlement_cycle_days",
+        "rule": "input.missing_required",
+        "key": "settlement_cycle_days",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-missing-required-settlement_cycle_days --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__sign-author__input-forbidden-field-id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#sign-author",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__sign-author__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "column-discontinued-refund__neg__sign-author__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-advance_minor",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-advance_minor",
+        "rule": "input.missing_required",
+        "key": "advance_minor",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-advance_minor --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-breach_penalty_minor",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-breach_penalty_minor",
+        "rule": "input.missing_required",
+        "key": "breach_penalty_minor",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-breach_penalty_minor --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-column_id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-planned_chapters",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-planned_chapters",
+        "rule": "input.missing_required",
+        "key": "planned_chapters",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-planned_chapters --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-royalty_rate_bps",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-royalty_rate_bps",
+        "rule": "input.missing_required",
+        "key": "royalty_rate_bps",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-royalty_rate_bps --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-missing-required-settlement_cycle_days",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-settlement_cycle_days",
+        "rule": "input.missing_required",
+        "key": "settlement_cycle_days",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-missing-required-settlement_cycle_days --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__sign-author__input-forbidden-field-id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__sign-author__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__sign-author__input-forbidden-field-id --env test --bail)"
+      }
+    ]
+  }
+}

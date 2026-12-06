@@ -1,0 +1,205 @@
+{
+  "id": "S33",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /author-creations/{contractId}/royalty-settlements",
+  "dependsOn": [
+    "S30",
+    "S32",
+    "S08"
+  ],
+  "introducedIn": {
+    "flowId": "author-onboarding-and-royalty",
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 23,
+    "stepRef": "author-onboarding-and-royalty#request-royalty",
+    "bruFile": "00-smoke/flow-004/023-request-royalty.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "method": "POST",
+    "path": "/author-creations/{contractId}/royalty-settlements",
+    "itemPath": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "request",
+    "shape": "collection",
+    "summary": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003"
+    ],
+    "callerFields": [
+      {
+        "name": "period_start",
+        "required": true,
+        "type": "timestamp"
+      },
+      {
+        "name": "period_end",
+        "required": true,
+        "type": "timestamp"
+      },
+      {
+        "name": "gross_subscription_minor",
+        "required": true,
+        "type": "int"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "gross_royalty_minor",
+        "reason": "derived"
+      },
+      {
+        "name": "advance_offset_minor",
+        "reason": "derived"
+      },
+      {
+        "name": "net_payout_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "method": "GET",
+    "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "responseShape": "item",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-royalty-settlement"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "targetRouteId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "rel": "ev:confirm-royalty-settlement",
+      "templateKey": "confirm-royalty-settlement",
+      "title": "登记专栏分成结算回执",
+      "target": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "paid_minor",
+          "prompt": "实付分成金额",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "targetRouteId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "rel": "ev:confirm-royalty-settlement",
+      "templateKey": "confirm-royalty-settlement",
+      "title": "登记专栏分成结算回执",
+      "target": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "paid_minor",
+          "prompt": "实付分成金额",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.royalty-settlement-deadline",
+      "kind": "derivation",
+      "label": "专栏分成结算申请自发起起 7 天内完成支付",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    },
+    {
+      "id": "rule.royalty-advance-offset",
+      "kind": "derivation",
+      "label": "按已付预付款金额对毛分成执行先抵扣",
+      "targetAttr": "advance_offset_minor",
+      "expression": "req.gross_royalty_minor > advance.paid_minor ? advance.paid_minor : req.gross_royalty_minor"
+    },
+    {
+      "id": "rule.royalty-evidence-backed",
+      "kind": "eligibility",
+      "label": "收入分成结算须引用结算周期内的订阅到账与预付款凭证",
+      "targetAttr": null,
+      "expression": "req.period_end >= req.period_start && req.gross_subscription_minor > 0 && size(payments) > 0 && payments.all(p, p.confirmed_at >= req.period_start && p.confirmed_at <= req.period_end && p.paid_minor > 0) && advance.paid_minor >= 0"
+    },
+    {
+      "id": "rule.royalty-gross",
+      "kind": "derivation",
+      "label": "按订阅实收总额与分成比例核算税前毛分成",
+      "targetAttr": "gross_royalty_minor",
+      "expression": "req.gross_subscription_minor * contract.royalty_rate_bps / 10000"
+    },
+    {
+      "id": "rule.royalty-net-payout",
+      "kind": "derivation",
+      "label": "扣除预付抵扣后计算作者盈余实付分成金额",
+      "targetAttr": "net_payout_minor",
+      "expression": "req.gross_royalty_minor > req.advance_offset_minor ? req.gross_royalty_minor - req.advance_offset_minor : 0"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-004",
+    "prefixFiles": [
+      "00-smoke/flow-004/001-topic-proposal.bru",
+      "00-smoke/flow-004/002-sample-draft.bru",
+      "00-smoke/flow-004/003-reject-insufficient-samples.bru",
+      "00-smoke/flow-004/004-sample-approved.bru",
+      "00-smoke/flow-004/005-sign-author.bru",
+      "00-smoke/flow-004/006-request-advance.bru",
+      "00-smoke/flow-004/007-pay-advance.bru",
+      "00-smoke/flow-004/008-request-ch1.bru",
+      "00-smoke/flow-004/009-deliver-ch1.bru",
+      "00-smoke/flow-004/010-open-account.bru",
+      "00-smoke/flow-004/011-request-funding.bru",
+      "00-smoke/flow-004/012-confirm-funding.bru",
+      "00-smoke/flow-004/013-subscribe-1.bru",
+      "00-smoke/flow-004/014-bill-1.bru",
+      "00-smoke/flow-004/015-deduct-1.bru",
+      "00-smoke/flow-004/016-deducted-1.bru",
+      "00-smoke/flow-004/017-paid-1.bru",
+      "00-smoke/flow-004/018-subscribe-2.bru",
+      "00-smoke/flow-004/019-bill-2.bru",
+      "00-smoke/flow-004/020-deduct-2.bru",
+      "00-smoke/flow-004/021-deducted-2.bru",
+      "00-smoke/flow-004/022-paid-2.bru",
+      "00-smoke/flow-004/023-request-royalty.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru 00-smoke/flow-004/002-sample-draft.bru 00-smoke/flow-004/003-reject-insufficient-samples.bru 00-smoke/flow-004/004-sample-approved.bru 00-smoke/flow-004/005-sign-author.bru 00-smoke/flow-004/006-request-advance.bru 00-smoke/flow-004/007-pay-advance.bru 00-smoke/flow-004/008-request-ch1.bru 00-smoke/flow-004/009-deliver-ch1.bru 00-smoke/flow-004/010-open-account.bru 00-smoke/flow-004/011-request-funding.bru 00-smoke/flow-004/012-confirm-funding.bru 00-smoke/flow-004/013-subscribe-1.bru 00-smoke/flow-004/014-bill-1.bru 00-smoke/flow-004/015-deduct-1.bru 00-smoke/flow-004/016-deducted-1.bru 00-smoke/flow-004/017-paid-1.bru 00-smoke/flow-004/018-subscribe-2.bru 00-smoke/flow-004/019-bill-2.bru 00-smoke/flow-004/020-deduct-2.bru 00-smoke/flow-004/021-deducted-2.bru 00-smoke/flow-004/022-paid-2.bru 00-smoke/flow-004/023-request-royalty.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

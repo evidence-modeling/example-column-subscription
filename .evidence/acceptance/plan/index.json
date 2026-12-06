@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "2.0",
+  "paths": {
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "rulesDir": ".evidence/model/rules",
+    "guideFile": ".evidence/acceptance/PLAN.md",
+    "triageFile": ".evidence/acceptance/plan/triage.json"
+  },
+  "model": {
+    "id": "column-subscription",
+    "name": "内容专栏订阅与第三方代付",
+    "version": "1.0.0",
+    "hypermediaFormat": "hal",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "kind": "fulfillment",
+      "name": "作者创作协议",
+      "routeCount": 19
+    },
+    {
+      "id": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "kind": "channel",
+      "name": "专栏立项磋商",
+      "routeCount": 6
+    },
+    {
+      "id": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "kind": "fulfillment",
+      "name": "内容订阅协议",
+      "routeCount": 14
+    },
+    {
+      "id": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "kind": "fulfillment",
+      "name": "编辑绩效约定",
+      "routeCount": 10
+    },
+    {
+      "id": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "kind": "capability",
+      "name": "预付费账户协议",
+      "routeCount": 10
+    },
+    {
+      "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "kind": "domain",
+      "name": "专栏出版",
+      "routeCount": 6
+    },
+    {
+      "id": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "kind": "capability",
+      "name": "第三方代付协议",
+      "routeCount": 10
+    }
+  ],
+  "tierCounts": {
+    "smoke": 4,
+    "happy": 1,
+    "authored_negative": 1,
+    "derived_negative": 174
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/delivery/release/projection.json",
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "role": "x-evidence-role",
+      "asOf": "x-evidence-asof"
+    },
+    "pipelineOrder": [
+      "Match method and path; otherwise 404 route.missing.",
+      "Check the caller against allowedRoles before parsing or validating input; otherwise 403 role.forbidden.",
+      "Reject id and server-owned fields with 422 input.forbiddenField (error: INVALID_INPUT).",
+      "Reject missing required fields, unknown properties, invalid values or an invalid clock with 422 input.invalid (error: INVALID_INPUT).",
+      "Resolve causal parents (404 resource.missing) and enforce state, singleton and breach-branch constraints (409 state.conflict).",
+      "Evaluate CEL guards, derivations and invariants, and resolve capabilities against the injected asOf; use the operation’s declared 409/422 responses."
+    ],
+    "hypermedia": {
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state between requests in the same flow."
+  },
+  "queue": [
+    {
+      "id": "T00",
+      "kind": "foundation",
+      "title": "Build the shared backend foundation",
+      "dependsOn": [],
+      "file": ".evidence/acceptance/plan/tasks/T00-foundation.json"
+    },
+    {
+      "id": "T01",
+      "kind": "domain_seed",
+      "title": "Implement read-only domain resources and seed fixtures",
+      "dependsOn": [
+        "T00"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/T01-domain-seeds.json"
+    },
+    {
+      "id": "S01",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S01-subscriptions.json"
+    },
+    {
+      "id": "S02",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/subscription-payment",
+      "dependsOn": [
+        "S01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S02-subscriptions-contractid-subscription-payment.json"
+    },
+    {
+      "id": "S03",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /payment-mandates",
+      "dependsOn": [
+        "S02"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S03-payment-mandates.json"
+    },
+    {
+      "id": "S04",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /payment-mandates/{contractId}/authorization",
+      "dependsOn": [
+        "S03"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S04-payment-mandates-contractid-authorization.json"
+    },
+    {
+      "id": "S05",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /payment-mandates/{contractId}/authorization/confirmation",
+      "dependsOn": [
+        "S04"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S05-payment-mandates-contractid-authorization-confirmation.json"
+    },
+    {
+      "id": "S06",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /payment-mandates/{contractId}/transfer",
+      "dependsOn": [
+        "S05"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S06-payment-mandates-contractid-transfer.json"
+    },
+    {
+      "id": "S07",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /payment-mandates/{contractId}/transfer/confirmation",
+      "dependsOn": [
+        "S06"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S07-payment-mandates-contractid-transfer-confirmation.json"
+    },
+    {
+      "id": "S08",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/subscription-payment/confirmation",
+      "dependsOn": [
+        "S02",
+        "S07"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S08-subscriptions-contractid-subscription-payment-confirmation.json"
+    },
+    {
+      "id": "S09",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/access",
+      "dependsOn": [
+        "S08"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S09-subscriptions-contractid-access.json"
+    },
+    {
+      "id": "S10",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/access/confirmation",
+      "dependsOn": [
+        "S09"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S10-subscriptions-contractid-access-confirmation.json"
+    },
+    {
+      "id": "S11",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /editor-performances",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S11-editor-performances.json"
+    },
+    {
+      "id": "S12",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /editor-performances/{contractId}/editorial-goals",
+      "dependsOn": [
+        "S11",
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S12-editor-performances-contractid-editorial-goals.json"
+    },
+    {
+      "id": "S13",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+      "dependsOn": [
+        "S12"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S13-editorial-goal-requests-editorialgoalrequestid-confirmation.json"
+    },
+    {
+      "id": "S14",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-creations",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S14-author-creations.json"
+    },
+    {
+      "id": "S15",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-creations/{contractId}/manuscript-deliveries",
+      "dependsOn": [
+        "S14",
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S15-author-creations-contractid-manuscript-deliveries.json"
+    },
+    {
+      "id": "S16",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+      "dependsOn": [
+        "S15",
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S16-manuscript-delivery-requests-manuscriptdeliveryrequestid-confir.json"
+    },
+    {
+      "id": "S17",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /editor-performances/{contractId}/weekly-reviews",
+      "dependsOn": [
+        "S11",
+        "S13",
+        "S16"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S17-editor-performances-contractid-weekly-reviews.json"
+    },
+    {
+      "id": "S18",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+      "dependsOn": [
+        "S17",
+        "S16"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S18-weekly-review-requests-weeklyreviewrequestid-confirmation.json"
+    },
+    {
+      "id": "S19",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /prepaid-accounts",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S19-prepaid-accounts.json"
+    },
+    {
+      "id": "S20",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /prepaid-accounts/{contractId}/prepaid-funding",
+      "dependsOn": [
+        "S19"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S20-prepaid-accounts-contractid-prepaid-funding.json"
+    },
+    {
+      "id": "S21",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+      "dependsOn": [
+        "S20"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S21-prepaid-accounts-contractid-prepaid-funding-confirmation.json"
+    },
+    {
+      "id": "S22",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /prepaid-accounts/{contractId}/prepaid-deductions",
+      "dependsOn": [
+        "S19",
+        "S21",
+        "S02"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S22-prepaid-accounts-contractid-prepaid-deductions.json"
+    },
+    {
+      "id": "S23",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+      "dependsOn": [
+        "S22"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S23-prepaid-deduction-requests-prepaiddeductionrequestid-confirmati.json"
+    },
+    {
+      "id": "S24",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+      "dependsOn": [
+        "S14",
+        "S15"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S24-manuscript-delivery-requests-manuscriptdeliveryrequestid-compen.json"
+    },
+    {
+      "id": "S25",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+      "dependsOn": [
+        "S24"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S25-author-breach-penalty-requests-authorbreachpenaltyrequestid-con.json"
+    },
+    {
+      "id": "S26",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/discontinuation-refund",
+      "dependsOn": [
+        "S01",
+        "S08",
+        "S10"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S26-subscriptions-contractid-discontinuation-refund.json"
+    },
+    {
+      "id": "S27",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /subscriptions/{contractId}/discontinuation-refund/confirmation",
+      "dependsOn": [
+        "S26"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S27-subscriptions-contractid-discontinuation-refund-confirmation.json"
+    },
+    {
+      "id": "S28",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /topic-proposals",
+      "dependsOn": [
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S28-topic-proposals.json"
+    },
+    {
+      "id": "S29",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /topic-proposals/{proposalId}/sample-manuscripts",
+      "dependsOn": [
+        "S28"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S29-topic-proposals-proposalid-sample-manuscripts.json"
+    },
+    {
+      "id": "S30",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /sample-manuscripts/{sampleManuscriptId}/author-creations",
+      "dependsOn": [
+        "S29",
+        "T01"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S30-sample-manuscripts-samplemanuscriptid-author-creations.json"
+    },
+    {
+      "id": "S31",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-creations/{contractId}/advance-payment",
+      "dependsOn": [
+        "S30"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S31-author-creations-contractid-advance-payment.json"
+    },
+    {
+      "id": "S32",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-creations/{contractId}/advance-payment/confirmation",
+      "dependsOn": [
+        "S31"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S32-author-creations-contractid-advance-payment-confirmation.json"
+    },
+    {
+      "id": "S33",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /author-creations/{contractId}/royalty-settlements",
+      "dependsOn": [
+        "S30",
+        "S32",
+        "S08"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S33-author-creations-contractid-royalty-settlements.json"
+    },
+    {
+      "id": "S34",
+      "kind": "slice",
+      "tier": "smoke",
+      "title": "Implement POST /royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+      "dependsOn": [
+        "S33"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/S34-royalty-settlement-requests-royaltysettlementrequestid-confirma.json"
+    },
+    {
+      "id": "G99",
+      "kind": "gate",
+      "title": "Run the layered acceptance gates",
+      "dependsOn": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34"
+      ],
+      "file": ".evidence/acceptance/plan/tasks/G99-gates.json"
+    }
+  ]
+}
