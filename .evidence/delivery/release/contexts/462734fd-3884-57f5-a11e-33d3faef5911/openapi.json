@@ -216,6 +216,147 @@
         ],
         "type": "object"
       },
+      "evidence_editorial-approval": {
+        "additionalProperties": false,
+        "description": "读取资源详情",
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "approved_chapters": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "立项评审核定的专栏总篇数"
+          },
+          "approved_price_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "立项评审核定的专栏订阅标价，单位为人民币分"
+          },
+          "created_at": {
+            "description": "立项评审通过时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "approved_chapters",
+          "approved_price_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "evidence_editorial-approvalCollection": {
+        "additionalProperties": false,
+        "properties": {
+          "_embedded": {
+            "additionalProperties": false,
+            "properties": {
+              "ev:editorial-approvals": {
+                "items": {
+                  "$ref": "#/components/schemas/evidence_editorial-approvalSummary"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "ev:editorial-approvals"
+            ],
+            "type": "object"
+          },
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "_links",
+          "_embedded",
+          "total"
+        ],
+        "type": "object"
+      },
+      "evidence_editorial-approvalSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "approved_chapters": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "立项评审核定的专栏总篇数"
+          },
+          "approved_price_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "立项评审核定的专栏订阅标价，单位为人民币分"
+          },
+          "created_at": {
+            "description": "立项评审通过时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "_links",
+          "id"
+        ],
+        "type": "object"
+      },
       "proposal_sample-manuscript": {
         "additionalProperties": false,
         "description": "读取资源详情",
@@ -395,6 +536,99 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/editorial-approvals": {
+      "get": {
+        "operationId": "listEvidenceEditorialApproval",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/evidence_editorial-approvalCollection"
+                }
+              }
+            },
+            "description": "读取资源集合"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源集合",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
+    "/editorial-approvals/{editorialApprovalId}": {
+      "get": {
+        "operationId": "readEvidenceEditorialApproval",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "editorialApprovalId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/evidence_editorial-approval"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "调用方业务角色无权执行此操作"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
     "/sample-manuscripts/{sampleManuscriptId}": {
       "get": {
         "operationId": "readProposalSampleManuscript",

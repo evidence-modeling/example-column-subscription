@@ -70,13 +70,16 @@
         "5f5bb769-3754-5080-938a-96f71b415ada"
       ],
       "routePrefixes": [
+        "/editorial-approvals",
         "/sample-manuscripts",
         "/topic-proposals"
       ],
       "routes": [
+        "route.list.7a179103-bcba-540b-ac33-c98d53973c2b",
         "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
         "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
         "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+        "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
         "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
       ],
       "supplies": []
@@ -348,5 +351,5 @@
   "modelId": "column-subscription",
   "modelName": "内容专栏订阅与第三方代付",
   "modelVersion": "1.0.0",
-  "schemaVersion": "12.0"
+  "schemaVersion": "13.0"
 }

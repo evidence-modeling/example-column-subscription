@@ -288538,6 +288538,375 @@
     ],
     "hypermediaFormat": "hal",
     "modelId": "column-subscription",
+    "networkCoverage": {
+      "breach": {
+        "covered": 1,
+        "ratio": 1,
+        "total": 1,
+        "uncovered": []
+      },
+      "transition": {
+        "covered": 14,
+        "ratio": 0.1917808219178082,
+        "total": 73,
+        "uncovered": [
+          {
+            "id": "[\"route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81\",\"ev:confirm-author-breach-penalty\",\"route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300\"]",
+            "rel": "ev:confirm-author-breach-penalty",
+            "sourceId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+            "targetId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300"
+          },
+          {
+            "id": "[\"route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+          },
+          {
+            "id": "[\"route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee\",\"ev:confirm-weekly-review\",\"route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1\"]",
+            "rel": "ev:confirm-weekly-review",
+            "sourceId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+            "targetId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
+          },
+          {
+            "id": "[\"route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+          },
+          {
+            "id": "[\"route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a\",\"ev:sign-author-creation\",\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\"]",
+            "rel": "ev:sign-author-creation",
+            "sourceId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+            "targetId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802"
+          },
+          {
+            "id": "[\"route.read.052d19e6-cf20-5983-b576-c86b86b5be5d\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.read.052d19e6-cf20-5983-b576-c86b86b5be5d",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+          },
+          {
+            "id": "[\"route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36\",\"ev:request-transfer\",\"route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88\"]",
+            "rel": "ev:request-transfer",
+            "sourceId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+            "targetId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88"
+          },
+          {
+            "id": "[\"route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee\",\"ev:confirm-weekly-review\",\"route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1\"]",
+            "rel": "ev:confirm-weekly-review",
+            "sourceId": "route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+            "targetId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
+          },
+          {
+            "id": "[\"route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e\",\"ev:request-prepaid-deduction\",\"route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6\"]",
+            "rel": "ev:request-prepaid-deduction",
+            "sourceId": "route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+            "targetId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+          },
+          {
+            "id": "[\"route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992\",\"ev:request-access\",\"route.request.925f4273-ef12-5261-ae8c-54d5c612ce49\"]",
+            "rel": "ev:request-access",
+            "sourceId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+            "targetId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49"
+          },
+          {
+            "id": "[\"route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992\",\"ev:request-discontinuation-refund\",\"route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef\"]",
+            "rel": "ev:request-discontinuation-refund",
+            "sourceId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+            "targetId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+          },
+          {
+            "id": "[\"route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+          },
+          {
+            "id": "[\"route.read.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-advance-payment\",\"route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119\"]",
+            "rel": "ev:request-advance-payment",
+            "sourceId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+          },
+          {
+            "id": "[\"route.read.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-manuscript-delivery\",\"route.request.8e037162-f67a-523a-bef6-583816db1dea\"]",
+            "rel": "ev:request-manuscript-delivery",
+            "sourceId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.8e037162-f67a-523a-bef6-583816db1dea"
+          },
+          {
+            "id": "[\"route.read.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+          },
+          {
+            "id": "[\"route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f\",\"ev:request-editorial-goal\",\"route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131\"]",
+            "rel": "ev:request-editorial-goal",
+            "sourceId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+            "targetId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+          },
+          {
+            "id": "[\"route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f\",\"ev:request-weekly-review\",\"route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5\"]",
+            "rel": "ev:request-weekly-review",
+            "sourceId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+            "targetId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+          },
+          {
+            "id": "[\"route.read.33aba223-16cb-5551-95e3-9a7657fe9036\",\"ev:request-authorization\",\"route.request.e7363222-73e0-58e5-9a8b-cb67942e1925\"]",
+            "rel": "ev:request-authorization",
+            "sourceId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+            "targetId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925"
+          },
+          {
+            "id": "[\"route.read.33aba223-16cb-5551-95e3-9a7657fe9036\",\"ev:request-transfer\",\"route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88\"]",
+            "rel": "ev:request-transfer",
+            "sourceId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+            "targetId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88"
+          },
+          {
+            "id": "[\"route.read.6984198f-a156-5ee1-ac26-b777257264b9\",\"ev:request-prepaid-deduction\",\"route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6\"]",
+            "rel": "ev:request-prepaid-deduction",
+            "sourceId": "route.read.6984198f-a156-5ee1-ac26-b777257264b9",
+            "targetId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+          },
+          {
+            "id": "[\"route.read.6984198f-a156-5ee1-ac26-b777257264b9\",\"ev:request-prepaid-funding\",\"route.request.f02c5b12-b7f2-5803-b37d-199765e738eb\"]",
+            "rel": "ev:request-prepaid-funding",
+            "sourceId": "route.read.6984198f-a156-5ee1-ac26-b777257264b9",
+            "targetId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb"
+          },
+          {
+            "id": "[\"route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298\",\"ev:request-access\",\"route.request.925f4273-ef12-5261-ae8c-54d5c612ce49\"]",
+            "rel": "ev:request-access",
+            "sourceId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+            "targetId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49"
+          },
+          {
+            "id": "[\"route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298\",\"ev:request-discontinuation-refund\",\"route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef\"]",
+            "rel": "ev:request-discontinuation-refund",
+            "sourceId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+            "targetId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+          },
+          {
+            "id": "[\"route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298\",\"ev:request-subscription-payment\",\"route.request.1066129f-0bbb-5624-90ce-244ad5841aa3\"]",
+            "rel": "ev:request-subscription-payment",
+            "sourceId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+            "targetId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3"
+          },
+          {
+            "id": "[\"route.read.7a179103-bcba-540b-ac33-c98d53973c2b\",\"ev:request-editorial-goal\",\"route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131\"]",
+            "rel": "ev:request-editorial-goal",
+            "sourceId": "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
+            "targetId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+          },
+          {
+            "id": "[\"route.read.7a179103-bcba-540b-ac33-c98d53973c2b\",\"ev:sign-author-creation\",\"route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802\"]",
+            "rel": "ev:sign-author-creation",
+            "sourceId": "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
+            "targetId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802"
+          },
+          {
+            "id": "[\"route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a\",\"ev:sign-author-creation\",\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\"]",
+            "rel": "ev:sign-author-creation",
+            "sourceId": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+            "targetId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802"
+          },
+          {
+            "id": "[\"route.read.925f4273-ef12-5261-ae8c-54d5c612ce49\",\"ev:confirm-access\",\"route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9\"]",
+            "rel": "ev:confirm-access",
+            "sourceId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+            "targetId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
+          },
+          {
+            "id": "[\"route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119\",\"ev:confirm-advance-payment\",\"route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d\"]",
+            "rel": "ev:confirm-advance-payment",
+            "sourceId": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+            "targetId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d"
+          },
+          {
+            "id": "[\"route.read.43924237-1329-5945-b9ae-d69b9a04be81\",\"ev:confirm-author-breach-penalty\",\"route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300\"]",
+            "rel": "ev:confirm-author-breach-penalty",
+            "sourceId": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
+            "targetId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300"
+          },
+          {
+            "id": "[\"route.read.e7363222-73e0-58e5-9a8b-cb67942e1925\",\"ev:confirm-authorization\",\"route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36\"]",
+            "rel": "ev:confirm-authorization",
+            "sourceId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+            "targetId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
+          },
+          {
+            "id": "[\"route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef\",\"ev:confirm-discontinuation-refund\",\"route.confirm.089cd2f9-809f-595b-854c-105042cec326\"]",
+            "rel": "ev:confirm-discontinuation-refund",
+            "sourceId": "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+            "targetId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326"
+          },
+          {
+            "id": "[\"route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131\",\"ev:confirm-editorial-goal\",\"route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00\"]",
+            "rel": "ev:confirm-editorial-goal",
+            "sourceId": "route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+            "targetId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00"
+          },
+          {
+            "id": "[\"route.read.8e037162-f67a-523a-bef6-583816db1dea\",\"ev:confirm-manuscript-delivery\",\"route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee\"]",
+            "rel": "ev:confirm-manuscript-delivery",
+            "sourceId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
+            "targetId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+          },
+          {
+            "id": "[\"route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6\",\"ev:confirm-prepaid-deduction\",\"route.confirm.61987c58-6813-585f-ab09-e5cff42129f3\"]",
+            "rel": "ev:confirm-prepaid-deduction",
+            "sourceId": "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+            "targetId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3"
+          },
+          {
+            "id": "[\"route.read.f02c5b12-b7f2-5803-b37d-199765e738eb\",\"ev:confirm-prepaid-funding\",\"route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e\"]",
+            "rel": "ev:confirm-prepaid-funding",
+            "sourceId": "route.read.f02c5b12-b7f2-5803-b37d-199765e738eb",
+            "targetId": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e"
+          },
+          {
+            "id": "[\"route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd\",\"ev:confirm-royalty-settlement\",\"route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea\"]",
+            "rel": "ev:confirm-royalty-settlement",
+            "sourceId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+            "targetId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea"
+          },
+          {
+            "id": "[\"route.read.1066129f-0bbb-5624-90ce-244ad5841aa3\",\"ev:confirm-subscription-payment\",\"route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992\"]",
+            "rel": "ev:confirm-subscription-payment",
+            "sourceId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
+            "targetId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992"
+          },
+          {
+            "id": "[\"route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88\",\"ev:confirm-transfer\",\"route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f\"]",
+            "rel": "ev:confirm-transfer",
+            "sourceId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+            "targetId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f"
+          },
+          {
+            "id": "[\"route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5\",\"ev:confirm-weekly-review\",\"route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1\"]",
+            "rel": "ev:confirm-weekly-review",
+            "sourceId": "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+            "targetId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
+          },
+          {
+            "id": "[\"route.read.5f5bb769-3754-5080-938a-96f71b415ada\",\"ev:propose-sample-manuscript\",\"route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a\"]",
+            "rel": "ev:propose-sample-manuscript",
+            "sourceId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+            "targetId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+          },
+          {
+            "id": "[\"route.request.925f4273-ef12-5261-ae8c-54d5c612ce49\",\"ev:confirm-access\",\"route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9\"]",
+            "rel": "ev:confirm-access",
+            "sourceId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+            "targetId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
+          },
+          {
+            "id": "[\"route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119\",\"ev:confirm-advance-payment\",\"route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d\"]",
+            "rel": "ev:confirm-advance-payment",
+            "sourceId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+            "targetId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d"
+          },
+          {
+            "id": "[\"route.request.e7363222-73e0-58e5-9a8b-cb67942e1925\",\"ev:confirm-authorization\",\"route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36\"]",
+            "rel": "ev:confirm-authorization",
+            "sourceId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+            "targetId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
+          },
+          {
+            "id": "[\"route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef\",\"ev:confirm-discontinuation-refund\",\"route.confirm.089cd2f9-809f-595b-854c-105042cec326\"]",
+            "rel": "ev:confirm-discontinuation-refund",
+            "sourceId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+            "targetId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326"
+          },
+          {
+            "id": "[\"route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131\",\"ev:confirm-editorial-goal\",\"route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00\"]",
+            "rel": "ev:confirm-editorial-goal",
+            "sourceId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+            "targetId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00"
+          },
+          {
+            "id": "[\"route.request.8e037162-f67a-523a-bef6-583816db1dea\",\"ev:confirm-manuscript-delivery\",\"route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee\"]",
+            "rel": "ev:confirm-manuscript-delivery",
+            "sourceId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
+            "targetId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+          },
+          {
+            "id": "[\"route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6\",\"ev:confirm-prepaid-deduction\",\"route.confirm.61987c58-6813-585f-ab09-e5cff42129f3\"]",
+            "rel": "ev:confirm-prepaid-deduction",
+            "sourceId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+            "targetId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3"
+          },
+          {
+            "id": "[\"route.request.f02c5b12-b7f2-5803-b37d-199765e738eb\",\"ev:confirm-prepaid-funding\",\"route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e\"]",
+            "rel": "ev:confirm-prepaid-funding",
+            "sourceId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
+            "targetId": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e"
+          },
+          {
+            "id": "[\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\",\"ev:confirm-royalty-settlement\",\"route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea\"]",
+            "rel": "ev:confirm-royalty-settlement",
+            "sourceId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+            "targetId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea"
+          },
+          {
+            "id": "[\"route.request.1066129f-0bbb-5624-90ce-244ad5841aa3\",\"ev:confirm-subscription-payment\",\"route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992\"]",
+            "rel": "ev:confirm-subscription-payment",
+            "sourceId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+            "targetId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992"
+          },
+          {
+            "id": "[\"route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88\",\"ev:confirm-transfer\",\"route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f\"]",
+            "rel": "ev:confirm-transfer",
+            "sourceId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+            "targetId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f"
+          },
+          {
+            "id": "[\"route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5\",\"ev:confirm-weekly-review\",\"route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1\"]",
+            "rel": "ev:confirm-weekly-review",
+            "sourceId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+            "targetId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
+          },
+          {
+            "id": "[\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-manuscript-delivery\",\"route.request.8e037162-f67a-523a-bef6-583816db1dea\"]",
+            "rel": "ev:request-manuscript-delivery",
+            "sourceId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.8e037162-f67a-523a-bef6-583816db1dea"
+          },
+          {
+            "id": "[\"route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-manuscript-delivery\",\"route.request.8e037162-f67a-523a-bef6-583816db1dea\"]",
+            "rel": "ev:request-manuscript-delivery",
+            "sourceId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.8e037162-f67a-523a-bef6-583816db1dea"
+          },
+          {
+            "id": "[\"route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f\",\"ev:request-weekly-review\",\"route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5\"]",
+            "rel": "ev:request-weekly-review",
+            "sourceId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+            "targetId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+          },
+          {
+            "id": "[\"route.sign.33aba223-16cb-5551-95e3-9a7657fe9036\",\"ev:request-authorization\",\"route.request.e7363222-73e0-58e5-9a8b-cb67942e1925\"]",
+            "rel": "ev:request-authorization",
+            "sourceId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
+            "targetId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925"
+          },
+          {
+            "id": "[\"route.sign.6984198f-a156-5ee1-ac26-b777257264b9\",\"ev:request-prepaid-funding\",\"route.request.f02c5b12-b7f2-5803-b37d-199765e738eb\"]",
+            "rel": "ev:request-prepaid-funding",
+            "sourceId": "route.sign.6984198f-a156-5ee1-ac26-b777257264b9",
+            "targetId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb"
+          },
+          {
+            "id": "[\"route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298\",\"ev:request-subscription-payment\",\"route.request.1066129f-0bbb-5624-90ce-244ad5841aa3\"]",
+            "rel": "ev:request-subscription-payment",
+            "sourceId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+            "targetId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3"
+          }
+        ]
+      }
+    },
     "stages": [
       {
         "bailOnFailure": true,
