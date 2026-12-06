@@ -21,9 +21,7 @@
         "planned_chapters": 24,
         "status": "published"
       },
-      "dependsOn": [
-        "register-publisher"
-      ],
+      "dependsOn": ["register-publisher"],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -38,9 +36,7 @@
         "id": "chapter-cn-01",
         "title": "第 1 讲：容器编排核心"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",
@@ -55,9 +51,7 @@
         "id": "chapter-cn-02",
         "title": "第 2 讲：服务网格演进"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",
@@ -91,10 +85,7 @@
       "workObjectRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
       "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "asOf": "2026-08-01T10:30:00Z",
-      "basedOn": [
-        "agree-performance",
-        "register-column"
-      ],
+      "basedOn": ["agree-performance", "register-column"],
       "values": {
         "id": "editor-goal-and-weekly-review-goal-1",
         "column_id": "column-cloud-native",
@@ -112,9 +103,7 @@
       "workObjectRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
       "targetActorRef": "91489615-bde4-5900-a033-1d89eca8a587",
       "asOf": "2026-08-01T14:00:00Z",
-      "basedOn": [
-        "goal-1"
-      ],
+      "basedOn": ["goal-1"],
       "values": {
         "id": "editor-goal-and-weekly-review-goal-1-rejected",
         "approved": false,
@@ -131,10 +120,7 @@
       "workObjectRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
       "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "asOf": "2026-08-01T15:00:00Z",
-      "basedOn": [
-        "agree-performance",
-        "register-column"
-      ],
+      "basedOn": ["agree-performance", "register-column"],
       "values": {
         "id": "editor-goal-and-weekly-review-goal-2",
         "column_id": "column-cloud-native",
@@ -152,9 +138,7 @@
       "workObjectRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
       "targetActorRef": "91489615-bde4-5900-a033-1d89eca8a587",
       "asOf": "2026-08-01T18:00:00Z",
-      "basedOn": [
-        "goal-2"
-      ],
+      "basedOn": ["goal-2"],
       "values": {
         "id": "editor-goal-and-weekly-review-goal-2-approved",
         "approved": true,
@@ -171,9 +155,7 @@
       "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-02T09:00:00Z",
-      "basedOn": [
-        "register-column"
-      ],
+      "basedOn": ["register-column"],
       "values": {
         "id": "editor-goal-and-weekly-review-sign-author",
         "column_id": "column-cloud-native",
@@ -194,10 +176,7 @@
       "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-03T09:00:00Z",
-      "basedOn": [
-        "sign-author",
-        "register-chapter-01"
-      ],
+      "basedOn": ["sign-author", "register-chapter-01"],
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch1-req",
         "chapter_id": "chapter-cn-01",
@@ -215,10 +194,7 @@
       "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-05T15:00:00Z",
-      "basedOn": [
-        "deliver-ch1-req",
-        "register-chapter-01"
-      ],
+      "basedOn": ["deliver-ch1-req", "register-chapter-01"],
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch1",
         "chapter_id": "chapter-cn-01",
@@ -235,10 +211,7 @@
       "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-08T09:00:00Z",
-      "basedOn": [
-        "sign-author",
-        "register-chapter-02"
-      ],
+      "basedOn": ["sign-author", "register-chapter-02"],
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch2-req",
         "chapter_id": "chapter-cn-02",
@@ -256,10 +229,7 @@
       "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-11T16:00:00Z",
-      "basedOn": [
-        "deliver-ch2-req",
-        "register-chapter-02"
-      ],
+      "basedOn": ["deliver-ch2-req", "register-chapter-02"],
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch2",
         "chapter_id": "chapter-cn-02",
@@ -298,11 +268,7 @@
       "workObjectRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
       "targetActorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "asOf": "2026-08-14T15:00:00Z",
-      "basedOn": [
-        "weekly-review-req",
-        "deliver-ch1",
-        "deliver-ch2"
-      ],
+      "basedOn": ["weekly-review-req", "deliver-ch1", "deliver-ch2"],
       "values": {
         "id": "editor-goal-and-weekly-review-weekly-review-confirm",
         "verified_chapters_count": 2,

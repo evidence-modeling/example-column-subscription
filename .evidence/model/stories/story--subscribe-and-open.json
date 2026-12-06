@@ -19,9 +19,7 @@
         "id": "column-history",
         "title": "历史专栏"
       },
-      "dependsOn": [
-        "register-publisher"
-      ],
+      "dependsOn": ["register-publisher"],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -36,9 +34,7 @@
         "id": "chapter-history-01",
         "title": "开篇"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",
@@ -56,9 +52,7 @@
       "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [
-        "register-column"
-      ],
+      "basedOn": ["register-column"],
       "values": {
         "id": "subscribe-and-open-subscribe",
         "column_id": "column-history",
@@ -75,9 +69,7 @@
       "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-07-01T09:00:00Z",
-      "basedOn": [
-        "subscribe"
-      ],
+      "basedOn": ["subscribe"],
       "values": {
         "id": "subscribe-and-open-bill",
         "amount_due_minor": 3900,
@@ -94,9 +86,7 @@
       "workObjectRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
       "targetActorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "asOf": "2026-07-01T10:00:00Z",
-      "basedOn": [
-        "bill"
-      ],
+      "basedOn": ["bill"],
       "values": {
         "id": "subscribe-and-open-mandate",
         "bill_id": "subscribe-and-open-bill",
@@ -113,9 +103,7 @@
       "workObjectRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
       "targetActorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
       "asOf": "2026-07-01T10:00:00Z",
-      "basedOn": [
-        "mandate"
-      ],
+      "basedOn": ["mandate"],
       "values": {
         "id": "subscribe-and-open-authorize-debit",
         "started_at": "2026-07-01T10:00:00Z",
@@ -131,9 +119,7 @@
       "workObjectRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "targetActorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "asOf": "2026-07-01T10:00:00Z",
-      "basedOn": [
-        "authorize-debit"
-      ],
+      "basedOn": ["authorize-debit"],
       "values": {
         "id": "subscribe-and-open-authorize",
         "confirmed_at": "2026-07-01T10:00:00Z"
@@ -148,9 +134,7 @@
       "workObjectRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "targetActorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "asOf": "2026-07-01T11:00:00Z",
-      "basedOn": [
-        "authorize"
-      ],
+      "basedOn": ["authorize"],
       "values": {
         "id": "subscribe-and-open-instruct",
         "started_at": "2026-07-01T11:00:00Z",
@@ -166,9 +150,7 @@
       "workObjectRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
       "targetActorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
       "asOf": "2026-07-01T11:00:00Z",
-      "basedOn": [
-        "instruct"
-      ],
+      "basedOn": ["instruct"],
       "values": {
         "id": "subscribe-and-open-transfer",
         "bill_id": "subscribe-and-open-bill",
@@ -185,10 +167,7 @@
       "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-07-01T11:00:00Z",
-      "basedOn": [
-        "bill",
-        "transfer"
-      ],
+      "basedOn": ["bill", "transfer"],
       "values": {
         "id": "subscribe-and-open-post",
         "receipt_id": "subscribe-and-open-transfer",
@@ -205,9 +184,7 @@
       "workObjectRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-07-01T12:00:00Z",
-      "basedOn": [
-        "post"
-      ],
+      "basedOn": ["post"],
       "values": {
         "id": "subscribe-and-open-open",
         "started_at": "2026-07-01T12:00:00Z",
@@ -223,9 +200,7 @@
       "workObjectRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-07-01T12:00:00Z",
-      "basedOn": [
-        "open"
-      ],
+      "basedOn": ["open"],
       "values": {
         "id": "subscribe-and-open-grant",
         "column_id": "column-history",
