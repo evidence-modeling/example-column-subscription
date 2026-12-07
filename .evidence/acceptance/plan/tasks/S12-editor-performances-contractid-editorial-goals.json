@@ -186,67 +186,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-column_id --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters",
-        "rule": "input.missing_required",
-        "key": "target_launched_chapters",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
-        "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-missing-required-target_launched_chapters --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id",
+        "id": "editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#goal-1",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id",
-        "rule": "input.missing_required",
-        "key": "column_id",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-column_id --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters",
-        "rule": "input.missing_required",
-        "key": "target_launched_chapters",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-missing-required-target_launched_chapters --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2",
-        "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

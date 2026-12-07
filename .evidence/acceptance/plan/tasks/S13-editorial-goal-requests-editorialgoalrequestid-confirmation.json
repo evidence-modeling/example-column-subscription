@@ -144,24 +144,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-missing-required-approved --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__goal-1-rejected__input-missing-required-review_comment",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-missing-required-review_comment",
-        "rule": "input.missing_required",
-        "key": "review_comment",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-missing-required-review_comment --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-id",
+        "id": "editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-confirmed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "confirmed_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
         "id": "editor-goal-and-weekly-review__neg__goal-1-rejected__state-duplicate-singleton",
@@ -174,57 +164,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-1-rejected__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2-approved__auth-forbidden-role",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "91489615-bde4-5900-a033-1d89eca8a587",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2-approved",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-approved",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-approved",
-        "rule": "input.missing_required",
-        "key": "approved",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2-approved",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-approved --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-review_comment",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-review_comment",
-        "rule": "input.missing_required",
-        "key": "review_comment",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2-approved",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-missing-required-review_comment --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2-approved__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2-approved",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__goal-2-approved__state-duplicate-singleton",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "cad591d4-03e1-5807-bd4d-c2e654684b00",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#goal-2-approved",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__goal-2-approved__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

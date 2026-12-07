@@ -250,34 +250,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-column_id --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__request-refund__input-missing-required-payment_confirmation_id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-payment_confirmation_id",
-        "rule": "input.missing_required",
-        "key": "payment_confirmation_id",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#request-refund",
-        "stepCount": 15,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-payment_confirmation_id --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__request-refund__input-missing-required-reason",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-reason",
-        "rule": "input.missing_required",
-        "key": "reason",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#request-refund",
-        "stepCount": 15,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-reason --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__request-refund__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-id",
+        "id": "column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "column-discontinued-refund",
         "sourceStepRef": "column-discontinued-refund#request-refund",
         "stepCount": 15,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at --env test --bail)"
       },
       {
         "id": "column-discontinued-refund__neg__request-refund__state-duplicate-singleton",

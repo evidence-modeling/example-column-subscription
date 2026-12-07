@@ -25,14 +25,14 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_139_2")]]));
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_74_2")]]));
 }
 
 vars:post-response {
-  capture_139_3_1: res.body?.id
-  address_139_3: req.getUrl()
-  address_139_3_1: res.body?._links?.["ev:request-authorization"]
-  identity_139_3: res.body?.id
+  capture_74_3_1: res.body?.id
+  address_74_3: req.getUrl()
+  address_74_3_1: res.body?._links?.["ev:request-authorization"]
+  identity_74_3: res.body?.id
 }
 
 assert {
@@ -68,7 +68,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"bill_id\"]", function () {
-    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_139_2"));
+    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_74_2"));
   });
 }
 

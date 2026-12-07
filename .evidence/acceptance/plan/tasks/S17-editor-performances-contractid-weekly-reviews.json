@@ -189,14 +189,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-missing-required-week_label --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-id",
+        "id": "editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req",
         "stepCount": 11,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

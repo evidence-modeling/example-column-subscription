@@ -22,21 +22,21 @@ body:json {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_153_2_1");
+  const value = bru.getVar("address_81_2_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/subscriptions/{contractId}/subscription-payment/confirmation";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-subscription-payment target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_153_1_1"};
+    const parameters = {"contractId":"capture_81_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_153_2");
+  const base = bru.getVar("address_81_2");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -48,9 +48,9 @@ script:pre-request {
 }
 
 vars:post-response {
-  address_153_8: req.getUrl()
-  address_153_8_1: res.body?._links?.["ev:request-access"]
-  identity_153_8: res.body?.id
+  address_81_8: req.getUrl()
+  address_81_8_1: res.body?._links?.["ev:request-access"]
+  identity_81_8: res.body?.id
 }
 
 assert {
@@ -90,7 +90,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"receipt_id\"]", function () {
-    expect(res.body?.receipt_id).to.deep.equal(bru.getVar("identity_153_7"));
+    expect(res.body?.receipt_id).to.deep.equal(bru.getVar("identity_81_7"));
   });
 }
 

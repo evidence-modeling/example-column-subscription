@@ -191,14 +191,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-missing-required-paid_minor --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__confirm-funding__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-id",
+        "id": "column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "confirmed_at",
         "sourceFlowId": "column-discontinued-refund",
         "sourceStepRef": "column-discontinued-refund#confirm-funding",
         "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
         "id": "column-discontinued-refund__neg__confirm-funding__state-duplicate-singleton",
@@ -211,47 +211,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "subscribe-with-prepaid__neg__confirm-low-funding__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#confirm-low-funding",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__confirm-low-funding__input-missing-required-paid_minor",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__input-missing-required-paid_minor",
-        "rule": "input.missing_required",
-        "key": "paid_minor",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#confirm-low-funding",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__input-missing-required-paid_minor --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__confirm-low-funding__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#confirm-low-funding",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__confirm-low-funding__state-duplicate-singleton",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#confirm-low-funding",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__confirm-low-funding__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

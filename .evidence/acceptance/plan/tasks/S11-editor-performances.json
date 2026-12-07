@@ -195,14 +195,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-missing-required-cycle_label --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-id",
+        "id": "editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "signed_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#agree-performance",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

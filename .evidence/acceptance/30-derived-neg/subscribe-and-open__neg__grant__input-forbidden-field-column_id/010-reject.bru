@@ -1,0 +1,34 @@
+meta {
+  name: subscribe-and-open__neg__grant__input-forbidden-field-column_id#reject
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_75_1_1}}/access/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "column_id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

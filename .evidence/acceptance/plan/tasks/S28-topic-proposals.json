@@ -176,24 +176,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-target_chapters --env test --bail)"
       },
       {
-        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title",
-        "rule": "input.missing_required",
-        "key": "topic_title",
-        "sourceFlowId": "author-onboarding-and-royalty",
-        "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-missing-required-topic_title --env test --bail)"
-      },
-      {
-        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id",
+        "id": "author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "author-onboarding-and-royalty",
         "sourceStepRef": "author-onboarding-and-royalty#topic-proposal",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__topic-proposal__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

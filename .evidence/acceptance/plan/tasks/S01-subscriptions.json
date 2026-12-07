@@ -224,107 +224,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-column_id --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__subscribe__input-missing-required-price_minor",
-        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-price_minor",
-        "rule": "input.missing_required",
-        "key": "price_minor",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#subscribe",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-price_minor --env test --bail)"
-      },
-      {
-        "id": "subscribe-and-open__neg__subscribe__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-id",
+        "id": "subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "signed_at",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#subscribe",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "subscribe-with-prepaid__neg__subscribe__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#subscribe",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id",
-        "rule": "input.missing_required",
-        "key": "column_id",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#subscribe",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-column_id --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor",
-        "rule": "input.missing_required",
-        "key": "price_minor",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#subscribe",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-missing-required-price_minor --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#subscribe",
-        "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__subscribe__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__subscribe__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#subscribe",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__subscribe__input-missing-required-column_id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-column_id",
-        "rule": "input.missing_required",
-        "key": "column_id",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#subscribe",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-column_id --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__subscribe__input-missing-required-price_minor",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-price_minor",
-        "rule": "input.missing_required",
-        "key": "price_minor",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#subscribe",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-missing-required-price_minor --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__subscribe__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__subscribe__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#subscribe",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__subscribe__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

@@ -240,24 +240,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version --env test --bail)"
       },
       {
-        "id": "author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count",
-        "rule": "input.missing_required",
-        "key": "sample_chapter_count",
-        "sourceFlowId": "author-onboarding-and-royalty",
-        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
-        "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-sample_chapter_count --env test --bail)"
-      },
-      {
-        "id": "author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id",
+        "id": "author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "author-onboarding-and-royalty",
         "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

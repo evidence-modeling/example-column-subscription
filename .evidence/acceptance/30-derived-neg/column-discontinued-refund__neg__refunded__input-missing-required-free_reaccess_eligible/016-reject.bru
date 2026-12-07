@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/subscriptions/{{capture_175_3_1}}/discontinuation-refund/confirmation
+  url: {{host}}/subscriptions/{{capture_96_3_1}}/discontinuation-refund/confirmation
   body: json
   auth: none
 }
@@ -25,7 +25,7 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["original_payment_id", bru.getVar("identity_175_10")], ["refunded_minor", JSON.parse("3900")]]));
+  req.setBody(Object.fromEntries([["original_payment_id", bru.getVar("identity_96_10")], ["refunded_minor", JSON.parse("3900")]]));
 }
 
 assert {

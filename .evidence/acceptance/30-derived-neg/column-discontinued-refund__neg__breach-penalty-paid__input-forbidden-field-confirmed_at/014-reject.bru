@@ -1,0 +1,35 @@
+meta {
+  name: column-discontinued-refund__neg__breach-penalty-paid__input-forbidden-field-confirmed_at#reject
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{host}}/author-breach-penalty-requests/{{capture_90_13_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-asof: {{asOf_26}}
+}
+
+body:json {
+  {
+    "confirmed_at": "forged-value",
+    "paid_minor": 10000
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

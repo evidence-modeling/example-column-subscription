@@ -1,0 +1,41 @@
+meta {
+  name: column-discontinued-refund__neg__refunded__input-forbidden-field-confirmed_at#reject
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_97_3_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-asof: {{asOf_28}}
+}
+
+body:json {
+  {
+    "confirmed_at": "forged-value",
+    "free_reaccess_eligible": true,
+    "original_payment_id": "column-discontinued-refund-paid",
+    "refunded_minor": 3900
+  }
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["confirmed_at", JSON.parse("\"forged-value\"")], ["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_97_10")], ["refunded_minor", JSON.parse("3900")]]));
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

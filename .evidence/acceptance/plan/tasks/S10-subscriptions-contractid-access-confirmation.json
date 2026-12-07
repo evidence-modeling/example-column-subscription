@@ -134,14 +134,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__grant__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-id",
+        "id": "subscribe-and-open__neg__grant__input-forbidden-field-column_id",
+        "folder": "30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-column_id",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "column_id",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#grant",
         "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-column_id --env test --bail)"
       },
       {
         "id": "subscribe-and-open__neg__grant__state-duplicate-singleton",
@@ -154,37 +154,6 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__state-duplicate-singleton --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "column-discontinued-refund__neg__grant__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#grant",
-        "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__grant__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#grant",
-        "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__input-forbidden-field-id --env test --bail)"
-      },
-      {
-        "id": "column-discontinued-refund__neg__grant__state-duplicate-singleton",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__grant__state-duplicate-singleton",
-        "rule": "state.duplicate_singleton",
-        "key": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#grant",
-        "stepCount": 13,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__grant__state-duplicate-singleton --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

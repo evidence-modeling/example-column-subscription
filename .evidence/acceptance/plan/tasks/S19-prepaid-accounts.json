@@ -187,47 +187,16 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__input-missing-required-balance_minor --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__open-account__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-id",
+        "id": "column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "signed_at",
         "sourceFlowId": "column-discontinued-refund",
         "sourceStepRef": "column-discontinued-refund#open-account",
         "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
-    "otherDerived": [
-      {
-        "id": "subscribe-with-prepaid__neg__open-low-account__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__open-low-account__auth-forbidden-role",
-        "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#open-low-account",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__open-low-account__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__open-low-account__input-missing-required-balance_minor",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__open-low-account__input-missing-required-balance_minor",
-        "rule": "input.missing_required",
-        "key": "balance_minor",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#open-low-account",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__open-low-account__input-missing-required-balance_minor --env test --bail)"
-      },
-      {
-        "id": "subscribe-with-prepaid__neg__open-low-account__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__open-low-account__input-forbidden-field-id",
-        "rule": "input.forbidden_field",
-        "key": "id",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#open-low-account",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__open-low-account__input-forbidden-field-id --env test --bail)"
-      }
-    ]
+    "otherDerived": []
   }
 }

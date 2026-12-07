@@ -151,14 +151,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deducted__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__deducted__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__deducted__input-forbidden-field-id",
+        "id": "column-discontinued-refund__neg__deducted__input-forbidden-field-bill_id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__deducted__input-forbidden-field-bill_id",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "bill_id",
         "sourceFlowId": "column-discontinued-refund",
         "sourceStepRef": "column-discontinued-refund#deducted",
         "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deducted__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deducted__input-forbidden-field-bill_id --env test --bail)"
       },
       {
         "id": "column-discontinued-refund__neg__deducted__state-duplicate-singleton",

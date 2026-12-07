@@ -26,21 +26,21 @@ body:json {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-architecture\"")], ["payment_confirmation_id", bru.getVar("identity_180_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
-  const value = bru.getVar("address_180_3_3");
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-architecture\"")], ["payment_confirmation_id", bru.getVar("identity_99_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+  const value = bru.getVar("address_99_3_3");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-discontinuation-refund target");
   if (templated) {
-    const parameters = {"contractId":"capture_180_3_1"};
+    const parameters = {"contractId":"capture_99_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_180_3");
+  const base = bru.getVar("address_99_3");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -52,9 +52,9 @@ script:pre-request {
 }
 
 vars:post-response {
-  address_180_15: req.getUrl()
-  address_180_15_1: res.body?._links?.["ev:confirm-discontinuation-refund"]
-  identity_180_15: res.body?.id
+  address_99_15: req.getUrl()
+  address_99_15_1: res.body?._links?.["ev:confirm-discontinuation-refund"]
+  identity_99_15: res.body?.id
 }
 
 assert {
@@ -88,7 +88,7 @@ tests {
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
   test("$[\"payment_confirmation_id\"]", function () {
-    expect(res.body?.payment_confirmation_id).to.deep.equal(bru.getVar("identity_180_10"));
+    expect(res.body?.payment_confirmation_id).to.deep.equal(bru.getVar("identity_99_10"));
   });
   test("$[\"reason\"]", function () {
     expect(res.body?.reason).to.equal("作者交稿超期触发专栏断更下架");

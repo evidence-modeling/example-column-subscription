@@ -142,14 +142,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__transfer__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__transfer__input-forbidden-field-id",
-        "folder": "30-derived-neg/subscribe-and-open__neg__transfer__input-forbidden-field-id",
+        "id": "subscribe-and-open__neg__transfer__input-forbidden-field-bill_id",
+        "folder": "30-derived-neg/subscribe-and-open__neg__transfer__input-forbidden-field-bill_id",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "bill_id",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#transfer",
         "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__transfer__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__transfer__input-forbidden-field-bill_id --env test --bail)"
       },
       {
         "id": "subscribe-and-open__neg__transfer__state-duplicate-singleton",

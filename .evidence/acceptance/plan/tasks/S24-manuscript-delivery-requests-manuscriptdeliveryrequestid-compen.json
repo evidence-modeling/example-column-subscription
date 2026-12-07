@@ -183,16 +183,6 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru 00-smoke/flow-003/008-deduct.bru 00-smoke/flow-003/009-deducted.bru 00-smoke/flow-003/010-paid.bru 00-smoke/flow-003/011-open.bru 00-smoke/flow-003/012-grant.bru 00-smoke/flow-003/013-breach-penalty.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "column-discontinued-refund__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-        "rule": "state.breach_not_open",
-        "key": "8e037162-f67a-523a-bef6-583816db1dea",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#deliver-ch2-req",
-        "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81 --env test --bail)"
-      },
-      {
         "id": "column-discontinued-refund__neg__breach-penalty__auth-forbidden-role",
         "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty__auth-forbidden-role",
         "rule": "auth.forbidden_role",
@@ -203,14 +193,14 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__breach-penalty__input-forbidden-field-id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty__input-forbidden-field-id",
+        "id": "column-discontinued-refund__neg__breach-penalty__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty__input-forbidden-field-expired_at",
         "rule": "input.forbidden_field",
-        "key": "id",
+        "key": "expired_at",
         "sourceFlowId": "column-discontinued-refund",
         "sourceStepRef": "column-discontinued-refund#breach-penalty",
         "stepCount": 13,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty__input-forbidden-field-id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": [
@@ -223,16 +213,6 @@
         "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1-req",
         "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81 --env test --bail)"
-      },
-      {
-        "id": "editor-goal-and-weekly-review__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-        "rule": "state.breach_not_open",
-        "key": "8e037162-f67a-523a-bef6-583816db1dea",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch2-req",
-        "stepCount": 10,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch2-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81 --env test --bail)"
       }
     ]
   }

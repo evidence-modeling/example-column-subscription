@@ -25,20 +25,20 @@ body:json {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_156_1_1");
+  const value = bru.getVar("address_83_1_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-editorial-goal target");
   if (templated) {
-    const parameters = {"contractId":"capture_156_1_1"};
+    const parameters = {"contractId":"capture_83_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_156_1");
+  const base = bru.getVar("address_83_1");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -50,10 +50,10 @@ script:pre-request {
 }
 
 vars:post-response {
-  capture_156_2_1: res.body?.id
-  address_156_2: req.getUrl()
-  address_156_2_1: res.body?._links?.["ev:confirm-editorial-goal"]
-  identity_156_2: res.body?.id
+  capture_83_2_1: res.body?.id
+  address_83_2: req.getUrl()
+  address_83_2_1: res.body?._links?.["ev:confirm-editorial-goal"]
+  identity_83_2: res.body?.id
 }
 
 assert {
