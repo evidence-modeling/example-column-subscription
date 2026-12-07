@@ -1,0 +1,76 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+          "templated": true
+        }
+      },
+      "approved": false,
+      "confirmed_at": "2026-08-01T14:00:00Z",
+      "id": "editor-goal-and-weekly-review-goal-1-rejected",
+      "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+          "templated": true
+        }
+      },
+      "approved": true,
+      "confirmed_at": "2026-08-01T18:00:00Z",
+      "id": "editor-goal-and-weekly-review-goal-2-approved",
+      "review_comment": "目标合理，同意按12章推进并纳入周度检查"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "approved": {
+      "description": "主编是否同意编辑申报的季度目标",
+      "type": "boolean"
+    },
+    "confirmed_at": {
+      "description": "审批确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "review_comment": {
+      "description": "主编对目标申报的审批意见",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "approved",
+    "review_comment",
+    "_links"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-08-17T09:00:00Z",
+      "id": "editor-goal-and-weekly-review-weekly-review-req",
+      "started_at": "2026-08-14T09:00:00Z",
+      "week_label": "2026-W33"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "核验截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "week_label": {
+      "description": "周度进度检查周次标识（如 2026-W33）",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "week_label",
+    "_links"
+  ],
+  "type": "object"
+}

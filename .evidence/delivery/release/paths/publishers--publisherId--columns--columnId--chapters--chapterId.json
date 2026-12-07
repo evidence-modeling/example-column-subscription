@@ -1,0 +1,141 @@
+{
+  "get": {
+    "operationId": "readThingChapter",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "publisherId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "in": "path",
+        "name": "columnId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "in": "path",
+        "name": "chapterId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "description": "如果当前表示的 ETag 匹配，则返回 304。",
+        "in": "header",
+        "name": "If-None-Match",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
+                "$ref": "../components/examples/route_read_thing_chapter_author-onboarding-and-royalty_register-chapter_1_d6d1ea0cd6e7.json"
+              },
+              "route_read_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
+                "$ref": "../components/examples/route_read_thing_chapter_column-discontinued-refund_register-chapter-02_3_0d235cb40230.json"
+              },
+              "route_read_thing_chapter_column-discontinued-refund_register-chapter_2": {
+                "$ref": "../components/examples/route_read_thing_chapter_column-discontinued-refund_register-chapter_2_e1862c878233.json"
+              },
+              "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                "$ref": "../components/examples/route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4_36cbfa06b375.json"
+              },
+              "route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                "$ref": "../components/examples/route_read_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5_b9ddab5b9cba.json"
+              },
+              "route_read_thing_chapter_subscribe-and-open_register-chapter_6": {
+                "$ref": "../components/examples/route_read_thing_chapter_subscribe-and-open_register-chapter_6_f08a1df57ddb.json"
+              },
+              "route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
+                "$ref": "../components/examples/route_read_thing_chapter_subscribe-with-prepaid_register-chapter_7_f9133022c009.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/thing_chapter.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "304": {
+        "description": "表示未修改；不返回响应体",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

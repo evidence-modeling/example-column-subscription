@@ -1,0 +1,77 @@
+{
+  "get": {
+    "operationId": "readProposalSampleManuscript",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "sampleManuscriptId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2": {
+                "$ref": "../components/examples/route_read_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2_b8d8ab853793.json"
+              },
+              "route_read_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1": {
+                "$ref": "../components/examples/route_read_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1_7ab4edfd82f4.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/proposal_sample-manuscript.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

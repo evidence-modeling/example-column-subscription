@@ -1,0 +1,208 @@
+{
+  "post": {
+    "operationId": "sign-from-proposal.sample-manuscriptContractAuthorCreation",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "sampleManuscriptId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1_510f62f3e733.json"
+            },
+            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2": {
+              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2_e84cd84592df.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "advance_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "预付稿费金额，单位为人民币分"
+              },
+              "breach_penalty_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "作者断更时的违约金金额，单位为人民币分"
+              },
+              "column_id": {
+                "description": "签约专栏编号",
+                "type": "string"
+              },
+              "editorial_approval_id": {
+                "description": "立项评审凭证编号",
+                "type": "string"
+              },
+              "planned_chapters": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "约定交稿总篇数"
+              },
+              "royalty_rate_bps": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）"
+              },
+              "settlement_cycle_days": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "专栏收入分成结算周期（天）"
+              }
+            },
+            "required": [
+              "column_id",
+              "planned_chapters",
+              "advance_minor",
+              "royalty_rate_bps",
+              "breach_penalty_minor",
+              "settlement_cycle_days"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2": {
+                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2_26044474bc5f.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_author-creation.json"
+            }
+          }
+        },
+        "description": "接受试写大纲与样稿并签署作者创作协议书",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1_33f93c3df1cf.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "接受试写大纲与样稿并签署作者创作协议书",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

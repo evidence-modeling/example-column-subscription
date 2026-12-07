@@ -1,0 +1,34 @@
+{
+  "description": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。",
+  "summary": "editor-goal-and-weekly-review#weekly-review-confirm",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+          "name": "request.weekly-review",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-08-14T15:00:00Z",
+    "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+    "on_track": true,
+    "verified_chapters_count": 2
+  }
+}

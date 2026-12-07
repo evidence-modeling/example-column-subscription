@@ -1,0 +1,8 @@
+{
+  "description": "预付账户持有人尝试从仅有20元余额的账户提交39元的《预付费扣款申请》。因余额不足以覆盖订阅款，这次申请预期被资格规则拦截并返回拒绝响应。",
+  "summary": "subscribe-with-prepaid#insufficient-deduction",
+  "value": {
+    "code": "guard.rejected",
+    "failedRuleRef": "rule.prepaid-balance-sufficient"
+  }
+}

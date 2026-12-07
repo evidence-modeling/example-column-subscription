@@ -1,0 +1,133 @@
+{
+  "get": {
+    "operationId": "listThingChapter",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "publisherId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "in": "path",
+        "name": "columnId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "description": "如果当前表示的 ETag 匹配，则返回 304。",
+        "in": "header",
+        "name": "If-None-Match",
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_list_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
+                "$ref": "../components/examples/route_list_thing_chapter_author-onboarding-and-royalty_register-chapter_1_db4d5e64a17f.json"
+              },
+              "route_list_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
+                "$ref": "../components/examples/route_list_thing_chapter_column-discontinued-refund_register-chapter-02_3_0d95501249cd.json"
+              },
+              "route_list_thing_chapter_column-discontinued-refund_register-chapter_2": {
+                "$ref": "../components/examples/route_list_thing_chapter_column-discontinued-refund_register-chapter_2_3b90e7a2b814.json"
+              },
+              "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
+                "$ref": "../components/examples/route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4_6c49cc7b2269.json"
+              },
+              "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
+                "$ref": "../components/examples/route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5_9f79df1cf6c7.json"
+              },
+              "route_list_thing_chapter_subscribe-and-open_register-chapter_6": {
+                "$ref": "../components/examples/route_list_thing_chapter_subscribe-and-open_register-chapter_6_ffa3bd77f645.json"
+              },
+              "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
+                "$ref": "../components/examples/route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7_6573f9c9cb1e.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/thing_chapterCollection.json"
+            }
+          }
+        },
+        "description": "读取资源集合",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "304": {
+        "description": "表示未修改；不返回响应体",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "ETag": {
+            "description": "表示验证器；可在 If-None-Match 中使用。",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "summary": "读取资源集合",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

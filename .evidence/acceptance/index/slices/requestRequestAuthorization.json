@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestAuthorization",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-    "method": "POST",
-    "path": "/payment-mandates/{contractId}/authorization",
-    "itemPath": "/authorization-requests/{authorizationRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "operation": ".evidence/delivery/release/paths/payment-mandates--contractId--authorization.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_authorization.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "operation": ".evidence/delivery/release/paths/authorization-requests--authorizationRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_authorization.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.authorization-deadline",
+        "file": ".evidence/model/rules/rule--request-authorization-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.e7363222-73e0-58e5-9a8b-cb67942e1925"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
     "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起扣款授权申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -42,90 +71,43 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
-    "method": "GET",
-    "path": "/authorization-requests/{authorizationRequestId}",
-    "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
-    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "33aba223-16cb-5551-95e3-9a7657fe9036"
+        ],
+        "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "33aba223-16cb-5551-95e3-9a7657fe9036"
+    ],
+    "causalPredecessors": [
+      "33aba223-16cb-5551-95e3-9a7657fe9036"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-authorization"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationAuthorization"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "33aba223-16cb-5551-95e3-9a7657fe9036"
-      ],
-      "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "33aba223-16cb-5551-95e3-9a7657fe9036"
-  ],
-  "causalPredecessors": [
-    "33aba223-16cb-5551-95e3-9a7657fe9036"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-authorization"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "targetRouteId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-      "rel": "ev:confirm-authorization",
-      "templateKey": "confirm-authorization",
-      "title": "登记扣款授权回执",
-      "target": "/payment-mandates/{contractId}/authorization/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "targetRouteId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
-      "rel": "ev:confirm-authorization",
-      "templateKey": "confirm-authorization",
-      "title": "登记扣款授权回执",
-      "target": "/payment-mandates/{contractId}/authorization/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.authorization-deadline",
-      "kind": "derivation",
-      "label": "扣款授权申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

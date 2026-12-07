@@ -1,0 +1,132 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationEditorialGoal",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "editorialGoalRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_7c2cccee98b7.json"
+            },
+            "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_cba153622aa7.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "approved": {
+                "description": "主编是否同意编辑申报的季度目标",
+                "type": "boolean"
+              },
+              "review_comment": {
+                "description": "主编对目标申报的审批意见",
+                "type": "string"
+              }
+            },
+            "required": [
+              "approved",
+              "review_comment"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_b929af350290.json"
+              },
+              "route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_1452a7e96b74.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_editorial-goal.json"
+            }
+          }
+        },
+        "description": "登记编辑目标审批回执",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记编辑目标审批回执",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

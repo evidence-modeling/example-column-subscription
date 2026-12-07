@@ -1,0 +1,162 @@
+{
+  "post": {
+    "operationId": "requestRequestPrepaidDeduction",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1_7607ec303025.json"
+            },
+            "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2_0340e483b773.json"
+            },
+            "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3_4187d379fbc2.json"
+            },
+            "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5_aa7ad53c2bf7.json"
+            },
+            "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4_936e362aabad.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "bill_id": {
+                "description": "对应订阅款申请编号",
+                "type": "string"
+              },
+              "deduct_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "申请扣款金额，单位为人民币分"
+              }
+            },
+            "required": [
+              "bill_id",
+              "deduct_minor"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1_dcd999efe726.json"
+              },
+              "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2_cd55ea435b54.json"
+              },
+              "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3_b07de1b03c3f.json"
+              },
+              "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5_06d8f15d114f.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_prepaid-deduction.json"
+            }
+          }
+        },
+        "description": "发起预付费扣款申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4_6992364c0212.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起预付费扣款申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

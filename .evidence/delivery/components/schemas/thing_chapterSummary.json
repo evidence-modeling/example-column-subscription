@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "章节编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "title": {
+      "description": "章节标题",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-07-19T09:00:00Z",
+      "id": "column-discontinued-refund-breach-penalty",
+      "missed_request_id": "column-discontinued-refund-deliver-ch2-req",
+      "penalty_due_minor": 10000,
+      "started_at": "2026-07-16T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "missed_request_id": {
+      "description": "触发断更的章节交稿申请编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "penalty_due_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "应付违约金金额，单位为人民币分",
+      "readOnly": true
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "missed_request_id",
+    "penalty_due_minor",
+    "_links"
+  ],
+  "type": "object"
+}

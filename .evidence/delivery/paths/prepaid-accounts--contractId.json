@@ -1,0 +1,83 @@
+{
+  "get": {
+    "operationId": "readContractPrepaidAccount",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
+                "$ref": "../components/examples/route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1_87ab3a339a89.json"
+              },
+              "route_read_contract_prepaid-account_column-discontinued-refund_open-account_2": {
+                "$ref": "../components/examples/route_read_contract_prepaid-account_column-discontinued-refund_open-account_2_3fa6c4c0882a.json"
+              },
+              "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
+                "$ref": "../components/examples/route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4_90c7dd661e9c.json"
+              },
+              "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
+                "$ref": "../components/examples/route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3_db41b71b346a.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_prepaid-account.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

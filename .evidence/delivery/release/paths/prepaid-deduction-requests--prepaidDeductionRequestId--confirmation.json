@@ -1,0 +1,131 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationPrepaidDeduction",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "prepaidDeductionRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1_14a770e79a32.json"
+            },
+            "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2_8c648bb043b9.json"
+            },
+            "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3_e391352d3818.json"
+            },
+            "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4_f421d8ec3edf.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1_0db426f0132b.json"
+              },
+              "route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2_ca3f110b391d.json"
+              },
+              "route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3_d0885ba4a41e.json"
+              },
+              "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4_571d63653dea.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_prepaid-deduction.json"
+            }
+          }
+        },
+        "description": "登记预付费扣款凭证",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记预付费扣款凭证",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

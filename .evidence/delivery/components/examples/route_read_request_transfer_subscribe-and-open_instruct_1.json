@@ -1,0 +1,22 @@
+{
+  "description": "付款委托方凭《扣款授权回执》向代付服务方发出《代付指令》，指示其向内容平台转账。指令有效至7月2日 11:00（UTC）。",
+  "summary": "subscribe-and-open#instruct",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/transfer-requests/{transferRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-02T11:00:00Z",
+    "id": "subscribe-and-open-instruct",
+    "started_at": "2026-07-01T11:00:00Z"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。",
+  "summary": "editor-goal-and-weekly-review#agree-performance",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      }
+    },
+    "cycle_label": "2026-Q3",
+    "id": "editor-goal-and-weekly-review-agree-performance",
+    "signed_at": "2026-08-01T10:00:00Z"
+  }
+}

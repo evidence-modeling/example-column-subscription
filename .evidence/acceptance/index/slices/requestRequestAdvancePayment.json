@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestAdvancePayment",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,52 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-    "method": "POST",
-    "path": "/author-creations/{contractId}/advance-payment",
-    "itemPath": "/advance-payment-requests/{advancePaymentRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "operation": ".evidence/delivery/release/paths/author-creations--contractId--advance-payment.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_advance-payment.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "operation": ".evidence/delivery/release/paths/advance-payment-requests--advancePaymentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_advance-payment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.advance-payment-amount",
+        "file": ".evidence/model/rules/rule--advance-payment-amount.json"
+      },
+      {
+        "id": "rule.request.advance-payment-deadline",
+        "file": ".evidence/model/rules/rule--request-advance-payment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起预付稿费申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -46,111 +79,43 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-    "method": "GET",
-    "path": "/advance-payment-requests/{advancePaymentRequestId}",
-    "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "9caeefc3-5421-5800-936a-9f5a1b8db802"
+        ],
+        "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "causalPredecessors": [
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-advance-payment"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationAdvancePayment"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "9caeefc3-5421-5800-936a-9f5a1b8db802"
-      ],
-      "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "causalPredecessors": [
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-advance-payment"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-      "targetRouteId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
-      "rel": "ev:confirm-advance-payment",
-      "templateKey": "confirm-advance-payment",
-      "title": "登记预付稿费支付凭证",
-      "target": "/author-creations/{contractId}/advance-payment/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付预付稿费",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-      "targetRouteId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
-      "rel": "ev:confirm-advance-payment",
-      "templateKey": "confirm-advance-payment",
-      "title": "登记预付稿费支付凭证",
-      "target": "/author-creations/{contractId}/advance-payment/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付预付稿费",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.advance-payment-amount",
-      "kind": "derivation",
-      "label": "应付预付稿费等于协议约定预付款金额",
-      "targetAttr": "amount_due_minor",
-      "expression": "contract.advance_minor"
-    },
-    {
-      "id": "rule.request.advance-payment-deadline",
-      "kind": "derivation",
-      "label": "预付稿费申请自发起起 72 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"72h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

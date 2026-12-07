@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestRoyaltySettlement",
   "tier": "smoke",
   "dependsOn": [
@@ -16,35 +17,63 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-    "method": "POST",
-    "path": "/author-creations/{contractId}/royalty-settlements",
-    "itemPath": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "operation": ".evidence/delivery/release/paths/author-creations--contractId--royalty-settlements.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_royalty-settlement.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "operation": ".evidence/delivery/release/paths/royalty-settlement-requests--royaltySettlementRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_royalty-settlement.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.royalty-settlement-deadline",
+        "file": ".evidence/model/rules/rule--request-royalty-settlement-deadline.json"
+      },
+      {
+        "id": "rule.royalty-advance-offset",
+        "file": ".evidence/model/rules/rule--royalty-advance-offset.json"
+      },
+      {
+        "id": "rule.royalty-evidence-backed",
+        "file": ".evidence/model/rules/rule--royalty-evidence-backed.json"
+      },
+      {
+        "id": "rule.royalty-gross",
+        "file": ".evidence/model/rules/rule--royalty-gross.json"
+      },
+      {
+        "id": "rule.royalty-net-payout",
+        "file": ".evidence/model/rules/rule--royalty-net-payout.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "request",
-    "shape": "collection",
-    "summary": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003"
-    ],
-    "callerFields": [
-      {
-        "name": "period_start",
-        "required": true,
-        "type": "timestamp"
-      },
-      {
-        "name": "period_end",
-        "required": true,
-        "type": "timestamp"
-      },
-      {
-        "name": "gross_subscription_minor",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -72,126 +101,39 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-    "method": "GET",
-    "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
-    "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "causalPredecessors": [
+      "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-royalty-settlement"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationRoyaltySettlement"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "052d19e6-cf20-5983-b576-c86b86b5be5d",
-    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "causalPredecessors": [
-    "052d19e6-cf20-5983-b576-c86b86b5be5d",
-    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-royalty-settlement"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-      "targetRouteId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-      "rel": "ev:confirm-royalty-settlement",
-      "templateKey": "confirm-royalty-settlement",
-      "title": "登记专栏分成结算回执",
-      "target": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付分成金额",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-      "targetRouteId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-      "rel": "ev:confirm-royalty-settlement",
-      "templateKey": "confirm-royalty-settlement",
-      "title": "登记专栏分成结算回执",
-      "target": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付分成金额",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.royalty-settlement-deadline",
-      "kind": "derivation",
-      "label": "专栏分成结算申请自发起起 7 天内完成支付",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    },
-    {
-      "id": "rule.royalty-advance-offset",
-      "kind": "derivation",
-      "label": "按已付预付款金额对毛分成执行先抵扣",
-      "targetAttr": "advance_offset_minor",
-      "expression": "req.gross_royalty_minor > advance.paid_minor ? advance.paid_minor : req.gross_royalty_minor"
-    },
-    {
-      "id": "rule.royalty-evidence-backed",
-      "kind": "eligibility",
-      "label": "收入分成结算须引用结算周期内的订阅到账与预付款凭证",
-      "targetAttr": null,
-      "expression": "req.period_end >= req.period_start && req.gross_subscription_minor > 0 && size(payments) > 0 && payments.all(p, p.confirmed_at >= req.period_start && p.confirmed_at <= req.period_end && p.paid_minor > 0) && advance.paid_minor >= 0"
-    },
-    {
-      "id": "rule.royalty-gross",
-      "kind": "derivation",
-      "label": "按订阅实收总额与分成比例核算税前毛分成",
-      "targetAttr": "gross_royalty_minor",
-      "expression": "req.gross_subscription_minor * contract.royalty_rate_bps / 10000"
-    },
-    {
-      "id": "rule.royalty-net-payout",
-      "kind": "derivation",
-      "label": "扣除预付抵扣后计算作者盈余实付分成金额",
-      "targetAttr": "net_payout_minor",
-      "expression": "req.gross_royalty_minor > req.advance_offset_minor ? req.gross_royalty_minor - req.advance_offset_minor : 0"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

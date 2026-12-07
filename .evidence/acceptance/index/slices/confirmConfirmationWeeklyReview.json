@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationWeeklyReview",
   "tier": "smoke",
   "dependsOn": [
@@ -15,30 +16,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
-    "method": "POST",
-    "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
-    "itemPath": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "operation": ".evidence/delivery/release/paths/weekly-review-requests--weeklyReviewRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_weekly-review.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "operation": ".evidence/delivery/release/paths/weekly-review-confirmations--weeklyReviewConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_weekly-review.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.weekly-review-evidence-backed",
+        "file": ".evidence/model/rules/rule--weekly-review-evidence-backed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
     "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记周度进度核验确认",
     "allowedRoles": [
       "91489615-bde4-5900-a033-1d89eca8a587"
-    ],
-    "callerFields": [
-      {
-        "name": "verified_chapters_count",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "on_track",
-        "required": true,
-        "type": "bool"
-      }
     ],
     "forbiddenFields": [
       {
@@ -50,70 +68,44 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
-    "method": "GET",
-    "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
-    "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
-    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+        ],
+        "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+    ],
+    "causalPredecessors": [
+      "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
-      ],
-      "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
-    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
-  ],
-  "causalPredecessors": [
-    "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
-    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.weekly-review-evidence-backed",
-      "kind": "completion",
-      "label": "周度进度确认须引用真实交稿确认凭证且核验章数一致",
-      "targetAttr": null,
-      "expression": "size(deliveries) > 0 && review.verified_chapters_count == size(deliveries) && review.confirmed_at >= req.started_at && review.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

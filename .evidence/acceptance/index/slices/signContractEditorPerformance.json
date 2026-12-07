@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "signContractEditorPerformance",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,26 +13,41 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "method": "POST",
-    "path": "/editor-performances",
-    "itemPath": "/editor-performances/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "operation": ".evidence/delivery/release/paths/editor-performances.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_editor-performance.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "operation": ".evidence/delivery/release/paths/editor-performances--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_editor-performance.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
     "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
     "purpose": "sign",
-    "shape": "collection",
-    "summary": "签署编辑绩效约定书，双方权责自此成立",
     "allowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
-    ],
-    "callerFields": [
-      {
-        "name": "cycle_label",
-        "required": true,
-        "type": "string"
-      }
     ],
     "forbiddenFields": [
       {
@@ -43,125 +59,31 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "method": "GET",
-    "path": "/editor-performances/{contractId}",
-    "entityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-editorial-goal",
+      "ev:request-weekly-review"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestEditorialGoal",
+      "requestRequestWeeklyReview"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-editorial-goal",
-    "ev:request-weekly-review"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-      "targetRouteId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
-      "rel": "ev:request-editorial-goal",
-      "templateKey": "request-editorial-goal",
-      "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
-      "target": "/editor-performances/{contractId}/editorial-goals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "column_id",
-          "prompt": "负责专栏编号",
-          "required": true
-        },
-        {
-          "name": "target_launched_chapters",
-          "prompt": "季度计划上线章数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-      "targetRouteId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
-      "rel": "ev:request-weekly-review",
-      "templateKey": "request-weekly-review",
-      "title": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
-      "target": "/editor-performances/{contractId}/weekly-reviews",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "week_label",
-          "prompt": "周度周期标识",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-      "targetRouteId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
-      "rel": "ev:request-editorial-goal",
-      "templateKey": "request-editorial-goal",
-      "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
-      "target": "/editor-performances/{contractId}/editorial-goals",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "column_id",
-          "prompt": "负责专栏编号",
-          "required": true
-        },
-        {
-          "name": "target_launched_chapters",
-          "prompt": "季度计划上线章数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-      "targetRouteId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
-      "rel": "ev:request-weekly-review",
-      "templateKey": "request-weekly-review",
-      "title": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
-      "target": "/editor-performances/{contractId}/weekly-reviews",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "week_label",
-          "prompt": "周度周期标识",
-          "required": true
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

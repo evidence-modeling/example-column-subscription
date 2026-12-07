@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationTransfer",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,54 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
-    "method": "POST",
-    "path": "/payment-mandates/{contractId}/transfer/confirmation",
-    "itemPath": "/transfer-confirmations/{transferConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "operation": ".evidence/delivery/release/paths/payment-mandates--contractId--transfer--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_transfer.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "operation": ".evidence/delivery/release/paths/transfer-confirmations--transferConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_transfer.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.transfer-amount",
+        "file": ".evidence/model/rules/rule--transfer-amount.json"
+      },
+      {
+        "id": "rule.transfer-bill",
+        "file": ".evidence/model/rules/rule--transfer-bill.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.d2fdd125-dc52-5365-ac87-3d09eee11e88"
+      ],
+      "variationPointIds": [
+        "vp.capability.3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6.797a9303-c00e-5ed3-a409-40b147f9393f"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
     "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记代付支付凭证",
     "allowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -46,75 +81,42 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
-    "method": "GET",
-    "path": "/transfer-confirmations/{transferConfirmationId}",
-    "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
-    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "33aba223-16cb-5551-95e3-9a7657fe9036"
+        ],
+        "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "d2fdd125-dc52-5365-ac87-3d09eee11e88"
+    ],
+    "causalPredecessors": [
+      "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "d2fdd125-dc52-5365-ac87-3d09eee11e88"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "33aba223-16cb-5551-95e3-9a7657fe9036"
-      ],
-      "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "33aba223-16cb-5551-95e3-9a7657fe9036",
-    "d2fdd125-dc52-5365-ac87-3d09eee11e88"
-  ],
-  "causalPredecessors": [
-    "33aba223-16cb-5551-95e3-9a7657fe9036",
-    "d2fdd125-dc52-5365-ac87-3d09eee11e88"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.transfer-amount",
-      "kind": "derivation",
-      "label": "按已授权委托书上的金额划款",
-      "targetAttr": "paid_minor",
-      "expression": "mandate.amount_minor"
-    },
-    {
-      "id": "rule.transfer-bill",
-      "kind": "derivation",
-      "label": "付款回执标明委托书指定的订阅款申请",
-      "targetAttr": "bill_id",
-      "expression": "mandate.bill_id"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

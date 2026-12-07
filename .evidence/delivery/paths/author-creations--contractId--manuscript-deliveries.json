@@ -1,0 +1,154 @@
+{
+  "post": {
+    "operationId": "requestRequestManuscriptDelivery",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1": {
+              "$ref": "../components/examples/route_request_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1_046119880f38.json"
+            },
+            "route_request_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2": {
+              "$ref": "../components/examples/route_request_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2_c3d8f334cd09.json"
+            },
+            "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+              "$ref": "../components/examples/route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3_ac5c1075e3c5.json"
+            },
+            "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+              "$ref": "../components/examples/route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4_5bda6526726e.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "chapter_id": {
+                "description": "约定交付的专栏章节编号",
+                "type": "string"
+              },
+              "chapter_index": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "专栏章节顺序编号"
+              }
+            },
+            "required": [
+              "chapter_id",
+              "chapter_index"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1": {
+                "$ref": "../components/examples/route_request_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1_8ec0a342802a.json"
+              },
+              "route_request_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2": {
+                "$ref": "../components/examples/route_request_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2_aed51e654e22.json"
+              },
+              "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
+                "$ref": "../components/examples/route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3_0e8c4bbeb132.json"
+              },
+              "route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
+                "$ref": "../components/examples/route_request_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4_6850ccf6fd37.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_manuscript-delivery.json"
+            }
+          }
+        },
+        "description": "发起章节交稿申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起章节交稿申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

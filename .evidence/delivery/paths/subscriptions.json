@@ -1,0 +1,157 @@
+{
+  "post": {
+    "operationId": "signContractSubscription",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+              "$ref": "../components/examples/route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1_922e8fa44a75.json"
+            },
+            "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+              "$ref": "../components/examples/route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2_0f793fb6961e.json"
+            },
+            "route_sign_contract_subscription_column-discontinued-refund_subscribe_3": {
+              "$ref": "../components/examples/route_sign_contract_subscription_column-discontinued-refund_subscribe_3_a30b5c2e1376.json"
+            },
+            "route_sign_contract_subscription_subscribe-and-open_subscribe_4": {
+              "$ref": "../components/examples/route_sign_contract_subscription_subscribe-and-open_subscribe_4_72d79354031b.json"
+            },
+            "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5": {
+              "$ref": "../components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5_ee3f34669f02.json"
+            },
+            "route_sign_contract_subscription_unpaid-at-deadline_subscribe_6": {
+              "$ref": "../components/examples/route_sign_contract_subscription_unpaid-at-deadline_subscribe_6_ca1acc79fe14.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "column_id": {
+                "description": "订阅专栏编号",
+                "type": "string"
+              },
+              "price_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "订阅标价，单位为人民币分"
+              }
+            },
+            "required": [
+              "column_id",
+              "price_minor"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
+                "$ref": "../components/examples/route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-1_1_fe613f65c98c.json"
+              },
+              "route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
+                "$ref": "../components/examples/route_sign_contract_subscription_author-onboarding-and-royalty_subscribe-2_2_aade997a7a73.json"
+              },
+              "route_sign_contract_subscription_column-discontinued-refund_subscribe_3": {
+                "$ref": "../components/examples/route_sign_contract_subscription_column-discontinued-refund_subscribe_3_5ee52d5e793f.json"
+              },
+              "route_sign_contract_subscription_subscribe-and-open_subscribe_4": {
+                "$ref": "../components/examples/route_sign_contract_subscription_subscribe-and-open_subscribe_4_9ec92fad173c.json"
+              },
+              "route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5": {
+                "$ref": "../components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe_5_15be863f0fed.json"
+              },
+              "route_sign_contract_subscription_unpaid-at-deadline_subscribe_6": {
+                "$ref": "../components/examples/route_sign_contract_subscription_unpaid-at-deadline_subscribe_6_225c7963ba09.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_subscription.json"
+            }
+          }
+        },
+        "description": "签署专栏订阅合同，双方权责自此成立",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "签署专栏订阅合同，双方权责自此成立",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

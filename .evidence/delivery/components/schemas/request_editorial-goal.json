@@ -1,0 +1,104 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-cloud-native",
+      "expired_at": "2026-08-04T10:30:00Z",
+      "id": "editor-goal-and-weekly-review-goal-1",
+      "started_at": "2026-08-01T10:30:00Z",
+      "target_launched_chapters": 24
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-cloud-native",
+      "expired_at": "2026-08-04T15:00:00Z",
+      "id": "editor-goal-and-weekly-review-goal-2",
+      "started_at": "2026-08-01T15:00:00Z",
+      "target_launched_chapters": 12
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "column_id": {
+      "description": "编辑负责推进的专栏编号",
+      "type": "string"
+    },
+    "expired_at": {
+      "description": "审批截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "target_launched_chapters": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "编辑自主设定的季度计划上线章节数"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "column_id",
+    "target_launched_chapters",
+    "_links"
+  ],
+  "type": "object"
+}

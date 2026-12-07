@@ -1,0 +1,113 @@
+{
+  "post": {
+    "operationId": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "manuscriptDeliveryRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1": {
+              "$ref": "../components/examples/route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_98cb0a-8af3a5dc06e7.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1": {
+                "$ref": "../components/examples/route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_470071-59ce33082bc6.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_author-breach-penalty.json"
+            }
+          }
+        },
+        "description": "发起作者断更违约金申请",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起作者断更违约金申请",
+    "tags": [
+      "flow:breach_compensation"
+    ]
+  }
+}

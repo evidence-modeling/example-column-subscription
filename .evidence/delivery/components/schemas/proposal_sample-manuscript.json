@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/sample-manuscripts/{sampleManuscriptId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-08-10T09:00:00Z",
+      "id": "author-onboarding-and-royalty-sample-draft",
+      "outline_version": "v1",
+      "sample_chapter_count": 1,
+      "started_at": "2026-08-03T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/sample-manuscripts/{sampleManuscriptId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-08-12T09:00:00Z",
+      "id": "author-onboarding-and-royalty-sample-approved",
+      "outline_version": "v2",
+      "sample_chapter_count": 3,
+      "started_at": "2026-08-05T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "outline_version": {
+      "description": "试写大纲与目录修订版本号",
+      "type": "string"
+    },
+    "sample_chapter_count": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "累计完成并提交评审的试写样稿篇数"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "outline_version",
+    "sample_chapter_count",
+    "_links"
+  ],
+  "type": "object"
+}

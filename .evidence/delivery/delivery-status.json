@@ -1,56 +1,144 @@
 {
-  "aggregateDigest": "fe8fac4972b2c708e07d94e564a40f4841abb68dbdf35c622690fc6402e1ba6a",
-  "contexts": [
+  "issues": [
     {
-      "contextId": "17f25936-e4d9-527e-8b5f-5f053debe73c",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "message": "角色「平台签约方」虽有权执行 /author-creations/{contractId}/advance-payment/confirmation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "052d19e6-cf20-5983-b576-c86b86b5be5d"
     },
     {
-      "contextId": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "message": "角色「内容提供方」虽有权执行 /subscriptions/{contractId}/subscription-payment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "1066129f-0bbb-5624-90ce-244ad5841aa3"
     },
     {
-      "contextId": "462734fd-3884-57f5-a11e-33d3faef5911",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "message": "角色「预付账户持有人」虽有权执行 /prepaid-accounts/{contractId}/prepaid-deductions，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
     },
     {
-      "contextId": "4e3de34d-e8d6-5653-9829-671b305fc70a",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "message": "角色「签约作者」虽有权执行 /author-creations/{contractId}/advance-payment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
     },
     {
-      "contextId": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+      "message": "角色「平台签约方」虽有权执行 /manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "43924237-1329-5945-b9ae-d69b9a04be81"
     },
     {
-      "contextId": "6e1f3e1e-7d22-5574-8628-0357373a9129",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "message": "角色「内容主编」虽有权执行 /editor-performances/{contractId}/weekly-reviews，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
     },
     {
-      "contextId": "799af8f0-2c69-5c10-b020-30b53e223c0c",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "message": "角色「选题提案作者」虽有权执行 /topic-proposals/{proposalId}/sample-manuscripts，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
     },
     {
-      "contextId": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "message": "角色「订阅方」虽有权执行 /subscriptions/{contractId}/access，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "925f4273-ef12-5261-ae8c-54d5c612ce49"
     },
     {
-      "contextId": "da7ed5d2-aba3-520b-9bac-264e7e2f9117",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "message": "角色「平台签约方」虽有权执行 /author-creations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "message": "角色「平台签约方」虽有权执行 /sample-manuscripts/{sampleManuscriptId}/author-creations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "message": "角色「签约作者」虽有权执行 /author-creations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "message": "角色「签约作者」虽有权执行 /sample-manuscripts/{sampleManuscriptId}/author-creations，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "message": "角色「签约作者」虽有权执行 /author-creations/{contractId}/royalty-settlements，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "message": "角色「付款委托方」虽有权执行 /payment-mandates/{contractId}/transfer，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "message": "角色「代付服务方」虽有权执行 /payment-mandates/{contractId}/authorization，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "e7363222-73e0-58e5-9a8b-cb67942e1925"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "message": "角色「预付账户发行方」虽有权执行 /prepaid-accounts/{contractId}/prepaid-funding，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "f02c5b12-b7f2-5803-b37d-199765e738eb"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "message": "角色「负责专栏编辑」虽有权执行 /editor-performances/{contractId}/editorial-goals，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "message": "角色「订阅方」虽有权执行 /subscriptions/{contractId}/discontinuation-refund，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "message": "角色「签约作者」虽有权执行 /manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
     }
   ],
   "mode": "draft",
   "modelDigest": "sha256:8a54e6a4488ff2257f8285e1d429727d09ca603219f46a78c0d45dcbbca343d5",
   "modelId": "column-subscription",
   "releaseAuthorized": false,
-  "schemaVersion": 1,
-  "sourceKey": "../model"
+  "schemaVersion": 2,
+  "sourceKey": "../model",
+  "status": "synced"
 }

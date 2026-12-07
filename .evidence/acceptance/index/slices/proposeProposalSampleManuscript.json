@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "proposeProposalSampleManuscript",
   "tier": "smoke",
   "dependsOn": [
@@ -14,30 +15,49 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-    "method": "POST",
-    "path": "/topic-proposals/{proposalId}/sample-manuscripts",
-    "itemPath": "/sample-manuscripts/{sampleManuscriptId}",
+  "refs": {
+    "post": {
+      "routeId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "operation": ".evidence/delivery/release/paths/topic-proposals--proposalId--sample-manuscripts.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_sample-manuscript.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "operation": ".evidence/delivery/release/paths/sample-manuscripts--sampleManuscriptId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_sample-manuscript.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.sample-manuscript-deadline",
+        "file": ".evidence/model/rules/rule--proposal-sample-manuscript-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.5f5bb769-3754-5080-938a-96f71b415ada"
+      ],
+      "variationPointIds": [
+        "vp.channel.462734fd-3884-57f5-a11e-33d3faef5911.661f9284-d088-533a-b1f7-0e6bc9e225c2"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
     "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
     "purpose": "propose",
-    "shape": "collection",
-    "summary": "提交试写大纲与样稿，回应专栏选题意向",
     "allowedRoles": [
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
-    ],
-    "callerFields": [
-      {
-        "name": "outline_version",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "name": "sample_chapter_count",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -53,161 +73,34 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-    "method": "GET",
-    "path": "/sample-manuscripts/{sampleManuscriptId}",
-    "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "5f5bb769-3754-5080-938a-96f71b415ada"
+    ],
+    "causalPredecessors": [
+      "5f5bb769-3754-5080-938a-96f71b415ada"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:rfp",
+      "ev:sign-author-creation"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "5f5bb769-3754-5080-938a-96f71b415ada"
-  ],
-  "causalPredecessors": [
-    "5f5bb769-3754-5080-938a-96f71b415ada"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:rfp",
-    "ev:sign-author-creation"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-      "targetRouteId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "rel": "ev:sign-author-creation",
-      "templateKey": "sign-author-creation",
-      "title": "接受试写大纲与样稿并签署作者创作协议书",
-      "target": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "column_id",
-          "prompt": "签约专栏编号",
-          "required": true
-        },
-        {
-          "name": "editorial_approval_id",
-          "prompt": "立项评审凭证编号",
-          "required": false
-        },
-        {
-          "name": "planned_chapters",
-          "prompt": "约定交稿总篇数",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "advance_minor",
-          "prompt": "预付稿费",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "royalty_rate_bps",
-          "prompt": "分成比例基点",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "breach_penalty_minor",
-          "prompt": "断更违约金",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "settlement_cycle_days",
-          "prompt": "分成结算周期天数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-      "targetRouteId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "rel": "ev:sign-author-creation",
-      "templateKey": "sign-author-creation",
-      "title": "接受试写大纲与样稿并签署作者创作协议书",
-      "target": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "column_id",
-          "prompt": "签约专栏编号",
-          "required": true
-        },
-        {
-          "name": "editorial_approval_id",
-          "prompt": "立项评审凭证编号",
-          "required": false
-        },
-        {
-          "name": "planned_chapters",
-          "prompt": "约定交稿总篇数",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "advance_minor",
-          "prompt": "预付稿费",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "royalty_rate_bps",
-          "prompt": "分成比例基点",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "breach_penalty_minor",
-          "prompt": "断更违约金",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "settlement_cycle_days",
-          "prompt": "分成结算周期天数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.proposal.sample-manuscript-deadline",
-      "kind": "derivation",
-      "label": "试写大纲与样稿自提交起 7 天有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

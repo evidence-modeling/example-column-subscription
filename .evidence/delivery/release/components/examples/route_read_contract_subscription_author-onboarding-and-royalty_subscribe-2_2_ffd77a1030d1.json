@@ -1,0 +1,49 @@
+{
+  "description": "第二位订阅方签署《专栏订阅合同》，同样订阅系统设计内功专栏，标价39元。",
+  "summary": "author-onboarding-and-royalty#subscribe-2",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:party": [
+        {
+          "href": "/publishers/{publisherId}",
+          "name": "party.publisher",
+          "templated": true
+        }
+      ],
+      "ev:request-access": {
+        "href": "/subscriptions/{contractId}/access",
+        "templated": true
+      },
+      "ev:request-discontinuation-refund": {
+        "href": "/subscriptions/{contractId}/discontinuation-refund",
+        "templated": true
+      },
+      "ev:request-subscription-payment": {
+        "href": "/subscriptions/{contractId}/subscription-payment",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "name": "thing.column",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      }
+    },
+    "column_id": "column-system-design",
+    "id": "author-onboarding-and-royalty-subscribe-2",
+    "price_minor": 3900,
+    "signed_at": "2026-08-15T09:00:00Z"
+  }
+}

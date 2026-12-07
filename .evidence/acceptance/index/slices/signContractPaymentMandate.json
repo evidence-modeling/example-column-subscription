@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "signContractPaymentMandate",
   "tier": "smoke",
   "dependsOn": [
@@ -14,31 +15,41 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
-    "method": "POST",
-    "path": "/payment-mandates",
-    "itemPath": "/payment-mandates/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "operation": ".evidence/delivery/release/paths/payment-mandates.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_payment-mandate.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "operation": ".evidence/delivery/release/paths/payment-mandates--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_payment-mandate.json"
+      ]
+    },
+    "rules": [],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
     "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
     "purpose": "sign",
-    "shape": "collection",
-    "summary": "签署代付委托书，双方权责自此成立",
     "allowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
-    ],
-    "callerFields": [
-      {
-        "name": "bill_id",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "amount_minor",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -50,89 +61,31 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
-    "method": "GET",
-    "path": "/payment-mandates/{contractId}",
-    "entityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
-    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-transfer",
+      "ev:request-authorization"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestAuthorization",
+      "requestRequestTransfer"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-transfer",
-    "ev:request-authorization"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
-      "targetRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "rel": "ev:request-authorization",
-      "templateKey": "request-authorization",
-      "title": "发起扣款授权申请，开启一个有截止时间的履约窗口",
-      "target": "/payment-mandates/{contractId}/authorization",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
-      "targetRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
-      "rel": "ev:request-transfer",
-      "templateKey": "request-transfer",
-      "title": "发起代付指令，开启一个有截止时间的履约窗口",
-      "target": "/payment-mandates/{contractId}/transfer",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
-      "targetRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
-      "rel": "ev:request-authorization",
-      "templateKey": "request-authorization",
-      "title": "发起扣款授权申请，开启一个有截止时间的履约窗口",
-      "target": "/payment-mandates/{contractId}/authorization",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
-      "targetRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
-      "rel": "ev:request-transfer",
-      "templateKey": "request-transfer",
-      "title": "发起代付指令，开启一个有截止时间的履约窗口",
-      "target": "/payment-mandates/{contractId}/transfer",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

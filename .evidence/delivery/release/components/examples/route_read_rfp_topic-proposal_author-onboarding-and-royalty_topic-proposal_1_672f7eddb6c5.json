@@ -1,0 +1,28 @@
+{
+  "description": "选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。",
+  "summary": "author-onboarding-and-royalty#topic-proposal",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:propose-sample-manuscript": {
+        "href": "/topic-proposals/{proposalId}/sample-manuscripts",
+        "templated": true
+      },
+      "self": {
+        "href": "/topic-proposals/{proposalId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-08-08T09:00:00Z",
+    "id": "author-onboarding-and-royalty-topic-proposal",
+    "started_at": "2026-08-01T09:00:00Z",
+    "target_chapters": 30,
+    "topic_title": "系统设计内功"
+  }
+}

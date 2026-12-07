@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-08-14T15:00:00Z",
+      "id": "editor-goal-and-weekly-review-weekly-review-confirm",
+      "on_track": true,
+      "verified_chapters_count": 2
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "周度进度核验确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "on_track": {
+      "description": "本周专栏推进进度是否符合目标",
+      "type": "boolean"
+    },
+    "verified_chapters_count": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "引用交稿确认凭证核验的已交付章节数量"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "verified_chapters_count",
+    "on_track",
+    "_links"
+  ],
+  "type": "object"
+}

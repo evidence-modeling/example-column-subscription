@@ -1,0 +1,34 @@
+{
+  "description": "预付账户发行方出具39元的《预付费扣款凭证》，作为《订阅到账依据》。",
+  "summary": "column-discontinued-refund#deducted",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "name": "request.prepaid-deduction",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+        "templated": true
+      }
+    },
+    "bill_id": "column-discontinued-refund-bill",
+    "confirmed_at": "2026-07-10T09:20:00Z",
+    "id": "column-discontinued-refund-deducted",
+    "paid_minor": 3900
+  }
+}

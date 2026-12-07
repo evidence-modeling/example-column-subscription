@@ -1,0 +1,37 @@
+{
+  "description": "平台签约方向签约作者支付15元预付稿费并出具《预付稿费支付凭证》，后续结算分成时须先抵扣该笔预付款。",
+  "summary": "author-onboarding-and-royalty#pay-advance",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/advance-payment-requests/{advancePaymentRequestId}",
+          "name": "request.advance-payment",
+          "templated": true
+        }
+      ],
+      "ev:request-royalty-settlement": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
+      "self": {
+        "href": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-08-06T12:00:00Z",
+    "id": "author-onboarding-and-royalty-pay-advance",
+    "paid_minor": 1500
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "description": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。",
+  "summary": "subscribe-with-prepaid#bill",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-subscription-payment": {
+        "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+        "templated": true
+      },
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+        "name": "confirmation.subscription-payment",
+        "templated": true
+      },
+      "self": {
+        "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+        "templated": true
+      }
+    },
+    "amount_due_minor": 3900,
+    "expired_at": "2026-07-11T09:00:00Z",
+    "id": "subscribe-with-prepaid-bill",
+    "started_at": "2026-07-10T09:00:00Z"
+  }
+}

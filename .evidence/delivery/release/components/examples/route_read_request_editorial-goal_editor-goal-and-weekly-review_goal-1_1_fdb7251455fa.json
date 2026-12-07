@@ -1,0 +1,44 @@
+{
+  "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+  "summary": "editor-goal-and-weekly-review#goal-1",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-editorial-goal": {
+        "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:contract": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+        "name": "confirmation.editorial-goal",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "name": "thing.column",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+        "templated": true
+      }
+    },
+    "column_id": "column-cloud-native",
+    "expired_at": "2026-08-04T10:30:00Z",
+    "id": "editor-goal-and-weekly-review-goal-1",
+    "started_at": "2026-08-01T10:30:00Z",
+    "target_launched_chapters": 24
+  }
+}

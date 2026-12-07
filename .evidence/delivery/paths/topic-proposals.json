@@ -1,0 +1,117 @@
+{
+  "post": {
+    "operationId": "openRfpTopicProposal",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_open_rfp_topic-proposal_author-onboarding-and-royalty_topic-proposal_1": {
+              "$ref": "../components/examples/route_open_rfp_topic-proposal_author-onboarding-and-royalty_topic-proposal_1_2e3a3b64d94d.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "target_chapters": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "拟定的专栏计划章节数"
+              },
+              "topic_title": {
+                "description": "拟定专栏选题标题",
+                "type": "string"
+              }
+            },
+            "required": [
+              "topic_title",
+              "target_chapters"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_open_rfp_topic-proposal_author-onboarding-and-royalty_topic-proposal_1": {
+                "$ref": "../components/examples/route_open_rfp_topic-proposal_author-onboarding-and-royalty_topic-proposal_1_8e96d550d4f9.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/rfp_topic-proposal.json"
+            }
+          }
+        },
+        "description": "发起专栏选题意向，向对方征询方案",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起专栏选题意向，向对方征询方案",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

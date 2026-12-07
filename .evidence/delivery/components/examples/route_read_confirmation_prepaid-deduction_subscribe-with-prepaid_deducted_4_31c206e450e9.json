@@ -1,0 +1,34 @@
+{
+  "description": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。",
+  "summary": "subscribe-with-prepaid#deducted",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "name": "request.prepaid-deduction",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+        "templated": true
+      }
+    },
+    "bill_id": "subscribe-with-prepaid-bill",
+    "confirmed_at": "2026-07-10T10:10:00Z",
+    "id": "subscribe-with-prepaid-deducted",
+    "paid_minor": 3900
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "post": {
+    "operationId": "requestRequestDiscontinuationRefund",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
+              "$ref": "../components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_504c9c8716dc.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "column_id": {
+                "description": "断更专栏编号",
+                "type": "string"
+              },
+              "payment_confirmation_id": {
+                "description": "原订阅款到账确认编号",
+                "type": "string"
+              },
+              "reason": {
+                "description": "断更退款原因说明",
+                "type": "string"
+              }
+            },
+            "required": [
+              "column_id",
+              "payment_confirmation_id",
+              "reason"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
+                "$ref": "../components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_8f55c0e706e7.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_discontinuation-refund.json"
+            }
+          }
+        },
+        "description": "发起专栏断更退款申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起专栏断更退款申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "签约作者与平台签约方依照第2版试写评审结果签署《作者创作协议书》，约定预付稿费15元、分成比例30%、断更违约金100元。",
+  "summary": "author-onboarding-and-royalty#sign-author",
+  "value": {
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-system-design",
+    "editorial_approval_id": "approval-sd-01",
+    "planned_chapters": 30,
+    "royalty_rate_bps": 3000,
+    "settlement_cycle_days": 30
+  }
+}

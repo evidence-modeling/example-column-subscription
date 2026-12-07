@@ -1,0 +1,54 @@
+{
+  "description": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。",
+  "summary": "author-onboarding-and-royalty#paid-1",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:capability-payment-proof": [
+        {
+          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+          "name": "confirmation.prepaid-deduction",
+          "templated": true
+        },
+        {
+          "href": "/transfer-confirmations/{transferConfirmationId}",
+          "name": "confirmation.transfer",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "name": "request.subscription-payment",
+          "templated": true
+        }
+      ],
+      "ev:request-access": {
+        "href": "/subscriptions/{contractId}/access",
+        "templated": true
+      },
+      "ev:request-discontinuation-refund": {
+        "href": "/subscriptions/{contractId}/discontinuation-refund",
+        "templated": true
+      },
+      "ev:request-royalty-settlement": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
+      "self": {
+        "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-08-10T10:15:00Z",
+    "id": "author-onboarding-and-royalty-paid-1",
+    "paid_minor": 3900,
+    "receipt_id": "author-onboarding-and-royalty-deducted-1"
+  }
+}

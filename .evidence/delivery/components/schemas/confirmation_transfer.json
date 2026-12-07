@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/transfer-confirmations/{transferConfirmationId}",
+          "templated": true
+        }
+      },
+      "bill_id": "subscribe-and-open-bill",
+      "confirmed_at": "2026-07-01T11:00:00Z",
+      "id": "subscribe-and-open-transfer",
+      "paid_minor": 3900
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "bill_id": {
+      "description": "对应订阅款申请编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "paid_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "实际划付金额，单位为人民币分",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "bill_id",
+    "paid_minor",
+    "_links"
+  ],
+  "type": "object"
+}

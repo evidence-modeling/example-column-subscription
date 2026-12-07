@@ -1,0 +1,144 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "templated": true
+        }
+      },
+      "bill_id": "author-onboarding-and-royalty-bill-1",
+      "deduct_minor": 3900,
+      "expired_at": "2026-08-11T09:30:00Z",
+      "id": "author-onboarding-and-royalty-deduct-1",
+      "started_at": "2026-08-10T09:30:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "templated": true
+        }
+      },
+      "bill_id": "author-onboarding-and-royalty-bill-2",
+      "deduct_minor": 3900,
+      "expired_at": "2026-08-16T09:30:00Z",
+      "id": "author-onboarding-and-royalty-deduct-2",
+      "started_at": "2026-08-15T09:30:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "templated": true
+        }
+      },
+      "bill_id": "column-discontinued-refund-bill",
+      "deduct_minor": 3900,
+      "expired_at": "2026-07-11T09:20:00Z",
+      "id": "column-discontinued-refund-deduct",
+      "started_at": "2026-07-10T09:20:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "templated": true
+        }
+      },
+      "bill_id": "subscribe-with-prepaid-bill",
+      "deduct_minor": 3900,
+      "expired_at": "2026-07-11T10:10:00Z",
+      "id": "subscribe-with-prepaid-deduct",
+      "started_at": "2026-07-10T10:10:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "bill_id": {
+      "description": "对应订阅款申请编号",
+      "type": "string"
+    },
+    "deduct_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "申请扣款金额，单位为人民币分"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "bill_id",
+    "deduct_minor",
+    "_links"
+  ],
+  "type": "object"
+}

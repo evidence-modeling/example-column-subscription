@@ -1,0 +1,35 @@
+{
+  "description": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。",
+  "summary": "author-onboarding-and-royalty#request-ch1",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-manuscript-delivery": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "name": "thing.chapter",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+        "templated": true
+      }
+    },
+    "chapter_id": "chapter-sd-01",
+    "chapter_index": 1,
+    "expired_at": "2026-08-14T09:00:00Z",
+    "id": "author-onboarding-and-royalty-request-ch1",
+    "started_at": "2026-08-07T09:00:00Z"
+  }
+}

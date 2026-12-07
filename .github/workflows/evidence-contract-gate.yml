@@ -36,18 +36,8 @@ jobs:
           node .evidence-toolchain/apps/cli/dist/cli.js export --verify
   contract-diff:
     runs-on: ubuntu-latest
+    needs: model-and-sync
     if: github.event_name == 'pull_request'
-    strategy:
-      fail-fast: false
-      matrix:
-        context:
-          - 17f25936-e4d9-527e-8b5f-5f053debe73c
-          - 3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6
-          - 462734fd-3884-57f5-a11e-33d3faef5911
-          - 661f9284-d088-533a-b1f7-0e6bc9e225c2
-          - 6e1f3e1e-7d22-5574-8628-0357373a9129
-          - 799af8f0-2c69-5c10-b020-30b53e223c0c
-          - 85fe38d7-592d-58c1-b742-015d970fd273
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,34 +47,12 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           path: .evidence-baseline
           persist-credentials: false
-      - name: Compare the published context contract
-        if: hashFiles(format('.evidence-baseline/.evidence/delivery/release/contexts/{0}/openapi.json', matrix.context)) != ''
+      - name: Compare the published OpenAPI contract
+        if: hashFiles('.evidence-baseline/.evidence/delivery/release/openapi.json') != ''
         uses: oasdiff/oasdiff-action/breaking@v0
         with:
-          base: .evidence-baseline/.evidence/delivery/release/contexts/${{ matrix.context }}/openapi.json
-          revision: .evidence/delivery/release/contexts/${{ matrix.context }}/openapi.json
+          base: .evidence-baseline/.evidence/delivery/release/openapi.json
+          revision: .evidence/delivery/release/openapi.json
           fail-on: WARN
           review: false
-          allow-external-refs: false
-  removed-contracts:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          persist-credentials: false
-      - name: Check for removed context contracts
-        env:
-          CURRENT_CONTEXTS: '["17f25936-e4d9-527e-8b5f-5f053debe73c","3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6","462734fd-3884-57f5-a11e-33d3faef5911","661f9284-d088-533a-b1f7-0e6bc9e225c2","6e1f3e1e-7d22-5574-8628-0357373a9129","799af8f0-2c69-5c10-b020-30b53e223c0c","85fe38d7-592d-58c1-b742-015d970fd273"]'
-        run: |
-          shopt -s nullglob
-          result=0
-          for contract in .evidence/delivery/release/contexts/*/openapi.json; do
-            context="$(basename "$(dirname "$contract")")"
-            if ! jq -e --arg context "$context" 'index($context) != null' <<< "$CURRENT_CONTEXTS" >/dev/null; then
-              printf 'Removed published context contract: %s\n' "$context" >&2
-              result=1
-            fi
-          done
-          exit "$result"
+          allow-external-refs: true

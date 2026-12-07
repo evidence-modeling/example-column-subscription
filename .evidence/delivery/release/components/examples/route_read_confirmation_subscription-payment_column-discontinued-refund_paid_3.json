@@ -1,0 +1,23 @@
+{
+  "description": "订阅方凭《预付费扣款凭证》登记《订阅款到账确认》，实付39元。",
+  "summary": "column-discontinued-refund#paid",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-10T09:25:00Z",
+    "id": "column-discontinued-refund-paid",
+    "paid_minor": 3900,
+    "receipt_id": "column-discontinued-refund-deducted"
+  }
+}

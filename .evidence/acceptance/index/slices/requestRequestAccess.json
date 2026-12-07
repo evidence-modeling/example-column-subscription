@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestAccess",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
-    "method": "POST",
-    "path": "/subscriptions/{contractId}/access",
-    "itemPath": "/access-requests/{accessRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "operation": ".evidence/delivery/release/paths/subscriptions--contractId--access.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_access.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "operation": ".evidence/delivery/release/paths/access-requests--accessRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_access.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.access-deadline",
+        "file": ".evidence/model/rules/rule--request-access-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.925f4273-ef12-5261-ae8c-54d5c612ce49"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
     "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起专栏开通申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -42,92 +71,45 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
-    "method": "GET",
-    "path": "/access-requests/{accessRequestId}",
-    "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+        ],
+        "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+    ],
+    "causalPredecessors": [
+      "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-access"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationAccess"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "84ada3a1-7c62-58ac-b6a7-ac699c065298"
-      ],
-      "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-    "84ada3a1-7c62-58ac-b6a7-ac699c065298"
-  ],
-  "causalPredecessors": [
-    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
-    "84ada3a1-7c62-58ac-b6a7-ac699c065298"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-access"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "targetRouteId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-      "rel": "ev:confirm-access",
-      "templateKey": "confirm-access",
-      "title": "登记阅读权限开通回执",
-      "target": "/subscriptions/{contractId}/access/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "targetRouteId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-      "rel": "ev:confirm-access",
-      "templateKey": "confirm-access",
-      "title": "登记阅读权限开通回执",
-      "target": "/subscriptions/{contractId}/access/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.access-deadline",
-      "kind": "derivation",
-      "label": "专栏开通申请自发起起 24 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"24h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

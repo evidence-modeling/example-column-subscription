@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestManuscriptDelivery",
   "tier": "smoke",
   "dependsOn": [
@@ -14,30 +15,51 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
-    "method": "POST",
-    "path": "/author-creations/{contractId}/manuscript-deliveries",
-    "itemPath": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
+      "operation": ".evidence/delivery/release/paths/author-creations--contractId--manuscript-deliveries.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_manuscript-delivery.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
+      "operation": ".evidence/delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_manuscript-delivery.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.manuscript-delivery-breach",
+        "file": ".evidence/model/rules/rule--manuscript-delivery-breach.json"
+      },
+      {
+        "id": "rule.request.manuscript-delivery-deadline",
+        "file": ".evidence/model/rules/rule--request-manuscript-delivery-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.8e037162-f67a-523a-bef6-583816db1dea"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "8e037162-f67a-523a-bef6-583816db1dea",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "request",
-    "shape": "collection",
-    "summary": "发起章节交稿申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ],
-    "callerFields": [
-      {
-        "name": "chapter_id",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "chapter_index",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -53,107 +75,39 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
-    "method": "GET",
-    "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
-    "entityRef": "8e037162-f67a-523a-bef6-583816db1dea",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "causalPredecessors": [
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:subject",
+      "ev:contract",
+      "ev:result",
+      "ev:compensate-author-breach-penalty",
+      "ev:confirm-manuscript-delivery"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+      "confirmConfirmationManuscriptDelivery"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "causalPredecessors": [
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:subject",
-    "ev:contract",
-    "ev:result",
-    "ev:compensate-author-breach-penalty",
-    "ev:confirm-manuscript-delivery"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
-      "targetRouteId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-      "rel": "ev:compensate-author-breach-penalty",
-      "templateKey": "compensate-author-breach-penalty",
-      "title": "发起作者断更违约金申请",
-      "target": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
-      "contentType": "application/json",
-      "properties": [],
-      "breachBranch": {
-        "relationshipRef": "relation.request.author-breach-penalty-request.manuscript-delivery",
-        "breachedRequestRef": "8e037162-f67a-523a-bef6-583816db1dea",
-        "condition": "作者未在约定截止时间前完成交稿即触发断更违约金赔付",
-        "kind": "breach_compensation"
-      },
-      "conditional": true
-    },
-    {
-      "sourceRouteId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
-      "targetRouteId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
-      "rel": "ev:confirm-manuscript-delivery",
-      "templateKey": "confirm-manuscript-delivery",
-      "title": "登记章节交稿确认",
-      "target": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
-      "targetRouteId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
-      "rel": "ev:confirm-manuscript-delivery",
-      "templateKey": "confirm-manuscript-delivery",
-      "title": "登记章节交稿确认",
-      "target": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.manuscript-delivery-breach",
-      "kind": "breach",
-      "label": "超过交稿截止时间仍无对应章节交稿确认即判定断更违约",
-      "targetAttr": null,
-      "expression": "asOf > req.expired_at && !deliveries.exists(d, d.chapter_id == req.chapter_id && d.confirmed_at >= req.started_at && d.confirmed_at <= req.expired_at)"
-    },
-    {
-      "id": "rule.request.manuscript-delivery-deadline",
-      "kind": "derivation",
-      "label": "章节交稿申请自发起起 7 天内交稿",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

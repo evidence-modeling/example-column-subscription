@@ -1,0 +1,22 @@
+{
+  "description": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。",
+  "summary": "subscribe-with-prepaid#open-account",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      }
+    },
+    "balance_minor": 5000,
+    "id": "subscribe-with-prepaid-open-account",
+    "signed_at": "2026-07-10T10:00:00Z"
+  }
+}

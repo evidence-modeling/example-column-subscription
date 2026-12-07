@@ -1,4 +1,191 @@
 {
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992"
+      ],
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "requestRouteId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3"
+      ],
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "requestRouteId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d"
+      ],
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "requestRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300"
+      ],
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.43924237-1329-5945-b9ae-d69b9a04be81",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "requestRouteId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
+      ],
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "requestRouteId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+    },
+    {
+      "breachRouteIds": [
+        "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81"
+      ],
+      "confirmRouteIds": [
+        "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+      ],
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.8e037162-f67a-523a-bef6-583816db1dea",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "requestRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9"
+      ],
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "requestRouteId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea"
+      ],
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "requestRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f"
+      ],
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "requestRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
+      ],
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "requestRouteId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e"
+      ],
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "requestRouteId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00"
+      ],
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "requestRouteId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.089cd2f9-809f-595b-854c-105042cec326"
+      ],
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "requestRouteId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+        "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802"
+      ],
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.5f5bb769-3754-5080-938a-96f71b415ada",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "requestRouteId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada"
+    }
+  ],
   "contexts": [
     {
       "consumes": [],
@@ -351,5 +538,35 @@
   "modelId": "column-subscription",
   "modelName": "内容专栏订阅与第三方代付",
   "modelVersion": "1.0.0",
-  "schemaVersion": "14.0"
+  "schemaVersion": "14.0",
+  "variationPoints": [
+    {
+      "asyncSeamIds": [
+        "seam.fulfillment.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "seam.fulfillment.d2fdd125-dc52-5365-ac87-3d09eee11e88"
+      ],
+      "consumerContextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "id": "vp.capability.3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6.797a9303-c00e-5ed3-a409-40b147f9393f",
+      "kind": "capability_socket",
+      "providerContextRefs": [
+        "17f25936-e4d9-527e-8b5f-5f053debe73c",
+        "85fe38d7-592d-58c1-b742-015d970fd273"
+      ],
+      "rationale": "确认凭证通过证据角色插槽接入合同；能力提供方可独立替换或演进。",
+      "socketRef": "797a9303-c00e-5ed3-a409-40b147f9393f"
+    },
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.5f5bb769-3754-5080-938a-96f71b415ada"
+      ],
+      "consumerContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "id": "vp.channel.462734fd-3884-57f5-a11e-33d3faef5911.661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "462734fd-3884-57f5-a11e-33d3faef5911"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "462734fd-3884-57f5-a11e-33d3faef5911"
+    }
+  ]
 }

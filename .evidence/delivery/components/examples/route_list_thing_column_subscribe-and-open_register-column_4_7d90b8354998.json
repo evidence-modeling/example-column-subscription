@@ -1,0 +1,40 @@
+{
+  "summary": "subscribe-and-open#register-column",
+  "value": {
+    "_embedded": {
+      "ev:columns": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-history",
+          "title": "历史专栏"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

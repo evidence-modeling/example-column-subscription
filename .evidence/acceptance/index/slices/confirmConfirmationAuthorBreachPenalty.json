@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationAuthorBreachPenalty",
   "tier": "smoke",
   "dependsOn": [
@@ -14,25 +15,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
-    "method": "POST",
-    "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
-    "itemPath": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "operation": ".evidence/delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_author-breach-penalty.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "operation": ".evidence/delivery/release/paths/author-breach-penalty-confirmations--authorBreachPenaltyConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_author-breach-penalty.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.author-breach-penalty-completed",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.43924237-1329-5945-b9ae-d69b9a04be81"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记作者断更违约金回执",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003"
-    ],
-    "callerFields": [
-      {
-        "name": "paid_minor",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -44,68 +67,42 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300",
-    "method": "GET",
-    "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
-    "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "43924237-1329-5945-b9ae-d69b9a04be81"
+        ],
+        "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "43924237-1329-5945-b9ae-d69b9a04be81",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "causalPredecessors": [
+      "43924237-1329-5945-b9ae-d69b9a04be81",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "43924237-1329-5945-b9ae-d69b9a04be81"
-      ],
-      "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "43924237-1329-5945-b9ae-d69b9a04be81",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "causalPredecessors": [
-    "43924237-1329-5945-b9ae-d69b9a04be81",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.author-breach-penalty-completed",
-      "kind": "completion",
-      "label": "作者须在期限内足额赔付断更违约金",
-      "targetAttr": null,
-      "expression": "confirmation.paid_minor == req.penalty_due_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

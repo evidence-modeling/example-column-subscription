@@ -11,7 +11,7 @@ on:
         type: string
         required: true
       scope:
-        description: Context or deployment unit ID (empty for full acceptance)
+        description: Business context ID (empty for full acceptance)
         type: string
       gate:
         description: dod or regression (empty for every flow)
@@ -30,7 +30,7 @@ on:
         type: number
         default: 4
       stub_map:
-        description: JSON map of context or deployment unit IDs to HTTP stub URLs
+        description: JSON map of business context IDs to HTTP stub URLs
         type: string
     secrets:
       EVIDENCE_FUZZ_AUTH_HEADER:
@@ -42,7 +42,7 @@ on:
         type: string
         required: true
       scope:
-        description: Context or deployment unit ID (empty for full acceptance)
+        description: Business context ID (empty for full acceptance)
         type: string
       gate:
         description: dod or regression (empty for every flow)
@@ -61,7 +61,7 @@ on:
         type: number
         default: 4
       stub_map:
-        description: JSON map of context or deployment unit IDs to HTTP stub URLs
+        description: JSON map of business context IDs to HTTP stub URLs
         type: string
 jobs:
   acceptance:

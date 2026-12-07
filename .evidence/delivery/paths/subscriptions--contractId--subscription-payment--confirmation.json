@@ -1,0 +1,145 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationSubscriptionPayment",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1_87e405c6cc2d.json"
+            },
+            "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2_c7f3be3f6840.json"
+            },
+            "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3_ecde2b8bed76.json"
+            },
+            "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4_917b5b78b627.json"
+            },
+            "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5_24d740caa5d4.json"
+            },
+            "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6_cb422eb582f6.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1_8ba5a74049a7.json"
+              },
+              "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2_8a4dbf63aa43.json"
+              },
+              "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3_b77deab52bd9.json"
+              },
+              "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4_9b6076415ffc.json"
+              },
+              "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5_fb2b0c365130.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_subscription-payment.json"
+            }
+          }
+        },
+        "description": "登记订阅款到账确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6_e7025ac2624f.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记订阅款到账确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

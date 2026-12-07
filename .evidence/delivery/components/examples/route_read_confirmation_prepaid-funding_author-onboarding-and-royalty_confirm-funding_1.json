@@ -1,0 +1,22 @@
+{
+  "description": "预付账户持有人缴存100元并签发《预付账户缴存确认》。",
+  "summary": "author-onboarding-and-royalty#confirm-funding",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-08-10T08:45:00Z",
+    "id": "author-onboarding-and-royalty-confirm-funding",
+    "paid_minor": 10000
+  }
+}

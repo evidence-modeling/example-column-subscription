@@ -1,0 +1,142 @@
+{
+  "post": {
+    "operationId": "proposeProposalSampleManuscript",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "proposalId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2_65d3b02d7391.json"
+            },
+            "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1_65d1aaaac6a6.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "outline_version": {
+                "description": "试写大纲与目录修订版本号",
+                "type": "string"
+              },
+              "sample_chapter_count": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "累计完成并提交评审的试写样稿篇数"
+              }
+            },
+            "required": [
+              "outline_version",
+              "sample_chapter_count"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2_7406a52d74a6.json"
+              },
+              "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1_c74fdd0e7640.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/proposal_sample-manuscript.json"
+            }
+          }
+        },
+        "description": "提交试写大纲与样稿，回应专栏选题意向",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "提交试写大纲与样稿，回应专栏选题意向",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

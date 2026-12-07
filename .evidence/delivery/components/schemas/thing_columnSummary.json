@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "专栏编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "planned_chapters": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "专栏计划发布的总章节篇数",
+      "readOnly": true
+    },
+    "status": {
+      "description": "专栏出版状态（draft、published 或 discontinued）",
+      "readOnly": true,
+      "type": "string"
+    },
+    "title": {
+      "description": "专栏标题",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

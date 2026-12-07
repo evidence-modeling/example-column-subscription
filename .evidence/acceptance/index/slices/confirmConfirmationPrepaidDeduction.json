@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationPrepaidDeduction",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,58 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
-    "method": "POST",
-    "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
-    "itemPath": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+      "operation": ".evidence/delivery/release/paths/prepaid-deduction-requests--prepaidDeductionRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_prepaid-deduction.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
+      "operation": ".evidence/delivery/release/paths/prepaid-deduction-confirmations--prepaidDeductionConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_prepaid-deduction.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.prepaid-deduction-amount",
+        "file": ".evidence/model/rules/rule--prepaid-deduction-amount.json"
+      },
+      {
+        "id": "rule.prepaid-deduction-bill",
+        "file": ".evidence/model/rules/rule--prepaid-deduction-bill.json"
+      },
+      {
+        "id": "rule.prepaid-deduction-completed",
+        "file": ".evidence/model/rules/rule--prepaid-deduction-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+      ],
+      "variationPointIds": [
+        "vp.capability.3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6.797a9303-c00e-5ed3-a409-40b147f9393f"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
     "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记预付费扣款凭证",
     "allowedRoles": [
       "b6dce689-1812-5587-91fb-5e8f6539b7e1"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -46,82 +85,42 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
-    "method": "GET",
-    "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
-    "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
-    "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
+        ],
+        "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "6984198f-a156-5ee1-ac26-b777257264b9"
+    ],
+    "causalPredecessors": [
+      "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "6984198f-a156-5ee1-ac26-b777257264b9"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "460a00e3-220a-54de-92eb-b71ef5a84d48",
       "b6dce689-1812-5587-91fb-5e8f6539b7e1"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6"
-      ],
-      "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
-    "6984198f-a156-5ee1-ac26-b777257264b9"
-  ],
-  "causalPredecessors": [
-    "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
-    "6984198f-a156-5ee1-ac26-b777257264b9"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.prepaid-deduction-amount",
-      "kind": "derivation",
-      "label": "实扣金额取自预付费扣款申请金额",
-      "targetAttr": "paid_minor",
-      "expression": "req.deduct_minor"
-    },
-    {
-      "id": "rule.prepaid-deduction-bill",
-      "kind": "derivation",
-      "label": "预付费扣款凭证沿用扣款申请指定的订阅款申请编号",
-      "targetAttr": "bill_id",
-      "expression": "req.bill_id"
-    },
-    {
-      "id": "rule.prepaid-deduction-completed",
-      "kind": "completion",
-      "label": "扣款凭证须对应账单、足额且在扣款窗口内签发",
-      "targetAttr": null,
-      "expression": "confirmation.bill_id == req.bill_id && confirmation.paid_minor == req.deduct_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

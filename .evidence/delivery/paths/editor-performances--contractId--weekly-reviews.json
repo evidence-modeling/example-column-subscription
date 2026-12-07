@@ -1,0 +1,121 @@
+{
+  "post": {
+    "operationId": "requestRequestWeeklyReview",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+              "$ref": "../components/examples/route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_84871d1b0694.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "week_label": {
+                "description": "周度进度检查周次标识（如 2026-W33）",
+                "type": "string"
+              }
+            },
+            "required": [
+              "week_label"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1": {
+                "$ref": "../components/examples/route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_6d984b522502.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_weekly-review.json"
+            }
+          }
+        },
+        "description": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起周度进度检查申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

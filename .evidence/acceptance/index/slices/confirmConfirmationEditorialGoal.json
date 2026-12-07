@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationEditorialGoal",
   "tier": "smoke",
   "dependsOn": [
@@ -14,30 +15,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
-    "method": "POST",
-    "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
-    "itemPath": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "operation": ".evidence/delivery/release/paths/editorial-goal-requests--editorialGoalRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_editorial-goal.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "operation": ".evidence/delivery/release/paths/editorial-goal-confirmations--editorialGoalConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_editorial-goal.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.editorial-goal-approved",
+        "file": ".evidence/model/rules/rule--editorial-goal-approved.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
     "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记编辑目标审批回执",
     "allowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa"
-    ],
-    "callerFields": [
-      {
-        "name": "approved",
-        "required": true,
-        "type": "bool"
-      },
-      {
-        "name": "review_comment",
-        "required": true,
-        "type": "string"
-      }
     ],
     "forbiddenFields": [
       {
@@ -49,68 +67,42 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.cad591d4-03e1-5807-bd4d-c2e654684b00",
-    "method": "GET",
-    "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
-    "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
-    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+        ],
+        "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+    ],
+    "causalPredecessors": [
+      "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
-      ],
-      "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
-  ],
-  "causalPredecessors": [
-    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
-    "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.editorial-goal-approved",
-      "kind": "completion",
-      "label": "编辑目标须由主编在期限内明确同意方可执行",
-      "targetAttr": null,
-      "expression": "confirmation.approved == true && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

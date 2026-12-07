@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "signContractAuthorCreation",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,56 +13,46 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "method": "POST",
-    "path": "/author-creations",
-    "itemPath": "/author-creations/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "operation": ".evidence/delivery/release/paths/author-creations.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_author-creation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "operation": ".evidence/delivery/release/paths/author-creations--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_author-creation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.sample-count-threshold",
+        "file": ".evidence/model/rules/rule--sample-count-threshold.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "sign",
-    "shape": "collection",
-    "summary": "签署作者创作协议书，双方权责自此成立",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ],
-    "callerFields": [
-      {
-        "name": "column_id",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "editorial_approval_id",
-        "required": false,
-        "type": "id"
-      },
-      {
-        "name": "planned_chapters",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "advance_minor",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "royalty_rate_bps",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "breach_penalty_minor",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "settlement_cycle_days",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -73,185 +64,40 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "method": "GET",
-    "path": "/author-creations/{contractId}",
-    "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "7a179103-bcba-540b-ac33-c98d53973c2b"
+    ],
+    "causalPredecessors": [
+      "7a179103-bcba-540b-ac33-c98d53973c2b"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:subject",
+      "ev:request-advance-payment",
+      "ev:request-royalty-settlement",
+      "ev:proposal",
+      "ev:request-manuscript-delivery"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestAdvancePayment",
+      "requestRequestManuscriptDelivery",
+      "requestRequestRoyaltySettlement"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-    "7a179103-bcba-540b-ac33-c98d53973c2b"
-  ],
-  "causalPredecessors": [
-    "7a179103-bcba-540b-ac33-c98d53973c2b"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:subject",
-    "ev:request-advance-payment",
-    "ev:request-royalty-settlement",
-    "ev:proposal",
-    "ev:request-manuscript-delivery"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-      "rel": "ev:request-advance-payment",
-      "templateKey": "request-advance-payment",
-      "title": "发起预付稿费申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/advance-payment",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
-      "rel": "ev:request-manuscript-delivery",
-      "templateKey": "request-manuscript-delivery",
-      "title": "发起章节交稿申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/manuscript-deliveries",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "chapter_id",
-          "prompt": "约定章节编号",
-          "required": true
-        },
-        {
-          "name": "chapter_index",
-          "prompt": "章节序号",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-      "rel": "ev:request-royalty-settlement",
-      "templateKey": "request-royalty-settlement",
-      "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/royalty-settlements",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_start",
-          "prompt": "结算周期起始时间",
-          "required": true
-        },
-        {
-          "name": "period_end",
-          "prompt": "结算周期结束时间",
-          "required": true
-        },
-        {
-          "name": "gross_subscription_minor",
-          "prompt": "周期订阅实收总额",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
-      "rel": "ev:request-advance-payment",
-      "templateKey": "request-advance-payment",
-      "title": "发起预付稿费申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/advance-payment",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
-      "rel": "ev:request-manuscript-delivery",
-      "templateKey": "request-manuscript-delivery",
-      "title": "发起章节交稿申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/manuscript-deliveries",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "chapter_id",
-          "prompt": "约定章节编号",
-          "required": true
-        },
-        {
-          "name": "chapter_index",
-          "prompt": "章节序号",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetRouteId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-      "rel": "ev:request-royalty-settlement",
-      "templateKey": "request-royalty-settlement",
-      "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口",
-      "target": "/author-creations/{contractId}/royalty-settlements",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "period_start",
-          "prompt": "结算周期起始时间",
-          "required": true
-        },
-        {
-          "name": "period_end",
-          "prompt": "结算周期结束时间",
-          "required": true
-        },
-        {
-          "name": "gross_subscription_minor",
-          "prompt": "周期订阅实收总额",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.sample-count-threshold",
-      "kind": "eligibility",
-      "label": "经试写立项签约须满足累计至少 3 篇样稿门槛",
-      "targetAttr": null,
-      "expression": "size(samples) == 0 || samples.exists(s, s.sample_chapter_count >= 3)"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

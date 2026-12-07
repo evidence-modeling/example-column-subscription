@@ -1,0 +1,162 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-system-design",
+      "id": "author-onboarding-and-royalty-subscribe-1",
+      "price_minor": 3900,
+      "signed_at": "2026-08-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-system-design",
+      "id": "author-onboarding-and-royalty-subscribe-2",
+      "price_minor": 3900,
+      "signed_at": "2026-08-15T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-architecture",
+      "id": "column-discontinued-refund-subscribe",
+      "price_minor": 3900,
+      "signed_at": "2026-07-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-history",
+      "id": "subscribe-and-open-subscribe",
+      "price_minor": 3900,
+      "signed_at": "2026-07-01T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-history",
+      "id": "subscribe-with-prepaid-subscribe",
+      "price_minor": 3900,
+      "signed_at": "2026-07-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscriptions/{contractId}",
+          "templated": true
+        }
+      },
+      "column_id": "column-history",
+      "id": "unpaid-at-deadline-subscribe",
+      "price_minor": 3900,
+      "signed_at": "2026-07-06T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "column_id": {
+      "description": "订阅专栏编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "price_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "订阅标价，单位为人民币分"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "signed_at",
+    "column_id",
+    "price_minor",
+    "_links"
+  ],
+  "type": "object"
+}

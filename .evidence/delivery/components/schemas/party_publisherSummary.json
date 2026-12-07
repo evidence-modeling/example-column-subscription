@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "display_name": {
+      "description": "平台名称",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "平台编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,149 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationPrepaidFunding",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1_63f32da8c951.json"
+            },
+            "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2_db52837ff2c3.json"
+            },
+            "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4_412268f659cc.json"
+            },
+            "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3_bd5e721faf25.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paid_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "实缴金额，单位为人民币分"
+              }
+            },
+            "required": [
+              "paid_minor"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1_0e0dc7f1e1d4.json"
+              },
+              "route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2_af7a85f44afb.json"
+              },
+              "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4_e2faece14acb.json"
+              },
+              "route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3_8c7b196a7fd3.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_prepaid-funding.json"
+            }
+          }
+        },
+        "description": "登记预付账户缴存确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记预付账户缴存确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

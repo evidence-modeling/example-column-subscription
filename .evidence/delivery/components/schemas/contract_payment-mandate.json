@@ -1,0 +1,67 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/payment-mandates/{contractId}",
+          "templated": true
+        }
+      },
+      "amount_minor": 3900,
+      "bill_id": "subscribe-and-open-bill",
+      "id": "subscribe-and-open-mandate",
+      "signed_at": "2026-07-01T10:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "amount_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "委托支付金额，单位为人民币分"
+    },
+    "bill_id": {
+      "description": "委托支付的订阅款申请编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "signed_at",
+    "bill_id",
+    "amount_minor",
+    "_links"
+  ],
+  "type": "object"
+}

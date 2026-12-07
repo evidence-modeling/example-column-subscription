@@ -1,0 +1,131 @@
+{
+  "post": {
+    "operationId": "requestRequestPrepaidFunding",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+              "$ref": "../components/examples/route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1_d40fa948c566.json"
+            },
+            "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
+              "$ref": "../components/examples/route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2_9022a13e5441.json"
+            },
+            "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
+              "$ref": "../components/examples/route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4_8b0136a3baed.json"
+            },
+            "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
+              "$ref": "../components/examples/route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3_88eae498e3f7.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
+                "$ref": "../components/examples/route_request_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1_38c0fa88e5c4.json"
+              },
+              "route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
+                "$ref": "../components/examples/route_request_request_prepaid-funding_column-discontinued-refund_request-funding_2_e0ea45ca02ea.json"
+              },
+              "route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
+                "$ref": "../components/examples/route_request_request_prepaid-funding_subscribe-with-prepaid_request-funding_4_bb0afc2bc3ea.json"
+              },
+              "route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
+                "$ref": "../components/examples/route_request_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3_b51852c22b35.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_prepaid-funding.json"
+            }
+          }
+        },
+        "description": "发起预付账户缴存申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起预付账户缴存申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

@@ -6,8 +6,8 @@
 
 | Need | Read First (paths from the project root) | Avoid Preloading |
 | --- | --- | --- |
-| API topology, context or deployment OpenAPI | `.evidence/delivery/release/topology.json` → target `openapi.json` | `.evidence/delivery/release/projection.json` |
-| Endpoint contract, rules and Bruno commands | `.evidence/acceptance/index/manifest.json` → one `index/slices/<sliceKey>.json` | All slice cards at once |
+| OpenAPI entry or business async seams and variation points | `.evidence/delivery/release/openapi.json` or `.evidence/delivery/release/topology.json` | Unrelated Path Items and schemas |
+| Endpoint contract, rules and Bruno commands | `.evidence/acceptance/index/manifest.json` → one `index/slices/<sliceKey>.json` → its `refs` | All slice cards at once |
 | Scope incremental API changes (C ∪ D) | Compare `slices[].digest` and follow reverse `dependsOn` edges; use `evidence diff` for API compatibility | Full Bruno on every edit |
 | Diagnose a failing Bruno check | `.evidence/acceptance/index/triage.json` | Guessing protocol error codes |
 | Inspect model rules or domain stories | `.evidence/model/` and `.evidence/stories/` (published story reports) | `.evidence/cache/` |

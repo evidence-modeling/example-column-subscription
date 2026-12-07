@@ -1,0 +1,136 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationWeeklyReview",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "weeklyReviewRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "on_track": {
+                "description": "本周专栏推进进度是否符合目标",
+                "type": "boolean"
+              },
+              "verified_chapters_count": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "引用交稿确认凭证核验的已交付章节数量"
+              }
+            },
+            "required": [
+              "verified_chapters_count",
+              "on_track"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_a9877c931234.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_weekly-review.json"
+            }
+          }
+        },
+        "description": "登记周度进度核验确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记周度进度核验确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

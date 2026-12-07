@@ -1,0 +1,36 @@
+{
+  "description": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》。",
+  "summary": "column-discontinued-refund#request-funding",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-prepaid-funding": {
+        "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+        "templated": true
+      },
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+        "name": "confirmation.prepaid-funding",
+        "templated": true
+      },
+      "self": {
+        "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+        "templated": true
+      }
+    },
+    "amount_due_minor": 5000,
+    "expired_at": "2026-07-11T09:10:00Z",
+    "id": "column-discontinued-refund-request-funding",
+    "started_at": "2026-07-10T09:10:00Z"
+  }
+}

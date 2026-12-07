@@ -9,9 +9,6 @@ on:
         description: Test deployment URL
         type: string
         required: true
-      context:
-        description: Context ID (empty for the aggregate contract)
-        type: string
       max_examples:
         description: Fuzzing examples per operation
         type: number
@@ -35,9 +32,6 @@ on:
         description: Test deployment URL
         type: string
         required: true
-      context:
-        description: Context ID (empty for the aggregate contract)
-        type: string
       max_examples:
         description: Fuzzing examples per operation
         type: number
@@ -63,14 +57,9 @@ jobs:
         name: Select the published contract
         shell: bash
         env:
-          CONTEXT_ID: ${{ inputs.context }}
           AUTH_HEADER: ${{ secrets.EVIDENCE_FUZZ_AUTH_HEADER || inputs.auth_header }}
         run: |
           schema=.evidence/delivery/release/openapi.json
-          if [[ -n "$CONTEXT_ID" ]]; then
-            [[ "$CONTEXT_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || { echo "Invalid context ID" >&2; exit 1; }
-            schema=".evidence/delivery/release/contexts/$CONTEXT_ID/openapi.json"
-          fi
           test -f "$schema"
           printf "schema=%s\n" "$schema" >> "$GITHUB_OUTPUT"
           if [[ -n "$AUTH_HEADER" ]]; then

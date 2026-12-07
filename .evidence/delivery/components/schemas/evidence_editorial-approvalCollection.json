@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_embedded": {
+      "additionalProperties": false,
+      "properties": {
+        "ev:editorial-approvals": {
+          "items": {
+            "$ref": "./evidence_editorial-approvalSummary.json"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ev:editorial-approvals"
+      ],
+      "type": "object"
+    },
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "total": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "_links",
+    "_embedded",
+    "total"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,144 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "templated": true
+        }
+      },
+      "chapter_id": "chapter-sd-01",
+      "chapter_index": 1,
+      "expired_at": "2026-08-14T09:00:00Z",
+      "id": "author-onboarding-and-royalty-request-ch1",
+      "started_at": "2026-08-07T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "templated": true
+        }
+      },
+      "chapter_id": "chapter-arch-02",
+      "chapter_index": 2,
+      "expired_at": "2026-07-15T09:00:00Z",
+      "id": "column-discontinued-refund-deliver-ch2-req",
+      "started_at": "2026-07-08T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "templated": true
+        }
+      },
+      "chapter_id": "chapter-cn-01",
+      "chapter_index": 1,
+      "expired_at": "2026-08-10T09:00:00Z",
+      "id": "editor-goal-and-weekly-review-deliver-ch1-req",
+      "started_at": "2026-08-03T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "templated": true
+        }
+      },
+      "chapter_id": "chapter-cn-02",
+      "chapter_index": 2,
+      "expired_at": "2026-08-15T09:00:00Z",
+      "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+      "started_at": "2026-08-08T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "chapter_id": {
+      "description": "约定交付的专栏章节编号",
+      "type": "string"
+    },
+    "chapter_index": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "专栏章节顺序编号"
+    },
+    "expired_at": {
+      "description": "本章文稿交付截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "chapter_id",
+    "chapter_index",
+    "_links"
+  ],
+  "type": "object"
+}

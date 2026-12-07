@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
   "tier": "smoke",
   "dependsOn": [
@@ -15,20 +16,57 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-    "method": "POST",
-    "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
-    "itemPath": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+      "operation": ".evidence/delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--compensations--author-breach-penalty.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_author-breach-penalty.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
+      "operation": ".evidence/delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_author-breach-penalty.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.author-breach-penalty-amount",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-amount.json"
+      },
+      {
+        "id": "rule.author-breach-penalty-missed",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-missed.json"
+      },
+      {
+        "id": "rule.request.author-breach-penalty-deadline",
+        "file": ".evidence/model/rules/rule--request-author-breach-penalty-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.43924237-1329-5945-b9ae-d69b9a04be81",
+        "seam.fulfillment.8e037162-f67a-523a-bef6-583816db1dea"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "compensate",
-    "shape": "collection",
-    "summary": "发起作者断更违约金申请",
     "allowedRoles": [
       "11f5265c-d1c6-566f-a963-c40e60f64626"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -56,110 +94,37 @@
       "breachedRequestRef": "8e037162-f67a-523a-bef6-583816db1dea",
       "condition": "作者未在约定截止时间前完成交稿即触发断更违约金赔付",
       "kind": "breach_compensation"
-    }
-  },
-  "getRoute": {
-    "id": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
-    "method": "GET",
-    "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
-    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    },
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [
+      "8e037162-f67a-523a-bef6-583816db1dea",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "causalPredecessors": [
+      "8e037162-f67a-523a-bef6-583816db1dea",
+      "9caeefc3-5421-5800-936a-9f5a1b8db802"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-author-breach-penalty"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationAuthorBreachPenalty"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [
-    "8e037162-f67a-523a-bef6-583816db1dea",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "causalPredecessors": [
-    "8e037162-f67a-523a-bef6-583816db1dea",
-    "9caeefc3-5421-5800-936a-9f5a1b8db802"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-author-breach-penalty"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
-      "targetRouteId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
-      "rel": "ev:confirm-author-breach-penalty",
-      "templateKey": "confirm-author-breach-penalty",
-      "title": "登记作者断更违约金回执",
-      "target": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付违约金",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
-      "targetRouteId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
-      "rel": "ev:confirm-author-breach-penalty",
-      "templateKey": "confirm-author-breach-penalty",
-      "title": "登记作者断更违约金回执",
-      "target": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "paid_minor",
-          "prompt": "实付违约金",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.author-breach-penalty-amount",
-      "kind": "derivation",
-      "label": "应付断更违约金等于作者创作协议约定金额",
-      "targetAttr": "penalty_due_minor",
-      "expression": "contract.breach_penalty_minor"
-    },
-    {
-      "id": "rule.author-breach-penalty-missed",
-      "kind": "derivation",
-      "label": "断更违约金申请关联超期的章节交稿申请编号",
-      "targetAttr": "missed_request_id",
-      "expression": "missed.id"
-    },
-    {
-      "id": "rule.request.author-breach-penalty-deadline",
-      "kind": "derivation",
-      "label": "断更违约金申请自发起起 72 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"72h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

@@ -1,0 +1,174 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-08-11T09:00:00Z",
+      "id": "author-onboarding-and-royalty-bill-1",
+      "started_at": "2026-08-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-08-16T09:00:00Z",
+      "id": "author-onboarding-and-royalty-bill-2",
+      "started_at": "2026-08-15T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-07-11T09:00:00Z",
+      "id": "column-discontinued-refund-bill",
+      "started_at": "2026-07-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-07-02T09:00:00Z",
+      "id": "subscribe-and-open-bill",
+      "started_at": "2026-07-01T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-07-11T09:00:00Z",
+      "id": "subscribe-with-prepaid-bill",
+      "started_at": "2026-07-10T09:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "templated": true
+        }
+      },
+      "amount_due_minor": 3900,
+      "expired_at": "2026-07-07T09:00:00Z",
+      "id": "unpaid-at-deadline-bill",
+      "started_at": "2026-07-06T09:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "amount_due_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "应付订阅款，单位为人民币分",
+      "readOnly": true
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "amount_due_minor",
+    "_links"
+  ],
+  "type": "object"
+}

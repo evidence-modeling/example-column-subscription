@@ -1,0 +1,26 @@
+{
+  "description": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。",
+  "summary": "column-discontinued-refund#request-refund",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+        "templated": true
+      }
+    },
+    "column_id": "column-architecture",
+    "expired_at": "2026-08-01T10:00:00Z",
+    "id": "column-discontinued-refund-request-refund",
+    "payment_confirmation_id": "column-discontinued-refund-paid",
+    "reason": "作者交稿超期触发专栏断更下架",
+    "refund_due_minor": 3900,
+    "started_at": "2026-07-25T10:00:00Z"
+  }
+}

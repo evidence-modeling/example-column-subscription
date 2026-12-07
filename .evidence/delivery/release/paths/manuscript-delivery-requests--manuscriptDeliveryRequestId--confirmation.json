@@ -1,0 +1,125 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationManuscriptDelivery",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "manuscriptDeliveryRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1_3cab203672d0.json"
+            },
+            "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2_d4b788e19aaa.json"
+            },
+            "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3_4d652c36b150.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1_e6340f6f6e4e.json"
+              },
+              "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2_594875ccbeaf.json"
+              },
+              "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3_0158be491a3f.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_manuscript-delivery.json"
+            }
+          }
+        },
+        "description": "登记章节交稿确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记章节交稿确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

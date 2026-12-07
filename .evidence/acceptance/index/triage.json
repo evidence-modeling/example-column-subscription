@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "cases": [
     {
       "id": "pre-request-missing-target",
@@ -17,7 +17,7 @@
       "id": "forbidden-field-accepted",
       "symptom": "Expected 422 input.forbiddenField got 201",
       "cause": "Server-owned fields were ignored or additionalProperties: false was not enforced.",
-      "fix": "Reject postRoute.forbiddenFields with HTTP 422, code input.forbiddenField and error INVALID_INPUT."
+      "fix": "Reject runtime.forbiddenFields with HTTP 422, code input.forbiddenField and error INVALID_INPUT."
     },
     {
       "id": "cross-flow-state-conflict",
@@ -28,7 +28,7 @@
     {
       "id": "unsafe-get-cache",
       "symptom": "Cache-Control header violation on GET, missing Vary field or missing ETag",
-      "cause": "The response does not follow the GET cacheContract and may be reused in the wrong caller or representation context.",
+      "cause": "The response does not follow the GET operation’s OpenAPI headers and may be reused in the wrong caller or representation context.",
       "fix": "Send Cache-Control: private, no-cache with the declared Vary fields. Where supported, return ETag and honor If-None-Match after authorization."
     },
     {

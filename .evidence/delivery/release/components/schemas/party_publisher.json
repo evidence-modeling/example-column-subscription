@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}",
+          "templated": true
+        }
+      },
+      "display_name": "内容平台",
+      "id": "publisher-main"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}",
+          "templated": true
+        }
+      },
+      "display_name": "内容平台",
+      "id": "publisher-main"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}",
+          "templated": true
+        }
+      },
+      "display_name": "内容平台",
+      "id": "publisher-main"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}",
+          "templated": true
+        }
+      },
+      "display_name": "内容平台",
+      "id": "publisher-main"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}",
+          "templated": true
+        }
+      },
+      "display_name": "内容平台",
+      "id": "publisher-main"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "display_name": {
+      "description": "平台名称",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "平台编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "display_name",
+    "_links"
+  ],
+  "type": "object"
+}

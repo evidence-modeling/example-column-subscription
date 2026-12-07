@@ -1,0 +1,112 @@
+{
+  "post": {
+    "operationId": "signContractEditorPerformance",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+              "$ref": "../components/examples/route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_b7acdc06053c.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "cycle_label": {
+                "description": "编辑绩效考核周期标识（如 2026-Q3）",
+                "type": "string"
+              }
+            },
+            "required": [
+              "cycle_label"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1": {
+                "$ref": "../components/examples/route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_45f0e8274ee1.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_editor-performance.json"
+            }
+          }
+        },
+        "description": "签署编辑绩效约定书，双方权责自此成立",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "签署编辑绩效约定书，双方权责自此成立",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationDiscontinuationRefund",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_976a61142ab1.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "free_reaccess_eligible": {
+                "description": "同专栏再次上架时是否免付订阅费",
+                "type": "boolean"
+              },
+              "original_payment_id": {
+                "description": "原订阅款到账确认编号",
+                "type": "string"
+              },
+              "refunded_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "实退金额，单位为人民币分"
+              }
+            },
+            "required": [
+              "refunded_minor",
+              "free_reaccess_eligible",
+              "original_payment_id"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_9f4a94e7c7ea.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_discontinuation-refund.json"
+            }
+          }
+        },
+        "description": "登记断更退款及免付回执",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记断更退款及免付回执",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

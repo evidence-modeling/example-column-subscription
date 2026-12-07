@@ -1,0 +1,42 @@
+{
+  "summary": "author-onboarding-and-royalty#register-column",
+  "value": {
+    "_embedded": {
+      "ev:columns": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

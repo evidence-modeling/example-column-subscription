@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-25T12:00:00Z",
+      "free_reaccess_eligible": true,
+      "id": "column-discontinued-refund-refunded",
+      "original_payment_id": "column-discontinued-refund-paid",
+      "refunded_minor": 3900
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "free_reaccess_eligible": {
+      "description": "同专栏再次上架时是否免付订阅费",
+      "type": "boolean"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "original_payment_id": {
+      "description": "原订阅款到账确认编号",
+      "type": "string"
+    },
+    "refunded_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "实退金额，单位为人民币分"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "refunded_minor",
+    "free_reaccess_eligible",
+    "original_payment_id",
+    "_links"
+  ],
+  "type": "object"
+}

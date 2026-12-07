@@ -1,0 +1,21 @@
+{
+  "description": "付款委托方在《扣款授权申请》上确认同意扣款，并向代付服务方签发《扣款授权回执》。授权确认时间为7月1日 10:00（UTC）。",
+  "summary": "subscribe-and-open#authorize",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/authorization-confirmations/{authorizationConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-01T10:00:00Z",
+    "id": "subscribe-and-open-authorize"
+  }
+}

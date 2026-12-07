@@ -1,0 +1,46 @@
+{
+  "description": "签约作者与平台签约方签署云原生工程实践专栏的《作者创作协议书》。",
+  "summary": "editor-goal-and-weekly-review#sign-author",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request-advance-payment": {
+        "href": "/author-creations/{contractId}/advance-payment",
+        "templated": true
+      },
+      "ev:request-manuscript-delivery": {
+        "href": "/author-creations/{contractId}/manuscript-deliveries",
+        "templated": true
+      },
+      "ev:request-royalty-settlement": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "name": "thing.column",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      }
+    },
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-cloud-native",
+    "id": "editor-goal-and-weekly-review-sign-author",
+    "planned_chapters": 24,
+    "royalty_rate_bps": 3000,
+    "settlement_cycle_days": 30,
+    "signed_at": "2026-08-02T09:00:00Z"
+  }
+}

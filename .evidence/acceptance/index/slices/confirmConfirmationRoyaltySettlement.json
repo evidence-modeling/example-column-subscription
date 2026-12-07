@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationRoyaltySettlement",
   "tier": "smoke",
   "dependsOn": [
@@ -14,25 +15,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-    "method": "POST",
-    "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
-    "itemPath": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "operation": ".evidence/delivery/release/paths/royalty-settlement-requests--royaltySettlementRequestId--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_royalty-settlement.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "operation": ".evidence/delivery/release/paths/royalty-settlement-confirmations--royaltySettlementConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_royalty-settlement.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.royalty-settlement-completed",
+        "file": ".evidence/model/rules/rule--royalty-settlement-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.a83ba6bc-3131-57dd-af71-9413845ad3dd"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
     "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记专栏分成结算回执",
     "allowedRoles": [
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ],
-    "callerFields": [
-      {
-        "name": "paid_minor",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -44,68 +67,42 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-    "method": "GET",
-    "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
-    "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+        ],
+        "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    ],
+    "causalPredecessors": [
+      "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "a83ba6bc-3131-57dd-af71-9413845ad3dd"
-      ],
-      "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "a83ba6bc-3131-57dd-af71-9413845ad3dd"
-  ],
-  "causalPredecessors": [
-    "9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "a83ba6bc-3131-57dd-af71-9413845ad3dd"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.royalty-settlement-completed",
-      "kind": "completion",
-      "label": "分成实付金额须等于净应付分成并在结算窗口内确认",
-      "targetAttr": null,
-      "expression": "confirmation.paid_minor == req.net_payout_minor && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

@@ -1,0 +1,98 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/access-requests/{accessRequestId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-07-11T09:30:00Z",
+      "id": "column-discontinued-refund-open",
+      "started_at": "2026-07-10T09:30:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/access-requests/{accessRequestId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-07-02T12:00:00Z",
+      "id": "subscribe-and-open-open",
+      "started_at": "2026-07-01T12:00:00Z"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/access-requests/{accessRequestId}",
+          "templated": true
+        }
+      },
+      "expired_at": "2026-07-11T10:20:00Z",
+      "id": "subscribe-with-prepaid-open",
+      "started_at": "2026-07-10T10:20:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "started_at",
+    "expired_at",
+    "_links"
+  ],
+  "type": "object"
+}

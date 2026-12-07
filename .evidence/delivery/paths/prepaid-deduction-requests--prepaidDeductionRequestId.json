@@ -1,0 +1,83 @@
+{
+  "get": {
+    "operationId": "readRequestPrepaidDeduction",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "prepaidDeductionRequestId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
+                "$ref": "../components/examples/route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1_0992f2ee5f30.json"
+              },
+              "route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
+                "$ref": "../components/examples/route_read_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2_3f35fb7f70ee.json"
+              },
+              "route_read_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
+                "$ref": "../components/examples/route_read_request_prepaid-deduction_column-discontinued-refund_deduct_3_1396ad420893.json"
+              },
+              "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_4": {
+                "$ref": "../components/examples/route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct_4_34eb4b9459ea.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_prepaid-deduction.json"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "headers": {
+          "Cache-Control": {
+            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept, Authorization, x-evidence-role",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "summary": "读取资源详情",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

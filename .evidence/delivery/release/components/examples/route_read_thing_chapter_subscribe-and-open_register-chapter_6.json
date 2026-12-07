@@ -1,0 +1,20 @@
+{
+  "summary": "subscribe-and-open#register-chapter",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+        "templated": true
+      }
+    },
+    "id": "chapter-history-01",
+    "title": "开篇"
+  }
+}

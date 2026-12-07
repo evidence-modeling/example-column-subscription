@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "openRfpTopicProposal",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,30 +13,49 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
-    "method": "POST",
-    "path": "/topic-proposals",
-    "itemPath": "/topic-proposals/{proposalId}",
+  "refs": {
+    "post": {
+      "routeId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
+      "operation": ".evidence/delivery/release/paths/topic-proposals.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_topic-proposal.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+      "operation": ".evidence/delivery/release/paths/topic-proposals--proposalId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_topic-proposal.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.topic-proposal-deadline",
+        "file": ".evidence/model/rules/rule--rfp-topic-proposal-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.5f5bb769-3754-5080-938a-96f71b415ada"
+      ],
+      "variationPointIds": [
+        "vp.channel.462734fd-3884-57f5-a11e-33d3faef5911.661f9284-d088-533a-b1f7-0e6bc9e225c2"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
     "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
     "purpose": "open",
-    "shape": "collection",
-    "summary": "发起专栏选题意向，向对方征询方案",
     "allowedRoles": [
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
-    ],
-    "callerFields": [
-      {
-        "name": "topic_title",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "name": "target_chapters",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -51,98 +71,29 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
-    "method": "GET",
-    "path": "/topic-proposals/{proposalId}",
-    "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
-    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:propose-sample-manuscript"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "proposeProposalSampleManuscript"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:propose-sample-manuscript"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
-      "targetRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-      "rel": "ev:propose-sample-manuscript",
-      "templateKey": "propose-sample-manuscript",
-      "title": "提交试写大纲与样稿，回应专栏选题意向",
-      "target": "/topic-proposals/{proposalId}/sample-manuscripts",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "outline_version",
-          "prompt": "大纲版本",
-          "required": true
-        },
-        {
-          "name": "sample_chapter_count",
-          "prompt": "累计试写篇数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
-      "targetRouteId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
-      "rel": "ev:propose-sample-manuscript",
-      "templateKey": "propose-sample-manuscript",
-      "title": "提交试写大纲与样稿，回应专栏选题意向",
-      "target": "/topic-proposals/{proposalId}/sample-manuscripts",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "outline_version",
-          "prompt": "大纲版本",
-          "required": true
-        },
-        {
-          "name": "sample_chapter_count",
-          "prompt": "累计试写篇数",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.rfp.topic-proposal-deadline",
-      "kind": "derivation",
-      "label": "专栏选题意向自发起起 7 天有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"168h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

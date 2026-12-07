@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-08-10T10:15:00Z",
+      "id": "author-onboarding-and-royalty-paid-1",
+      "paid_minor": 3900,
+      "receipt_id": "author-onboarding-and-royalty-deducted-1"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-08-15T10:15:00Z",
+      "id": "author-onboarding-and-royalty-paid-2",
+      "paid_minor": 3900,
+      "receipt_id": "author-onboarding-and-royalty-deducted-2"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-10T09:25:00Z",
+      "id": "column-discontinued-refund-paid",
+      "paid_minor": 3900,
+      "receipt_id": "column-discontinued-refund-deducted"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-01T11:00:00Z",
+      "id": "subscribe-and-open-post",
+      "paid_minor": 3900,
+      "receipt_id": "subscribe-and-open-transfer"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-10T10:15:00Z",
+      "id": "subscribe-with-prepaid-post",
+      "paid_minor": 3900,
+      "receipt_id": "subscribe-with-prepaid-deducted"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "paid_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "到账金额，单位为人民币分",
+      "readOnly": true
+    },
+    "receipt_id": {
+      "description": "原代付回执编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "receipt_id",
+    "paid_minor",
+    "_links"
+  ],
+  "type": "object"
+}

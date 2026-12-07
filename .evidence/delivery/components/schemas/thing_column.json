@@ -1,0 +1,138 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        }
+      },
+      "id": "column-system-design",
+      "planned_chapters": 30,
+      "status": "published",
+      "title": "系统设计内功"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        }
+      },
+      "id": "column-architecture",
+      "planned_chapters": 30,
+      "status": "discontinued",
+      "title": "架构实战专栏"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        }
+      },
+      "id": "column-cloud-native",
+      "planned_chapters": 24,
+      "status": "published",
+      "title": "云原生工程实践"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        }
+      },
+      "id": "column-history",
+      "title": "历史专栏"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        }
+      },
+      "id": "column-history",
+      "title": "历史专栏"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "专栏编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "planned_chapters": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "专栏计划发布的总章节篇数",
+      "readOnly": true
+    },
+    "status": {
+      "description": "专栏出版状态（draft、published 或 discontinued）",
+      "readOnly": true,
+      "type": "string"
+    },
+    "title": {
+      "description": "专栏标题",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "_links"
+  ],
+  "type": "object"
+}

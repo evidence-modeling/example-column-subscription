@@ -1,0 +1,22 @@
+{
+  "description": "订阅方提交《专栏开通申请》，请求开通架构实战专栏阅读权限。",
+  "summary": "column-discontinued-refund#open",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/access-requests/{accessRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-11T09:30:00Z",
+    "id": "column-discontinued-refund-open",
+    "started_at": "2026-07-10T09:30:00Z"
+  }
+}

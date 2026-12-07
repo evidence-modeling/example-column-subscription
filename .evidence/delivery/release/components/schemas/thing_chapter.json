@@ -1,0 +1,146 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-sd-01",
+      "title": "第 1 讲：业务建模起点"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-arch-01",
+      "title": "第 1 讲：系统边界与演进"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-arch-02",
+      "title": "第 2 讲：领域隔离实践"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-cn-01",
+      "title": "第 1 讲：容器编排核心"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-cn-02",
+      "title": "第 2 讲：服务网格演进"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-history-01",
+      "title": "开篇"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "templated": true
+        }
+      },
+      "id": "chapter-history-01",
+      "title": "开篇"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "章节编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "title": {
+      "description": "章节标题",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "_links"
+  ],
+  "type": "object"
+}

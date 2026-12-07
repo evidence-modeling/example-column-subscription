@@ -1,0 +1,20 @@
+{
+  "summary": "subscribe-and-open#register-column",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns/{columnId}",
+        "templated": true
+      }
+    },
+    "id": "column-history",
+    "title": "历史专栏"
+  }
+}

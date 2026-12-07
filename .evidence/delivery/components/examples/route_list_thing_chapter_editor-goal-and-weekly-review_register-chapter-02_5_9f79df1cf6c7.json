@@ -1,0 +1,40 @@
+{
+  "summary": "editor-goal-and-weekly-review#register-chapter-02",
+  "value": {
+    "_embedded": {
+      "ev:chapters": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "templated": true
+            }
+          },
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

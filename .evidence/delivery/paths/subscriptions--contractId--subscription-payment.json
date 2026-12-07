@@ -1,0 +1,143 @@
+{
+  "post": {
+    "operationId": "requestRequestSubscriptionPayment",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1_fb57689232e2.json"
+            },
+            "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2_89723b4ea33e.json"
+            },
+            "route_request_request_subscription-payment_column-discontinued-refund_bill_3": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_column-discontinued-refund_bill_3_77ec0a77c237.json"
+            },
+            "route_request_request_subscription-payment_subscribe-and-open_bill_4": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_4_be1c02673cdf.json"
+            },
+            "route_request_request_subscription-payment_subscribe-with-prepaid_bill_5": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill_5_fbc7c3e1dd72.json"
+            },
+            "route_request_request_subscription-payment_unpaid-at-deadline_bill_6": {
+              "$ref": "../components/examples/route_request_request_subscription-payment_unpaid-at-deadline_bill_6_97f01efec3cb.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_author-onboarding-and-royalty_bill-1_1_4a7b32331fe5.json"
+              },
+              "route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_author-onboarding-and-royalty_bill-2_2_98ec762c87c0.json"
+              },
+              "route_request_request_subscription-payment_column-discontinued-refund_bill_3": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_column-discontinued-refund_bill_3_c360ff844b62.json"
+              },
+              "route_request_request_subscription-payment_subscribe-and-open_bill_4": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_4_b80384641282.json"
+              },
+              "route_request_request_subscription-payment_subscribe-with-prepaid_bill_5": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill_5_0e01cd9a0270.json"
+              },
+              "route_request_request_subscription-payment_unpaid-at-deadline_bill_6": {
+                "$ref": "../components/examples/route_request_request_subscription-payment_unpaid-at-deadline_bill_6_5e772bd332e4.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_subscription-payment.json"
+            }
+          }
+        },
+        "description": "发起订阅款申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起订阅款申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

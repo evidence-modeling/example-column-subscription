@@ -1,0 +1,51 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/editor-performances/{contractId}",
+          "templated": true
+        }
+      },
+      "cycle_label": "2026-Q3",
+      "id": "editor-goal-and-weekly-review-agree-performance",
+      "signed_at": "2026-08-01T10:00:00Z"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "cycle_label": {
+      "description": "编辑绩效考核周期标识（如 2026-Q3）",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "signed_at",
+    "cycle_label",
+    "_links"
+  ],
+  "type": "object"
+}

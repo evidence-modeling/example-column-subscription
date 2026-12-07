@@ -1,0 +1,142 @@
+{
+  "post": {
+    "operationId": "requestRequestEditorialGoal",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+              "$ref": "../components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_bfed7de1f282.json"
+            },
+            "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+              "$ref": "../components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_c074c9a1456e.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "column_id": {
+                "description": "编辑负责推进的专栏编号",
+                "type": "string"
+              },
+              "target_launched_chapters": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "编辑自主设定的季度计划上线章节数"
+              }
+            },
+            "required": [
+              "column_id",
+              "target_launched_chapters"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1": {
+                "$ref": "../components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_489f58b9aa43.json"
+              },
+              "route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2": {
+                "$ref": "../components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_0422f24a609d.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_editorial-goal.json"
+            }
+          }
+        },
+        "description": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起编辑季度目标申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

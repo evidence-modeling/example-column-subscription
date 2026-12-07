@@ -1,0 +1,35 @@
+{
+  "description": "平台签约方向签约作者发出第2章《章节交稿申请》。",
+  "summary": "editor-goal-and-weekly-review#deliver-ch2-req",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-manuscript-delivery": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "name": "thing.chapter",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+        "templated": true
+      }
+    },
+    "chapter_id": "chapter-cn-02",
+    "chapter_index": 2,
+    "expired_at": "2026-08-15T09:00:00Z",
+    "id": "editor-goal-and-weekly-review-deliver-ch2-req",
+    "started_at": "2026-08-08T09:00:00Z"
+  }
+}

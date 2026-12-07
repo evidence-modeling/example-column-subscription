@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-08-06T12:00:00Z",
+      "id": "author-onboarding-and-royalty-pay-advance",
+      "paid_minor": 1500
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "paid_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "实付预付稿费金额，单位为人民币分"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "paid_minor",
+    "_links"
+  ],
+  "type": "object"
+}
