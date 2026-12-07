@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.unauthorized
-  x-evidence-asof: {{asOf_26}}
+  x-evidence-asof: {{asOf_9}}
 }
 
 body:json {
@@ -30,7 +30,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_30_2")]]));
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_35_2")]]));
 }
 
 settings {

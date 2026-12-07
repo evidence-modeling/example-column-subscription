@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
-  x-evidence-asof: {{asOf_9}}
+  x-evidence-asof: {{asOf_20}}
 }
 
 body:json {
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_104_22_1: res.body?.id
-  address_104_22: req.getUrl()
-  address_104_22_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
-  identity_104_22: res.body?.id
+  capture_119_22_1: res.body?.id
+  address_119_22: req.getUrl()
+  address_119_22_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
+  identity_119_22: res.body?.id
 }
 
 assert {
@@ -39,21 +39,21 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_104_21")], ["deduct_minor", JSON.parse("3900")]]));
-  const value = bru.getVar("address_104_12_2");
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_119_21")], ["deduct_minor", JSON.parse("3900")]]));
+  const value = bru.getVar("address_119_12_2");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-prepaid-deduction target");
   if (templated) {
-    const parameters = {"contractId":"capture_104_12_1"};
+    const parameters = {"contractId":"capture_119_12_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_104_12");
+  const base = bru.getVar("address_119_12");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -87,7 +87,7 @@ tests {
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
   test("$[\"bill_id\"]", function () {
-    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_104_21"));
+    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_119_21"));
   });
 }
 

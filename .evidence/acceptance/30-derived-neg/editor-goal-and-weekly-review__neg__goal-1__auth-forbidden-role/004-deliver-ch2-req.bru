@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_70_4_1: res.body?.id
-  address_70_4: req.getUrl()
-  address_70_4_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
-  identity_70_4: res.body?.id
+  capture_85_4_1: res.body?.id
+  address_85_4: req.getUrl()
+  address_85_4_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
+  identity_85_4: res.body?.id
 }
 
 assert {
@@ -40,21 +40,21 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_70_1_1");
+  const value = bru.getVar("address_85_1_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/author-creations/{contractId}/manuscript-deliveries";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-manuscript-delivery target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_70_1_1"};
+    const parameters = {"contractId":"capture_85_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_70_1");
+  const base = bru.getVar("address_85_1");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "requestRequestPrepaidDeduction",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "confirmConfirmationPrepaidFunding",
     "requestRequestSubscriptionPayment",
@@ -10,10 +10,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-with-prepaid",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 6,
     "stepRef": "subscribe-with-prepaid#deduct-1",
-    "bruFile": "00-smoke/flow-003/006-deduct-1.bru",
+    "bruFile": "10-happy-path/flow-002/006-deduct-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -112,16 +112,16 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-003/001-open-account.bru",
-      "00-smoke/flow-003/002-request-funding.bru",
-      "00-smoke/flow-003/003-confirm-funding.bru",
-      "00-smoke/flow-003/004-subscribe-1.bru",
-      "00-smoke/flow-003/005-bill-1.bru",
-      "00-smoke/flow-003/006-deduct-1.bru"
+      "10-happy-path/flow-002/001-open-account.bru",
+      "10-happy-path/flow-002/002-request-funding.bru",
+      "10-happy-path/flow-002/003-confirm-funding.bru",
+      "10-happy-path/flow-002/004-subscribe-1.bru",
+      "10-happy-path/flow-002/005-bill-1.bru",
+      "10-happy-path/flow-002/006-deduct-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-open-account.bru 00-smoke/flow-003/002-request-funding.bru 00-smoke/flow-003/003-confirm-funding.bru 00-smoke/flow-003/004-subscribe-1.bru 00-smoke/flow-003/005-bill-1.bru 00-smoke/flow-003/006-deduct-1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-open-account.bru 10-happy-path/flow-002/002-request-funding.bru 10-happy-path/flow-002/003-confirm-funding.bru 10-happy-path/flow-002/004-subscribe-1.bru 10-happy-path/flow-002/005-bill-1.bru 10-happy-path/flow-002/006-deduct-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "rule__rule.prepaid-balance-sufficient__insufficient-deduction",

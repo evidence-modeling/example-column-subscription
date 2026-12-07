@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
-  x-evidence-asof: {{asOf_29}}
+  x-evidence-asof: {{asOf_33}}
 }
 
 body:json {
@@ -26,8 +26,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_106_25_1: res.body?.id
-  identity_106_25: res.body?.id
+  capture_121_25_1: res.body?.id
+  identity_121_25: res.body?.id
 }
 
 assert {
@@ -43,20 +43,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_106_4_3");
+  const value = bru.getVar("address_121_4_3");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-royalty-settlement target");
   if (templated) {
-    const parameters = {"contractId":"capture_106_4_1"};
+    const parameters = {"contractId":"capture_121_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_106_4");
+  const base = bru.getVar("address_121_4");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

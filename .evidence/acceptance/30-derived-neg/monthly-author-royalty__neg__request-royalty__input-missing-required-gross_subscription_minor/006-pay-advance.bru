@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
-  x-evidence-asof: {{asOf_22}}
+  x-evidence-asof: {{asOf_16}}
 }
 
 body:json {
@@ -24,7 +24,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_103_6: res.body?.id
+  identity_118_6: res.body?.id
 }
 
 assert {
@@ -34,21 +34,21 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_103_5_1");
+  const value = bru.getVar("address_118_5_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/author-creations/{contractId}/advance-payment/confirmation";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-advance-payment target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_103_4_1"};
+    const parameters = {"contractId":"capture_118_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_103_5");
+  const base = bru.getVar("address_118_5");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

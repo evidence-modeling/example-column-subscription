@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "requestRequestAccess",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [
     "confirmConfirmationSubscriptionPayment"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-and-open",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "stepSeq": 9,
     "stepRef": "subscribe-and-open#open",
-    "bruFile": "10-happy-path/flow-002/009-open.bru",
+    "bruFile": "00-smoke/flow-003/009-open.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -112,19 +112,19 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-subscribe.bru",
-      "10-happy-path/flow-002/002-bill.bru",
-      "10-happy-path/flow-002/003-mandate.bru",
-      "10-happy-path/flow-002/004-authorize-debit.bru",
-      "10-happy-path/flow-002/005-authorize.bru",
-      "10-happy-path/flow-002/006-instruct.bru",
-      "10-happy-path/flow-002/007-transfer.bru",
-      "10-happy-path/flow-002/008-post.bru",
-      "10-happy-path/flow-002/009-open.bru"
+      "00-smoke/flow-003/001-subscribe.bru",
+      "00-smoke/flow-003/002-bill.bru",
+      "00-smoke/flow-003/003-mandate.bru",
+      "00-smoke/flow-003/004-authorize-debit.bru",
+      "00-smoke/flow-003/005-authorize.bru",
+      "00-smoke/flow-003/006-instruct.bru",
+      "00-smoke/flow-003/007-transfer.bru",
+      "00-smoke/flow-003/008-post.bru",
+      "00-smoke/flow-003/009-open.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe.bru 10-happy-path/flow-002/002-bill.bru 10-happy-path/flow-002/003-mandate.bru 10-happy-path/flow-002/004-authorize-debit.bru 10-happy-path/flow-002/005-authorize.bru 10-happy-path/flow-002/006-instruct.bru 10-happy-path/flow-002/007-transfer.bru 10-happy-path/flow-002/008-post.bru 10-happy-path/flow-002/009-open.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru 00-smoke/flow-003/004-authorize-debit.bru 00-smoke/flow-003/005-authorize.bru 00-smoke/flow-003/006-instruct.bru 00-smoke/flow-003/007-transfer.bru 00-smoke/flow-003/008-post.bru 00-smoke/flow-003/009-open.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__open__auth-forbidden-role",

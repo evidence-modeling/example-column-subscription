@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "requestRequestTransfer",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [
     "confirmConfirmationAuthorization"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-and-open",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "stepSeq": 6,
     "stepRef": "subscribe-and-open#instruct",
-    "bruFile": "10-happy-path/flow-002/006-instruct.bru",
+    "bruFile": "00-smoke/flow-003/006-instruct.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -114,16 +114,16 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-subscribe.bru",
-      "10-happy-path/flow-002/002-bill.bru",
-      "10-happy-path/flow-002/003-mandate.bru",
-      "10-happy-path/flow-002/004-authorize-debit.bru",
-      "10-happy-path/flow-002/005-authorize.bru",
-      "10-happy-path/flow-002/006-instruct.bru"
+      "00-smoke/flow-003/001-subscribe.bru",
+      "00-smoke/flow-003/002-bill.bru",
+      "00-smoke/flow-003/003-mandate.bru",
+      "00-smoke/flow-003/004-authorize-debit.bru",
+      "00-smoke/flow-003/005-authorize.bru",
+      "00-smoke/flow-003/006-instruct.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe.bru 10-happy-path/flow-002/002-bill.bru 10-happy-path/flow-002/003-mandate.bru 10-happy-path/flow-002/004-authorize-debit.bru 10-happy-path/flow-002/005-authorize.bru 10-happy-path/flow-002/006-instruct.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru 00-smoke/flow-003/004-authorize-debit.bru 00-smoke/flow-003/005-authorize.bru 00-smoke/flow-003/006-instruct.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__instruct__auth-forbidden-role",

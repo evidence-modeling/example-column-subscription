@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "signContractPaymentMandate",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [
     "requestRequestSubscriptionPayment"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-and-open",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "stepSeq": 3,
     "stepRef": "subscribe-and-open#mandate",
-    "bruFile": "10-happy-path/flow-002/003-mandate.bru",
+    "bruFile": "00-smoke/flow-003/003-mandate.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -88,13 +88,13 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-subscribe.bru",
-      "10-happy-path/flow-002/002-bill.bru",
-      "10-happy-path/flow-002/003-mandate.bru"
+      "00-smoke/flow-003/001-subscribe.bru",
+      "00-smoke/flow-003/002-bill.bru",
+      "00-smoke/flow-003/003-mandate.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe.bru 10-happy-path/flow-002/002-bill.bru 10-happy-path/flow-002/003-mandate.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__mandate__auth-forbidden-role",

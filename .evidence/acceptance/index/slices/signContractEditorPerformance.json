@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "signContractEditorPerformance",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
-    "flowFolder": "00-smoke/flow-004",
+    "flowFolder": "10-happy-path/flow-003",
     "stepSeq": 6,
     "stepRef": "editor-goal-and-weekly-review#agree-performance",
-    "bruFile": "00-smoke/flow-004/006-agree-performance.bru",
+    "bruFile": "10-happy-path/flow-003/006-agree-performance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -86,16 +86,16 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-004",
+    "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-004/001-sign-author.bru",
-      "00-smoke/flow-004/002-deliver-ch1-req.bru",
-      "00-smoke/flow-004/003-deliver-ch1.bru",
-      "00-smoke/flow-004/004-deliver-ch2-req.bru",
-      "00-smoke/flow-004/005-deliver-ch2.bru",
-      "00-smoke/flow-004/006-agree-performance.bru"
+      "10-happy-path/flow-003/001-sign-author.bru",
+      "10-happy-path/flow-003/002-deliver-ch1-req.bru",
+      "10-happy-path/flow-003/003-deliver-ch1.bru",
+      "10-happy-path/flow-003/004-deliver-ch2-req.bru",
+      "10-happy-path/flow-003/005-deliver-ch2.bru",
+      "10-happy-path/flow-003/006-agree-performance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-sign-author.bru 00-smoke/flow-004/002-deliver-ch1-req.bru 00-smoke/flow-004/003-deliver-ch1.bru 00-smoke/flow-004/004-deliver-ch2-req.bru 00-smoke/flow-004/005-deliver-ch2.bru 00-smoke/flow-004/006-agree-performance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-sign-author.bru 10-happy-path/flow-003/002-deliver-ch1-req.bru 10-happy-path/flow-003/003-deliver-ch1.bru 10-happy-path/flow-003/004-deliver-ch2-req.bru 10-happy-path/flow-003/005-deliver-ch2.bru 10-happy-path/flow-003/006-agree-performance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role",
