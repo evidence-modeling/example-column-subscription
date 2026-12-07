@@ -52,12 +52,44 @@
     "method": "GET",
     "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
     "entityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "responseShape": "item",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "9caeefc3-5421-5800-936a-9f5a1b8db802"
+      ],
+      "entityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "causalPredecessors": [
+    "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

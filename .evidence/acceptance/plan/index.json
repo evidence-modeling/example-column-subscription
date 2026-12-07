@@ -81,14 +81,66 @@
       "asOf": "x-evidence-asof"
     },
     "pipelineOrder": [
-      "Match method and path; otherwise 404 route.missing.",
-      "Check the caller against allowedRoles before parsing or validating input; otherwise 403 role.forbidden.",
-      "Reject id and server-owned fields with 422 input.forbiddenField (error: INVALID_INPUT).",
-      "Reject missing required fields, unknown properties, invalid values or an invalid clock with 422 input.invalid (error: INVALID_INPUT).",
-      "Resolve causal parents (404 resource.missing) and enforce state, singleton and breach-branch constraints (409 state.conflict).",
-      "Evaluate CEL guards, derivations and invariants, and resolve capabilities against the injected asOf; use the operation’s declared 409/422 responses."
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": 403,
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
     ],
     "hypermedia": {
+      "format": "hal",
       "mediaType": "application/hal+json",
       "actionContainer": "_links",
       "curie": {
@@ -104,7 +156,16 @@
         "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
       ]
     },
-    "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state between requests in the same flow."
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
+      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
   },
   "queue": [
     {

@@ -61,12 +61,32 @@
     "method": "GET",
     "path": "/sample-manuscripts/{sampleManuscriptId}",
     "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
     "responseShape": "item",
     "allowedRoles": [
       "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [
+    "5f5bb769-3754-5080-938a-96f71b415ada"
+  ],
+  "causalPredecessors": [
+    "5f5bb769-3754-5080-938a-96f71b415ada"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

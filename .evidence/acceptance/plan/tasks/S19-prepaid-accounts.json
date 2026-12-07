@@ -53,12 +53,28 @@
     "method": "GET",
     "path": "/prepaid-accounts/{contractId}",
     "entityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+    "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
     "responseShape": "item",
     "allowedRoles": [
       "460a00e3-220a-54de-92eb-b71ef5a84d48",
       "b6dce689-1812-5587-91fb-5e8f6539b7e1"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [],
+  "causalPredecessors": [],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

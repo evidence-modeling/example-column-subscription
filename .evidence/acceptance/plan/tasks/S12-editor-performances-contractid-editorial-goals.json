@@ -62,12 +62,35 @@
     "method": "GET",
     "path": "/editorial-goal-requests/{editorialGoalRequestId}",
     "entityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
     "responseShape": "item",
     "allowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [
+    "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+    "7a179103-bcba-540b-ac33-c98d53973c2b",
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f"
+  ],
+  "causalPredecessors": [
+    "7a179103-bcba-540b-ac33-c98d53973c2b",
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

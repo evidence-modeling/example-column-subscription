@@ -21,8 +21,18 @@
       "method": "GET",
       "path": "/publishers",
       "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "collection",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "self"
       ],
@@ -34,8 +44,18 @@
       "method": "GET",
       "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
       "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "collection",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "self"
       ],
@@ -47,8 +67,18 @@
       "method": "GET",
       "path": "/publishers/{publisherId}/columns",
       "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "collection",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "self"
       ],
@@ -60,8 +90,18 @@
       "method": "GET",
       "path": "/publishers/{publisherId}",
       "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "item",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "ev:child-columns",
         "self"
@@ -74,8 +114,18 @@
       "method": "GET",
       "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
       "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "item",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "self"
       ],
@@ -87,8 +137,18 @@
       "method": "GET",
       "path": "/publishers/{publisherId}/columns/{columnId}",
       "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "responseShape": "item",
       "allowedRoles": [],
+      "cacheContract": {
+        "cacheControl": "private, no-cache",
+        "vary": [
+          "Accept",
+          "Authorization",
+          "x-evidence-role"
+        ],
+        "supportsEtag": true
+      },
       "outgoingLinks": [
         "ev:child-chapters",
         "self"

@@ -84,12 +84,45 @@
     "method": "GET",
     "path": "/author-creations/{contractId}",
     "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "responseShape": "item",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+      ],
+      "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+    "7a179103-bcba-540b-ac33-c98d53973c2b",
+    "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+  ],
+  "causalPredecessors": [
+    "7a179103-bcba-540b-ac33-c98d53973c2b",
+    "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

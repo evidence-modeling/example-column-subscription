@@ -878,7 +878,25 @@
                 }
               }
             },
-            "description": "读取资源详情"
+            "description": "读取资源详情",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -1283,6 +1301,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1364,7 +1390,60 @@
                 }
               }
             },
-            "description": "读取资源详情"
+            "description": "读取资源详情",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -1505,7 +1584,25 @@
                 }
               }
             },
-            "description": "读取资源详情"
+            "description": "读取资源详情",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -1741,6 +1838,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "如果当前表示的 ETag 匹配，则返回 304。",
+            "in": "header",
+            "name": "If-None-Match",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1788,7 +1893,60 @@
                 }
               }
             },
-            "description": "读取资源详情"
+            "description": "读取资源详情",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "表示未修改；不返回响应体",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "ETag": {
+                "description": "表示验证器；可在 If-None-Match 中使用。",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -1877,7 +2035,25 @@
                 }
               }
             },
-            "description": "读取资源详情"
+            "description": "读取资源详情",
+            "headers": {
+              "Cache-Control": {
+                "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+                "required": true,
+                "schema": {
+                  "const": "private, no-cache",
+                  "type": "string"
+                }
+              },
+              "Vary": {
+                "description": "影响响应选择的请求头（字段名不区分大小写）。",
+                "required": true,
+                "schema": {
+                  "example": "Accept, Authorization, x-evidence-role",
+                  "type": "string"
+                }
+              }
+            }
           },
           "403": {
             "content": {

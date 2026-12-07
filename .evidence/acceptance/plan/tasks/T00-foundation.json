@@ -7,7 +7,8 @@
     "Persistence & Ledger Isolation: persist facts with causal parent IDs and provide a test-only reset or isolated ledger per flow.",
     "RequestContext: inject caller roles and ISO-8601 asOf from the test headers; in production use authenticated roles and the system clock. Evaluate rules against asOf, not Date.now().",
     "Auth-First Strict Validation: follow contract.pipelineOrder and enforce additionalProperties: false with distinct forbiddenField and invalid errors.",
-    "Unified Hypermedia Serializer: follow contract.hypermedia for Location, resource identity, CURIEs and state-, role- and time-dependent navigation."
+    "Unified Hypermedia Serializer: follow contract.hypermedia for Location, resource identity, CURIEs and state-, role- and time-dependent navigation.",
+    "HTTP Cache Headers: enforce contract.backend.httpCaching and the GET cacheContract from each task."
   ],
   "doneCriteria": [
     "Programmatic tests demonstrate ledger isolation and causal lineage.",

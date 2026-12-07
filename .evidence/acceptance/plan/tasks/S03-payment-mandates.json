@@ -58,12 +58,28 @@
     "method": "GET",
     "path": "/payment-mandates/{contractId}",
     "entityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
     "responseShape": "item",
     "allowedRoles": [
       "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
       "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [],
+  "causalPredecessors": [],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

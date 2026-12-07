@@ -57,12 +57,44 @@
     "method": "GET",
     "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
     "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
     "responseShape": "item",
     "allowedRoles": [
       "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
       "91489615-bde4-5900-a033-1d89eca8a587"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+      ],
+      "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+    "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+  ],
+  "causalPredecessors": [
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+    "f7a25ae1-f192-5c1d-8968-8a2cde8b8131"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

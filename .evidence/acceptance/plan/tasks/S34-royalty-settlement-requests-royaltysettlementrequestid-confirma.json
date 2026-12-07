@@ -52,12 +52,44 @@
     "method": "GET",
     "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
     "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "responseShape": "item",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+      ],
+      "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+  ],
+  "causalPredecessors": [
+    "9caeefc3-5421-5800-936a-9f5a1b8db802",
+    "a83ba6bc-3131-57dd-af71-9413845ad3dd"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",

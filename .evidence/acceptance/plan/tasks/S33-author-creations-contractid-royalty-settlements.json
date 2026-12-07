@@ -80,12 +80,36 @@
     "method": "GET",
     "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
     "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
     "responseShape": "item",
     "allowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "11f5265c-d1c6-566f-a963-c40e60f64626"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
   },
+  "concurrency": {
+    "shape": "collection"
+  },
+  "lineageRefs": [
+    "052d19e6-cf20-5983-b576-c86b86b5be5d",
+    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "causalPredecessors": [
+    "052d19e6-cf20-5983-b576-c86b86b5be5d",
+    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "capabilities": [],
   "outgoingLinks": [
     "self",
     "curies",
