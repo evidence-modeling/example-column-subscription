@@ -26,13 +26,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["confirmed_at", JSON.parse("\"forged-value\"")], ["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_97_10")], ["refunded_minor", JSON.parse("3900")]]));
-}
-
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["confirmed_at", JSON.parse("\"forged-value\"")], ["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_97_10")], ["refunded_minor", JSON.parse("3900")]]));
 }
 
 settings {

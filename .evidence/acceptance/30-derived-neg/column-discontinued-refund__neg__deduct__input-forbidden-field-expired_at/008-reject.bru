@@ -25,13 +25,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_62_4")], ["deduct_minor", JSON.parse("3900")], ["expired_at", JSON.parse("\"forged-value\"")]]));
-}
-
 assert {
   res.status: eq 422
   res.body?.code: eq "input.forbiddenField"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_62_4")], ["deduct_minor", JSON.parse("3900")], ["expired_at", JSON.parse("\"forged-value\"")]]));
 }
 
 settings {

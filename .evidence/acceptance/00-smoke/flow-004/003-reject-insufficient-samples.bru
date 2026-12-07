@@ -29,6 +29,12 @@ body:json {
   }
 }
 
+assert {
+  res.status: eq 422
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.sample-count-threshold"
+}
+
 script:pre-request {
   const value = bru.getVar("address_4_2_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
@@ -53,12 +59,6 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
-}
-
-assert {
-  res.status: eq 422
-  res.body?.code: eq "guard.rejected"
-  res.body?.failedRuleRef: eq "rule.sample-count-threshold"
 }
 
 settings {

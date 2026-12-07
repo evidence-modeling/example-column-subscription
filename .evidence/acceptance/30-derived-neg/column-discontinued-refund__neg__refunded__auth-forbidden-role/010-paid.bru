@@ -21,6 +21,16 @@ body:json {
   {}
 }
 
+vars:post-response {
+  identity_95_10: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-07-10T09:25:00Z"
+  res.body?.paid_minor: eq 3900
+}
+
 script:pre-request {
   const value = bru.getVar("address_95_4_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
@@ -45,16 +55,6 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
-}
-
-vars:post-response {
-  identity_95_10: res.body?.id
-}
-
-assert {
-  res.status: eq 201
-  res.body?.confirmed_at: eq "2026-07-10T09:25:00Z"
-  res.body?.paid_minor: eq 3900
 }
 
 tests {

@@ -25,13 +25,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-architecture\"")], ["payment_confirmation_id", bru.getVar("identity_91_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
-}
-
 assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-architecture\"")], ["payment_confirmation_id", bru.getVar("identity_91_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
 }
 
 settings {

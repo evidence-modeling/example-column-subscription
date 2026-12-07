@@ -24,13 +24,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["payment_confirmation_id", bru.getVar("identity_92_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
-}
-
 assert {
   res.status: eq 422
   res.body?.code: eq "input.invalid"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["payment_confirmation_id", bru.getVar("identity_92_10")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
 }
 
 settings {

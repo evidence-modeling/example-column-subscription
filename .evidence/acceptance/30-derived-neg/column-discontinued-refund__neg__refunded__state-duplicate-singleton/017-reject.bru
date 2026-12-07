@@ -25,13 +25,13 @@ body:json {
   }
 }
 
-script:pre-request {
-  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_99_10")], ["refunded_minor", JSON.parse("3900")]]));
-}
-
 assert {
   res.status: eq 409
   res.body?.code: eq "state.conflict"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_99_10")], ["refunded_minor", JSON.parse("3900")]]));
 }
 
 settings {
