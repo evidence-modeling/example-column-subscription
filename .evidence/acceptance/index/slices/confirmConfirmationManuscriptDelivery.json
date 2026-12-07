@@ -1,0 +1,224 @@
+{
+  "sliceKey": "confirmConfirmationManuscriptDelivery",
+  "tier": "smoke",
+  "dependsOn": [
+    "requestRequestManuscriptDelivery"
+  ],
+  "dependsOnDomainSeeds": true,
+  "introducedIn": {
+    "flowId": "editor-goal-and-weekly-review",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 8,
+    "stepRef": "editor-goal-and-weekly-review#deliver-ch1",
+    "bruFile": "00-smoke/flow-002/008-deliver-ch1.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "method": "POST",
+    "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+    "itemPath": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+    "entityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记章节交稿确认",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "chapter_id",
+        "reason": "derived"
+      },
+      {
+        "name": "chapter_index",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "method": "GET",
+    "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+    "entityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "responseShape": "item",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
+  },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "8e037162-f67a-523a-bef6-583816db1dea"
+      ],
+      "entityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+    "8e037162-f67a-523a-bef6-583816db1dea",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "causalPredecessors": [
+    "8e037162-f67a-523a-bef6-583816db1dea",
+    "9caeefc3-5421-5800-936a-9f5a1b8db802"
+  ],
+  "capabilities": [],
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:subject",
+    "ev:request",
+    "ev:contract",
+    "ev:confirm-weekly-review"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetRouteId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "rel": "ev:confirm-weekly-review",
+      "templateKey": "confirm-weekly-review",
+      "title": "登记周度进度核验确认",
+      "target": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "verified_chapters_count",
+          "prompt": "核验已交稿章数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "on_track",
+          "prompt": "进度是否达标",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetRouteId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "rel": "ev:confirm-weekly-review",
+      "templateKey": "confirm-weekly-review",
+      "title": "登记周度进度核验确认",
+      "target": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "verified_chapters_count",
+          "prompt": "核验已交稿章数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "on_track",
+          "prompt": "进度是否达标",
+          "required": true
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.manuscript-delivery-chapter",
+      "kind": "derivation",
+      "label": "交稿确认沿用申请指定的章节编号",
+      "targetAttr": "chapter_id",
+      "expression": "req.chapter_id"
+    },
+    {
+      "id": "rule.manuscript-delivery-completed",
+      "kind": "completion",
+      "label": "作者按约定章节在截止时间前完成交稿",
+      "targetAttr": null,
+      "expression": "confirmation.chapter_id == req.chapter_id && confirmation.chapter_index == req.chapter_index && confirmation.confirmed_at >= req.started_at && confirmation.confirmed_at <= req.expired_at"
+    },
+    {
+      "id": "rule.manuscript-delivery-index",
+      "kind": "derivation",
+      "label": "交稿确认沿用申请指定的章节序号",
+      "targetAttr": "chapter_index",
+      "expression": "req.chapter_index"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-agree-performance.bru",
+      "00-smoke/flow-002/002-goal-1.bru",
+      "00-smoke/flow-002/003-goal-1-rejected.bru",
+      "00-smoke/flow-002/004-goal-2.bru",
+      "00-smoke/flow-002/005-goal-2-approved.bru",
+      "00-smoke/flow-002/006-sign-author.bru",
+      "00-smoke/flow-002/007-deliver-ch1-req.bru",
+      "00-smoke/flow-002/008-deliver-ch1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru 00-smoke/flow-002/007-deliver-ch1-req.bru 00-smoke/flow-002/008-deliver-ch1.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "11f5265c-d1c6-566f-a963-c40e60f64626",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id",
+        "rule": "input.forbidden_field",
+        "key": "chapter_id",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

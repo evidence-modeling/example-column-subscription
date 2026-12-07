@@ -1,0 +1,178 @@
+{
+  "sliceKey": "requestRequestTransfer",
+  "tier": "smoke",
+  "dependsOn": [
+    "confirmConfirmationAuthorization"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "subscribe-and-open",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 6,
+    "stepRef": "subscribe-and-open#instruct",
+    "bruFile": "00-smoke/flow-001/006-instruct.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+    "method": "POST",
+    "path": "/payment-mandates/{contractId}/transfer",
+    "itemPath": "/transfer-requests/{transferRequestId}",
+    "entityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起代付指令，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+    "method": "GET",
+    "path": "/transfer-requests/{transferRequestId}",
+    "entityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+    "responseShape": "item",
+    "allowedRoles": [
+      "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
+  },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "33aba223-16cb-5551-95e3-9a7657fe9036"
+      ],
+      "entityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "33aba223-16cb-5551-95e3-9a7657fe9036",
+    "3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
+  ],
+  "causalPredecessors": [
+    "33aba223-16cb-5551-95e3-9a7657fe9036",
+    "3cb14aa1-30f3-58e5-b20e-6fccf7481e36"
+  ],
+  "capabilities": [],
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-transfer"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "targetRouteId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "rel": "ev:confirm-transfer",
+      "templateKey": "confirm-transfer",
+      "title": "登记代付支付凭证",
+      "target": "/payment-mandates/{contractId}/transfer/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "targetRouteId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "rel": "ev:confirm-transfer",
+      "templateKey": "confirm-transfer",
+      "title": "登记代付支付凭证",
+      "target": "/payment-mandates/{contractId}/transfer/confirmation",
+      "contentType": "application/json",
+      "properties": [],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.transfer-deadline",
+      "kind": "derivation",
+      "label": "代付指令自发起起 24 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"24h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-subscribe.bru",
+      "00-smoke/flow-001/002-bill.bru",
+      "00-smoke/flow-001/003-mandate.bru",
+      "00-smoke/flow-001/004-authorize-debit.bru",
+      "00-smoke/flow-001/005-authorize.bru",
+      "00-smoke/flow-001/006-instruct.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-subscribe.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-mandate.bru 00-smoke/flow-001/004-authorize-debit.bru 00-smoke/flow-001/005-authorize.bru 00-smoke/flow-001/006-instruct.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "subscribe-and-open__neg__instruct__auth-forbidden-role",
+        "folder": "30-derived-neg/subscribe-and-open__neg__instruct__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#instruct",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__instruct__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/subscribe-and-open__neg__instruct__input-forbidden-field-expired_at",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#instruct",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "subscribe-and-open__neg__instruct__state-duplicate-singleton",
+        "folder": "30-derived-neg/subscribe-and-open__neg__instruct__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#instruct",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

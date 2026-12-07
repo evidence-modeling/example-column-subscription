@@ -1,0 +1,274 @@
+{
+  "sliceKey": "requestRequestDiscontinuationRefund",
+  "tier": "smoke",
+  "dependsOn": [
+    "confirmConfirmationAccess",
+    "confirmConfirmationSubscriptionPayment",
+    "signContractSubscription"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "column-discontinued-refund",
+    "flowFolder": "00-smoke/flow-003",
+    "stepSeq": 15,
+    "stepRef": "column-discontinued-refund#request-refund",
+    "bruFile": "00-smoke/flow-003/015-request-refund.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "method": "POST",
+    "path": "/subscriptions/{contractId}/discontinuation-refund",
+    "itemPath": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+    "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起专栏断更退款申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ],
+    "callerFields": [
+      {
+        "name": "column_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "payment_confirmation_id",
+        "required": true,
+        "type": "id"
+      },
+      {
+        "name": "reason",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "refund_due_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "method": "GET",
+    "path": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+    "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+    "responseShape": "item",
+    "allowedRoles": [
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": false
+    }
+  },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+      ],
+      "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+    "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+  ],
+  "causalPredecessors": [
+    "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+    "84ada3a1-7c62-58ac-b6a7-ac699c065298"
+  ],
+  "capabilities": [],
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-discontinuation-refund"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "targetRouteId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
+      "rel": "ev:confirm-discontinuation-refund",
+      "templateKey": "confirm-discontinuation-refund",
+      "title": "登记断更退款及免付回执",
+      "target": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "refunded_minor",
+          "prompt": "实退金额",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "free_reaccess_eligible",
+          "prompt": "再次上架免费阅读资格",
+          "required": true
+        },
+        {
+          "name": "original_payment_id",
+          "prompt": "原订阅款到账确认编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "targetRouteId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
+      "rel": "ev:confirm-discontinuation-refund",
+      "templateKey": "confirm-discontinuation-refund",
+      "title": "登记断更退款及免付回执",
+      "target": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "refunded_minor",
+          "prompt": "实退金额",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "free_reaccess_eligible",
+          "prompt": "再次上架免费阅读资格",
+          "required": true
+        },
+        {
+          "name": "original_payment_id",
+          "prompt": "原订阅款到账确认编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.discontinuation-refund-amount",
+      "kind": "derivation",
+      "label": "断更应退金额等于读者实付订阅款",
+      "targetAttr": "refund_due_minor",
+      "expression": "payment.paid_minor"
+    },
+    {
+      "id": "rule.discontinuation-refund-breach",
+      "kind": "breach",
+      "label": "断更退款超过 7 天时限仍未履约即触及终极诉讼边界",
+      "targetAttr": null,
+      "expression": "asOf > req.expired_at && !refunds.exists(r, r.confirmed_at >= req.started_at && r.confirmed_at <= req.expired_at && r.refunded_minor == req.refund_due_minor && r.free_reaccess_eligible == true)"
+    },
+    {
+      "id": "rule.discontinuation-refund-deadline",
+      "kind": "derivation",
+      "label": "断更退款申请自发起起 7 天内完成退款",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"168h\")"
+    },
+    {
+      "id": "rule.discontinuation-refund-eligible",
+      "kind": "eligibility",
+      "label": "断更退款申请须对应已订阅专栏与真实到账确认",
+      "targetAttr": null,
+      "expression": "req.column_id == subscription.column_id && req.payment_confirmation_id == payment.id"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-003",
+    "prefixFiles": [
+      "00-smoke/flow-003/001-sign-author.bru",
+      "00-smoke/flow-003/002-deliver-ch2-req.bru",
+      "00-smoke/flow-003/003-subscribe.bru",
+      "00-smoke/flow-003/004-bill.bru",
+      "00-smoke/flow-003/005-open-account.bru",
+      "00-smoke/flow-003/006-request-funding.bru",
+      "00-smoke/flow-003/007-confirm-funding.bru",
+      "00-smoke/flow-003/008-deduct.bru",
+      "00-smoke/flow-003/009-deducted.bru",
+      "00-smoke/flow-003/010-paid.bru",
+      "00-smoke/flow-003/011-open.bru",
+      "00-smoke/flow-003/012-grant.bru",
+      "00-smoke/flow-003/013-breach-penalty.bru",
+      "00-smoke/flow-003/014-breach-penalty-paid.bru",
+      "00-smoke/flow-003/015-request-refund.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru 00-smoke/flow-003/008-deduct.bru 00-smoke/flow-003/009-deducted.bru 00-smoke/flow-003/010-paid.bru 00-smoke/flow-003/011-open.bru 00-smoke/flow-003/012-grant.bru 00-smoke/flow-003/013-breach-penalty.bru 00-smoke/flow-003/014-breach-penalty-paid.bru 00-smoke/flow-003/015-request-refund.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "column-discontinued-refund__neg__request-refund__auth-forbidden-role",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#request-refund",
+        "stepCount": 15,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__request-refund__input-missing-required-column_id",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-column_id",
+        "rule": "input.missing_required",
+        "key": "column_id",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#request-refund",
+        "stepCount": 15,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-column_id --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at",
+        "rule": "input.forbidden_field",
+        "key": "expired_at",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#request-refund",
+        "stepCount": 15,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "column-discontinued-refund__neg__request-refund__state-duplicate-singleton",
+        "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#request-refund",
+        "stepCount": 16,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

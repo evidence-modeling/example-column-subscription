@@ -1,0 +1,180 @@
+{
+  "sliceKey": "confirmConfirmationWeeklyReview",
+  "tier": "smoke",
+  "dependsOn": [
+    "confirmConfirmationManuscriptDelivery",
+    "requestRequestWeeklyReview"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "editor-goal-and-weekly-review",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 12,
+    "stepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+    "bruFile": "00-smoke/flow-002/012-weekly-review-confirm.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+    "method": "POST",
+    "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+    "itemPath": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+    "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记周度进度核验确认",
+    "allowedRoles": [
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ],
+    "callerFields": [
+      {
+        "name": "verified_chapters_count",
+        "required": true,
+        "type": "int"
+      },
+      {
+        "name": "on_track",
+        "required": true,
+        "type": "bool"
+      }
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
+    "method": "GET",
+    "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+    "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+    "responseShape": "item",
+    "allowedRoles": [
+      "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
+  },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+      ],
+      "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+    "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+  ],
+  "causalPredecessors": [
+    "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+    "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+    "fb3a4778-e8bc-5d25-b693-347e8cf0fbee"
+  ],
+  "capabilities": [],
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [
+    {
+      "id": "rule.weekly-review-evidence-backed",
+      "kind": "completion",
+      "label": "周度进度确认须引用真实交稿确认凭证且核验章数一致",
+      "targetAttr": null,
+      "expression": "size(deliveries) > 0 && review.verified_chapters_count == size(deliveries) && review.confirmed_at >= req.started_at && review.confirmed_at <= req.expired_at"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-agree-performance.bru",
+      "00-smoke/flow-002/002-goal-1.bru",
+      "00-smoke/flow-002/003-goal-1-rejected.bru",
+      "00-smoke/flow-002/004-goal-2.bru",
+      "00-smoke/flow-002/005-goal-2-approved.bru",
+      "00-smoke/flow-002/006-sign-author.bru",
+      "00-smoke/flow-002/007-deliver-ch1-req.bru",
+      "00-smoke/flow-002/008-deliver-ch1.bru",
+      "00-smoke/flow-002/009-deliver-ch2-req.bru",
+      "00-smoke/flow-002/010-deliver-ch2.bru",
+      "00-smoke/flow-002/011-weekly-review-req.bru",
+      "00-smoke/flow-002/012-weekly-review-confirm.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru 00-smoke/flow-002/007-deliver-ch1-req.bru 00-smoke/flow-002/008-deliver-ch1.bru 00-smoke/flow-002/009-deliver-ch2-req.bru 00-smoke/flow-002/010-deliver-ch2.bru 00-smoke/flow-002/011-weekly-review-req.bru 00-smoke/flow-002/012-weekly-review-confirm.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
+        "rule": "input.missing_required",
+        "key": "on_track",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at",
+        "rule": "input.forbidden_field",
+        "key": "confirmed_at",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at --env test --bail)"
+      },
+      {
+        "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton",
+        "rule": "state.duplicate_singleton",
+        "key": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

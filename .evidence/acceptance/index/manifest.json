@@ -1,0 +1,1086 @@
+{
+  "schemaVersion": "1.0",
+  "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
+    "acceptanceDir": ".evidence/acceptance",
+    "releaseDir": ".evidence/delivery/release",
+    "rulesDir": ".evidence/model/rules",
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
+  },
+  "model": {
+    "id": "column-subscription",
+    "name": "内容专栏订阅与第三方代付",
+    "version": "1.0.0",
+    "digest": "sha256:8a54e6a4488ff2257f8285e1d429727d09ca603219f46a78c0d45dcbbca343d5",
+    "hypermediaFormat": "hal",
+    "mediaType": "application/hal+json"
+  },
+  "env": {
+    "host": "http://localhost:8080",
+    "environment": "test"
+  },
+  "contexts": [
+    {
+      "id": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "kind": "fulfillment",
+      "name": "作者创作协议",
+      "routeCount": 19
+    },
+    {
+      "id": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "kind": "channel",
+      "name": "专栏立项磋商",
+      "routeCount": 6
+    },
+    {
+      "id": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "kind": "fulfillment",
+      "name": "内容订阅协议",
+      "routeCount": 14
+    },
+    {
+      "id": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "kind": "fulfillment",
+      "name": "编辑绩效约定",
+      "routeCount": 10
+    },
+    {
+      "id": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "kind": "capability",
+      "name": "预付费账户协议",
+      "routeCount": 10
+    },
+    {
+      "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "kind": "domain",
+      "name": "专栏出版",
+      "routeCount": 6
+    },
+    {
+      "id": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "kind": "capability",
+      "name": "第三方代付协议",
+      "routeCount": 10
+    }
+  ],
+  "tierCounts": {
+    "smoke": 4,
+    "happy": 1,
+    "authored_negative": 1,
+    "derived_negative": 93
+  },
+  "contract": {
+    "readOnlyPaths": [
+      ".evidence/"
+    ],
+    "avoidLoadingFullFiles": [
+      ".evidence/delivery/release/projection.json",
+      ".evidence/acceptance/evidence-acceptance.json"
+    ],
+    "requestContextHeaders": {
+      "role": "x-evidence-role",
+      "asOf": "x-evidence-asof"
+    },
+    "pipelineOrder": [
+      {
+        "step": 1,
+        "check": "route_match",
+        "status": 404,
+        "code": "route.missing"
+      },
+      {
+        "step": 2,
+        "check": "role_auth",
+        "status": 403,
+        "code": "role.forbidden",
+        "error": "role.forbidden"
+      },
+      {
+        "step": 3,
+        "check": "forbidden_fields",
+        "status": 422,
+        "code": "input.forbiddenField",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 4,
+        "check": "schema_validation",
+        "status": 422,
+        "code": "input.invalid",
+        "error": "INVALID_INPUT"
+      },
+      {
+        "step": 5,
+        "check": "parent_and_state",
+        "status": [
+          404,
+          409
+        ],
+        "codes": [
+          "resource.missing",
+          "state.conflict"
+        ]
+      },
+      {
+        "step": 6,
+        "check": "rules_and_capabilities",
+        "status": [
+          409,
+          422,
+          502,
+          503
+        ],
+        "codes": [
+          "guard.rejected",
+          "invariant.violated",
+          "derivation.failed",
+          "capability.rejected",
+          "capability.contractViolation",
+          "capability.missingProvider"
+        ]
+      }
+    ],
+    "hypermedia": {
+      "format": "hal",
+      "mediaType": "application/hal+json",
+      "actionContainer": "_links",
+      "curie": {
+        "name": "ev",
+        "href": "https://evidence.local/rels/{rel}",
+        "templated": true
+      },
+      "invariants": [
+        "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
+        "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
+        "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
+        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
+      ]
+    },
+    "backend": {
+      "immutability": "Append immutable business evidence. Record exceptions as new compensation or handoff facts, never edits to history.",
+      "instanceOwnership": "Bind the authenticated caller to the parties of the specific contract or inquiry. Verify parent-child ownership and keep causal parent instance IDs for navigation.",
+      "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
+      "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
+      "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
+      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
+    }
+  },
+  "domainResources": {
+    "contexts": [
+      {
+        "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "name": "专栏出版",
+        "rootRefs": [
+          "58c06595-1b31-5eb1-bbfa-655ee648ec13",
+          "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "method": "GET",
+        "path": "/publishers",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "collection",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "method": "GET",
+        "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "collection",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "method": "GET",
+        "path": "/publishers/{publisherId}/columns",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "collection",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "method": "GET",
+        "path": "/publishers/{publisherId}",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "item",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "ev:child-columns",
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "method": "GET",
+        "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "item",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      },
+      {
+        "id": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "method": "GET",
+        "path": "/publishers/{publisherId}/columns/{columnId}",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+        "responseShape": "item",
+        "allowedRoles": [],
+        "cacheContract": {
+          "cacheControl": "private, no-cache",
+          "vary": [
+            "Accept",
+            "Authorization",
+            "x-evidence-role"
+          ],
+          "supportsEtag": true
+        },
+        "outgoingLinks": [
+          "ev:child-chapters",
+          "self"
+        ],
+        "outgoingTemplates": [],
+        "outgoingAffordances": []
+      }
+    ],
+    "seeds": [
+      {
+        "ref": "subscribe-and-open#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "subscribe-and-open"
+        ]
+      },
+      {
+        "ref": "subscribe-and-open#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-history",
+        "dependsOn": [
+          "subscribe-and-open#register-publisher"
+        ],
+        "values": {
+          "id": "column-history",
+          "title": "历史专栏"
+        },
+        "instanceId": "column-history",
+        "flowIds": [
+          "subscribe-and-open"
+        ]
+      },
+      {
+        "ref": "subscribe-and-open#register-chapter",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+        "dependsOn": [
+          "subscribe-and-open#register-column"
+        ],
+        "values": {
+          "id": "chapter-history-01",
+          "title": "开篇"
+        },
+        "instanceId": "chapter-history-01",
+        "flowIds": [
+          "subscribe-and-open"
+        ]
+      },
+      {
+        "ref": "editor-goal-and-weekly-review#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editor-goal-and-weekly-review#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "dependsOn": [
+          "editor-goal-and-weekly-review#register-publisher"
+        ],
+        "values": {
+          "id": "column-cloud-native",
+          "title": "云原生工程实践",
+          "planned_chapters": 24,
+          "status": "published"
+        },
+        "instanceId": "column-cloud-native",
+        "flowIds": [
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editor-goal-and-weekly-review#register-chapter-01",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "dependsOn": [
+          "editor-goal-and-weekly-review#register-column"
+        ],
+        "values": {
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        },
+        "instanceId": "chapter-cn-01",
+        "flowIds": [
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editor-goal-and-weekly-review#register-chapter-02",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "dependsOn": [
+          "editor-goal-and-weekly-review#register-column"
+        ],
+        "values": {
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        },
+        "instanceId": "chapter-cn-02",
+        "flowIds": [
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "column-discontinued-refund#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "column-discontinued-refund#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-architecture",
+        "dependsOn": [
+          "column-discontinued-refund#register-publisher"
+        ],
+        "values": {
+          "id": "column-architecture",
+          "title": "架构实战专栏",
+          "planned_chapters": 30,
+          "status": "discontinued"
+        },
+        "instanceId": "column-architecture",
+        "flowIds": [
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "column-discontinued-refund#register-chapter",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-01",
+        "dependsOn": [
+          "column-discontinued-refund#register-column"
+        ],
+        "values": {
+          "id": "chapter-arch-01",
+          "title": "第 1 讲：系统边界与演进"
+        },
+        "instanceId": "chapter-arch-01",
+        "flowIds": [
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "column-discontinued-refund#register-chapter-02",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-02",
+        "dependsOn": [
+          "column-discontinued-refund#register-column"
+        ],
+        "values": {
+          "id": "chapter-arch-02",
+          "title": "第 2 讲：领域隔离实践"
+        },
+        "instanceId": "chapter-arch-02",
+        "flowIds": [
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "author-onboarding-and-royalty#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "author-onboarding-and-royalty"
+        ]
+      },
+      {
+        "ref": "author-onboarding-and-royalty#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "dependsOn": [
+          "author-onboarding-and-royalty#register-publisher"
+        ],
+        "values": {
+          "id": "column-system-design",
+          "title": "系统设计内功",
+          "planned_chapters": 30,
+          "status": "published"
+        },
+        "instanceId": "column-system-design",
+        "flowIds": [
+          "author-onboarding-and-royalty"
+        ]
+      },
+      {
+        "ref": "author-onboarding-and-royalty#register-chapter",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "dependsOn": [
+          "author-onboarding-and-royalty#register-column"
+        ],
+        "values": {
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        },
+        "instanceId": "chapter-sd-01",
+        "flowIds": [
+          "author-onboarding-and-royalty"
+        ]
+      },
+      {
+        "ref": "subscribe-with-prepaid#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "subscribe-with-prepaid"
+        ]
+      },
+      {
+        "ref": "subscribe-with-prepaid#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-history",
+        "dependsOn": [
+          "subscribe-with-prepaid#register-publisher"
+        ],
+        "values": {
+          "id": "column-history",
+          "title": "历史专栏"
+        },
+        "instanceId": "column-history",
+        "flowIds": [
+          "subscribe-with-prepaid"
+        ]
+      },
+      {
+        "ref": "subscribe-with-prepaid#register-chapter",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
+        "dependsOn": [
+          "subscribe-with-prepaid#register-column"
+        ],
+        "values": {
+          "id": "chapter-history-01",
+          "title": "开篇"
+        },
+        "instanceId": "chapter-history-01",
+        "flowIds": [
+          "subscribe-with-prepaid"
+        ]
+      }
+    ]
+  },
+  "slices": [
+    {
+      "sliceKey": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+      "routeId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+      "method": "POST",
+      "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestManuscriptDelivery",
+        "signContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e63824ae0bc3b8464c1aba00b66f0ce12f2e7caef355a695b588116965252df6",
+      "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationAccess",
+      "routeId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/access/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestAccess"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a2af59110d19be25c834d47389192dfabb31b9dbc3331addfdd2761ae0e6cc34",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationAdvancePayment",
+      "routeId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "method": "POST",
+      "path": "/author-creations/{contractId}/advance-payment/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestAdvancePayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:de7af1bb5c38c318a652e5c19129b91a9eef4bdf7999bc5320898740f2dc513d",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationAuthorBreachPenalty",
+      "routeId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "method": "POST",
+      "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:26b4067ee332ffc13e9e61247e9b02f076867a2a4cccc1815e4b6f9c3a3bfc77",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationAuthorization",
+      "routeId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "method": "POST",
+      "path": "/payment-mandates/{contractId}/authorization/confirmation",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestAuthorization"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d420239c01bc23df44010f58d0efd6fafdc850e63078ea94b555fcb178ab0135",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationDiscontinuationRefund",
+      "routeId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestDiscontinuationRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:47edaeff2b7b1dde1922875ac2034c714b326f36e2fef75c12c2780c58e75434",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationEditorialGoal",
+      "routeId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "method": "POST",
+      "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestEditorialGoal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:be99caf5b6b0b99a13d3c13cbd9b5c61c9e2d164fc4ea2f42135c0baaa5e717f",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationManuscriptDelivery",
+      "routeId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "method": "POST",
+      "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestManuscriptDelivery"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:5aad5be984e891164c2c17ac24f0a83228c33fcac92929f0f1099bd80f2e0693",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationPrepaidDeduction",
+      "routeId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+      "method": "POST",
+      "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestPrepaidDeduction"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:256ac62abfe82a42ca836a829e613c96b2f60008c862f061e9fdcea34d20ccf3",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationPrepaidFunding",
+      "routeId": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "method": "POST",
+      "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestPrepaidFunding"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e73c7cd697b68dc105e053ae6ab9403f75c1045a71ded1daf44c646fcf5e6cc2",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationRoyaltySettlement",
+      "routeId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "method": "POST",
+      "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestRoyaltySettlement"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:cd4cfa10a017a1faba05348697f40a680e87f7d9221c15d0d9ba561d97a50e96",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationSubscriptionPayment",
+      "routeId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationTransfer",
+        "requestRequestSubscriptionPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b028bf0c6a22368efe7d26dd9d628fd67d06f12e75b66c930c8cd7c3bf11ea10",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationTransfer",
+      "routeId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "method": "POST",
+      "path": "/payment-mandates/{contractId}/transfer/confirmation",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestTransfer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:cbfa89582d372a2b887c01e414efeaf1c2f80e82674fdc8152cf1cd3f068d8ee",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationWeeklyReview",
+      "routeId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "method": "POST",
+      "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationManuscriptDelivery",
+        "requestRequestWeeklyReview"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:5d1ba1f1b49c4d2b13c8a6c3a90062c34af631bb048b7c46f60bc48ba1b9c957",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
+    },
+    {
+      "sliceKey": "openRfpTopicProposal",
+      "routeId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
+      "method": "POST",
+      "path": "/topic-proposals",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:586abd553bf82a0f64b0508bfcfc80006610c094dac709dee125b788462ba57f",
+      "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
+    },
+    {
+      "sliceKey": "proposeProposalSampleManuscript",
+      "routeId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "method": "POST",
+      "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpTopicProposal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:37d4a7739b2a0929e35ee6d3ca3acc1d985573e7208e6088b57953e30c5ad64f",
+      "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
+    },
+    {
+      "sliceKey": "requestRequestAccess",
+      "routeId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/access",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationSubscriptionPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7bee43c94492880d6dd7017439dd05f1b4847515fe0550a7ac350709ecf621ae",
+      "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
+    },
+    {
+      "sliceKey": "requestRequestAdvancePayment",
+      "routeId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "method": "POST",
+      "path": "/author-creations/{contractId}/advance-payment",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1ca6b227a2377de38c07aaa413842edb22a8f2bf40a0584dfdde92f1cc64b00a",
+      "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
+    },
+    {
+      "sliceKey": "requestRequestAuthorization",
+      "routeId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "method": "POST",
+      "path": "/payment-mandates/{contractId}/authorization",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:82b437105c7c7143f2bf21487c0657ea6c2b3ddd9b20e64652dc2dc1f2ad761c",
+      "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
+    },
+    {
+      "sliceKey": "requestRequestDiscontinuationRefund",
+      "routeId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/discontinuation-refund",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationAccess",
+        "confirmConfirmationSubscriptionPayment",
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ea7ef01ce25d31db2d58d834a29e1d15e3fd754aec7d93e10bb1c5e2568e6026",
+      "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
+    },
+    {
+      "sliceKey": "requestRequestEditorialGoal",
+      "routeId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "method": "POST",
+      "path": "/editor-performances/{contractId}/editorial-goals",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:33de7aeddc62a73988ab60539a5b4737c7fa6e43d34a1d89f6fb2bbad677735a",
+      "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
+    },
+    {
+      "sliceKey": "requestRequestManuscriptDelivery",
+      "routeId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
+      "method": "POST",
+      "path": "/author-creations/{contractId}/manuscript-deliveries",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:4287a032f45e166863e024d077fe372fd32962478513fe9955faf36919601445",
+      "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
+    },
+    {
+      "sliceKey": "requestRequestPrepaidDeduction",
+      "routeId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "method": "POST",
+      "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationPrepaidFunding",
+        "requestRequestSubscriptionPayment",
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b369761850a6774a1ec72043925f6502c4450da2579e58fb52a4c89f1dcd1ac9",
+      "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
+    },
+    {
+      "sliceKey": "requestRequestPrepaidFunding",
+      "routeId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "method": "POST",
+      "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ce078a4e59a72b24ee0955d0dd0a2110d1d3d9aba2765b499a98af2434588e7e",
+      "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
+    },
+    {
+      "sliceKey": "requestRequestRoyaltySettlement",
+      "routeId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "method": "POST",
+      "path": "/author-creations/{contractId}/royalty-settlements",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationAdvancePayment",
+        "confirmConfirmationSubscriptionPayment",
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:674c2ecc4834c4fd7170b49a16d6f5a4472fb5a45917886dd5f12f186d522030",
+      "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
+    },
+    {
+      "sliceKey": "requestRequestSubscriptionPayment",
+      "routeId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "method": "POST",
+      "path": "/subscriptions/{contractId}/subscription-payment",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c852819ad3b22633fac265fa04effbd3776d3eb3485d6913153d2a2c00da9380",
+      "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
+    },
+    {
+      "sliceKey": "requestRequestTransfer",
+      "routeId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "method": "POST",
+      "path": "/payment-mandates/{contractId}/transfer",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationAuthorization"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b8e6bd8e0dbf6d09c3100a2990f9813074ffd41823c10948f09cdf8da4ff6567",
+      "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
+    },
+    {
+      "sliceKey": "requestRequestWeeklyReview",
+      "routeId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "method": "POST",
+      "path": "/editor-performances/{contractId}/weekly-reviews",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationEditorialGoal",
+        "confirmConfirmationManuscriptDelivery",
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:2e2904e7604197bc31e44dafc267b30ef3026434969a8f3f183ed7722132b282",
+      "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
+    },
+    {
+      "sliceKey": "sign-from-proposal.sample-manuscriptContractAuthorCreation",
+      "routeId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "method": "POST",
+      "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "proposeProposalSampleManuscript"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:dcd3b80db32488bd42b2e72308e1200dc19ffd8fce78b4de01262ef7feb4d7de",
+      "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
+    },
+    {
+      "sliceKey": "signContractAuthorCreation",
+      "routeId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "method": "POST",
+      "path": "/author-creations",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:bc7dd70450e320e29bab8aafb7147aceac50ab6e9595339d3f7b213b33afb88e",
+      "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
+    },
+    {
+      "sliceKey": "signContractEditorPerformance",
+      "routeId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "method": "POST",
+      "path": "/editor-performances",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e7c21452bf8547a6bc64cfed8f28adc01b4b838f07519df0482d36515e06bf49",
+      "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
+    },
+    {
+      "sliceKey": "signContractPaymentMandate",
+      "routeId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "method": "POST",
+      "path": "/payment-mandates",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestSubscriptionPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:272b88101bf73419aea997ed10a338237c1c7053396b114e09e150bd7613bbc1",
+      "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
+    },
+    {
+      "sliceKey": "signContractPrepaidAccount",
+      "routeId": "route.sign.6984198f-a156-5ee1-ac26-b777257264b9",
+      "method": "POST",
+      "path": "/prepaid-accounts",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:719f73253c581f527f28eb6b904ce9a2daaeb0faa9546becfd097055fd4cb920",
+      "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
+    },
+    {
+      "sliceKey": "signContractSubscription",
+      "routeId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "method": "POST",
+      "path": "/subscriptions",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:7df34ce64222785c9a0f15291b23f6717fa8b4c02ddbf70ad0a51580398a6858",
+      "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
+    }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "authoredNegative": "(cd .evidence/acceptance && npx @usebruno/cli run 20-authored-neg -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-authored-neg 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、rfp.topic-proposal.expired_at、proposal.sample-manuscript.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、request.editorial-goal.expired_at、request.weekly-review.expired_at、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ]
+}
