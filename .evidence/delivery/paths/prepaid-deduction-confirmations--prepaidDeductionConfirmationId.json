@@ -24,17 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-1_1_f4692a0e47b0.json"
-              },
-              "route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-deduction_author-onboarding-and-royalty_deducted-2_2_99af61ab1304.json"
-              },
-              "route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-deduction_column-discontinued-refund_deducted_3_9114841cf55a.json"
-              },
-              "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted_4_31c206e450e9.json"
+              "route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1": {
+                "$ref": "../components/examples/route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_4cd81c7caf72.json"
               }
             },
             "schema": {

@@ -16,23 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-1_1": {
-                "$ref": "../components/examples/route_read_contract_subscription_author-onboarding-and-royalty_subscribe-1_1_2cb4c9ce5680.json"
+              "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
+                "$ref": "../components/examples/route_read_contract_subscription_subscribe-and-open_subscribe_1_deb0d1d7413e.json"
               },
-              "route_read_contract_subscription_author-onboarding-and-royalty_subscribe-2_2": {
-                "$ref": "../components/examples/route_read_contract_subscription_author-onboarding-and-royalty_subscribe-2_2_ffd77a1030d1.json"
-              },
-              "route_read_contract_subscription_column-discontinued-refund_subscribe_3": {
-                "$ref": "../components/examples/route_read_contract_subscription_column-discontinued-refund_subscribe_3_4f8f0765ce5e.json"
-              },
-              "route_read_contract_subscription_subscribe-and-open_subscribe_4": {
-                "$ref": "../components/examples/route_read_contract_subscription_subscribe-and-open_subscribe_4_b880dd70fdc1.json"
-              },
-              "route_read_contract_subscription_subscribe-with-prepaid_subscribe_5": {
-                "$ref": "../components/examples/route_read_contract_subscription_subscribe-with-prepaid_subscribe_5_11172fec224c.json"
-              },
-              "route_read_contract_subscription_unpaid-at-deadline_subscribe_6": {
-                "$ref": "../components/examples/route_read_contract_subscription_unpaid-at-deadline_subscribe_6_c8ccc014a760.json"
+              "route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2": {
+                "$ref": "../components/examples/route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2_02926e97b91e.json"
               }
             },
             "schema": {

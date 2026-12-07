@@ -15,14 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_request_request_access_column-discontinued-refund_open_1": {
-              "$ref": "../components/examples/route_request_request_access_column-discontinued-refund_open_1_f47b66a58436.json"
-            },
-            "route_request_request_access_subscribe-and-open_open_2": {
-              "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_2_cf45ce5734f7.json"
-            },
-            "route_request_request_access_subscribe-with-prepaid_open_3": {
-              "$ref": "../components/examples/route_request_request_access_subscribe-with-prepaid_open_3_8bc8cb7fb51d.json"
+            "route_request_request_access_subscribe-and-open_open_1": {
+              "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_1_7c4c9bae8193.json"
             }
           },
           "schema": {
@@ -39,14 +33,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_request_request_access_column-discontinued-refund_open_1": {
-                "$ref": "../components/examples/route_request_request_access_column-discontinued-refund_open_1_be07bba92817.json"
-              },
-              "route_request_request_access_subscribe-and-open_open_2": {
-                "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_2_09cb2ed47b76.json"
-              },
-              "route_request_request_access_subscribe-with-prepaid_open_3": {
-                "$ref": "../components/examples/route_request_request_access_subscribe-with-prepaid_open_3_9951c8d3abc0.json"
+              "route_request_request_access_subscribe-and-open_open_1": {
+                "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_1_eebae2b8ea10.json"
               }
             },
             "schema": {

@@ -6,11 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign_contract_author-creation_column-discontinued-refund_sign-author_1": {
-              "$ref": "../components/examples/route_sign_contract_author-creation_column-discontinued-refund_sign-author_1_4f4c563bc2d7.json"
-            },
-            "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
-              "$ref": "../components/examples/route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2_3700ea2aee9b.json"
+            "route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1": {
+              "$ref": "../components/examples/route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1_3b360c4481fb.json"
             }
           },
           "schema": {
@@ -114,11 +111,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign_contract_author-creation_column-discontinued-refund_sign-author_1": {
-                "$ref": "../components/examples/route_sign_contract_author-creation_column-discontinued-refund_sign-author_1_11484d6c6e76.json"
-              },
-              "route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2": {
-                "$ref": "../components/examples/route_sign_contract_author-creation_editor-goal-and-weekly-review_sign-author_2_74bdf2f91b06.json"
+              "route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1": {
+                "$ref": "../components/examples/route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1_8e428290b114.json"
               }
             },
             "schema": {

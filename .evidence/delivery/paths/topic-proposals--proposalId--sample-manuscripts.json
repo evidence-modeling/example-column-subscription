@@ -15,11 +15,11 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2": {
-              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2_65d3b02d7391.json"
+            "route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_925d7f05c383.json"
             },
-            "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1": {
-              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1_65d1aaaac6a6.json"
+            "route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_8d43a0b2ffe5.json"
             }
           },
           "schema": {
@@ -59,11 +59,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2": {
-                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-approved_2_7406a52d74a6.json"
+              "route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_8a7ddf29a0dc.json"
               },
-              "route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1": {
-                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding-and-royalty_sample-draft_1_c74fdd0e7640.json"
+              "route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_455d042c6d9d.json"
               }
             },
             "schema": {

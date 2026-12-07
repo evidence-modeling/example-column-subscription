@@ -1,0 +1,24 @@
+{
+  "description": "选题提案作者根据策划编辑建议打磨大纲并补充试写，提交第2版《试写大纲与样稿》，累计试写样稿达到3篇，通过立项评审。",
+  "summary": "author-onboarding#sample-approved",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/sample-manuscripts/{sampleManuscriptId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-08-12T09:00:00Z",
+    "id": "author-onboarding-and-royalty-sample-approved",
+    "outline_version": "v2",
+    "sample_chapter_count": 3,
+    "started_at": "2026-08-05T09:00:00Z"
+  }
+}

@@ -16,17 +16,14 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1": {
-                "$ref": "../components/examples/route_read_request_manuscript-delivery_author-onboarding-and-royalty_request-ch1_1_78824ca8e0e7.json"
+              "route_read_request_manuscript-delivery_author-onboarding_request-ch1_1": {
+                "$ref": "../components/examples/route_read_request_manuscript-delivery_author-onboarding_request-ch1_1_f961bf93f451.json"
               },
-              "route_read_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2": {
-                "$ref": "../components/examples/route_read_request_manuscript-delivery_column-discontinued-refund_deliver-ch2-req_2_725925d3ceb4.json"
+              "route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2": {
+                "$ref": "../components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_6d8d07fc0dc7.json"
               },
-              "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3": {
-                "$ref": "../components/examples/route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1-req_3_d222a05adf76.json"
-              },
-              "route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4": {
-                "$ref": "../components/examples/route_read_request_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2-req_4_79d5cfaec103.json"
+              "route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3": {
+                "$ref": "../components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_b2581433c4a4.json"
               }
             },
             "schema": {

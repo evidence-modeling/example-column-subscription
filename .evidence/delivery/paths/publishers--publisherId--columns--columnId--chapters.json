@@ -32,26 +32,17 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_thing_chapter_author-onboarding-and-royalty_register-chapter_1": {
-                "$ref": "../components/examples/route_list_thing_chapter_author-onboarding-and-royalty_register-chapter_1_db4d5e64a17f.json"
+              "route_list_thing_chapter_author-onboarding_register-chapter_1": {
+                "$ref": "../components/examples/route_list_thing_chapter_author-onboarding_register-chapter_1_efcd45fcb29c.json"
               },
-              "route_list_thing_chapter_column-discontinued-refund_register-chapter-02_3": {
-                "$ref": "../components/examples/route_list_thing_chapter_column-discontinued-refund_register-chapter-02_3_0d95501249cd.json"
+              "route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2": {
+                "$ref": "../components/examples/route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2_3ce7b4cc1c40.json"
               },
-              "route_list_thing_chapter_column-discontinued-refund_register-chapter_2": {
-                "$ref": "../components/examples/route_list_thing_chapter_column-discontinued-refund_register-chapter_2_3b90e7a2b814.json"
+              "route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-02_3": {
+                "$ref": "../components/examples/route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-02_3_477a563c1f6c.json"
               },
-              "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4": {
-                "$ref": "../components/examples/route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-01_4_6c49cc7b2269.json"
-              },
-              "route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5": {
-                "$ref": "../components/examples/route_list_thing_chapter_editor-goal-and-weekly-review_register-chapter-02_5_9f79df1cf6c7.json"
-              },
-              "route_list_thing_chapter_subscribe-and-open_register-chapter_6": {
-                "$ref": "../components/examples/route_list_thing_chapter_subscribe-and-open_register-chapter_6_ffa3bd77f645.json"
-              },
-              "route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7": {
-                "$ref": "../components/examples/route_list_thing_chapter_subscribe-with-prepaid_register-chapter_7_6573f9c9cb1e.json"
+              "route_list_thing_chapter_subscribe-and-open_register-chapter_4": {
+                "$ref": "../components/examples/route_list_thing_chapter_subscribe-and-open_register-chapter_4_54b659dd0321.json"
               }
             },
             "schema": {

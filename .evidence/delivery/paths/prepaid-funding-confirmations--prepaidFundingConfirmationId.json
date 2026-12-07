@@ -24,17 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-funding_author-onboarding-and-royalty_confirm-funding_1_8082c23def2a.json"
-              },
-              "route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-funding_column-discontinued-refund_confirm-funding_2_fcb4d7bdef11.json"
-              },
-              "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-funding_4_c3f11250cd6b.json"
-              },
-              "route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3": {
-                "$ref": "../components/examples/route_read_confirmation_prepaid-funding_subscribe-with-prepaid_confirm-low-funding_3_83281ce9ffac.json"
+              "route_read_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1": {
+                "$ref": "../components/examples/route_read_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_25b19ededea9.json"
               }
             },
             "schema": {

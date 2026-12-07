@@ -15,20 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1_7607ec303025.json"
-            },
-            "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2_0340e483b773.json"
-            },
-            "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3_4187d379fbc2.json"
-            },
-            "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5_aa7ad53c2bf7.json"
-            },
-            "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4_936e362aabad.json"
+            "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
+              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_7b2136a227ab.json"
             }
           },
           "schema": {
@@ -68,17 +56,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-1_1_dcd999efe726.json"
-              },
-              "route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_author-onboarding-and-royalty_deduct-2_2_cd55ea435b54.json"
-              },
-              "route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_column-discontinued-refund_deduct_3_b07de1b03c3f.json"
-              },
-              "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct_5_06d8f15d114f.json"
+              "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
+                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_502c8056acd2.json"
               }
             },
             "schema": {
@@ -141,11 +120,6 @@
       "422": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_insufficient-deduction_4_6992364c0212.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

@@ -16,17 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1": {
-                "$ref": "../components/examples/route_read_request_prepaid-funding_author-onboarding-and-royalty_request-funding_1_4c0fcc47e20b.json"
-              },
-              "route_read_request_prepaid-funding_column-discontinued-refund_request-funding_2": {
-                "$ref": "../components/examples/route_read_request_prepaid-funding_column-discontinued-refund_request-funding_2_e503dbf5b5b3.json"
-              },
-              "route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_4": {
-                "$ref": "../components/examples/route_read_request_prepaid-funding_subscribe-with-prepaid_request-funding_4_0857eea8426a.json"
-              },
-              "route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3": {
-                "$ref": "../components/examples/route_read_request_prepaid-funding_subscribe-with-prepaid_request-low-funding_3_fdacf010ef26.json"
+              "route_read_request_prepaid-funding_fund-prepaid-account_request-funding_1": {
+                "$ref": "../components/examples/route_read_request_prepaid-funding_fund-prepaid-account_request-funding_1_6456a6dc0fb7.json"
               }
             },
             "schema": {

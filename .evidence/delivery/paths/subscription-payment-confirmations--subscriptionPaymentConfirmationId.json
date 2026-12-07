@@ -24,20 +24,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1_b6dc0ca25cb3.json"
+              "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-and-open_post_1_af07aa1163c8.json"
               },
-              "route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2_0f8a5f7bae15.json"
-              },
-              "route_read_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_column-discontinued-refund_paid_3_b84f857e69a1.json"
-              },
-              "route_read_confirmation_subscription-payment_subscribe-and-open_post_4": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-and-open_post_4_628c9fb56ceb.json"
-              },
-              "route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-with-prepaid_post_5_8ceba80779e5.json"
+              "route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2": {
+                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c73692dc1241.json"
               }
             },
             "schema": {

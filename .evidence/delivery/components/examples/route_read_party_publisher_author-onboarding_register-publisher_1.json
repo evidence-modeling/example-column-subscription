@@ -1,0 +1,20 @@
+{
+  "summary": "author-onboarding#register-publisher",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}",
+        "templated": true
+      }
+    },
+    "display_name": "内容平台",
+    "id": "publisher-main"
+  }
+}

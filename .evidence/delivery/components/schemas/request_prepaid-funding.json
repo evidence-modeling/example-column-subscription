@@ -20,63 +20,6 @@
       "expired_at": "2026-08-11T08:30:00Z",
       "id": "author-onboarding-and-royalty-request-funding",
       "started_at": "2026-08-10T08:30:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 5000,
-      "expired_at": "2026-07-11T09:10:00Z",
-      "id": "column-discontinued-refund-request-funding",
-      "started_at": "2026-07-10T09:10:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 2000,
-      "expired_at": "2026-07-11T09:30:00Z",
-      "id": "subscribe-with-prepaid-request-low-funding",
-      "started_at": "2026-07-10T09:30:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 5000,
-      "expired_at": "2026-07-11T10:00:00Z",
-      "id": "subscribe-with-prepaid-request-funding",
-      "started_at": "2026-07-10T10:00:00Z"
     }
   ],
   "properties": {
