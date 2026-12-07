@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 60b7d85d-04da-500d-81c7-b9f0056cb5aa
-  x-evidence-asof: {{asOf_15}}
+  x-evidence-asof: {{asOf_16}}
 }
 
 body:json {
@@ -24,8 +24,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_83_11_1: res.body?.id
-  identity_83_11: res.body?.id
+  capture_99_11_1: res.body?.id
+  identity_99_11: res.body?.id
 }
 
 assert {
@@ -36,21 +36,21 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_83_1_2");
+  const value = bru.getVar("address_99_6_2");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/editor-performances/{contractId}/weekly-reviews";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-weekly-review target");
   if (templated || value == null) {
-    const parameters = {"contractId":"capture_83_1_1"};
+    const parameters = {"contractId":"capture_99_6_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_83_1");
+  const base = bru.getVar("address_99_6");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

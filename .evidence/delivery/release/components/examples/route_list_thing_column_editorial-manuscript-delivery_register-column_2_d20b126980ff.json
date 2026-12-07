@@ -1,0 +1,42 @@
+{
+  "summary": "editorial-manuscript-delivery#register-column",
+  "value": {
+    "_embedded": {
+      "ev:columns": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}/columns/{columnId}",
+              "templated": true
+            }
+          },
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns",
+        "templated": true
+      }
+    },
+    "total": 1
+  }
+}

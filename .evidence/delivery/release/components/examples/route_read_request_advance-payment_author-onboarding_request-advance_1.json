@@ -1,0 +1,23 @@
+{
+  "description": "签约作者依协议向平台签约方提交《预付稿费申请》，应收预付款自动核算为15元。",
+  "summary": "author-onboarding#request-advance",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/advance-payment-requests/{advancePaymentRequestId}",
+        "templated": true
+      }
+    },
+    "amount_due_minor": 1500,
+    "expired_at": "2026-08-09T10:00:00Z",
+    "id": "author-onboarding-and-royalty-request-advance",
+    "started_at": "2026-08-06T10:00:00Z"
+  }
+}

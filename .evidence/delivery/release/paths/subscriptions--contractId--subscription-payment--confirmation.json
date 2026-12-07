@@ -15,23 +15,11 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1_87e405c6cc2d.json"
+            "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1_e356fc4d4675.json"
             },
-            "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2_c7f3be3f6840.json"
-            },
-            "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3_ecde2b8bed76.json"
-            },
-            "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4_917b5b78b627.json"
-            },
-            "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5_24d740caa5d4.json"
-            },
-            "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
-              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6_cb422eb582f6.json"
+            "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_5e88551c65d0.json"
             }
           },
           "schema": {
@@ -48,20 +36,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-1_1_8ba5a74049a7.json"
+              "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1_5750aa0153cb.json"
               },
-              "route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_author-onboarding-and-royalty_paid-2_2_8a4dbf63aa43.json"
-              },
-              "route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_column-discontinued-refund_paid_3_b77deab52bd9.json"
-              },
-              "route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_4_9b6076415ffc.json"
-              },
-              "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_post_5_fb2b0c365130.json"
+              "route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_383882b328de.json"
               }
             },
             "schema": {
@@ -114,11 +93,6 @@
       "409": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6": {
-                "$ref": "../components/examples/route_confirm_confirmation_subscription-payment_unpaid-at-deadline_expired-payment_6_e7025ac2624f.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

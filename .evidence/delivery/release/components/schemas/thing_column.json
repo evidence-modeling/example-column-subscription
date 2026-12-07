@@ -35,25 +35,6 @@
           "templated": true
         }
       },
-      "id": "column-architecture",
-      "planned_chapters": 30,
-      "status": "discontinued",
-      "title": "架构实战专栏"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/publishers/{publisherId}/columns/{columnId}",
-          "templated": true
-        }
-      },
       "id": "column-cloud-native",
       "planned_chapters": 24,
       "status": "published",
@@ -90,8 +71,10 @@
           "templated": true
         }
       },
-      "id": "column-history",
-      "title": "历史专栏"
+      "id": "column-system-design",
+      "planned_chapters": 30,
+      "status": "published",
+      "title": "系统设计内功"
     }
   ],
   "properties": {

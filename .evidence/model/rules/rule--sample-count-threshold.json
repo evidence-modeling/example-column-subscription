@@ -16,5 +16,15 @@
     }
   },
   "expression": "size(samples) == 0 || samples.exists(s, s.sample_chapter_count >= 3)",
-  "resultType": "bool"
+  "resultType": "bool",
+  "counterexamples": [
+    {
+      "id": "reject-insufficient-samples",
+      "title": "仅有一篇有效样稿时拒绝签约",
+      "storyId": "author-onboarding",
+      "atStepId": "sign-author",
+      "expectedStatus": 422,
+      "basedOn": ["sample-draft", "register-column"]
+    }
+  ]
 }

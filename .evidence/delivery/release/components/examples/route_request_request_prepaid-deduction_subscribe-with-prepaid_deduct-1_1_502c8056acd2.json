@@ -1,0 +1,28 @@
+{
+  "description": "预付账户持有人提交首笔39元的《预付费扣款申请》。",
+  "summary": "subscribe-with-prepaid#deduct-1",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-prepaid-deduction": {
+        "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+        "templated": true
+      },
+      "self": {
+        "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+        "templated": true
+      }
+    },
+    "bill_id": "author-onboarding-and-royalty-bill-1",
+    "deduct_minor": 3900,
+    "expired_at": "2026-08-11T09:30:00Z",
+    "id": "author-onboarding-and-royalty-deduct-1",
+    "started_at": "2026-08-10T09:30:00Z"
+  }
+}

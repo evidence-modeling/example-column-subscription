@@ -1,0 +1,62 @@
+{
+  "type": "story",
+  "id": "fund-prepaid-account",
+  "title": "预付费账户开户与缴存",
+  "kind": "primary",
+  "primaryContextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "steps": [
+    {
+      "id": "open-account",
+      "sequence": 1,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "签署",
+      "workObjectRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-10T08:30:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "author-onboarding-and-royalty-open-account",
+        "balance_minor": 10000,
+        "signed_at": "2026-08-10T08:30:00Z"
+      },
+      "narration": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。"
+    },
+    {
+      "id": "request-funding",
+      "sequence": 2,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "activity": "发出",
+      "workObjectRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "asOf": "2026-08-10T08:30:00Z",
+      "basedOn": [
+        "open-account"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-funding",
+        "amount_due_minor": 10000,
+        "started_at": "2026-08-10T08:30:00Z",
+        "expired_at": "2026-08-11T08:30:00Z"
+      },
+      "narration": "预付账户发行方发出100元的《预付账户缴存申请》。"
+    },
+    {
+      "id": "confirm-funding",
+      "sequence": 3,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "activity": "签发",
+      "workObjectRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "asOf": "2026-08-10T08:45:00Z",
+      "basedOn": [
+        "request-funding"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-confirm-funding",
+        "paid_minor": 10000,
+        "confirmed_at": "2026-08-10T08:45:00Z"
+      },
+      "narration": "预付账户持有人缴存100元并签发《预付账户缴存确认》。"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "type": "story",
+  "id": "author-onboarding",
+  "title": "作者立项签约与预付交稿",
+  "kind": "primary",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "fixtures": [
+    {
+      "id": "register-publisher",
+      "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "values": {
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
+      },
+      "dependsOn": [
+        "register-publisher"
+      ],
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-sd-01",
+        "title": "第 1 讲：业务建模起点"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "topic-proposal",
+      "sequence": 1,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "author-onboarding-and-royalty-topic-proposal",
+        "topic_title": "系统设计内功",
+        "target_chapters": 30,
+        "started_at": "2026-08-01T09:00:00Z",
+        "expired_at": "2026-08-08T09:00:00Z"
+      },
+      "narration": "选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。"
+    },
+    {
+      "id": "sample-draft",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-03T09:00:00Z",
+      "basedOn": [
+        "topic-proposal"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-draft",
+        "outline_version": "v1",
+        "sample_chapter_count": 1,
+        "started_at": "2026-08-03T09:00:00Z",
+        "expired_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "选题提案作者围绕选题意向提交第1版《试写大纲与样稿》，此时累计试写样稿为1篇。"
+    },
+    {
+      "id": "sample-approved",
+      "sequence": 3,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "修订",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-05T09:00:00Z",
+      "basedOn": [
+        "topic-proposal",
+        "sample-draft"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-approved",
+        "outline_version": "v2",
+        "sample_chapter_count": 3,
+        "started_at": "2026-08-05T09:00:00Z",
+        "expired_at": "2026-08-12T09:00:00Z"
+      },
+      "narration": "选题提案作者根据策划编辑建议打磨大纲并补充试写，提交第2版《试写大纲与样稿》，累计试写样稿达到3篇，通过立项评审。"
+    },
+    {
+      "id": "sign-author",
+      "sequence": 4,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "签署",
+      "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-06T09:00:00Z",
+      "basedOn": [
+        "sample-approved",
+        "register-column"
+      ],
+      "pathParameters": {
+        "sampleManuscriptId": {
+          "stepRef": "sample-approved",
+          "jsonpath": "$.id"
+        }
+      },
+      "values": {
+        "id": "author-onboarding-and-royalty-sign-author",
+        "column_id": "column-system-design",
+        "editorial_approval_id": "approval-sd-01",
+        "planned_chapters": 30,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30,
+        "signed_at": "2026-08-06T09:00:00Z"
+      },
+      "narration": "签约作者与平台签约方依照第2版试写评审结果签署《作者创作协议书》，约定预付稿费15元、分成比例30%、断更违约金100元。"
+    },
+    {
+      "id": "request-advance",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "提交",
+      "workObjectRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-06T10:00:00Z",
+      "basedOn": [
+        "sign-author"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-advance",
+        "amount_due_minor": 1500,
+        "started_at": "2026-08-06T10:00:00Z",
+        "expired_at": "2026-08-09T10:00:00Z"
+      },
+      "narration": "签约作者依协议向平台签约方提交《预付稿费申请》，应收预付款自动核算为15元。"
+    },
+    {
+      "id": "pay-advance",
+      "sequence": 6,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "出具",
+      "workObjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-06T12:00:00Z",
+      "basedOn": [
+        "request-advance"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-pay-advance",
+        "paid_minor": 1500,
+        "confirmed_at": "2026-08-06T12:00:00Z"
+      },
+      "narration": "平台签约方向签约作者支付15元预付稿费并出具《预付稿费支付凭证》，后续结算分成时须先抵扣该笔预付款。"
+    },
+    {
+      "id": "request-ch1",
+      "sequence": 7,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "发出",
+      "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-07T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "started_at": "2026-08-07T09:00:00Z",
+        "expired_at": "2026-08-14T09:00:00Z"
+      },
+      "narration": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。"
+    },
+    {
+      "id": "deliver-ch1",
+      "sequence": 8,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "出具",
+      "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-08T15:00:00Z",
+      "basedOn": [
+        "request-ch1",
+        "register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deliver-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "confirmed_at": "2026-08-08T15:00:00Z"
+      },
+      "narration": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。"
+    }
+  ]
+}

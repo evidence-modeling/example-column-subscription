@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestPrepaidDeduction",
   "tier": "smoke",
   "dependsOn": [
@@ -9,11 +9,11 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "column-discontinued-refund",
+    "flowId": "subscribe-with-prepaid",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 8,
-    "stepRef": "column-discontinued-refund#deduct",
-    "bruFile": "00-smoke/flow-003/008-deduct.bru",
+    "stepSeq": 6,
+    "stepRef": "subscribe-with-prepaid#deduct-1",
+    "bruFile": "00-smoke/flow-003/006-deduct-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -110,51 +110,63 @@
       "confirmConfirmationPrepaidDeduction"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-003/001-sign-author.bru",
-      "00-smoke/flow-003/002-deliver-ch2-req.bru",
-      "00-smoke/flow-003/003-subscribe.bru",
-      "00-smoke/flow-003/004-bill.bru",
-      "00-smoke/flow-003/005-open-account.bru",
-      "00-smoke/flow-003/006-request-funding.bru",
-      "00-smoke/flow-003/007-confirm-funding.bru",
-      "00-smoke/flow-003/008-deduct.bru"
+      "00-smoke/flow-003/001-open-account.bru",
+      "00-smoke/flow-003/002-request-funding.bru",
+      "00-smoke/flow-003/003-confirm-funding.bru",
+      "00-smoke/flow-003/004-subscribe-1.bru",
+      "00-smoke/flow-003/005-bill-1.bru",
+      "00-smoke/flow-003/006-deduct-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru 00-smoke/flow-003/008-deduct.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-open-account.bru 00-smoke/flow-003/002-request-funding.bru 00-smoke/flow-003/003-confirm-funding.bru 00-smoke/flow-003/004-subscribe-1.bru 00-smoke/flow-003/005-bill-1.bru 00-smoke/flow-003/006-deduct-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "column-discontinued-refund__neg__deduct__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__auth-forbidden-role",
+        "id": "rule__rule.prepaid-balance-sufficient__insufficient-deduction",
+        "folder": "20-rule-counterexamples/flow-002",
+        "origin": "rule_counterexample",
+        "ruleRef": "rule.prepaid-balance-sufficient",
+        "key": "insufficient-deduction",
+        "title": "扣款金额超过账户余额",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#deduct-1",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-002 --env test --bail)"
+      },
+      {
+        "id": "subscribe-with-prepaid__neg__deduct-1__auth-forbidden-role",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deduct-1__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#deduct",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#deduct-1",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deduct-1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__deduct__input-missing-required-bill_id",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-bill_id",
+        "id": "subscribe-with-prepaid__neg__deduct-1__input-missing-required-bill_id",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deduct-1__input-missing-required-bill_id",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "bill_id",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#deduct",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__input-missing-required-bill_id --env test --bail)"
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#deduct-1",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deduct-1__input-missing-required-bill_id --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__deduct__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__deduct__input-forbidden-field-expired_at",
+        "id": "subscribe-with-prepaid__neg__deduct-1__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deduct-1__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#deduct",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__deduct__input-forbidden-field-expired_at --env test --bail)"
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#deduct-1",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deduct-1__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

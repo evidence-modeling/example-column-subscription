@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestPrepaidFunding",
   "tier": "smoke",
   "dependsOn": [
@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "column-discontinued-refund",
-    "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 6,
-    "stepRef": "column-discontinued-refund#request-funding",
-    "bruFile": "00-smoke/flow-003/006-request-funding.bru",
+    "flowId": "fund-prepaid-account",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 2,
+    "stepRef": "fund-prepaid-account#request-funding",
+    "bruFile": "00-smoke/flow-001/002-request-funding.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -116,49 +116,47 @@
       "confirmConfirmationPrepaidFunding"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-sign-author.bru",
-      "00-smoke/flow-003/002-deliver-ch2-req.bru",
-      "00-smoke/flow-003/003-subscribe.bru",
-      "00-smoke/flow-003/004-bill.bru",
-      "00-smoke/flow-003/005-open-account.bru",
-      "00-smoke/flow-003/006-request-funding.bru"
+      "00-smoke/flow-001/001-open-account.bru",
+      "00-smoke/flow-001/002-request-funding.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-request-funding.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "column-discontinued-refund__neg__request-funding__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-funding__auth-forbidden-role",
+        "id": "fund-prepaid-account__neg__request-funding__auth-forbidden-role",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__request-funding__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#request-funding",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-funding__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#request-funding",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__request-funding__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-funding__input-forbidden-field-expired_at",
+        "id": "fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#request-funding",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-funding__input-forbidden-field-expired_at --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#request-funding",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__request-funding__state-duplicate-singleton",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__request-funding__state-duplicate-singleton",
+        "id": "fund-prepaid-account__neg__request-funding__state-duplicate-singleton",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__request-funding__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "f02c5b12-b7f2-5803-b37d-199765e738eb",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#request-funding",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-funding__state-duplicate-singleton --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#request-funding",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

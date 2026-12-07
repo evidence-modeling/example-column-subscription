@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "signContractPrepaidAccount",
   "tier": "smoke",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "column-discontinued-refund",
-    "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 5,
-    "stepRef": "column-discontinued-refund#open-account",
-    "bruFile": "00-smoke/flow-003/005-open-account.bru",
+    "flowId": "fund-prepaid-account",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 1,
+    "stepRef": "fund-prepaid-account#open-account",
+    "bruFile": "00-smoke/flow-001/001-open-account.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -84,48 +84,46 @@
       "requestRequestPrepaidFunding"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-sign-author.bru",
-      "00-smoke/flow-003/002-deliver-ch2-req.bru",
-      "00-smoke/flow-003/003-subscribe.bru",
-      "00-smoke/flow-003/004-bill.bru",
-      "00-smoke/flow-003/005-open-account.bru"
+      "00-smoke/flow-001/001-open-account.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "column-discontinued-refund__neg__open-account__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__open-account__auth-forbidden-role",
+        "id": "fund-prepaid-account__neg__open-account__auth-forbidden-role",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__open-account__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#open-account",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#open-account",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__open-account__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__open-account__input-missing-required-balance_minor",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__open-account__input-missing-required-balance_minor",
+        "id": "fund-prepaid-account__neg__open-account__input-missing-required-balance_minor",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__open-account__input-missing-required-balance_minor",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "balance_minor",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#open-account",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__input-missing-required-balance_minor --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#open-account",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__open-account__input-missing-required-balance_minor --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at",
+        "id": "fund-prepaid-account__neg__open-account__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__open-account__input-forbidden-field-signed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#open-account",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__open-account__input-forbidden-field-signed_at --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#open-account",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__open-account__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

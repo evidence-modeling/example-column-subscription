@@ -1,0 +1,40 @@
+meta {
+  name: author-onboarding__neg__sign-author__auth-forbidden-role#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/sample-manuscripts/{{capture_39_3_1}}/author-creations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: role.unauthorized
+  x-evidence-asof: {{asOf_20}}
+}
+
+body:json {
+  {
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-system-design",
+    "editorial_approval_id": "approval-sd-01",
+    "planned_chapters": 30,
+    "royalty_rate_bps": 3000,
+    "settlement_cycle_days": 30
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

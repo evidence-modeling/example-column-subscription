@@ -19,60 +19,6 @@
       "confirmed_at": "2026-08-10T08:45:00Z",
       "id": "author-onboarding-and-royalty-confirm-funding",
       "paid_minor": 10000
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-07-10T09:15:00Z",
-      "id": "column-discontinued-refund-confirm-funding",
-      "paid_minor": 5000
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-07-10T09:35:00Z",
-      "id": "subscribe-with-prepaid-confirm-low-funding",
-      "paid_minor": 2000
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-07-10T10:05:00Z",
-      "id": "subscribe-with-prepaid-confirm-funding",
-      "paid_minor": 5000
     }
   ],
   "properties": {

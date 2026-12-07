@@ -17,7 +17,7 @@ on:
         description: dod or regression (empty for every flow)
         type: string
       tier:
-        description: smoke, happy, authored_negative or derived_negative (empty for all tiers)
+        description: smoke, happy, rule_counterexample or derived_negative (empty for all tiers)
         type: string
       bail:
         description: true or false (empty to use suite stage policies)
@@ -48,7 +48,7 @@ on:
         description: dod or regression (empty for every flow)
         type: string
       tier:
-        description: smoke, happy, authored_negative or derived_negative (empty for all tiers)
+        description: smoke, happy, rule_counterexample or derived_negative (empty for all tiers)
         type: string
       bail:
         description: true or false (empty to use suite stage policies)
@@ -133,7 +133,7 @@ jobs:
           if [[ -n "$TIER" ]]; then
             args+=(--tier "$TIER")
           else
-            args+=(--tier happy --tier authored_negative --tier derived_negative)
+            args+=(--tier happy --tier rule_counterexample --tier derived_negative)
           fi
           node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
       - name: Run authored acceptance
@@ -156,7 +156,7 @@ jobs:
           if [[ -n "$TIER" ]]; then
             args+=(--tier "$TIER")
           else
-            args+=(--tier smoke --tier happy --tier authored_negative)
+            args+=(--tier smoke --tier happy --tier rule_counterexample)
           fi
           node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
       - name: Run derived acceptance

@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__goal-1-rejected__auth-forbidden-role#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/editorial-goal-requests/{{capture_79_7_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-asof: {{asOf_13}}
+}
+
+body:json {
+  {
+    "approved": false,
+    "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

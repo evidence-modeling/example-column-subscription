@@ -1,0 +1,32 @@
+meta {
+  name: subscribe-with-prepaid__neg__bill-1__state-duplicate-singleton#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_69_4_1}}/subscription-payment
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

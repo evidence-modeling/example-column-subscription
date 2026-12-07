@@ -42,29 +42,6 @@
       },
       "advance_minor": 1500,
       "breach_penalty_minor": 10000,
-      "column_id": "column-architecture",
-      "id": "column-discontinued-refund-sign-author",
-      "planned_chapters": 30,
-      "royalty_rate_bps": 3000,
-      "settlement_cycle_days": 30,
-      "signed_at": "2026-07-08T08:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/author-creations/{contractId}",
-          "templated": true
-        }
-      },
-      "advance_minor": 1500,
-      "breach_penalty_minor": 10000,
       "column_id": "column-cloud-native",
       "id": "editor-goal-and-weekly-review-sign-author",
       "planned_chapters": 24,

@@ -16,20 +16,17 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_party_publisher_author-onboarding-and-royalty_register-publisher_1": {
-                "$ref": "../components/examples/route_list_party_publisher_author-onboarding-and-royalty_register-publisher_1_8ad1c5d2048d.json"
+              "route_list_party_publisher_author-onboarding_register-publisher_1": {
+                "$ref": "../components/examples/route_list_party_publisher_author-onboarding_register-publisher_1_c8b26e71a04d.json"
               },
-              "route_list_party_publisher_column-discontinued-refund_register-publisher_2": {
-                "$ref": "../components/examples/route_list_party_publisher_column-discontinued-refund_register-publisher_2_32f3527e607e.json"
+              "route_list_party_publisher_editorial-manuscript-delivery_register-publisher_2": {
+                "$ref": "../components/examples/route_list_party_publisher_editorial-manuscript-delivery_register-publisher_2_621a76b80aac.json"
               },
-              "route_list_party_publisher_editor-goal-and-weekly-review_register-publisher_3": {
-                "$ref": "../components/examples/route_list_party_publisher_editor-goal-and-weekly-review_register-publisher_3_3965bdbfea75.json"
+              "route_list_party_publisher_subscribe-and-open_register-publisher_3": {
+                "$ref": "../components/examples/route_list_party_publisher_subscribe-and-open_register-publisher_3_5b5bc3ab23c1.json"
               },
-              "route_list_party_publisher_subscribe-and-open_register-publisher_4": {
-                "$ref": "../components/examples/route_list_party_publisher_subscribe-and-open_register-publisher_4_5891fd35b6f7.json"
-              },
-              "route_list_party_publisher_subscribe-with-prepaid_register-publisher_5": {
-                "$ref": "../components/examples/route_list_party_publisher_subscribe-with-prepaid_register-publisher_5_24dc8dbf1449.json"
+              "route_list_party_publisher_subscribe-with-prepaid_register-publisher_4": {
+                "$ref": "../components/examples/route_list_party_publisher_subscribe-with-prepaid_register-publisher_4_23501eea6498.json"
               }
             },
             "schema": {

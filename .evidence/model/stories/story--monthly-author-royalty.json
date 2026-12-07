@@ -1,0 +1,67 @@
+{
+  "type": "story",
+  "id": "monthly-author-royalty",
+  "title": "作者月度分成抵扣结算",
+  "kind": "primary",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "prerequisites": [
+    {
+      "storyId": "author-onboarding"
+    },
+    {
+      "storyId": "subscribe-with-prepaid",
+      "alias": "sub1"
+    },
+    {
+      "storyId": "subscribe-with-prepaid",
+      "alias": "sub2"
+    }
+  ],
+  "steps": [
+    {
+      "id": "request-royalty",
+      "sequence": 1,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "提交",
+      "workObjectRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-09-01T09:00:00Z",
+      "basedOn": [
+        "author-onboarding#sign-author",
+        "author-onboarding#pay-advance",
+        "sub1#paid-1",
+        "sub2#paid-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-royalty",
+        "period_start": "2026-08-01T00:00:00Z",
+        "period_end": "2026-08-31T23:59:59Z",
+        "gross_subscription_minor": 7800,
+        "gross_royalty_minor": 2340,
+        "advance_offset_minor": 1500,
+        "net_payout_minor": 840,
+        "started_at": "2026-09-01T09:00:00Z",
+        "expired_at": "2026-09-08T09:00:00Z"
+      },
+      "narration": "签约作者汇总8月两笔共计78元的《订阅款到账确认》并关联已付15元预付稿费凭证，提交《专栏分成结算申请》。系统按30%分成率自动核算毛分成23.40元，先抵扣15元预付款后得出盈余实付8.40元。"
+    },
+    {
+      "id": "settle-royalty",
+      "sequence": 2,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "出具",
+      "workObjectRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-09-02T10:00:00Z",
+      "basedOn": [
+        "request-royalty"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-settle-royalty",
+        "paid_minor": 840,
+        "confirmed_at": "2026-09-02T10:00:00Z"
+      },
+      "narration": "平台签约方在结算窗口内向签约作者支付8.40元盈余分成，并出具《专栏分成结算回执》闭合本期收益结算。"
+    }
+  ]
+}

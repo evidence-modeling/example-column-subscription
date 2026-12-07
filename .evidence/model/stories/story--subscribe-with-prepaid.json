@@ -1,8 +1,14 @@
 {
   "type": "story",
   "id": "subscribe-with-prepaid",
-  "title": "预付费账户扣款订阅开通",
+  "title": "预付费扣款完成专栏订阅",
   "kind": "primary",
+  "primaryContextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "prerequisites": [
+    {
+      "storyId": "fund-prepaid-account"
+    }
+  ],
   "fixtures": [
     {
       "id": "register-publisher",
@@ -16,8 +22,10 @@
       "id": "register-column",
       "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
       "values": {
-        "id": "column-history",
-        "title": "历史专栏"
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
       },
       "dependsOn": ["register-publisher"],
       "pathParameters": {
@@ -26,266 +34,98 @@
           "jsonpath": "$.id"
         }
       }
-    },
-    {
-      "id": "register-chapter",
-      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-      "values": {
-        "id": "chapter-history-01",
-        "title": "开篇"
-      },
-      "dependsOn": ["register-column"],
-      "pathParameters": {
-        "columnId": {
-          "stepRef": "register-column",
-          "jsonpath": "$.id"
-        }
-      }
     }
   ],
   "steps": [
     {
-      "id": "subscribe",
+      "id": "subscribe-1",
       "sequence": 1,
       "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "签署",
       "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "asOf": "2026-07-10T09:00:00Z",
+      "asOf": "2026-08-10T09:00:00Z",
       "basedOn": ["register-column"],
       "values": {
-        "id": "subscribe-with-prepaid-subscribe",
-        "column_id": "column-history",
+        "id": "author-onboarding-and-royalty-subscribe-1",
+        "column_id": "column-system-design",
         "price_minor": 3900,
-        "signed_at": "2026-07-10T09:00:00Z"
+        "signed_at": "2026-08-10T09:00:00Z"
       },
-      "narration": "订阅方（订阅用户）与内容提供方（内容平台）签署《专栏订阅合同》，选定历史专栏，合同标价为39元。"
+      "narration": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
     },
     {
-      "id": "bill",
+      "id": "bill-1",
       "sequence": 2,
       "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "activity": "发出",
       "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-      "asOf": "2026-07-10T09:00:00Z",
-      "basedOn": ["subscribe"],
+      "asOf": "2026-08-10T09:00:00Z",
+      "basedOn": ["subscribe-1"],
       "values": {
-        "id": "subscribe-with-prepaid-bill",
+        "id": "author-onboarding-and-royalty-bill-1",
         "amount_due_minor": 3900,
-        "started_at": "2026-07-10T09:00:00Z",
-        "expired_at": "2026-07-11T09:00:00Z"
+        "started_at": "2026-08-10T09:00:00Z",
+        "expired_at": "2026-08-11T09:00:00Z"
       },
-      "narration": "内容提供方按《专栏订阅合同》向订阅方开出39元的《订阅款申请》，付款窗口有效至7月11日 09:00（UTC）。"
+      "narration": "内容提供方就首笔订阅发出39元的《订阅款申请》。"
     },
     {
-      "id": "open-low-account",
+      "id": "deduct-1",
       "sequence": 3,
       "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "签署",
-      "workObjectRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "activity": "提交",
+      "workObjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
       "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T09:30:00Z",
-      "basedOn": [],
+      "asOf": "2026-08-10T09:30:00Z",
+      "basedOn": [
+        "fund-prepaid-account#open-account",
+        "fund-prepaid-account#confirm-funding",
+        "bill-1"
+      ],
       "values": {
-        "id": "subscribe-with-prepaid-open-low-account",
-        "balance_minor": 2000,
-        "signed_at": "2026-07-10T09:30:00Z"
+        "id": "author-onboarding-and-royalty-deduct-1",
+        "bill_id": "author-onboarding-and-royalty-bill-1",
+        "deduct_minor": 3900,
+        "started_at": "2026-08-10T09:30:00Z",
+        "expired_at": "2026-08-11T09:30:00Z"
       },
-      "narration": "预付账户持有人（订阅用户）与预付账户发行方（内容平台）签署首份《预付费账户协议书》，约定初始账户可用余额为20元。"
+      "narration": "预付账户持有人提交首笔39元的《预付费扣款申请》。"
     },
     {
-      "id": "request-low-funding",
+      "id": "deducted-1",
       "sequence": 4,
-      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "activity": "发出",
-      "workObjectRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
-      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "asOf": "2026-07-10T09:30:00Z",
-      "basedOn": ["open-low-account"],
-      "values": {
-        "id": "subscribe-with-prepaid-request-low-funding",
-        "amount_due_minor": 2000,
-        "started_at": "2026-07-10T09:30:00Z",
-        "expired_at": "2026-07-11T09:30:00Z"
-      },
-      "narration": "预付账户发行方依协议向预付账户持有人发出20元的《预付账户缴存申请》，有效至7月11日 09:30（UTC）。"
-    },
-    {
-      "id": "confirm-low-funding",
-      "sequence": 5,
-      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "签发",
-      "workObjectRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
-      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T09:35:00Z",
-      "basedOn": ["request-low-funding"],
-      "values": {
-        "id": "subscribe-with-prepaid-confirm-low-funding",
-        "paid_minor": 2000,
-        "confirmed_at": "2026-07-10T09:35:00Z"
-      },
-      "narration": "预付账户持有人完成20元缴存并签发《预付账户缴存确认》，账户余额到账。"
-    },
-    {
-      "id": "insufficient-deduction",
-      "sequence": 6,
-      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "提交",
-      "workObjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
-      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T09:40:00Z",
-      "basedOn": ["open-low-account", "confirm-low-funding", "bill"],
-      "values": {
-        "id": "subscribe-with-prepaid-insufficient-deduction",
-        "bill_id": "subscribe-with-prepaid-bill",
-        "deduct_minor": 3900,
-        "started_at": "2026-07-10T09:40:00Z",
-        "expired_at": "2026-07-11T09:40:00Z"
-      },
-      "expectedStatus": 422,
-      "inputs": {
-        "bill_id": "subscribe-with-prepaid-bill",
-        "deduct_minor": 3900
-      },
-      "expect": {
-        "$.code": "guard.rejected",
-        "$.failedRuleRef": "rule.prepaid-balance-sufficient"
-      },
-      "narration": "预付账户持有人尝试从仅有20元余额的账户提交39元的《预付费扣款申请》。因余额不足以覆盖订阅款，这次申请预期被资格规则拦截并返回拒绝响应。"
-    },
-    {
-      "id": "open-account",
-      "sequence": 7,
-      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "签署",
-      "workObjectRef": "6984198f-a156-5ee1-ac26-b777257264b9",
-      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T10:00:00Z",
-      "basedOn": [],
-      "values": {
-        "id": "subscribe-with-prepaid-open-account",
-        "balance_minor": 5000,
-        "signed_at": "2026-07-10T10:00:00Z"
-      },
-      "narration": "预付账户持有人另行与预付账户发行方签署50元额度的《预付费账户协议书》，用于足额扣划订阅款。"
-    },
-    {
-      "id": "request-funding",
-      "sequence": 8,
-      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "activity": "发出",
-      "workObjectRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
-      "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "asOf": "2026-07-10T10:00:00Z",
-      "basedOn": ["open-account"],
-      "values": {
-        "id": "subscribe-with-prepaid-request-funding",
-        "amount_due_minor": 5000,
-        "started_at": "2026-07-10T10:00:00Z",
-        "expired_at": "2026-07-11T10:00:00Z"
-      },
-      "narration": "预付账户发行方依协议向预付账户持有人发出50元的《预付账户缴存申请》，有效至7月11日 10:00（UTC）。"
-    },
-    {
-      "id": "confirm-funding",
-      "sequence": 9,
-      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "签发",
-      "workObjectRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
-      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T10:05:00Z",
-      "basedOn": ["request-funding"],
-      "values": {
-        "id": "subscribe-with-prepaid-confirm-funding",
-        "paid_minor": 5000,
-        "confirmed_at": "2026-07-10T10:05:00Z"
-      },
-      "narration": "预付账户持有人缴存50元并签发《预付账户缴存确认》，账户可用余额达到50元。"
-    },
-    {
-      "id": "deduct",
-      "sequence": 10,
-      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "activity": "提交",
-      "workObjectRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
-      "targetActorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-      "asOf": "2026-07-10T10:10:00Z",
-      "basedOn": ["open-account", "confirm-funding", "bill"],
-      "values": {
-        "id": "subscribe-with-prepaid-deduct",
-        "bill_id": "subscribe-with-prepaid-bill",
-        "deduct_minor": 3900,
-        "started_at": "2026-07-10T10:10:00Z",
-        "expired_at": "2026-07-11T10:10:00Z"
-      },
-      "narration": "预付账户持有人向预付账户发行方提交39元的《预付费扣款申请》，指定核销《订阅款申请》。申请有效至7月11日 10:10（UTC）。"
-    },
-    {
-      "id": "deducted",
-      "sequence": 11,
       "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
       "activity": "出具",
       "workObjectRef": "61987c58-6813-585f-ab09-e5cff42129f3",
       "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-      "asOf": "2026-07-10T10:10:00Z",
-      "basedOn": ["deduct"],
+      "asOf": "2026-08-10T09:30:00Z",
+      "basedOn": ["deduct-1"],
       "values": {
-        "id": "subscribe-with-prepaid-deducted",
-        "bill_id": "subscribe-with-prepaid-bill",
+        "id": "author-onboarding-and-royalty-deducted-1",
+        "bill_id": "author-onboarding-and-royalty-bill-1",
         "paid_minor": 3900,
-        "confirmed_at": "2026-07-10T10:10:00Z"
+        "confirmed_at": "2026-08-10T09:30:00Z"
       },
-      "narration": "预付账户发行方核对余额并完成扣款，出具39元的《预付费扣款凭证》。该凭证直接作为《订阅款申请》的《订阅到账依据》。"
+      "narration": "预付账户发行方出具首笔39元的《预付费扣款凭证》。"
     },
     {
-      "id": "post",
-      "sequence": 12,
+      "id": "paid-1",
+      "sequence": 5,
       "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "activity": "登记",
       "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "asOf": "2026-07-10T10:15:00Z",
-      "basedOn": ["bill", "deducted"],
+      "asOf": "2026-08-10T10:15:00Z",
+      "basedOn": ["bill-1", "deducted-1"],
       "values": {
-        "id": "subscribe-with-prepaid-post",
-        "receipt_id": "subscribe-with-prepaid-deducted",
+        "id": "author-onboarding-and-royalty-paid-1",
+        "receipt_id": "author-onboarding-and-royalty-deducted-1",
         "paid_minor": 3900,
-        "confirmed_at": "2026-07-10T10:15:00Z"
+        "confirmed_at": "2026-08-10T10:15:00Z"
       },
-      "narration": "订阅方出示《预付费扣款凭证》充当《订阅到账依据》，核销39元的《订阅款申请》并登记《订阅款到账确认》。"
-    },
-    {
-      "id": "open",
-      "sequence": 13,
-      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-      "activity": "提交",
-      "workObjectRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
-      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "asOf": "2026-07-10T10:20:00Z",
-      "basedOn": ["subscribe", "post"],
-      "values": {
-        "id": "subscribe-with-prepaid-open",
-        "started_at": "2026-07-10T10:20:00Z",
-        "expired_at": "2026-07-11T10:20:00Z"
-      },
-      "narration": "订阅方凭《订阅款到账确认》向内容提供方提交《专栏开通申请》，请求开通历史专栏阅读权限。"
-    },
-    {
-      "id": "grant",
-      "sequence": 14,
-      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "activity": "出具",
-      "workObjectRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-      "asOf": "2026-07-10T10:20:00Z",
-      "basedOn": ["open", "register-chapter"],
-      "values": {
-        "id": "subscribe-with-prepaid-grant",
-        "column_id": "column-history",
-        "confirmed_at": "2026-07-10T10:20:00Z"
-      },
-      "narration": "内容提供方核验后向订阅方出具《阅读权限开通回执》，开通历史专栏阅读权限，验证两种支付协议对同一订阅凭证角色的无缝替换。"
+      "narration": "订阅方凭首笔扣款凭证登记《订阅款到账确认》，确认8月周期内第1笔实收39元。"
     }
   ]
 }

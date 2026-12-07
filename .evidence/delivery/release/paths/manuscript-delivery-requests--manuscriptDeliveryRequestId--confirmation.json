@@ -15,14 +15,14 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1_3cab203672d0.json"
+            "route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1c7141a35edf.json"
             },
-            "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
-              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2_d4b788e19aaa.json"
+            "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_8784a18de0a9.json"
             },
-            "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
-              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3_4d652c36b150.json"
+            "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_08896498fc8a.json"
             }
           },
           "schema": {
@@ -39,14 +39,14 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding-and-royalty_deliver-ch1_1_e6340f6f6e4e.json"
+              "route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1a30a92ce67e.json"
               },
-              "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2": {
-                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch1_2_594875ccbeaf.json"
+              "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_5ad5d54d76d3.json"
               },
-              "route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3": {
-                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editor-goal-and-weekly-review_deliver-ch2_3_0158be491a3f.json"
+              "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_005525974328.json"
               }
             },
             "schema": {

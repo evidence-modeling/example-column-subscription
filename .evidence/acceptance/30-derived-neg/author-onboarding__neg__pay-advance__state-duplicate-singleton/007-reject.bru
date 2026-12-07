@@ -1,0 +1,34 @@
+meta {
+  name: author-onboarding__neg__pay-advance__state-duplicate-singleton#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_77_4_1}}/advance-payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-asof: {{asOf_22}}
+}
+
+body:json {
+  {
+    "paid_minor": 1500
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

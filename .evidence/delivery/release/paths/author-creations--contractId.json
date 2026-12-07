@@ -16,14 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_contract_author-creation_author-onboarding-and-royalty_sign-author_1": {
-                "$ref": "../components/examples/route_read_contract_author-creation_author-onboarding-and-royalty_sign-author_1_891f93059bea.json"
+              "route_read_contract_author-creation_author-onboarding_sign-author_1": {
+                "$ref": "../components/examples/route_read_contract_author-creation_author-onboarding_sign-author_1_e29b96e16aaa.json"
               },
-              "route_read_contract_author-creation_column-discontinued-refund_sign-author_2": {
-                "$ref": "../components/examples/route_read_contract_author-creation_column-discontinued-refund_sign-author_2_41c0b90ff9da.json"
-              },
-              "route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3": {
-                "$ref": "../components/examples/route_read_contract_author-creation_editor-goal-and-weekly-review_sign-author_3_abc850cf41c9.json"
+              "route_read_contract_author-creation_editorial-manuscript-delivery_sign-author_2": {
+                "$ref": "../components/examples/route_read_contract_author-creation_editorial-manuscript-delivery_sign-author_2_416ff951864e.json"
               }
             },
             "schema": {

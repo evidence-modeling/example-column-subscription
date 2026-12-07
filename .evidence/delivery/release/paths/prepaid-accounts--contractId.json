@@ -16,17 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
-                "$ref": "../components/examples/route_read_contract_prepaid-account_author-onboarding-and-royalty_open-account_1_87ab3a339a89.json"
-              },
-              "route_read_contract_prepaid-account_column-discontinued-refund_open-account_2": {
-                "$ref": "../components/examples/route_read_contract_prepaid-account_column-discontinued-refund_open-account_2_3fa6c4c0882a.json"
-              },
-              "route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
-                "$ref": "../components/examples/route_read_contract_prepaid-account_subscribe-with-prepaid_open-account_4_90c7dd661e9c.json"
-              },
-              "route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
-                "$ref": "../components/examples/route_read_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3_db41b71b346a.json"
+              "route_read_contract_prepaid-account_fund-prepaid-account_open-account_1": {
+                "$ref": "../components/examples/route_read_contract_prepaid-account_fund-prepaid-account_open-account_1_bb2450931bd2.json"
               }
             },
             "schema": {

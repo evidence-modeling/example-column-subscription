@@ -1,0 +1,20 @@
+{
+  "summary": "editorial-manuscript-delivery#register-chapter-01",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+        "templated": true
+      }
+    },
+    "id": "chapter-cn-01",
+    "title": "第 1 讲：容器编排核心"
+  }
+}

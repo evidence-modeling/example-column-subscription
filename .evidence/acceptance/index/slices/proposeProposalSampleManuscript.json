@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "proposeProposalSampleManuscript",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "openRfpTopicProposal"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "author-onboarding-and-royalty",
-    "flowFolder": "00-smoke/flow-004",
+    "flowId": "author-onboarding",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 2,
-    "stepRef": "author-onboarding-and-royalty#sample-draft",
-    "bruFile": "00-smoke/flow-004/002-sample-draft.bru",
+    "stepRef": "author-onboarding#sample-draft",
+    "bruFile": "10-happy-path/flow-001/002-sample-draft.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -101,45 +101,47 @@
       "sign-from-proposal.sample-manuscriptContractAuthorCreation"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-004",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-004/001-topic-proposal.bru",
-      "00-smoke/flow-004/002-sample-draft.bru"
+      "10-happy-path/flow-001/001-topic-proposal.bru",
+      "10-happy-path/flow-001/002-sample-draft.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru 00-smoke/flow-004/002-sample-draft.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role",
+        "id": "author-onboarding__neg__sample-draft__auth-forbidden-role",
+        "folder": "30-derived-neg/author-onboarding__neg__sample-draft__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
-        "sourceFlowId": "author-onboarding-and-royalty",
-        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#sample-draft",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sample-draft__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version",
+        "id": "author-onboarding__neg__sample-draft__input-missing-required-outline_version",
+        "folder": "30-derived-neg/author-onboarding__neg__sample-draft__input-missing-required-outline_version",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "outline_version",
-        "sourceFlowId": "author-onboarding-and-royalty",
-        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#sample-draft",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-missing-required-outline_version --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sample-draft__input-missing-required-outline_version --env test --bail)"
       },
       {
-        "id": "author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at",
+        "id": "author-onboarding__neg__sample-draft__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/author-onboarding__neg__sample-draft__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "author-onboarding-and-royalty",
-        "sourceStepRef": "author-onboarding-and-royalty#sample-draft",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#sample-draft",
         "stepCount": 2,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding-and-royalty__neg__sample-draft__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sample-draft__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

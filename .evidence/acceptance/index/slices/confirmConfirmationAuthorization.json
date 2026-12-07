@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationAuthorization",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestAuthorization"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 5,
     "stepRef": "subscribe-and-open#authorize",
-    "bruFile": "00-smoke/flow-001/005-authorize.bru",
+    "bruFile": "10-happy-path/flow-002/005-authorize.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -101,22 +101,22 @@
       "requestRequestTransfer"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-subscribe.bru",
-      "00-smoke/flow-001/002-bill.bru",
-      "00-smoke/flow-001/003-mandate.bru",
-      "00-smoke/flow-001/004-authorize-debit.bru",
-      "00-smoke/flow-001/005-authorize.bru"
+      "10-happy-path/flow-002/001-subscribe.bru",
+      "10-happy-path/flow-002/002-bill.bru",
+      "10-happy-path/flow-002/003-mandate.bru",
+      "10-happy-path/flow-002/004-authorize-debit.bru",
+      "10-happy-path/flow-002/005-authorize.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-subscribe.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-mandate.bru 00-smoke/flow-001/004-authorize-debit.bru 00-smoke/flow-001/005-authorize.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe.bru 10-happy-path/flow-002/002-bill.bru 10-happy-path/flow-002/003-mandate.bru 10-happy-path/flow-002/004-authorize-debit.bru 10-happy-path/flow-002/005-authorize.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__authorize__auth-forbidden-role",
         "folder": "30-derived-neg/subscribe-and-open__neg__authorize__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
         "sourceFlowId": "subscribe-and-open",
@@ -127,6 +127,7 @@
       {
         "id": "subscribe-and-open__neg__authorize__input-forbidden-field-confirmed_at",
         "folder": "30-derived-neg/subscribe-and-open__neg__authorize__input-forbidden-field-confirmed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "confirmed_at",
         "sourceFlowId": "subscribe-and-open",
@@ -137,6 +138,7 @@
       {
         "id": "subscribe-and-open__neg__authorize__state-duplicate-singleton",
         "folder": "30-derived-neg/subscribe-and-open__neg__authorize__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "sourceFlowId": "subscribe-and-open",

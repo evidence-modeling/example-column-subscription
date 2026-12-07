@@ -24,14 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_confirmation_access_column-discontinued-refund_grant_1": {
-                "$ref": "../components/examples/route_read_confirmation_access_column-discontinued-refund_grant_1_d0cd16223f60.json"
-              },
-              "route_read_confirmation_access_subscribe-and-open_grant_2": {
-                "$ref": "../components/examples/route_read_confirmation_access_subscribe-and-open_grant_2_db57eb93c5bb.json"
-              },
-              "route_read_confirmation_access_subscribe-with-prepaid_grant_3": {
-                "$ref": "../components/examples/route_read_confirmation_access_subscribe-with-prepaid_grant_3_98b5903a7f6c.json"
+              "route_read_confirmation_access_subscribe-and-open_grant_1": {
+                "$ref": "../components/examples/route_read_confirmation_access_subscribe-and-open_grant_1_daa52d5138fa.json"
               }
             },
             "schema": {

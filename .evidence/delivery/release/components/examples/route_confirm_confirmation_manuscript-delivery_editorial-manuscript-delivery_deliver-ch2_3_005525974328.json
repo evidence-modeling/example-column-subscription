@@ -1,0 +1,41 @@
+{
+  "description": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。",
+  "summary": "editorial-manuscript-delivery#deliver-ch2",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-weekly-review": {
+        "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "name": "request.manuscript-delivery",
+          "templated": true
+        }
+      ],
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "name": "thing.chapter",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+        "templated": true
+      }
+    },
+    "chapter_id": "chapter-cn-02",
+    "chapter_index": 2,
+    "confirmed_at": "2026-08-11T16:00:00Z",
+    "id": "editor-goal-and-weekly-review-deliver-ch2"
+  }
+}

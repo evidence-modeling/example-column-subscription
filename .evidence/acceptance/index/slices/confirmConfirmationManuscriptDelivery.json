@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationManuscriptDelivery",
   "tier": "smoke",
   "dependsOn": [
@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
-    "flowId": "editor-goal-and-weekly-review",
+    "flowId": "editorial-manuscript-delivery",
     "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 8,
-    "stepRef": "editor-goal-and-weekly-review#deliver-ch1",
-    "bruFile": "00-smoke/flow-002/008-deliver-ch1.bru",
+    "stepSeq": 3,
+    "stepRef": "editorial-manuscript-delivery#deliver-ch1",
+    "bruFile": "00-smoke/flow-002/003-deliver-ch1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -124,51 +124,59 @@
       "confirmConfirmationWeeklyReview"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-002/001-agree-performance.bru",
-      "00-smoke/flow-002/002-goal-1.bru",
-      "00-smoke/flow-002/003-goal-1-rejected.bru",
-      "00-smoke/flow-002/004-goal-2.bru",
-      "00-smoke/flow-002/005-goal-2-approved.bru",
-      "00-smoke/flow-002/006-sign-author.bru",
-      "00-smoke/flow-002/007-deliver-ch1-req.bru",
-      "00-smoke/flow-002/008-deliver-ch1.bru"
+      "00-smoke/flow-002/001-sign-author.bru",
+      "00-smoke/flow-002/002-deliver-ch1-req.bru",
+      "00-smoke/flow-002/003-deliver-ch1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru 00-smoke/flow-002/007-deliver-ch1-req.bru 00-smoke/flow-002/008-deliver-ch1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-sign-author.bru 00-smoke/flow-002/002-deliver-ch1-req.bru 00-smoke/flow-002/003-deliver-ch1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role",
+        "id": "editorial-manuscript-delivery__neg__deliver-ch1__auth-forbidden-role",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "11f5265c-d1c6-566f-a963-c40e60f64626",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id",
+        "id": "editorial-manuscript-delivery__neg__deliver-ch1__input-forbidden-field-chapter_id",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__input-forbidden-field-chapter_id",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "chapter_id",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__input-forbidden-field-chapter_id --env test --bail)"
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__input-forbidden-field-chapter_id --env test --bail)"
       },
       {
-        "id": "editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton",
-        "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton",
+        "id": "editorial-manuscript-delivery__neg__deliver-ch1__state-deadline-expired",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__state-deadline-expired",
+        "origin": "derived",
+        "rule": "state.deadline_expired",
+        "key": "8e037162-f67a-523a-bef6-583816db1dea",
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__state-deadline-expired --env test --bail)"
+      },
+      {
+        "id": "editorial-manuscript-delivery__neg__deliver-ch1__state-duplicate-singleton",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
-        "sourceFlowId": "editor-goal-and-weekly-review",
-        "sourceStepRef": "editor-goal-and-weekly-review#deliver-ch1",
-        "stepCount": 9,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__deliver-ch1__state-duplicate-singleton --env test --bail)"
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

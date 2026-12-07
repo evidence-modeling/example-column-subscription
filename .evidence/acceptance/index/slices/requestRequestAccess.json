@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestAccess",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "confirmConfirmationSubscriptionPayment"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 9,
     "stepRef": "subscribe-and-open#open",
-    "bruFile": "00-smoke/flow-001/009-open.bru",
+    "bruFile": "10-happy-path/flow-002/009-open.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -110,26 +110,26 @@
       "confirmConfirmationAccess"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-subscribe.bru",
-      "00-smoke/flow-001/002-bill.bru",
-      "00-smoke/flow-001/003-mandate.bru",
-      "00-smoke/flow-001/004-authorize-debit.bru",
-      "00-smoke/flow-001/005-authorize.bru",
-      "00-smoke/flow-001/006-instruct.bru",
-      "00-smoke/flow-001/007-transfer.bru",
-      "00-smoke/flow-001/008-post.bru",
-      "00-smoke/flow-001/009-open.bru"
+      "10-happy-path/flow-002/001-subscribe.bru",
+      "10-happy-path/flow-002/002-bill.bru",
+      "10-happy-path/flow-002/003-mandate.bru",
+      "10-happy-path/flow-002/004-authorize-debit.bru",
+      "10-happy-path/flow-002/005-authorize.bru",
+      "10-happy-path/flow-002/006-instruct.bru",
+      "10-happy-path/flow-002/007-transfer.bru",
+      "10-happy-path/flow-002/008-post.bru",
+      "10-happy-path/flow-002/009-open.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-subscribe.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-mandate.bru 00-smoke/flow-001/004-authorize-debit.bru 00-smoke/flow-001/005-authorize.bru 00-smoke/flow-001/006-instruct.bru 00-smoke/flow-001/007-transfer.bru 00-smoke/flow-001/008-post.bru 00-smoke/flow-001/009-open.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe.bru 10-happy-path/flow-002/002-bill.bru 10-happy-path/flow-002/003-mandate.bru 10-happy-path/flow-002/004-authorize-debit.bru 10-happy-path/flow-002/005-authorize.bru 10-happy-path/flow-002/006-instruct.bru 10-happy-path/flow-002/007-transfer.bru 10-happy-path/flow-002/008-post.bru 10-happy-path/flow-002/009-open.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__open__auth-forbidden-role",
         "folder": "30-derived-neg/subscribe-and-open__neg__open__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
         "sourceFlowId": "subscribe-and-open",
@@ -140,6 +140,7 @@
       {
         "id": "subscribe-and-open__neg__open__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/subscribe-and-open__neg__open__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "subscribe-and-open",
@@ -150,6 +151,7 @@
       {
         "id": "subscribe-and-open__neg__open__state-duplicate-singleton",
         "folder": "30-derived-neg/subscribe-and-open__neg__open__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "925f4273-ef12-5261-ae8c-54d5c612ce49",
         "sourceFlowId": "subscribe-and-open",

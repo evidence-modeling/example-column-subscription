@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "requestRequestWeeklyReview",
   "tier": "smoke",
   "dependsOn": [
@@ -10,10 +10,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-004",
     "stepSeq": 11,
     "stepRef": "editor-goal-and-weekly-review#weekly-review-req",
-    "bruFile": "00-smoke/flow-002/011-weekly-review-req.bru",
+    "bruFile": "00-smoke/flow-004/011-weekly-review-req.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -102,28 +102,28 @@
       "confirmConfirmationWeeklyReview"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-004",
     "prefixFiles": [
-      "00-smoke/flow-002/001-agree-performance.bru",
-      "00-smoke/flow-002/002-goal-1.bru",
-      "00-smoke/flow-002/003-goal-1-rejected.bru",
-      "00-smoke/flow-002/004-goal-2.bru",
-      "00-smoke/flow-002/005-goal-2-approved.bru",
-      "00-smoke/flow-002/006-sign-author.bru",
-      "00-smoke/flow-002/007-deliver-ch1-req.bru",
-      "00-smoke/flow-002/008-deliver-ch1.bru",
-      "00-smoke/flow-002/009-deliver-ch2-req.bru",
-      "00-smoke/flow-002/010-deliver-ch2.bru",
-      "00-smoke/flow-002/011-weekly-review-req.bru"
+      "00-smoke/flow-004/001-sign-author.bru",
+      "00-smoke/flow-004/002-deliver-ch1-req.bru",
+      "00-smoke/flow-004/003-deliver-ch1.bru",
+      "00-smoke/flow-004/004-deliver-ch2-req.bru",
+      "00-smoke/flow-004/005-deliver-ch2.bru",
+      "00-smoke/flow-004/006-agree-performance.bru",
+      "00-smoke/flow-004/007-goal-1.bru",
+      "00-smoke/flow-004/008-goal-1-rejected.bru",
+      "00-smoke/flow-004/009-goal-2.bru",
+      "00-smoke/flow-004/010-goal-2-approved.bru",
+      "00-smoke/flow-004/011-weekly-review-req.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru 00-smoke/flow-002/007-deliver-ch1-req.bru 00-smoke/flow-002/008-deliver-ch1.bru 00-smoke/flow-002/009-deliver-ch2-req.bru 00-smoke/flow-002/010-deliver-ch2.bru 00-smoke/flow-002/011-weekly-review-req.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-sign-author.bru 00-smoke/flow-004/002-deliver-ch1-req.bru 00-smoke/flow-004/003-deliver-ch1.bru 00-smoke/flow-004/004-deliver-ch2-req.bru 00-smoke/flow-004/005-deliver-ch2.bru 00-smoke/flow-004/006-agree-performance.bru 00-smoke/flow-004/007-goal-1.bru 00-smoke/flow-004/008-goal-1-rejected.bru 00-smoke/flow-004/009-goal-2.bru 00-smoke/flow-004/010-goal-2-approved.bru 00-smoke/flow-004/011-weekly-review-req.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-req__auth-forbidden-role",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "91489615-bde4-5900-a033-1d89eca8a587",
         "sourceFlowId": "editor-goal-and-weekly-review",
@@ -134,6 +134,7 @@
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-req__input-missing-required-week_label",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-missing-required-week_label",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "week_label",
         "sourceFlowId": "editor-goal-and-weekly-review",
@@ -144,6 +145,7 @@
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-req__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "editor-goal-and-weekly-review",

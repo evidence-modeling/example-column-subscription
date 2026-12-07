@@ -24,20 +24,17 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_thing_column_author-onboarding-and-royalty_register-column_1": {
-                "$ref": "../components/examples/route_list_thing_column_author-onboarding-and-royalty_register-column_1_a4c80286c2c8.json"
+              "route_list_thing_column_author-onboarding_register-column_1": {
+                "$ref": "../components/examples/route_list_thing_column_author-onboarding_register-column_1_78a21f063a30.json"
               },
-              "route_list_thing_column_column-discontinued-refund_register-column_2": {
-                "$ref": "../components/examples/route_list_thing_column_column-discontinued-refund_register-column_2_a892be4c037e.json"
+              "route_list_thing_column_editorial-manuscript-delivery_register-column_2": {
+                "$ref": "../components/examples/route_list_thing_column_editorial-manuscript-delivery_register-column_2_d20b126980ff.json"
               },
-              "route_list_thing_column_editor-goal-and-weekly-review_register-column_3": {
-                "$ref": "../components/examples/route_list_thing_column_editor-goal-and-weekly-review_register-column_3_fc9d1ea6a8ec.json"
+              "route_list_thing_column_subscribe-and-open_register-column_3": {
+                "$ref": "../components/examples/route_list_thing_column_subscribe-and-open_register-column_3_7bdd2763c7e0.json"
               },
-              "route_list_thing_column_subscribe-and-open_register-column_4": {
-                "$ref": "../components/examples/route_list_thing_column_subscribe-and-open_register-column_4_7d90b8354998.json"
-              },
-              "route_list_thing_column_subscribe-with-prepaid_register-column_5": {
-                "$ref": "../components/examples/route_list_thing_column_subscribe-with-prepaid_register-column_5_c6f718043eaf.json"
+              "route_list_thing_column_subscribe-with-prepaid_register-column_4": {
+                "$ref": "../components/examples/route_list_thing_column_subscribe-with-prepaid_register-column_4_4ac38adc7c86.json"
               }
             },
             "schema": {

@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationAdvancePayment",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestAdvancePayment"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "author-onboarding-and-royalty",
-    "flowFolder": "00-smoke/flow-004",
-    "stepSeq": 7,
-    "stepRef": "author-onboarding-and-royalty#pay-advance",
-    "bruFile": "00-smoke/flow-004/007-pay-advance.bru",
+    "flowId": "author-onboarding",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 6,
+    "stepRef": "author-onboarding#pay-advance",
+    "bruFile": "10-happy-path/flow-001/006-pay-advance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -106,21 +106,64 @@
       "requestRequestRoyaltySettlement"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-004",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-004/001-topic-proposal.bru",
-      "00-smoke/flow-004/002-sample-draft.bru",
-      "00-smoke/flow-004/003-reject-insufficient-samples.bru",
-      "00-smoke/flow-004/004-sample-approved.bru",
-      "00-smoke/flow-004/005-sign-author.bru",
-      "00-smoke/flow-004/006-request-advance.bru",
-      "00-smoke/flow-004/007-pay-advance.bru"
+      "10-happy-path/flow-001/001-topic-proposal.bru",
+      "10-happy-path/flow-001/002-sample-draft.bru",
+      "10-happy-path/flow-001/003-sample-approved.bru",
+      "10-happy-path/flow-001/004-sign-author.bru",
+      "10-happy-path/flow-001/005-request-advance.bru",
+      "10-happy-path/flow-001/006-pay-advance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-topic-proposal.bru 00-smoke/flow-004/002-sample-draft.bru 00-smoke/flow-004/003-reject-insufficient-samples.bru 00-smoke/flow-004/004-sample-approved.bru 00-smoke/flow-004/005-sign-author.bru 00-smoke/flow-004/006-request-advance.bru 00-smoke/flow-004/007-pay-advance.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-sign-author.bru 10-happy-path/flow-001/005-request-advance.bru 10-happy-path/flow-001/006-pay-advance.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "author-onboarding__neg__pay-advance__auth-forbidden-role",
+        "folder": "30-derived-neg/author-onboarding__neg__pay-advance__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#pay-advance",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "author-onboarding__neg__pay-advance__input-missing-required-paid_minor",
+        "folder": "30-derived-neg/author-onboarding__neg__pay-advance__input-missing-required-paid_minor",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "paid_minor",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#pay-advance",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__input-missing-required-paid_minor --env test --bail)"
+      },
+      {
+        "id": "author-onboarding__neg__pay-advance__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/author-onboarding__neg__pay-advance__input-forbidden-field-confirmed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "confirmed_at",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#pay-advance",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__input-forbidden-field-confirmed_at --env test --bail)"
+      },
+      {
+        "id": "author-onboarding__neg__pay-advance__state-duplicate-singleton",
+        "folder": "30-derived-neg/author-onboarding__neg__pay-advance__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#pay-advance",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__state-duplicate-singleton --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

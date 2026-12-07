@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "signContractEditorPerformance",
   "tier": "smoke",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
-    "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 1,
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 6,
     "stepRef": "editor-goal-and-weekly-review#agree-performance",
-    "bruFile": "00-smoke/flow-002/001-agree-performance.bru",
+    "bruFile": "00-smoke/flow-004/006-agree-performance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -84,43 +84,50 @@
       "requestRequestWeeklyReview"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-004",
     "prefixFiles": [
-      "00-smoke/flow-002/001-agree-performance.bru"
+      "00-smoke/flow-004/001-sign-author.bru",
+      "00-smoke/flow-004/002-deliver-ch1-req.bru",
+      "00-smoke/flow-004/003-deliver-ch1.bru",
+      "00-smoke/flow-004/004-deliver-ch2-req.bru",
+      "00-smoke/flow-004/005-deliver-ch2.bru",
+      "00-smoke/flow-004/006-agree-performance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-sign-author.bru 00-smoke/flow-004/002-deliver-ch1-req.bru 00-smoke/flow-004/003-deliver-ch1.bru 00-smoke/flow-004/004-deliver-ch2-req.bru 00-smoke/flow-004/005-deliver-ch2.bru 00-smoke/flow-004/006-agree-performance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#agree-performance",
-        "stepCount": 1,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "editor-goal-and-weekly-review__neg__agree-performance__input-missing-required-cycle_label",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-missing-required-cycle_label",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "cycle_label",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#agree-performance",
-        "stepCount": 1,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-missing-required-cycle_label --env test --bail)"
       },
       {
         "id": "editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#agree-performance",
-        "stepCount": 1,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__agree-performance__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

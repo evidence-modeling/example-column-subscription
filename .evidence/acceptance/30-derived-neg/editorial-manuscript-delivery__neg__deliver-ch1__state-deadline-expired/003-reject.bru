@@ -1,0 +1,32 @@
+meta {
+  name: editorial-manuscript-delivery__neg__deliver-ch1__state-deadline-expired#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/manuscript-delivery-requests/{{capture_38_2_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-asof: {{asOf_35}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

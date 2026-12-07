@@ -6,17 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
-              "$ref": "../components/examples/route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1_fdc0127066d0.json"
-            },
-            "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2": {
-              "$ref": "../components/examples/route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2_f254ea83da7a.json"
-            },
-            "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
-              "$ref": "../components/examples/route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4_35d4e23a549c.json"
-            },
-            "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
-              "$ref": "../components/examples/route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3_a61420a73292.json"
+            "route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1": {
+              "$ref": "../components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c.json"
             }
           },
           "schema": {
@@ -51,17 +42,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1": {
-                "$ref": "../components/examples/route_sign_contract_prepaid-account_author-onboarding-and-royalty_open-account_1_ce7746d7b45a.json"
-              },
-              "route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2": {
-                "$ref": "../components/examples/route_sign_contract_prepaid-account_column-discontinued-refund_open-account_2_bc2a41a5ca71.json"
-              },
-              "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4": {
-                "$ref": "../components/examples/route_sign_contract_prepaid-account_subscribe-with-prepaid_open-account_4_b882be71588b.json"
-              },
-              "route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3": {
-                "$ref": "../components/examples/route_sign_contract_prepaid-account_subscribe-with-prepaid_open-low-account_3_0bbb5b628397.json"
+              "route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1": {
+                "$ref": "../components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_bbfa5c2cf2eb.json"
               }
             },
             "schema": {

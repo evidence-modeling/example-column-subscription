@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationWeeklyReview",
   "tier": "smoke",
   "dependsOn": [
@@ -9,10 +9,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-004",
     "stepSeq": 12,
     "stepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-    "bruFile": "00-smoke/flow-002/012-weekly-review-confirm.bru",
+    "bruFile": "00-smoke/flow-004/012-weekly-review-confirm.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -106,29 +106,29 @@
     "outgoingTemplates": [],
     "targetSlices": []
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-004",
     "prefixFiles": [
-      "00-smoke/flow-002/001-agree-performance.bru",
-      "00-smoke/flow-002/002-goal-1.bru",
-      "00-smoke/flow-002/003-goal-1-rejected.bru",
-      "00-smoke/flow-002/004-goal-2.bru",
-      "00-smoke/flow-002/005-goal-2-approved.bru",
-      "00-smoke/flow-002/006-sign-author.bru",
-      "00-smoke/flow-002/007-deliver-ch1-req.bru",
-      "00-smoke/flow-002/008-deliver-ch1.bru",
-      "00-smoke/flow-002/009-deliver-ch2-req.bru",
-      "00-smoke/flow-002/010-deliver-ch2.bru",
-      "00-smoke/flow-002/011-weekly-review-req.bru",
-      "00-smoke/flow-002/012-weekly-review-confirm.bru"
+      "00-smoke/flow-004/001-sign-author.bru",
+      "00-smoke/flow-004/002-deliver-ch1-req.bru",
+      "00-smoke/flow-004/003-deliver-ch1.bru",
+      "00-smoke/flow-004/004-deliver-ch2-req.bru",
+      "00-smoke/flow-004/005-deliver-ch2.bru",
+      "00-smoke/flow-004/006-agree-performance.bru",
+      "00-smoke/flow-004/007-goal-1.bru",
+      "00-smoke/flow-004/008-goal-1-rejected.bru",
+      "00-smoke/flow-004/009-goal-2.bru",
+      "00-smoke/flow-004/010-goal-2-approved.bru",
+      "00-smoke/flow-004/011-weekly-review-req.bru",
+      "00-smoke/flow-004/012-weekly-review-confirm.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-agree-performance.bru 00-smoke/flow-002/002-goal-1.bru 00-smoke/flow-002/003-goal-1-rejected.bru 00-smoke/flow-002/004-goal-2.bru 00-smoke/flow-002/005-goal-2-approved.bru 00-smoke/flow-002/006-sign-author.bru 00-smoke/flow-002/007-deliver-ch1-req.bru 00-smoke/flow-002/008-deliver-ch1.bru 00-smoke/flow-002/009-deliver-ch2-req.bru 00-smoke/flow-002/010-deliver-ch2.bru 00-smoke/flow-002/011-weekly-review-req.bru 00-smoke/flow-002/012-weekly-review-confirm.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-sign-author.bru 00-smoke/flow-004/002-deliver-ch1-req.bru 00-smoke/flow-004/003-deliver-ch1.bru 00-smoke/flow-004/004-deliver-ch2-req.bru 00-smoke/flow-004/005-deliver-ch2.bru 00-smoke/flow-004/006-agree-performance.bru 00-smoke/flow-004/007-goal-1.bru 00-smoke/flow-004/008-goal-1-rejected.bru 00-smoke/flow-004/009-goal-2.bru 00-smoke/flow-004/010-goal-2-approved.bru 00-smoke/flow-004/011-weekly-review-req.bru 00-smoke/flow-004/012-weekly-review-confirm.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
         "sourceFlowId": "editor-goal-and-weekly-review",
@@ -139,6 +139,7 @@
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "on_track",
         "sourceFlowId": "editor-goal-and-weekly-review",
@@ -149,6 +150,7 @@
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "confirmed_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
@@ -159,6 +161,7 @@
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "0c59e394-a1a0-5266-b903-f0798371dfb1",
         "sourceFlowId": "editor-goal-and-weekly-review",

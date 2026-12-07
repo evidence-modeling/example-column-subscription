@@ -17,63 +17,6 @@
         }
       },
       "amount_due_minor": 3900,
-      "expired_at": "2026-08-11T09:00:00Z",
-      "id": "author-onboarding-and-royalty-bill-1",
-      "started_at": "2026-08-10T09:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 3900,
-      "expired_at": "2026-08-16T09:00:00Z",
-      "id": "author-onboarding-and-royalty-bill-2",
-      "started_at": "2026-08-15T09:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 3900,
-      "expired_at": "2026-07-11T09:00:00Z",
-      "id": "column-discontinued-refund-bill",
-      "started_at": "2026-07-10T09:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 3900,
       "expired_at": "2026-07-02T09:00:00Z",
       "id": "subscribe-and-open-bill",
       "started_at": "2026-07-01T09:00:00Z"
@@ -93,28 +36,9 @@
         }
       },
       "amount_due_minor": 3900,
-      "expired_at": "2026-07-11T09:00:00Z",
-      "id": "subscribe-with-prepaid-bill",
-      "started_at": "2026-07-10T09:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
-          "templated": true
-        }
-      },
-      "amount_due_minor": 3900,
-      "expired_at": "2026-07-07T09:00:00Z",
-      "id": "unpaid-at-deadline-bill",
-      "started_at": "2026-07-06T09:00:00Z"
+      "expired_at": "2026-08-11T09:00:00Z",
+      "id": "author-onboarding-and-royalty-bill-1",
+      "started_at": "2026-08-10T09:00:00Z"
     }
   ],
   "properties": {

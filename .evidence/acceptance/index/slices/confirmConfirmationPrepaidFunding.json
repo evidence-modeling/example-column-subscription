@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationPrepaidFunding",
   "tier": "smoke",
   "dependsOn": [
@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "column-discontinued-refund",
-    "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 7,
-    "stepRef": "column-discontinued-refund#confirm-funding",
-    "bruFile": "00-smoke/flow-003/007-confirm-funding.bru",
+    "flowId": "fund-prepaid-account",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 3,
+    "stepRef": "fund-prepaid-account#confirm-funding",
+    "bruFile": "00-smoke/flow-001/003-confirm-funding.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -106,60 +106,59 @@
       "requestRequestPrepaidDeduction"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-sign-author.bru",
-      "00-smoke/flow-003/002-deliver-ch2-req.bru",
-      "00-smoke/flow-003/003-subscribe.bru",
-      "00-smoke/flow-003/004-bill.bru",
-      "00-smoke/flow-003/005-open-account.bru",
-      "00-smoke/flow-003/006-request-funding.bru",
-      "00-smoke/flow-003/007-confirm-funding.bru"
+      "00-smoke/flow-001/001-open-account.bru",
+      "00-smoke/flow-001/002-request-funding.bru",
+      "00-smoke/flow-001/003-confirm-funding.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-deliver-ch2-req.bru 00-smoke/flow-003/003-subscribe.bru 00-smoke/flow-003/004-bill.bru 00-smoke/flow-003/005-open-account.bru 00-smoke/flow-003/006-request-funding.bru 00-smoke/flow-003/007-confirm-funding.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-request-funding.bru 00-smoke/flow-001/003-confirm-funding.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "column-discontinued-refund__neg__confirm-funding__auth-forbidden-role",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__auth-forbidden-role",
+        "id": "fund-prepaid-account__neg__confirm-funding__auth-forbidden-role",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__confirm-funding__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#confirm-funding",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__auth-forbidden-role --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#confirm-funding",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__confirm-funding__input-missing-required-paid_minor",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-missing-required-paid_minor",
+        "id": "fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor",
+        "origin": "derived",
         "rule": "input.missing_required",
         "key": "paid_minor",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#confirm-funding",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-missing-required-paid_minor --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#confirm-funding",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at",
+        "id": "fund-prepaid-account__neg__confirm-funding__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-forbidden-field-confirmed_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "confirmed_at",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#confirm-funding",
-        "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__input-forbidden-field-confirmed_at --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#confirm-funding",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
-        "id": "column-discontinued-refund__neg__confirm-funding__state-duplicate-singleton",
-        "folder": "30-derived-neg/column-discontinued-refund__neg__confirm-funding__state-duplicate-singleton",
+        "id": "fund-prepaid-account__neg__confirm-funding__state-duplicate-singleton",
+        "folder": "30-derived-neg/fund-prepaid-account__neg__confirm-funding__state-duplicate-singleton",
+        "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
-        "sourceFlowId": "column-discontinued-refund",
-        "sourceStepRef": "column-discontinued-refund#confirm-funding",
-        "stepCount": 8,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__confirm-funding__state-duplicate-singleton --env test --bail)"
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#confirm-funding",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

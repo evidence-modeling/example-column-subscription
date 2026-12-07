@@ -1,0 +1,30 @@
+{
+  "description": "预付账户发行方出具首笔39元的《预付费扣款凭证》。",
+  "summary": "subscribe-with-prepaid#deducted-1",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "name": "request.prepaid-deduction",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+        "templated": true
+      }
+    },
+    "bill_id": "author-onboarding-and-royalty-bill-1",
+    "confirmed_at": "2026-08-10T09:30:00Z",
+    "id": "author-onboarding-and-royalty-deducted-1",
+    "paid_minor": 3900
+  }
+}

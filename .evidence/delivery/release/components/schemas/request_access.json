@@ -16,45 +16,9 @@
           "templated": true
         }
       },
-      "expired_at": "2026-07-11T09:30:00Z",
-      "id": "column-discontinued-refund-open",
-      "started_at": "2026-07-10T09:30:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/access-requests/{accessRequestId}",
-          "templated": true
-        }
-      },
       "expired_at": "2026-07-02T12:00:00Z",
       "id": "subscribe-and-open-open",
       "started_at": "2026-07-01T12:00:00Z"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/access-requests/{accessRequestId}",
-          "templated": true
-        }
-      },
-      "expired_at": "2026-07-11T10:20:00Z",
-      "id": "subscribe-with-prepaid-open",
-      "started_at": "2026-07-10T10:20:00Z"
     }
   ],
   "properties": {

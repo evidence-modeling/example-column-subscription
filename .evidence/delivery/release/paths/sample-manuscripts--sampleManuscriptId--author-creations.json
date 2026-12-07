@@ -15,11 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1": {
-              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1_510f62f3e733.json"
-            },
-            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2": {
-              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2_e84cd84592df.json"
+            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_cee16a056ad9.json"
             }
           },
           "schema": {
@@ -123,8 +120,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2": {
-                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_sign-author_2_26044474bc5f.json"
+              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_d026312e63ba.json"
               }
             },
             "schema": {
@@ -187,11 +184,6 @@
       "422": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1": {
-                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding-and-royalty_reject-insufficient-samples_1_33f93c3df1cf.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

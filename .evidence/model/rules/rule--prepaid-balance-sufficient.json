@@ -18,5 +18,17 @@
     }
   },
   "expression": "req.deduct_minor > 0 && req.deduct_minor <= account.balance_minor",
-  "resultType": "bool"
+  "resultType": "bool",
+  "counterexamples": [
+    {
+      "id": "insufficient-deduction",
+      "title": "扣款金额超过账户余额",
+      "storyId": "subscribe-with-prepaid",
+      "atStepId": "deduct-1",
+      "expectedStatus": 422,
+      "inputs": {
+        "deduct_minor": 10001
+      }
+    }
+  ]
 }

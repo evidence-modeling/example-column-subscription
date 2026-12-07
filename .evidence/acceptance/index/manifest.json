@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -16,7 +16,7 @@
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
     "version": "1.0.0",
-    "digest": "sha256:8a54e6a4488ff2257f8285e1d429727d09ca603219f46a78c0d45dcbbca343d5",
+    "digest": "sha256:3bdede02b5b49f64e33d3a48da2c5d429401f78bbb12537b7a1db04b7b00844c",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -70,9 +70,9 @@
   ],
   "tierCounts": {
     "smoke": 4,
-    "happy": 1,
-    "authored_negative": 1,
-    "derived_negative": 93
+    "happy": 4,
+    "rule_counterexample": 2,
+    "derived_negative": 113
   },
   "contract": {
     "readOnlyPaths": [
@@ -249,6 +249,159 @@
     ],
     "seeds": [
       {
+        "ref": "editorial-manuscript-delivery#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "editorial-manuscript-delivery",
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editorial-manuscript-delivery#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-publisher"
+        ],
+        "values": {
+          "id": "column-cloud-native",
+          "title": "云原生工程实践",
+          "planned_chapters": 24,
+          "status": "published"
+        },
+        "instanceId": "column-cloud-native",
+        "flowIds": [
+          "editorial-manuscript-delivery",
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editorial-manuscript-delivery#register-chapter-01",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "values": {
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        },
+        "instanceId": "chapter-cn-01",
+        "flowIds": [
+          "editorial-manuscript-delivery",
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "editorial-manuscript-delivery#register-chapter-02",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "values": {
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        },
+        "instanceId": "chapter-cn-02",
+        "flowIds": [
+          "editorial-manuscript-delivery",
+          "editor-goal-and-weekly-review"
+        ]
+      },
+      {
+        "ref": "subscribe-with-prepaid#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "subscribe-with-prepaid",
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "subscribe-with-prepaid#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "dependsOn": [
+          "subscribe-with-prepaid#register-publisher"
+        ],
+        "values": {
+          "id": "column-system-design",
+          "title": "系统设计内功",
+          "planned_chapters": 30,
+          "status": "published"
+        },
+        "instanceId": "column-system-design",
+        "flowIds": [
+          "subscribe-with-prepaid",
+          "column-discontinued-refund"
+        ]
+      },
+      {
+        "ref": "author-onboarding#register-publisher",
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "path": "/publishers/publisher-main",
+        "dependsOn": [],
+        "values": {
+          "id": "publisher-main",
+          "display_name": "内容平台"
+        },
+        "instanceId": "publisher-main",
+        "flowIds": [
+          "author-onboarding",
+          "monthly-author-royalty"
+        ]
+      },
+      {
+        "ref": "author-onboarding#register-column",
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "dependsOn": [
+          "author-onboarding#register-publisher"
+        ],
+        "values": {
+          "id": "column-system-design",
+          "title": "系统设计内功",
+          "planned_chapters": 30,
+          "status": "published"
+        },
+        "instanceId": "column-system-design",
+        "flowIds": [
+          "author-onboarding",
+          "monthly-author-royalty"
+        ]
+      },
+      {
+        "ref": "author-onboarding#register-chapter",
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "dependsOn": [
+          "author-onboarding#register-column"
+        ],
+        "values": {
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        },
+        "instanceId": "chapter-sd-01",
+        "flowIds": [
+          "author-onboarding",
+          "monthly-author-royalty"
+        ]
+      },
+      {
         "ref": "subscribe-and-open#register-publisher",
         "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "path": "/publishers/publisher-main",
@@ -295,171 +448,11 @@
         ]
       },
       {
-        "ref": "editor-goal-and-weekly-review#register-publisher",
-        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-        "path": "/publishers/publisher-main",
-        "dependsOn": [],
-        "values": {
-          "id": "publisher-main",
-          "display_name": "内容平台"
-        },
-        "instanceId": "publisher-main",
-        "flowIds": [
-          "editor-goal-and-weekly-review"
-        ]
-      },
-      {
-        "ref": "editor-goal-and-weekly-review#register-column",
-        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "path": "/publishers/publisher-main/columns/column-cloud-native",
-        "dependsOn": [
-          "editor-goal-and-weekly-review#register-publisher"
-        ],
-        "values": {
-          "id": "column-cloud-native",
-          "title": "云原生工程实践",
-          "planned_chapters": 24,
-          "status": "published"
-        },
-        "instanceId": "column-cloud-native",
-        "flowIds": [
-          "editor-goal-and-weekly-review"
-        ]
-      },
-      {
-        "ref": "editor-goal-and-weekly-review#register-chapter-01",
-        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
-        "dependsOn": [
-          "editor-goal-and-weekly-review#register-column"
-        ],
-        "values": {
-          "id": "chapter-cn-01",
-          "title": "第 1 讲：容器编排核心"
-        },
-        "instanceId": "chapter-cn-01",
-        "flowIds": [
-          "editor-goal-and-weekly-review"
-        ]
-      },
-      {
-        "ref": "editor-goal-and-weekly-review#register-chapter-02",
-        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
-        "dependsOn": [
-          "editor-goal-and-weekly-review#register-column"
-        ],
-        "values": {
-          "id": "chapter-cn-02",
-          "title": "第 2 讲：服务网格演进"
-        },
-        "instanceId": "chapter-cn-02",
-        "flowIds": [
-          "editor-goal-and-weekly-review"
-        ]
-      },
-      {
-        "ref": "column-discontinued-refund#register-publisher",
-        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-        "path": "/publishers/publisher-main",
-        "dependsOn": [],
-        "values": {
-          "id": "publisher-main",
-          "display_name": "内容平台"
-        },
-        "instanceId": "publisher-main",
-        "flowIds": [
-          "column-discontinued-refund"
-        ]
-      },
-      {
-        "ref": "column-discontinued-refund#register-column",
-        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "path": "/publishers/publisher-main/columns/column-architecture",
-        "dependsOn": [
-          "column-discontinued-refund#register-publisher"
-        ],
-        "values": {
-          "id": "column-architecture",
-          "title": "架构实战专栏",
-          "planned_chapters": 30,
-          "status": "discontinued"
-        },
-        "instanceId": "column-architecture",
-        "flowIds": [
-          "column-discontinued-refund"
-        ]
-      },
-      {
-        "ref": "column-discontinued-refund#register-chapter",
-        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-01",
-        "dependsOn": [
-          "column-discontinued-refund#register-column"
-        ],
-        "values": {
-          "id": "chapter-arch-01",
-          "title": "第 1 讲：系统边界与演进"
-        },
-        "instanceId": "chapter-arch-01",
-        "flowIds": [
-          "column-discontinued-refund"
-        ]
-      },
-      {
-        "ref": "column-discontinued-refund#register-chapter-02",
-        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "path": "/publishers/publisher-main/columns/column-architecture/chapters/chapter-arch-02",
-        "dependsOn": [
-          "column-discontinued-refund#register-column"
-        ],
-        "values": {
-          "id": "chapter-arch-02",
-          "title": "第 2 讲：领域隔离实践"
-        },
-        "instanceId": "chapter-arch-02",
-        "flowIds": [
-          "column-discontinued-refund"
-        ]
-      },
-      {
-        "ref": "author-onboarding-and-royalty#register-publisher",
-        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-        "path": "/publishers/publisher-main",
-        "dependsOn": [],
-        "values": {
-          "id": "publisher-main",
-          "display_name": "内容平台"
-        },
-        "instanceId": "publisher-main",
-        "flowIds": [
-          "author-onboarding-and-royalty"
-        ]
-      },
-      {
-        "ref": "author-onboarding-and-royalty#register-column",
-        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "path": "/publishers/publisher-main/columns/column-system-design",
-        "dependsOn": [
-          "author-onboarding-and-royalty#register-publisher"
-        ],
-        "values": {
-          "id": "column-system-design",
-          "title": "系统设计内功",
-          "planned_chapters": 30,
-          "status": "published"
-        },
-        "instanceId": "column-system-design",
-        "flowIds": [
-          "author-onboarding-and-royalty"
-        ]
-      },
-      {
-        "ref": "author-onboarding-and-royalty#register-chapter",
+        "ref": "author-onboarding#register-chapter",
         "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
         "dependsOn": [
-          "author-onboarding-and-royalty#register-column"
+          "subscribe-with-prepaid#register-column"
         ],
         "values": {
           "id": "chapter-sd-01",
@@ -467,53 +460,7 @@
         },
         "instanceId": "chapter-sd-01",
         "flowIds": [
-          "author-onboarding-and-royalty"
-        ]
-      },
-      {
-        "ref": "subscribe-with-prepaid#register-publisher",
-        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
-        "path": "/publishers/publisher-main",
-        "dependsOn": [],
-        "values": {
-          "id": "publisher-main",
-          "display_name": "内容平台"
-        },
-        "instanceId": "publisher-main",
-        "flowIds": [
-          "subscribe-with-prepaid"
-        ]
-      },
-      {
-        "ref": "subscribe-with-prepaid#register-column",
-        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-        "path": "/publishers/publisher-main/columns/column-history",
-        "dependsOn": [
-          "subscribe-with-prepaid#register-publisher"
-        ],
-        "values": {
-          "id": "column-history",
-          "title": "历史专栏"
-        },
-        "instanceId": "column-history",
-        "flowIds": [
-          "subscribe-with-prepaid"
-        ]
-      },
-      {
-        "ref": "subscribe-with-prepaid#register-chapter",
-        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "path": "/publishers/publisher-main/columns/column-history/chapters/chapter-history-01",
-        "dependsOn": [
-          "subscribe-with-prepaid#register-column"
-        ],
-        "values": {
-          "id": "chapter-history-01",
-          "title": "开篇"
-        },
-        "instanceId": "chapter-history-01",
-        "flowIds": [
-          "subscribe-with-prepaid"
+          "column-discontinued-refund"
         ]
       }
     ]
@@ -525,13 +472,13 @@
       "method": "POST",
       "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestManuscriptDelivery",
-        "signContractAuthorCreation"
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d5558627fec2afd76dca977fece4e46894580c5d9d18344e5e4f827816145e03",
+      "digest": "sha256:ea1ab215a65ae3cae7466b2e7d57c2f1a8d6d3d5c7a93ca9ab9ad2b1f72b330a",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -540,12 +487,12 @@
       "method": "POST",
       "path": "/subscriptions/{contractId}/access/confirmation",
       "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestAccess"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:717f4419beb98a4151e21d412ed872c5791e0b2e132d898d5b6179c81c3a0f6b",
+      "digest": "sha256:a2cf9c468ecb7f6fcf7762464e017cbb40f9bf7a6a8b94bbfb8a11c9eb664042",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
     },
     {
@@ -554,12 +501,12 @@
       "method": "POST",
       "path": "/author-creations/{contractId}/advance-payment/confirmation",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f63f3888a84763441551e324c7908be4c276a3e0713ecb079e3aafb1395248eb",
+      "digest": "sha256:3a3497fa81250cb98b497da0521d8a528977001daa8e1abb7665f557ca284af3",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
@@ -568,12 +515,12 @@
       "method": "POST",
       "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6d8901b482dd377931de47765e45bbb76e45bed437ba87294e994299372fd885",
+      "digest": "sha256:8d569c020491bc859307f4796b16c788f0839bcdc48bc6fba411a2e34e755011",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
@@ -582,12 +529,12 @@
       "method": "POST",
       "path": "/payment-mandates/{contractId}/authorization/confirmation",
       "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:896905fec644fd6e92df7acd3151ed72ed6299e8bd6e3df030f8ee1d919a5454",
+      "digest": "sha256:7fcf4931b4e5682d1d617cc080c25b1b496b28e6c7b1f91d5bb7a8472fde0268",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
     },
     {
@@ -596,12 +543,12 @@
       "method": "POST",
       "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
       "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:13bbc571a3f03a3167bf49308a13d3490d8d8111d458416e4b74bee0866d9a0e",
+      "digest": "sha256:26158fdcd067b84869860a81d8625ba8816758497836eff2ddcbaef44eed0517",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -615,7 +562,7 @@
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9ea88bc890fbda63aabb0025553c9fcc37222b4329125cfe4315707c54e0fb73",
+      "digest": "sha256:bc7405e224b067f4915cd4cf35f042eefe9b066e48131fa88fec503ab98f7a8b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
@@ -629,7 +576,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:9d78f8b8e09f05e5dc26b0da8dd038596a644d33a82e7ed4a565b3cc6a9186d2",
+      "digest": "sha256:9a55e6b5d8b14564aae781d4a38441cfd04e2cae94bf3e30394e7d47a5d10545",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
@@ -643,7 +590,7 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5da4f46545735841732d82b1a45d8b9fbd115a2585cd8fd6a22eab575c1708a7",
+      "digest": "sha256:1b9c616515012f609563671606f5d0f0b85d6b7e438cff6f83f37eaa95bd03bb",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
     },
     {
@@ -657,7 +604,7 @@
         "requestRequestPrepaidFunding"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:16b1cd91a7da45c99a216cf69cdb4adbd7445d7d03985bf77235b270526ec55c",
+      "digest": "sha256:7b59087e13fb896481c07e40b0f9ab3b3824a6cb095abc5b0f0ae826fe6e675f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
     },
     {
@@ -666,12 +613,12 @@
       "method": "POST",
       "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f5e672b9366ea1d5f3246a09bd7e9dfa4bd64953d44e1e04b89472e0ba27e812",
+      "digest": "sha256:8d212765d72a2b6d92edd0d60631caf155ee2eb23930606c8481af0a8f031d71",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -682,11 +629,11 @@
       "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
       "tier": "smoke",
       "dependsOn": [
-        "confirmConfirmationTransfer",
+        "confirmConfirmationPrepaidDeduction",
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a46e3841af12c4ad7863643ac98358666af546a66c11d0c3e0a1c3d95ce28884",
+      "digest": "sha256:9cb6dc76c86345d5868109a0e40ff8a1944b4b858dd739cbb2ae773cd033e36a",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -695,12 +642,12 @@
       "method": "POST",
       "path": "/payment-mandates/{contractId}/transfer/confirmation",
       "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestTransfer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d96bef1dabbed67606c75b76e2655c9319583fdaf97d49c514113cdb44944c62",
+      "digest": "sha256:b0fc10b6752c02d5357968aeaa1a626a1c3a12b139febe55387cf391dddfab9c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
     },
     {
@@ -715,7 +662,7 @@
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ea71bc566763b897cf8ebe696424f7813b069ddf61715ba3c60e04490ede5e15",
+      "digest": "sha256:adc356396648ea9556d8a714cd479d6a4a5f4162cd2990c8d6c32aec4df9100f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
@@ -724,10 +671,10 @@
       "method": "POST",
       "path": "/topic-proposals",
       "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0530a24ea0404ca8c4ab9a13e0c22a2f0b205a50350f35e0c70a4f7e6d06dd63",
+      "digest": "sha256:ae2faab510751382f92ce33a5eeb462483f116393e4c0a2ece2a0a732e2eee32",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
@@ -736,12 +683,12 @@
       "method": "POST",
       "path": "/topic-proposals/{proposalId}/sample-manuscripts",
       "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7a43a0046265b53ca92aa55190c0a95e2d158f27afab102dd60cb0dc86b14ddd",
+      "digest": "sha256:57f17fea07c3a75a5aaaa4d6c78c5fa4a48e2b74760c5530664e91d53ecae636",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
     },
     {
@@ -750,12 +697,12 @@
       "method": "POST",
       "path": "/subscriptions/{contractId}/access",
       "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9bdd0cb625560f97636c9ef301f133bff722f6ab495a663c880fc50a975dcc0d",
+      "digest": "sha256:12334b11f2b377a1a62bae13ebcaa460f605833b14847831d93d723e20b2445f",
       "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
     },
     {
@@ -764,12 +711,12 @@
       "method": "POST",
       "path": "/author-creations/{contractId}/advance-payment",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0c45707092838c15e02983e4a1e87a53bef3806b487a2cf01536c84df65556ec",
+      "digest": "sha256:35148373128c8c1705d30f28de7c9708208c83d499c743ac8e2bd4ec6bbf862e",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
@@ -778,12 +725,12 @@
       "method": "POST",
       "path": "/payment-mandates/{contractId}/authorization",
       "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "signContractPaymentMandate"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:935f23094adc2f9f5eeb2cd90df68f50120275f0fe2eff3f51c7b9fd87f48249",
+      "digest": "sha256:9dd5d57d6dff547aca1fabc3942f83223d7d32082a564398f1a74b9925095357",
       "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
     },
     {
@@ -792,14 +739,14 @@
       "method": "POST",
       "path": "/subscriptions/{contractId}/discontinuation-refund",
       "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
-        "confirmConfirmationAccess",
+        "confirmConfirmationAuthorBreachPenalty",
         "confirmConfirmationSubscriptionPayment",
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:10492b64faa2f0ae50067950e4d3b9e873f52bdd418305a5527870ed6b72655e",
+      "digest": "sha256:a925a854e0a22b755dbf8cc5964f7ebae4863e9b94523a03b9aa9626be8d1f39",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
@@ -813,7 +760,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:a424e24b627a9ecebf0a64fb82346d8727d9079d7715bcc1203fd907ab932b34",
+      "digest": "sha256:10a11d8d8bf6614ba80a56ebf906b63db7fccec7f42125b796976fe734e46b71",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
@@ -827,7 +774,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:e85cd1942ce4b38252e59113943c1728ccdb3d064d720680ebafb10abd9a9177",
+      "digest": "sha256:cd2f948400b182bff6ae98b0b026b2cbf7615ca48b5f32db7f1bc269cfb7a66b",
       "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
     },
     {
@@ -843,7 +790,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:30be84ccd3ec44c7df4154ebe1b8d349b323e0a057355dc34d477b9996c4ab0f",
+      "digest": "sha256:a5b8578be1fbd8a37bf33e6d9218aebf4612b91bb39c25afc0f9efa2adaa2ff4",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
@@ -857,7 +804,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:95da685b1567de677578aabc2962419d2aed883355a3cf4fa8f42be9a7708cdf",
+      "digest": "sha256:383f73b7f293d8f101a628535cfdb6fa32bcbb9cbe67b8b0a9fe989acb217ea9",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
     },
     {
@@ -866,14 +813,14 @@
       "method": "POST",
       "path": "/author-creations/{contractId}/royalty-settlements",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationAdvancePayment",
         "confirmConfirmationSubscriptionPayment",
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:64a6627fd3d5ae76db279b50b5a73b92c67ba49fc4755ec5f181980108167f24",
+      "digest": "sha256:f1025b79bc5a234dd36c52f07973fb4c051039472ddf424ab93ad6a963cfec08",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -887,7 +834,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:19c159ed686f78ec303602a3fbb2265f0fde9005272b2b60faac99be93f52643",
+      "digest": "sha256:71cd1672e6161a7649b326b00f33c6c46a4611b64f96fd5d4b7112a6d665e954",
       "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
     },
     {
@@ -896,12 +843,12 @@
       "method": "POST",
       "path": "/payment-mandates/{contractId}/transfer",
       "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "confirmConfirmationAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ebb84c521bfd66f7937696764b66a79999f53c4992e33af55e0f8fe2168ae82a",
+      "digest": "sha256:0483a8b627fa475c691bbe3949cbdd0afc6850e6ce3f573fca030ded7ca816bf",
       "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
     },
     {
@@ -917,7 +864,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d1a23d0a3959290bfc22e7e5b3ac56f26ea95911492b132c37f307c24b117fad",
+      "digest": "sha256:8e13e938d71ba695eaeae388198357f9a9216d663007496d335440fb3759e4c0",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
@@ -926,12 +873,12 @@
       "method": "POST",
       "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:35968bed4b6832bfef68aef58d74f28ece04f29b65ddcdf5e19d5a35d05ce78c",
+      "digest": "sha256:7dfa617dd934e0919579103d58c38220c93c0a12ad9255777e34d4557ce538b6",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -943,7 +890,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:39da06acb5f478394cae50621431fe44c665c5b96ae7a45ac750138386682c44",
+      "digest": "sha256:fe668549b137fc18b3144df6f74ba83ca97798c8173c9b0c2bafcfd859dcf056",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
@@ -955,7 +902,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c9a74834118e22bc96860bfc8dec27c2da950eba5332ebcc241f61adc4160fe6",
+      "digest": "sha256:9a785174af1393168959c403da4eeac1713a05be8df760464b27d78e5f02edce",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {
@@ -964,12 +911,12 @@
       "method": "POST",
       "path": "/payment-mandates",
       "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:022f585793f535ed4877db69514656e2f2f8472ef2feac1522c718becdaec799",
+      "digest": "sha256:4fd62f3cb5d5bc73603acd0ef3f5694e2555d3f03ccd35e3ed18bea0c68b6270",
       "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
     },
     {
@@ -981,7 +928,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:97a3758bfef2db11a75e2891c422f037e6ce873e2347fd3b98855487a5b5c8cf",
+      "digest": "sha256:59a029e425c987119f32b6f228dee0f09da80d3f184533494e4f5200997991ad",
       "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
     },
     {
@@ -993,15 +940,15 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:e2ead3948c324d9fb2cab779993eb8faa91b38299b66a5333d43934b16ac21ff",
+      "digest": "sha256:be0f4b75d59e6a219a266a132f99fb40fd9f68f9189ea86d4907304e324c738e",
       "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
     }
   ],
   "gates": {
     "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
     "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
-    "authoredNegative": "(cd .evidence/acceptance && npx @usebruno/cli run 20-authored-neg -r --env test)",
-    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-authored-neg 30-derived-neg -r --env test)"
+    "ruleCounterexamples": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples -r --env test)",
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 20-rule-counterexamples 30-derived-neg -r --env test)"
   },
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],

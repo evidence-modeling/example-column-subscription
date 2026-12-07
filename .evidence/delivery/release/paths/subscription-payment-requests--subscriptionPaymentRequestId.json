@@ -16,23 +16,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-1_1": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_author-onboarding-and-royalty_bill-1_1_659ad1762a5c.json"
+              "route_read_request_subscription-payment_subscribe-and-open_bill_1": {
+                "$ref": "../components/examples/route_read_request_subscription-payment_subscribe-and-open_bill_1_2a958868d796.json"
               },
-              "route_read_request_subscription-payment_author-onboarding-and-royalty_bill-2_2": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_author-onboarding-and-royalty_bill-2_2_ab46794c2b95.json"
-              },
-              "route_read_request_subscription-payment_column-discontinued-refund_bill_3": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_column-discontinued-refund_bill_3_d37794a2c6ea.json"
-              },
-              "route_read_request_subscription-payment_subscribe-and-open_bill_4": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_subscribe-and-open_bill_4_56d468a9e081.json"
-              },
-              "route_read_request_subscription-payment_subscribe-with-prepaid_bill_5": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_subscribe-with-prepaid_bill_5_0331750c1223.json"
-              },
-              "route_read_request_subscription-payment_unpaid-at-deadline_bill_6": {
-                "$ref": "../components/examples/route_read_request_subscription-payment_unpaid-at-deadline_bill_6_876bde4a2fa8.json"
+              "route_read_request_subscription-payment_subscribe-with-prepaid_bill-1_2": {
+                "$ref": "../components/examples/route_read_request_subscription-payment_subscribe-with-prepaid_bill-1_2_ecf1184eeec4.json"
               }
             },
             "schema": {
