@@ -22,9 +22,7 @@
         "planned_chapters": 30,
         "status": "published"
       },
-      "dependsOn": [
-        "register-publisher"
-      ],
+      "dependsOn": ["register-publisher"],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -39,9 +37,7 @@
         "id": "chapter-sd-01",
         "title": "第 1 讲：业务建模起点"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",
@@ -77,9 +73,7 @@
       "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
       "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "asOf": "2026-08-03T09:00:00Z",
-      "basedOn": [
-        "topic-proposal"
-      ],
+      "basedOn": ["topic-proposal"],
       "values": {
         "id": "author-onboarding-and-royalty-sample-draft",
         "outline_version": "v1",
@@ -97,10 +91,7 @@
       "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
       "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "asOf": "2026-08-05T09:00:00Z",
-      "basedOn": [
-        "topic-proposal",
-        "sample-draft"
-      ],
+      "basedOn": ["topic-proposal", "sample-draft"],
       "values": {
         "id": "author-onboarding-and-royalty-sample-approved",
         "outline_version": "v2",
@@ -118,10 +109,7 @@
       "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-06T09:00:00Z",
-      "basedOn": [
-        "sample-approved",
-        "register-column"
-      ],
+      "basedOn": ["sample-approved", "register-column"],
       "pathParameters": {
         "sampleManuscriptId": {
           "stepRef": "sample-approved",
@@ -149,9 +137,7 @@
       "workObjectRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-06T10:00:00Z",
-      "basedOn": [
-        "sign-author"
-      ],
+      "basedOn": ["sign-author"],
       "values": {
         "id": "author-onboarding-and-royalty-request-advance",
         "amount_due_minor": 1500,
@@ -168,9 +154,7 @@
       "workObjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-06T12:00:00Z",
-      "basedOn": [
-        "request-advance"
-      ],
+      "basedOn": ["request-advance"],
       "values": {
         "id": "author-onboarding-and-royalty-pay-advance",
         "paid_minor": 1500,
@@ -186,10 +170,7 @@
       "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-07T09:00:00Z",
-      "basedOn": [
-        "sign-author",
-        "register-chapter"
-      ],
+      "basedOn": ["sign-author", "register-chapter"],
       "values": {
         "id": "author-onboarding-and-royalty-request-ch1",
         "chapter_id": "chapter-sd-01",
@@ -207,10 +188,7 @@
       "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-08T15:00:00Z",
-      "basedOn": [
-        "request-ch1",
-        "register-chapter"
-      ],
+      "basedOn": ["request-ch1", "register-chapter"],
       "values": {
         "id": "author-onboarding-and-royalty-deliver-ch1",
         "chapter_id": "chapter-sd-01",
