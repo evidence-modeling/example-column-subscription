@@ -137,6 +137,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "fund-prepaid-account__http__request-funding__route.request.f02c5b12-b7f2-5803-b37d-199765e738eb__auth-unauthenticated",
+        "folder": "30-derived-neg/fund-prepaid-account__http__request-funding__route.request.f02c5b12-b7f2-5803-b37d-199765e738eb__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#request-funding",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__http__request-funding__route.request.f02c5b12-b7f2-5803-b37d-199765e738eb__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at",
         "origin": "derived",

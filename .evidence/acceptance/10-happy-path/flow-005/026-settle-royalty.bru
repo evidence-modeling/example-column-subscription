@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf_34}}
 }
 
@@ -57,6 +58,8 @@ script:pre-request {
   else if (href.startsWith("?")) req.setUrl(origin + basePath + href);
   else if (/^[a-z][a-z0-9+.-]*:/i.test(href)) throw new Error("Expected an HTTP(S) link");
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
+  const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
+  if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
 }
 
 tests {

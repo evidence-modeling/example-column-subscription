@@ -149,6 +149,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sign-author__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "folder": "30-derived-neg/author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#sign-author",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "author-onboarding__neg__sign-author__input-missing-required-advance_minor",
         "folder": "30-derived-neg/author-onboarding__neg__sign-author__input-missing-required-advance_minor",
         "origin": "derived",

@@ -53,7 +53,7 @@
         "description": "读取资源详情",
         "headers": {
           "Cache-Control": {
-            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "description": "当前业务表示的缓存策略。",
             "required": true,
             "schema": {
               "const": "private, no-cache",
@@ -71,7 +71,7 @@
             "description": "影响响应选择的请求头（字段名不区分大小写）。",
             "required": true,
             "schema": {
-              "example": "Accept, Authorization, x-evidence-role",
+              "example": "Accept",
               "type": "string"
             }
           }
@@ -81,7 +81,7 @@
         "description": "表示未修改；不返回响应体",
         "headers": {
           "Cache-Control": {
-            "description": "私有缓存必须在重用前验证；不允许共享缓存。",
+            "description": "当前业务表示的缓存策略。",
             "required": true,
             "schema": {
               "const": "private, no-cache",
@@ -99,11 +99,21 @@
             "description": "影响响应选择的请求头（字段名不区分大小写）。",
             "required": true,
             "schema": {
-              "example": "Accept, Authorization, x-evidence-role",
+              "example": "Accept",
               "type": "string"
             }
           }
         }
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
       },
       "404": {
         "content": {
@@ -116,6 +126,12 @@
         "description": "资源不存在"
       }
     },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
     "summary": "读取资源详情",
     "tags": [
       "flow:queries"

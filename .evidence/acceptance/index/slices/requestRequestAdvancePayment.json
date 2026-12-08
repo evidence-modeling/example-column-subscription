@@ -140,6 +140,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__request-advance__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "author-onboarding__http__request-advance__route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated",
+        "folder": "30-derived-neg/author-onboarding__http__request-advance__route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#request-advance",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__request-advance__route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "author-onboarding__neg__request-advance__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/author-onboarding__neg__request-advance__input-forbidden-field-expired_at",
         "origin": "derived",

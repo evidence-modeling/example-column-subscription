@@ -1,0 +1,72 @@
+meta {
+  name: sub2/fund-prepaid-account#open-account
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/prepaid-accounts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "balance_minor": 10000
+  }
+}
+
+vars:post-response {
+  capture_185_12_1: res.body?.id
+  address_185_12: req.getUrl()
+  address_185_12_1: res.body?._links?.["ev:request-prepaid-funding"]
+  address_185_12_2: res.body?._links?.["ev:request-prepaid-deduction"]
+  identity_185_12: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.balance_minor: eq 10000
+  res.body?.signed_at: eq "2026-08-10T08:30:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:request-prepaid-deduction", function () {
+    const value = res.body?._links?.["ev:request-prepaid-deduction"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

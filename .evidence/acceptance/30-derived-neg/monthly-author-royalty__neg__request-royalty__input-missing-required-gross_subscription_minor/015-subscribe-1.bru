@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf_19}}
 }
 
@@ -25,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_118_15_1: res.body?.id
-  address_118_15: req.getUrl()
-  address_118_15_1: res.body?._links?.["ev:request-subscription-payment"]
-  identity_118_15: res.body?.id
+  capture_182_15_1: res.body?.id
+  address_182_15: req.getUrl()
+  address_182_15_1: res.body?._links?.["ev:request-subscription-payment"]
+  identity_182_15: res.body?.id
 }
 
 assert {

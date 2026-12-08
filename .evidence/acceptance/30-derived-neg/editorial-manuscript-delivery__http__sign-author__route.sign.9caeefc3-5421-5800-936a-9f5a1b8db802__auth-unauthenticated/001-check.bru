@@ -1,0 +1,37 @@
+meta {
+  name: editorial-manuscript-delivery__http__sign-author__route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/author-creations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-cloud-native",
+    "planned_chapters": 24,
+    "royalty_rate_bps": 3000,
+    "settlement_cycle_days": 30
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

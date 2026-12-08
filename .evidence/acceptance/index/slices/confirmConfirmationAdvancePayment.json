@@ -131,6 +131,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "author-onboarding__http__pay-advance__route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d__auth-unauthenticated",
+        "folder": "30-derived-neg/author-onboarding__http__pay-advance__route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#pay-advance",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__pay-advance__route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "author-onboarding__neg__pay-advance__input-missing-required-paid_minor",
         "folder": "30-derived-neg/author-onboarding__neg__pay-advance__input-missing-required-paid_minor",
         "origin": "derived",

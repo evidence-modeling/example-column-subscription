@@ -104,6 +104,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__open-account__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "fund-prepaid-account__http__open-account__route.sign.6984198f-a156-5ee1-ac26-b777257264b9__auth-unauthenticated",
+        "folder": "30-derived-neg/fund-prepaid-account__http__open-account__route.sign.6984198f-a156-5ee1-ac26-b777257264b9__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.6984198f-a156-5ee1-ac26-b777257264b9",
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#open-account",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__http__open-account__route.sign.6984198f-a156-5ee1-ac26-b777257264b9__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "fund-prepaid-account__neg__open-account__input-missing-required-balance_minor",
         "folder": "30-derived-neg/fund-prepaid-account__neg__open-account__input-missing-required-balance_minor",
         "origin": "derived",

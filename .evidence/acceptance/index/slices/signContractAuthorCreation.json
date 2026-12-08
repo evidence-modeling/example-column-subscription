@@ -118,6 +118,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__sign-author__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "editorial-manuscript-delivery__http__sign-author__route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__http__sign-author__route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#sign-author",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__http__sign-author__route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "editorial-manuscript-delivery__neg__sign-author__input-missing-required-advance_minor",
         "folder": "30-derived-neg/editorial-manuscript-delivery__neg__sign-author__input-missing-required-advance_minor",
         "origin": "derived",

@@ -148,6 +148,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/monthly-author-royalty__neg__settle-royalty__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "monthly-author-royalty__http__settle-royalty__route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea__auth-unauthenticated",
+        "folder": "30-derived-neg/monthly-author-royalty__http__settle-royalty__route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+        "sourceFlowId": "monthly-author-royalty",
+        "sourceStepRef": "monthly-author-royalty#settle-royalty",
+        "stepCount": 26,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/monthly-author-royalty__http__settle-royalty__route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "monthly-author-royalty__neg__settle-royalty__input-missing-required-paid_minor",
         "folder": "30-derived-neg/monthly-author-royalty__neg__settle-royalty__input-missing-required-paid_minor",
         "origin": "derived",

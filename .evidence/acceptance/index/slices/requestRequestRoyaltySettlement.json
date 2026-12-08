@@ -178,6 +178,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/monthly-author-royalty__neg__request-royalty__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "monthly-author-royalty__http__request-royalty__route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd__auth-unauthenticated",
+        "folder": "30-derived-neg/monthly-author-royalty__http__request-royalty__route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+        "sourceFlowId": "monthly-author-royalty",
+        "sourceStepRef": "monthly-author-royalty#request-royalty",
+        "stepCount": 25,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/monthly-author-royalty__http__request-royalty__route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "monthly-author-royalty__neg__request-royalty__input-missing-required-gross_subscription_minor",
         "folder": "30-derived-neg/monthly-author-royalty__neg__request-royalty__input-missing-required-gross_subscription_minor",
         "origin": "derived",

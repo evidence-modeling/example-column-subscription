@@ -1,0 +1,33 @@
+meta {
+  name: subscribe-and-open__http__subscribe__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/subscriptions
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "column_id": "column-history",
+    "price_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

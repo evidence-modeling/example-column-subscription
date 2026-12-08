@@ -137,6 +137,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "editor-goal-and-weekly-review__http__weekly-review-confirm__route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1__auth-unauthenticated",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__http__weekly-review-confirm__route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__http__weekly-review-confirm__route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
         "folder": "30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track",
         "origin": "derived",

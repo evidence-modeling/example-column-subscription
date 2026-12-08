@@ -131,6 +131,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize-debit__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "subscribe-and-open__http__authorize-debit__route.request.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated",
+        "folder": "30-derived-neg/subscribe-and-open__http__authorize-debit__route.request.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#authorize-debit",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__authorize-debit__route.request.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "subscribe-and-open__neg__authorize-debit__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/subscribe-and-open__neg__authorize-debit__input-forbidden-field-expired_at",
         "origin": "derived",

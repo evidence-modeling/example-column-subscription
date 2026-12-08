@@ -165,6 +165,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__request-refund__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "column-discontinued-refund__http__request-refund__route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef__auth-unauthenticated",
+        "folder": "30-derived-neg/column-discontinued-refund__http__request-refund__route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#request-refund",
+        "stepCount": 18,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__http__request-refund__route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "column-discontinued-refund__neg__request-refund__input-missing-required-column_id",
         "folder": "30-derived-neg/column-discontinued-refund__neg__request-refund__input-missing-required-column_id",
         "origin": "derived",

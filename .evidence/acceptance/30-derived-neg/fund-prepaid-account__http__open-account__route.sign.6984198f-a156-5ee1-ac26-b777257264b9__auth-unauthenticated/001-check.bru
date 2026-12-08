@@ -1,0 +1,32 @@
+meta {
+  name: fund-prepaid-account__http__open-account__route.sign.6984198f-a156-5ee1-ac26-b777257264b9__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/prepaid-accounts
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "balance_minor": 10000
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

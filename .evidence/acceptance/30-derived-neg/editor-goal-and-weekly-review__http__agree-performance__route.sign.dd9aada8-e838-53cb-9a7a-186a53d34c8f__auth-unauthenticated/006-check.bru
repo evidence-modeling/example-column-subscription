@@ -1,0 +1,32 @@
+meta {
+  name: editor-goal-and-weekly-review__http__agree-performance__route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f__auth-unauthenticated#check
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/editor-performances
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_22}}
+}
+
+body:json {
+  {
+    "cycle_label": "2026-Q3"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

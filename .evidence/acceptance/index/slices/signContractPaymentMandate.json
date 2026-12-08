@@ -108,6 +108,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
+        "folder": "30-derived-neg/subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#mandate",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "subscribe-and-open__neg__mandate__input-missing-required-amount_minor",
         "folder": "30-derived-neg/subscribe-and-open__neg__mandate__input-missing-required-amount_minor",
         "origin": "derived",

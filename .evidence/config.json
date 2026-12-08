@@ -1,1 +1,10 @@
-{ "version": 2 }
+{
+  "version": 2,
+  "delivery": {
+    "pagination": {
+      "style": "cursor",
+      "defaultPageSize": 10,
+      "maxPageSize": 50
+    }
+  }
+}

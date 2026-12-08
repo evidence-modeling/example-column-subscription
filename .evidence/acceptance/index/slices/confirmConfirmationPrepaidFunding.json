@@ -128,6 +128,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "fund-prepaid-account__http__confirm-funding__route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e__auth-unauthenticated",
+        "folder": "30-derived-neg/fund-prepaid-account__http__confirm-funding__route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+        "sourceFlowId": "fund-prepaid-account",
+        "sourceStepRef": "fund-prepaid-account#confirm-funding",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__http__confirm-funding__route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor",
         "folder": "30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor",
         "origin": "derived",

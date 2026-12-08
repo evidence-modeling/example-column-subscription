@@ -1,0 +1,37 @@
+meta {
+  name: subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated#check
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/payment-mandates
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "amount_minor": 3900,
+    "bill_id": "subscribe-and-open-bill"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_54_2")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -139,6 +139,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "column-discontinued-refund__http__breach-penalty-paid__route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300__auth-unauthenticated",
+        "folder": "30-derived-neg/column-discontinued-refund__http__breach-penalty-paid__route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+        "sourceFlowId": "column-discontinued-refund",
+        "sourceStepRef": "column-discontinued-refund#breach-penalty-paid",
+        "stepCount": 17,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-discontinued-refund__http__breach-penalty-paid__route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "column-discontinued-refund__neg__breach-penalty-paid__input-missing-required-paid_minor",
         "folder": "30-derived-neg/column-discontinued-refund__neg__breach-penalty-paid__input-missing-required-paid_minor",
         "origin": "derived",

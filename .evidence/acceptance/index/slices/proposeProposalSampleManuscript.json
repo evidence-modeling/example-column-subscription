@@ -122,6 +122,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sample-draft__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "author-onboarding__http__sample-draft__route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a__auth-unauthenticated",
+        "folder": "30-derived-neg/author-onboarding__http__sample-draft__route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+        "sourceFlowId": "author-onboarding",
+        "sourceStepRef": "author-onboarding#sample-draft",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__sample-draft__route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "author-onboarding__neg__sample-draft__input-missing-required-outline_version",
         "folder": "30-derived-neg/author-onboarding__neg__sample-draft__input-missing-required-outline_version",
         "origin": "derived",

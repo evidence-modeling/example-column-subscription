@@ -29,7 +29,7 @@
       "id": "unsafe-get-cache",
       "symptom": "Cache-Control header violation on GET, missing Vary field or missing ETag",
       "cause": "The response does not follow the GET operation’s OpenAPI headers and may be reused in the wrong caller or representation context.",
-      "fix": "Send Cache-Control: private, no-cache with the declared Vary fields. Where supported, return ETag and honor If-None-Match after authorization."
+      "fix": "Send the Cache-Control policy and Vary fields declared on the GET operation. Where supported, return ETag and honor If-None-Match after authorization."
     },
     {
       "id": "zero-requests-executed",

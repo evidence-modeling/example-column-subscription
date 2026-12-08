@@ -138,6 +138,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__open__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "subscribe-and-open__http__open__route.request.925f4273-ef12-5261-ae8c-54d5c612ce49__auth-unauthenticated",
+        "folder": "30-derived-neg/subscribe-and-open__http__open__route.request.925f4273-ef12-5261-ae8c-54d5c612ce49__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "sourceFlowId": "subscribe-and-open",
+        "sourceStepRef": "subscribe-and-open#open",
+        "stepCount": 9,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__open__route.request.925f4273-ef12-5261-ae8c-54d5c612ce49__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "subscribe-and-open__neg__open__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/subscribe-and-open__neg__open__input-forbidden-field-expired_at",
         "origin": "derived",

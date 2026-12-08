@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/manuscript-delivery-requests/{{capture_116_15_1}}/compensations/author-breach-penalty
+  url: {{host}}/manuscript-delivery-requests/{{capture_179_15_1}}/compensations/author-breach-penalty
   body: json
   auth: none
 }
@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-actor: primary
   x-evidence-asof: {{asOf_29}}
 }
 
@@ -22,10 +23,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_116_16_1: res.body?.id
-  address_116_16: req.getUrl()
-  address_116_16_1: res.body?._links?.["ev:confirm-author-breach-penalty"]
-  identity_116_16: res.body?.id
+  capture_179_16_1: res.body?.id
+  address_179_16: req.getUrl()
+  address_179_16_1: res.body?._links?.["ev:confirm-author-breach-penalty"]
+  identity_179_16: res.body?.id
 }
 
 assert {
@@ -58,7 +59,7 @@ tests {
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
   test("$[\"missed_request_id\"]", function () {
-    expect(res.body?.missed_request_id).to.deep.equal(bru.getVar("identity_116_15"));
+    expect(res.body?.missed_request_id).to.deep.equal(bru.getVar("identity_179_15"));
   });
 }
 

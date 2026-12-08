@@ -147,6 +147,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deduct-1__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "subscribe-with-prepaid__http__deduct-1__route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6__auth-unauthenticated",
+        "folder": "30-derived-neg/subscribe-with-prepaid__http__deduct-1__route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "sourceFlowId": "subscribe-with-prepaid",
+        "sourceStepRef": "subscribe-with-prepaid#deduct-1",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__http__deduct-1__route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "subscribe-with-prepaid__neg__deduct-1__input-missing-required-bill_id",
         "folder": "30-derived-neg/subscribe-with-prepaid__neg__deduct-1__input-missing-required-bill_id",
         "origin": "derived",

@@ -1,0 +1,69 @@
+meta {
+  name: column-discontinued-refund#breach-penalty
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/manuscript-delivery-requests/{{capture_172_15_1}}/compensations/author-breach-penalty
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_29}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_172_16_1: res.body?.id
+  address_172_16: req.getUrl()
+  address_172_16_1: res.body?._links?.["ev:confirm-author-breach-penalty"]
+  identity_172_16: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-08-23T09:00:00Z"
+  res.body?.penalty_due_minor: eq 10000
+  res.body?.started_at: eq "2026-08-20T09:00:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("$[\"missed_request_id\"]", function () {
+    expect(res.body?.missed_request_id).to.deep.equal(bru.getVar("identity_172_15"));
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

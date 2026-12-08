@@ -146,6 +146,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "editorial-manuscript-delivery__http__deliver-ch1__route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee__auth-unauthenticated",
+        "folder": "30-derived-neg/editorial-manuscript-delivery__http__deliver-ch1__route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+        "sourceFlowId": "editorial-manuscript-delivery",
+        "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__http__deliver-ch1__route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "editorial-manuscript-delivery__neg__deliver-ch1__input-forbidden-field-chapter_id",
         "folder": "30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1__input-forbidden-field-chapter_id",
         "origin": "derived",
