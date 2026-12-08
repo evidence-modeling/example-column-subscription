@@ -96,17 +96,49 @@ jobs:
           path: .evidence-toolchain
           persist-credentials: false
         name: Check out Evidence
-      - uses: pnpm/action-setup@v4
+        if: vars.EVIDENCE_CLI_VERSION == '' || vars.EVIDENCE_FRAMEWORK_REF != ''
+      - if: vars.EVIDENCE_CLI_VERSION == '' || vars.EVIDENCE_FRAMEWORK_REF != ''
+        uses: pnpm/action-setup@v4
         with:
           package_json_file: .evidence-toolchain/package.json
-      - uses: actions/setup-node@v4
+      - if: vars.EVIDENCE_CLI_VERSION == '' || vars.EVIDENCE_FRAMEWORK_REF != ''
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
           cache-dependency-path: .evidence-toolchain/pnpm-lock.yaml
       - name: Build Evidence CLI
+        if: vars.EVIDENCE_CLI_VERSION == '' || vars.EVIDENCE_FRAMEWORK_REF != ''
         working-directory: .evidence-toolchain
-        run: pnpm install --frozen-lockfile && pnpm nx build cli
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm nx build cli
+          mkdir -p "$RUNNER_TEMP/evidence-cli/bin"
+          cat > "$RUNNER_TEMP/evidence-cli/bin"/evidence <<'EOF'
+          #!/usr/bin/env bash
+          exec node "$GITHUB_WORKSPACE/.evidence-toolchain/apps/cli/dist/cli.js" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/evidence-cli/bin"/evidence
+      - if: vars.EVIDENCE_CLI_VERSION != '' && vars.EVIDENCE_FRAMEWORK_REF == ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+      - if: vars.EVIDENCE_CLI_VERSION != '' && vars.EVIDENCE_FRAMEWORK_REF == ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: evidence-cli-${{ runner.os }}-${{ runner.arch }}-${{ vars.EVIDENCE_CLI_VERSION }}
+      - name: Install the pinned Evidence CLI
+        if: vars.EVIDENCE_CLI_VERSION != '' && vars.EVIDENCE_FRAMEWORK_REF == ''
+        shell: bash
+        env:
+          CLI_VERSION: ${{ vars.EVIDENCE_CLI_VERSION }}
+        run: |
+          [[ "$CLI_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || { echo 'Set EVIDENCE_CLI_VERSION to an exact SemVer version.' >&2; exit 1; }
+          npm install --global --prefix "$RUNNER_TEMP/evidence-cli" --registry https://registry.npmjs.org --include=optional "@jayclock/evidence-cli@$CLI_VERSION"
+      - name: Add Evidence CLI to PATH
+        run: echo "$RUNNER_TEMP/evidence-cli/bin" >> "$GITHUB_PATH"
       - name: Run the smoke gate
         if: env.GATE == 'dod'
         shell: bash
@@ -116,7 +148,7 @@ jobs:
           if [[ -n "$SCOPE" ]]; then args+=(--scope "$SCOPE"); fi
           if [[ -n "$STUB_MAP" ]]; then args+=(--stub-map "$STUB_MAP"); fi
           args+=(--tier smoke --bail)
-          node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
+          evidence test "${args[@]}"
       - name: Run the DoD gate
         if: env.GATE == 'dod' && env.TIER != 'smoke'
         shell: bash
@@ -140,7 +172,7 @@ jobs:
           else
             args+=(--tier happy --tier rule_counterexample --tier derived_negative)
           fi
-          node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
+          evidence test "${args[@]}"
       - name: Run authored acceptance
         if: env.GATE != 'dod' && env.TIER != 'derived_negative'
         shell: bash
@@ -164,7 +196,7 @@ jobs:
           else
             args+=(--tier smoke --tier happy --tier rule_counterexample)
           fi
-          node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
+          evidence test "${args[@]}"
       - name: Run derived acceptance
         if: env.GATE != 'dod' && (env.TIER == '' || env.TIER == 'derived_negative')
         shell: bash
@@ -184,7 +216,7 @@ jobs:
             *) printf 'Invalid bail input: %s\n' "$BAIL" >&2; exit 1 ;;
           esac
           args+=(--tier derived_negative)
-          node .evidence-toolchain/apps/cli/dist/cli.js test "${args[@]}"
+          evidence test "${args[@]}"
   contract-fuzz:
     needs: acceptance
     if: github.event_name != 'pull_request' && inputs.tier == '' && inputs.scope == '' && (inputs.gate == '' || inputs.gate == 'regression')
