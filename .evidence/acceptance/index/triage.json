@@ -4,7 +4,7 @@
     {
       "id": "pre-request-missing-target",
       "symptom": "Missing ev:... target / Unbound URI variable",
-      "cause": "An earlier response omitted a link or template, returned an ID inconsistent with Location/self, or earlier prefix steps were skipped.",
+      "cause": "An earlier response omitted a link, returned an ID inconsistent with Location/self, or earlier prefix steps were skipped.",
       "fix": "Emit applicable hypermedia from the slice file, check response identity and URI bindings, and run the full prefixCommand."
     },
     {
