@@ -12,7 +12,9 @@
 | Diagnose a failing Bruno check | `.evidence/acceptance/index/triage.json` | Guessing protocol error codes |
 | Inspect model rules or domain stories | `.evidence/model/` and `.evidence/stories/` (published story reports) | `.evidence/cache/` |
 
-Partial exports may omit the OpenAPI release or Bruno artifacts.
+Acceptance exports include the native suite, Bruno collection and index,
+`.evidence/acceptance/evidence.arazzo.json` (Arazzo 1.1), and output digests.
+Partial exports may omit the OpenAPI release or the complete acceptance tree.
 
 ## Verification Rhythm
 
