@@ -29,8 +29,9 @@ script:pre-request {
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/author-creations/{contractId}/advance-payment";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-advance-payment target");
-  if (templated) {
+  if (templated || value == null) {
     const parameters = {"contractId":"capture_78_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);

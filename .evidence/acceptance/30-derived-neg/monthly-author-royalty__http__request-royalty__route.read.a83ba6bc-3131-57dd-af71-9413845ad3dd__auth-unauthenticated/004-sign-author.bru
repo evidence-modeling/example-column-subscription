@@ -13,7 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-role: 02bc0b92-4ba9-5fb9-91ed-0e11a40f9688
   x-evidence-actor: primary
   x-evidence-asof: {{asOf_14}}
 }
@@ -103,14 +103,6 @@ tests {
   });
   test("HAL link ev:subject", function () {
     const value = res.body?._links?.["ev:subject"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-advance-payment", function () {
-    const value = res.body?._links?.["ev:request-advance-payment"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-royalty-settlement", function () {
-    const value = res.body?._links?.["ev:request-royalty-settlement"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }

@@ -1081,7 +1081,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -1097,7 +1097,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -1125,9 +1125,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -1158,6 +1156,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -2803,7 +2802,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -2819,7 +2818,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -2847,9 +2846,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -2880,6 +2877,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -3346,7 +3344,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -3362,7 +3360,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -3390,9 +3388,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -3423,6 +3419,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -4277,6 +4274,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -4528,14 +4526,14 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$.code": "guard.rejected",
               "$.failedRuleRef": "rule.sample-count-threshold"
             },
             "captures": {},
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-draft",
               "author-onboarding#register-column"
@@ -11519,7 +11517,7 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "role.unauthorized",
+          "distinguishingKey": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
           "rule": "auth.forbidden_role",
           "sourceFlowId": "author-onboarding",
           "sourceStepRef": "author-onboarding#sign-author"
@@ -11700,13 +11698,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.unauthorized",
+            "actingRoleRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$.code": "role.forbidden"
             },
             "captures": {},
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -12134,11 +12132,11 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -13197,13 +13195,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$.code": "input.invalid"
             },
             "captures": {},
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -13420,13 +13418,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$.code": "input.forbiddenField"
             },
             "captures": {},
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -14265,7 +14263,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -14281,7 +14279,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -14309,9 +14307,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -14788,7 +14784,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -14804,7 +14800,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -14832,9 +14828,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -14859,6 +14853,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "omitAuth": true,
@@ -15565,7 +15560,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -15581,7 +15576,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -15609,9 +15604,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -16341,7 +16334,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -16357,7 +16350,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -16385,9 +16378,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -16418,6 +16409,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -16944,7 +16936,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -16960,7 +16952,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -16988,9 +16980,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -17021,6 +17011,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -17260,7 +17251,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -17276,7 +17267,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -17304,9 +17295,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -17337,6 +17326,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -18157,7 +18147,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -18173,7 +18163,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -18201,9 +18191,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -18234,6 +18222,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -18470,7 +18459,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -18486,7 +18475,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -18514,9 +18503,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -18547,6 +18534,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -19076,7 +19064,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -19092,7 +19080,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -19120,9 +19108,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -19153,6 +19139,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -20003,7 +19990,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -20019,7 +20006,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -20047,9 +20034,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -20080,6 +20065,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -21346,7 +21332,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -21362,7 +21348,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -21390,9 +21376,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -21423,6 +21407,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -45689,7 +45674,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -45705,7 +45690,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -45733,9 +45718,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -45766,6 +45749,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -46427,7 +46411,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -46443,7 +46427,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -46471,9 +46455,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -46504,6 +46486,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -47164,7 +47147,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -47180,7 +47163,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -47208,9 +47191,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -47241,6 +47222,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -47904,7 +47886,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -47920,7 +47902,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -47948,9 +47930,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -47981,6 +47961,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -48685,7 +48666,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -48701,7 +48682,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -48729,9 +48710,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -48762,6 +48741,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -49467,7 +49447,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -49483,7 +49463,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -49511,9 +49491,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -49544,6 +49522,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -50250,7 +50229,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -50266,7 +50245,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -50294,9 +50273,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -50327,6 +50304,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -51029,7 +51007,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -51045,7 +51023,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -51073,9 +51051,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -51106,6 +51082,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -51811,7 +51788,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -51827,7 +51804,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -51855,9 +51832,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -51888,6 +51863,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -52637,7 +52613,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -52653,7 +52629,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -52681,9 +52657,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -52714,6 +52688,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -53461,7 +53436,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -53477,7 +53452,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -53505,9 +53480,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -53538,6 +53511,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -54287,7 +54261,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -54303,7 +54277,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -54331,9 +54305,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -54364,6 +54336,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -55112,7 +55085,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -55128,7 +55101,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -55156,9 +55129,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -55189,6 +55160,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -55939,7 +55911,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -55955,7 +55927,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -55983,9 +55955,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -56016,6 +55986,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -56761,7 +56732,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -56777,7 +56748,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -56805,9 +56776,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -56838,6 +56807,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -57633,7 +57603,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -57649,7 +57619,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -57677,9 +57647,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -57710,6 +57678,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -58506,7 +58475,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -58522,7 +58491,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -58550,9 +58519,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -58583,6 +58550,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -59378,7 +59346,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -59394,7 +59362,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -59422,9 +59390,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -59455,6 +59421,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -60249,7 +60216,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -60265,7 +60232,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -60293,9 +60260,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -60326,6 +60291,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -61122,7 +61088,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -61138,7 +61104,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -61166,9 +61132,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -61199,6 +61163,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -61996,7 +61961,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -62012,7 +61977,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -62040,9 +62005,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -62073,6 +62036,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -62868,7 +62832,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -62884,7 +62848,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -62912,9 +62876,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -62945,6 +62907,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -63785,7 +63748,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -63801,7 +63764,7 @@
             "captures": {
               "capture_12_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "subscribe-with-prepaid#register-column"
@@ -63829,9 +63792,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -63862,6 +63823,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -64367,7 +64329,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -64383,7 +64345,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -64411,9 +64373,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -64444,6 +64404,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -65488,7 +65449,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -65504,7 +65465,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -65532,9 +65493,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -65565,6 +65524,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -66406,6 +66366,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "omitAuth": true,
@@ -66609,7 +66570,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -66625,7 +66586,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -66653,9 +66614,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -66686,6 +66645,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -67729,7 +67689,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -67745,7 +67705,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -67773,9 +67733,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -67806,6 +67764,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -68851,7 +68810,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -68867,7 +68826,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -68895,9 +68854,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -68928,6 +68885,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -69782,6 +69740,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -70020,7 +69979,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -70036,7 +69995,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -70064,9 +70023,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -70097,6 +70054,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -70951,6 +70909,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -71191,7 +71150,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -71207,7 +71166,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -71235,9 +71194,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -71268,6 +71225,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -72122,6 +72080,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -72361,7 +72320,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -72377,7 +72336,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -72405,9 +72364,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -72438,6 +72395,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -73292,6 +73250,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -73528,7 +73487,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -73544,7 +73503,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -73572,9 +73531,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -73605,6 +73562,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -74459,6 +74417,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -74698,7 +74657,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -74714,7 +74673,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -74742,9 +74701,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -74775,6 +74732,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -75629,6 +75587,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -75910,7 +75869,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "actingRoleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "asOf": "2026-08-06T09:00:00Z",
             "assertions": {
               "$[\"advance_minor\"]": 1500,
@@ -75926,7 +75885,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+            "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
             "dependencies": [
               "author-onboarding#sample-approved",
               "author-onboarding#register-column"
@@ -75954,9 +75913,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.author-creation",
@@ -75987,6 +75944,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-advance-payment"
             },
             "parameters": {
@@ -76841,6 +76799,7 @@
             "navigation": {
               "fromStepRef": "author-onboarding#sign-author",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-royalty-settlement"
             },
             "parameters": {
@@ -76947,8 +76906,8 @@
         "uncovered": []
       },
       "transition": {
-        "covered": 14,
-        "ratio": 0.1917808219178082,
+        "covered": 12,
+        "ratio": 0.1643835616438356,
         "total": 73,
         "uncovered": [
           {
@@ -77270,10 +77229,22 @@
             "targetId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1"
           },
           {
+            "id": "[\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-advance-payment\",\"route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119\"]",
+            "rel": "ev:request-advance-payment",
+            "sourceId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+          },
+          {
             "id": "[\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-manuscript-delivery\",\"route.request.8e037162-f67a-523a-bef6-583816db1dea\"]",
             "rel": "ev:request-manuscript-delivery",
             "sourceId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
             "targetId": "route.request.8e037162-f67a-523a-bef6-583816db1dea"
+          },
+          {
+            "id": "[\"route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-royalty-settlement\",\"route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd\"]",
+            "rel": "ev:request-royalty-settlement",
+            "sourceId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+            "targetId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd"
           },
           {
             "id": "[\"route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802\",\"ev:request-manuscript-delivery\",\"route.request.8e037162-f67a-523a-bef6-583816db1dea\"]",

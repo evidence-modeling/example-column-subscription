@@ -54,11 +54,10 @@
   },
   "runtime": {
     "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
-    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
     "purpose": "sign",
     "allowedRoles": [
-      "0a3d30d1-8b0d-5947-827e-087e487c0003",
-      "11f5265c-d1c6-566f-a963-c40e60f64626"
+      "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
     ],
     "forbiddenFields": [
       {
@@ -102,10 +101,10 @@
       "self",
       "curies",
       "ev:subject",
-      "ev:request-advance-payment",
-      "ev:request-royalty-settlement",
       "ev:proposal",
-      "ev:request-manuscript-delivery"
+      "ev:request-advance-payment",
+      "ev:request-manuscript-delivery",
+      "ev:request-royalty-settlement"
     ],
     "targetSlices": [
       "requestRequestAdvancePayment",
@@ -141,7 +140,7 @@
         "folder": "30-derived-neg/author-onboarding__neg__sign-author__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
+        "key": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#sign-author",
         "stepCount": 4,

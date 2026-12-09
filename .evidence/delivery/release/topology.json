@@ -216,8 +216,7 @@
         "/manuscript-delivery-confirmations",
         "/manuscript-delivery-requests",
         "/royalty-settlement-confirmations",
-        "/royalty-settlement-requests",
-        "/sample-manuscripts"
+        "/royalty-settlement-requests"
       ],
       "routes": [
         "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
@@ -237,7 +236,6 @@
         "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "route.request.8e037162-f67a-523a-bef6-583816db1dea",
         "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
-        "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
         "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802"
       ],
       "supplies": []
@@ -267,7 +265,8 @@
         "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
         "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
         "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
-        "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a"
+        "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+        "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802"
       ],
       "supplies": []
     },

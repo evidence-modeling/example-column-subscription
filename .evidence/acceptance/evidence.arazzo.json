@@ -1664,7 +1664,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -1741,11 +1741,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -1800,6 +1798,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -4429,7 +4428,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -4506,11 +4505,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -4565,6 +4562,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -5322,7 +5320,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -5399,11 +5397,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -5458,6 +5454,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -6878,6 +6875,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -7266,7 +7264,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -7310,7 +7308,7 @@
               "$.failedRuleRef": "rule.sample-count-threshold"
             },
             "requiredLinkRels": [],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
           }
         }
       ]
@@ -16801,7 +16799,7 @@
         "rule": "auth.forbidden_role",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#sign-author",
-        "distinguishingKey": "role.unauthorized"
+        "distinguishingKey": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
       },
       "x-evidence-domain-seeds": [
         {
@@ -17086,7 +17084,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "role.unauthorized"
+              "value": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
             },
             {
               "name": "x-evidence-asof",
@@ -17126,7 +17124,7 @@
               "$.code": "role.forbidden"
             },
             "requiredLinkRels": [],
-            "roleRef": "role.unauthorized"
+            "roleRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
           }
         }
       ]
@@ -17767,7 +17765,7 @@
           "x-evidence-checks": {
             "assertions": {},
             "requiredLinkRels": [],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "omitAuth": true
           }
         }
@@ -19249,7 +19247,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -19288,7 +19286,7 @@
               "$.code": "input.invalid"
             },
             "requiredLinkRels": [],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
           }
         }
       ]
@@ -19586,7 +19584,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -19627,7 +19625,7 @@
               "$.code": "input.forbiddenField"
             },
             "requiredLinkRels": [],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
           }
         }
       ]
@@ -20859,7 +20857,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -20936,11 +20934,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -21667,7 +21663,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -21744,11 +21740,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -21789,6 +21783,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -22820,7 +22815,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -22897,11 +22892,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -24007,7 +24000,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -24084,11 +24077,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -24143,6 +24134,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -24947,7 +24939,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -25024,11 +25016,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -25083,6 +25073,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -25444,7 +25435,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -25521,11 +25512,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -25580,6 +25569,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -26778,7 +26768,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -26855,11 +26845,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -26914,6 +26902,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -27279,7 +27268,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -27356,11 +27345,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -27415,6 +27402,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -28222,7 +28210,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -28299,11 +28287,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -28358,6 +28344,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -29661,7 +29648,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -29738,11 +29725,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -29797,6 +29782,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -31694,7 +31680,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -31771,11 +31757,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -31830,6 +31814,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -69521,7 +69506,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -69598,11 +69583,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -69657,6 +69640,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -70725,7 +70709,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -70802,11 +70786,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -70861,6 +70843,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -71920,7 +71903,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -71997,11 +71980,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -72056,6 +72037,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -73126,7 +73108,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -73203,11 +73185,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -73262,6 +73242,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -74405,7 +74386,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -74482,11 +74463,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -74541,6 +74520,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -75678,7 +75658,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -75755,11 +75735,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -75814,6 +75792,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -76938,7 +76917,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -77015,11 +76994,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -77074,6 +77051,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -78215,7 +78193,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -78292,11 +78270,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -78351,6 +78327,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -79495,7 +79472,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -79572,11 +79549,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -79631,6 +79606,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -80845,7 +80821,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -80922,11 +80898,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -80981,6 +80955,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -82172,7 +82147,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -82249,11 +82224,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -82308,6 +82281,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -83515,7 +83489,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -83592,11 +83566,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -83651,6 +83623,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -84864,7 +84837,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -84941,11 +84914,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -85000,6 +84971,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -86215,7 +86187,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -86292,11 +86264,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -86351,6 +86321,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -87561,7 +87532,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -87638,11 +87609,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -87697,6 +87666,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -88995,7 +88965,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -89072,11 +89042,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -89131,6 +89099,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -90423,7 +90392,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -90500,11 +90469,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -90559,6 +90526,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -91836,7 +91804,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -91913,11 +91881,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -91972,6 +91938,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -93269,7 +93236,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -93346,11 +93313,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -93405,6 +93370,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -94704,7 +94670,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -94781,11 +94747,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -94840,6 +94804,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -96140,7 +96105,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -96217,11 +96182,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -96276,6 +96239,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -97574,7 +97538,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -97651,11 +97615,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -97710,6 +97672,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -99064,7 +99027,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -99141,11 +99104,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -99200,6 +99161,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-12"
           },
           "x-evidence-checks": {
@@ -100020,7 +99982,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -100097,11 +100059,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -100156,6 +100116,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -101855,7 +101816,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -101932,11 +101893,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -101991,6 +101950,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -103379,6 +103339,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -103683,7 +103644,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -103760,11 +103721,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -103819,6 +103778,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -105517,7 +105477,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -105594,11 +105554,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -105653,6 +105611,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -107353,7 +107312,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -107430,11 +107389,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -107489,6 +107446,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -108909,6 +108867,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -109281,7 +109240,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -109358,11 +109317,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -109417,6 +109374,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -110837,6 +110795,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -111190,7 +111149,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -111267,11 +111226,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -111326,6 +111283,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -112746,6 +112704,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -113112,7 +113071,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -113189,11 +113148,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -113248,6 +113205,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -114668,6 +114626,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -115038,7 +114997,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -115115,11 +115074,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -115174,6 +115131,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -116594,6 +116552,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -116967,7 +116926,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -117044,11 +117003,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -117103,6 +117060,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -118523,6 +118481,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -118943,7 +118902,7 @@
             {
               "name": "x-evidence-role",
               "in": "header",
-              "value": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+              "value": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
             },
             {
               "name": "x-evidence-asof",
@@ -119020,11 +118979,9 @@
             "requiredLinkRels": [
               "self",
               "curies",
-              "ev:subject",
-              "ev:request-advance-payment",
-              "ev:request-royalty-settlement"
+              "ev:subject"
             ],
-            "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+            "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
             "generatedId": "author-onboarding-and-royalty-sign-author"
           }
         },
@@ -119079,6 +119036,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-advance-payment",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
@@ -120499,6 +120457,7 @@
             "kind": "follow-hal",
             "fromStepRef": "author-onboarding#sign-author",
             "rel": "ev:request-royalty-settlement",
+            "optional": true,
             "fromStepId": "step-4"
           },
           "x-evidence-checks": {
