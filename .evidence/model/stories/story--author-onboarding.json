@@ -104,10 +104,10 @@
     {
       "id": "sign-author",
       "sequence": 4,
-      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "activity": "签署",
       "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetActorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
       "asOf": "2026-08-06T09:00:00Z",
       "basedOn": ["sample-approved", "register-column"],
       "pathParameters": {
@@ -127,7 +127,7 @@
         "settlement_cycle_days": 30,
         "signed_at": "2026-08-06T09:00:00Z"
       },
-      "narration": "签约作者与平台签约方凭《专栏立项评审凭证》确认的第2版试写评审结果签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
+      "narration": "立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
     },
     {
       "id": "request-advance",
