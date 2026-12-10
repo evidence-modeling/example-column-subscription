@@ -14,6 +14,22 @@
         "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+          "name": "confirmation.prepaid-funding",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+        "name": "confirmation.prepaid-funding",
+        "templated": true
+      },
       "self": {
         "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
         "templated": true

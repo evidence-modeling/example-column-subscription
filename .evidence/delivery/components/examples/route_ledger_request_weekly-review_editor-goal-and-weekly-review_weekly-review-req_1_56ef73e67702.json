@@ -1,0 +1,43 @@
+{
+  "description": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。",
+  "summary": "editor-goal-and-weekly-review#weekly-review-req",
+  "value": {
+    "_embedded": {
+      "ev:weekly-reviews": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/weekly-review-requests/{weeklyReviewRequestId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-08-17T09:00:00Z",
+          "id": "editor-goal-and-weekly-review-weekly-review-req",
+          "started_at": "2026-08-14T09:00:00Z",
+          "week_label": "2026-W33"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/editor-performances/{contractId}/weekly-reviews",
+        "templated": true
+      }
+    },
+    "nextCursor": null
+  }
+}

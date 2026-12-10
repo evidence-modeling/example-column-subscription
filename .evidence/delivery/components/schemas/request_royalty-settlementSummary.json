@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "advance_offset_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "本次用于抵扣已付预付稿费的金额，单位为人民币分",
+      "readOnly": true
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "gross_royalty_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "按分成比例核算的毛分成金额，单位为人民币分",
+      "readOnly": true
+    },
+    "gross_subscription_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "周期内读者订阅实收总额，单位为人民币分"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "net_payout_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "扣除预付抵扣后的实际应付分成金额，单位为人民币分",
+      "readOnly": true
+    },
+    "period_end": {
+      "description": "分成核算周期结束时间",
+      "format": "date-time",
+      "type": "string"
+    },
+    "period_start": {
+      "description": "分成核算周期起始时间",
+      "format": "date-time",
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

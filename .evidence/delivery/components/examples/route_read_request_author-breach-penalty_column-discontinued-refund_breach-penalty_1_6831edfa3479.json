@@ -10,10 +10,21 @@
           "templated": true
         }
       ],
+      "ev:breached-request": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+        "templated": true
+      },
       "ev:confirm-author-breach-penalty": {
         "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+          "name": "confirmation.author-breach-penalty",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/author-creations/{contractId}",
         "templated": true

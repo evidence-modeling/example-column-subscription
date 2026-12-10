@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_embedded": {
+      "additionalProperties": false,
+      "properties": {
+        "ev:sample-manuscripts": {
+          "items": {
+            "$ref": "./proposal_sample-manuscriptSummary.json"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ev:sample-manuscripts"
+      ],
+      "type": "object"
+    },
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "nextCursor": {
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_links",
+    "_embedded",
+    "nextCursor"
+  ],
+  "type": "object"
+}

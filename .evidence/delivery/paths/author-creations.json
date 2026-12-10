@@ -142,6 +142,16 @@
         },
         "description": "请求语法或媒体类型无效"
       },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
       "403": {
         "content": {
           "application/json": {
@@ -183,6 +193,12 @@
         "description": "输入内容或业务角色不成立"
       }
     },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
     "summary": "签署作者创作协议书，双方权责自此成立",
     "tags": [
       "flow:signing"

@@ -21,6 +21,13 @@
           "templated": true
         }
       ],
+      "ev:upstream": [
+        {
+          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+          "name": "confirmation.manuscript-delivery",
+          "templated": true
+        }
+      ],
       "self": {
         "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
         "templated": true

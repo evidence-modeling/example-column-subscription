@@ -3,8 +3,8 @@
   "modelId": "column-subscription",
   "outputs": {
     "components/examples/route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_470071-59ce33082bc6.json": {
-      "bytes": 1022,
-      "sha256": "8daf259a56cabfde46fe35f342fc9194de4c584e4263492ea719e30deb294e50"
+      "bytes": 1715,
+      "sha256": "ca27404903b65de305c82edad58092e44f9af4f4d94728aad099ebf8b22378e7"
     },
     "components/examples/route_branch-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_98cb0a-8af3a5dc06e7.json": {
       "bytes": 296,
@@ -15,28 +15,28 @@
       "sha256": "59be601095a4e08ae579adb375e80f6568908ab3094f39db3f77e3c21be2aa23"
     },
     "components/examples/route_confirm_confirmation_access_subscribe-and-open_grant_1_632768dba37e.json": {
-      "bytes": 840,
-      "sha256": "cbc75223b42801444eecc3a1822d277cc6681da7cdf800cbf9c60970625cd1b3"
+      "bytes": 945,
+      "sha256": "3a4c4b09ff5eea6d5f1bd62f0c562f73d2364fc9cf90a2da2e75b234c16cd115"
     },
     "components/examples/route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1_751e6f79c550.json": {
       "bytes": 257,
       "sha256": "393c11db76f84cbf979a8df0f273d22fb5e788b4395818dbaeb1d8d2f51ce16f"
     },
     "components/examples/route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1_8a11f932d89b.json": {
-      "bytes": 1007,
-      "sha256": "233293f3cab3cc5b5838f1c4cf6ad935743f28861cc09eb42c22229c03908513"
+      "bytes": 1115,
+      "sha256": "badc6cb5cb64a68f1b8e684529ad39eaa53691e7c41f7941afc178576e8b5c0f"
     },
     "components/examples/route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_9de65f634d32.json": {
       "bytes": 255,
       "sha256": "d9394e5b9de238520a878b533c14fe190995c32ffbf5fbb0bcdf3668d9bd3fed"
     },
     "components/examples/route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_d3d88766fd82.json": {
-      "bytes": 892,
-      "sha256": "e849079f474d26a9e61a3a9342b26ee07c870a9517b4b8664eb3ad5d99270072"
+      "bytes": 1000,
+      "sha256": "7e163f26d97c007458c0de97fffb4e5cd892d0347f17a2bd618237083855966b"
     },
     "components/examples/route_confirm_confirmation_authorization_subscribe-and-open_authorize_1_04dd44e86687.json": {
-      "bytes": 961,
-      "sha256": "951ba6e6314e4377473f8a948e1293b5b9c1d77c4b523af7ea28f1135617eba1"
+      "bytes": 1069,
+      "sha256": "15da85a3c4772165eb6e7dc4a96865e59e94dc82d8954e4f0e403950d6ae9de6"
     },
     "components/examples/route_confirm_confirmation_authorization_subscribe-and-open_authorize_1_d55c8afba9a4.json": {
       "bytes": 251,
@@ -47,176 +47,328 @@
       "sha256": "827d55a225f9a655beab48ad2bff726b28e45ada25b6d7e9cdf92e4424073eac"
     },
     "components/examples/route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_9f4a94e7c7ea.json": {
-      "bytes": 1048,
-      "sha256": "114f79dc009d8e72a9d1913ce3d0d812a851501a168c6d99c95f48b2e897ef84"
+      "bytes": 1153,
+      "sha256": "7e1dfbe8f0fa8ee912a2eb7c146051da931b02f045f96b288496b97cd04378ec"
     },
     "components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_7c2cccee98b7.json": {
       "bytes": 351,
       "sha256": "937d033dd487150bf0aadbd86789501e6bc230521b52911a32a037c2670ca729"
     },
     "components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_b929af350290.json": {
-      "bytes": 954,
-      "sha256": "382879ec7915108125f2817048f41306384722558d92c5870543742ab84e2b9d"
+      "bytes": 1065,
+      "sha256": "39aafb9013363a6a5c6961e9fa81d54a2b69bb9f89fe4f96e53099f865cf15c2"
     },
     "components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_1452a7e96b74.json": {
-      "bytes": 905,
-      "sha256": "cb78912d50345c2061c8b72ed4b386f5dc79408113bfaa5fe933f078e526eab3"
+      "bytes": 1016,
+      "sha256": "42c3ca240b02096e26eeaba705f4f222a231150f44049b2b6a0280a166b94e4f"
     },
     "components/examples/route_confirm_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_cba153622aa7.json": {
       "bytes": 302,
       "sha256": "aebcd53fd0e8c0be778a85b9429997d20f737a0856bee2151de4660f3faa36e7"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1a30a92ce67e.json": {
-      "bytes": 1234,
-      "sha256": "9af69bbc9fcc887f038e4af2b66cb18201434682f5ee538b2d116bd23edde2c1"
+      "bytes": 1551,
+      "sha256": "a73a105905e48b4c8a096f1b824621b77aaad00c58f9eb087146010dfe327b75"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1c7141a35edf.json": {
       "bytes": 197,
       "sha256": "a8943e9547ca399f016775c286343e27aae0cb133ca1ed900573e6847cd9b771"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_5ad5d54d76d3.json": {
-      "bytes": 1213,
-      "sha256": "f6355ea01e70760e7a7f2229c6e71cf36334f8994861269ad9cd679dc84ac8c7"
+      "bytes": 1530,
+      "sha256": "c38d81c65d5d3f16d48bedae063b7d9f82cfbb9124f7a8fe9ed965a341509091"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_8784a18de0a9.json": {
       "bytes": 176,
       "sha256": "b6b0c6e100d52da25b6f01202fd3930dde2c7d42bf0f8479afc34c27b6d938d6"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_005525974328.json": {
-      "bytes": 1213,
-      "sha256": "4ad090de21c84c716e000c4af17a102fa4a235e8b62ef0585ab20e7042cea78a"
+      "bytes": 1530,
+      "sha256": "4f716d96893a27add825ca3149a34f6ef6ac8202c988cc3b22ec118c83c6f8ec"
     },
     "components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_08896498fc8a.json": {
       "bytes": 176,
       "sha256": "7c9cbe0090f15e0f099cb6f547faa2623f17aad344ded954737479d16e393d8d"
     },
     "components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_30760ddf0015.json": {
-      "bytes": 854,
-      "sha256": "209ef7417b68ace9ad0c7a984db2c66ced8f23c9801e2b684025f38692d619ca"
+      "bytes": 1088,
+      "sha256": "b252f2f7600e8adb67aeee62812e4c27a831d0ee51569d0a6a7fff0247dc4ebc"
     },
     "components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_8938c63fb88a.json": {
-      "bytes": 160,
-      "sha256": "4fc6b72c51809e9663b871f4876d9ca3e5813590e4997d1176478cd57aa9df0d"
+      "bytes": 286,
+      "sha256": "c9fefaf915869f670a2fdecfb0a9cf4d9aae202ffbad53a4c507600316bf0e0f"
     },
     "components/examples/route_confirm_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_394511987d4c.json": {
-      "bytes": 946,
-      "sha256": "b49cb44fed50970b54254383804365244f1a6f0593f2bd846c8ad3242015b065"
+      "bytes": 1054,
+      "sha256": "09312516e2219c306db2f1731c915efe137649c55d7803990b8558f615e06cb9"
     },
     "components/examples/route_confirm_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_d292ecc60451.json": {
       "bytes": 194,
       "sha256": "1119d19d9752e6cc653ab62b686459d5e26fba4598a17e58707f0034b4dc284f"
     },
     "components/examples/route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_3bf22bea780a.json": {
-      "bytes": 882,
-      "sha256": "9cbfb3a4f02294fdd105f6267d89b73f95c44e576edf844b44f6cf9ab9d55d8e"
+      "bytes": 990,
+      "sha256": "0fb69ca2dc097d7c46aaec4a83336f431a8a36d90f1096c67b7d13ff41eabe05"
     },
     "components/examples/route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_e72a972b5417.json": {
       "bytes": 260,
       "sha256": "7edb1a2500743b7348ee270c6a217c39172ee3a2b65de6233c59defaafad958e"
     },
     "components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1_5750aa0153cb.json": {
-      "bytes": 1782,
-      "sha256": "d4b61685f597eef347407ea5dddc6ac9e39e76a917c20f025b0a6d327cb1d08d"
+      "bytes": 1887,
+      "sha256": "b96c36ce3b4b8fc3607b70b6327f7503e35cddc3d7c83c4783010209c5d13303"
     },
     "components/examples/route_confirm_confirmation_subscription-payment_subscribe-and-open_post_1_e356fc4d4675.json": {
       "bytes": 285,
       "sha256": "299390ac7f3f932b06154aed2ed1670092128e54854bd63dee8be1c89229bdb8"
     },
     "components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_383882b328de.json": {
-      "bytes": 1714,
-      "sha256": "6aa48c40b57f147086cc6b26f0a49ff0996ded0f51ba16c4641e858159b20360"
+      "bytes": 1918,
+      "sha256": "a71ee61b6c99f14c7421ba12e6c957660a4762d5e9a0b69855f4654539378e19"
     },
     "components/examples/route_confirm_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_5e88551c65d0.json": {
-      "bytes": 191,
-      "sha256": "f4994124359d64e2355d591c57996cf571d1e419711b9eab1497b470e12586d0"
+      "bytes": 290,
+      "sha256": "af7c0b3db5fe5ecf1356b3d3545de934865805ee0b2f0c46ad10b0609f3d21fe"
     },
     "components/examples/route_confirm_confirmation_transfer_subscribe-and-open_transfer_1_48a9520a8c39.json": {
-      "bytes": 899,
-      "sha256": "dcf76d56607daac5bceb36bfc2b169d321fe92bff2e05ecdebb1432879c0e131"
+      "bytes": 1007,
+      "sha256": "bb24becb9a00b3e8994a2031fcfc914e61c99adeb8441f450abe674f0f254712"
     },
     "components/examples/route_confirm_confirmation_transfer_subscribe-and-open_transfer_1_c5cc231d592b.json": {
       "bytes": 274,
       "sha256": "592f2e545b57d283020a76d8e9ffc02cc19ae246b37e6fb12f4524d1a15432d1"
     },
     "components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_a9877c931234.json": {
-      "bytes": 935,
-      "sha256": "c73256b4f92616c399053b86a5b95e119b1a0f9122d161e4460cfd3a2a635613"
+      "bytes": 1271,
+      "sha256": "78630aacea91d8e6aa0f5aeb1b33965b84d79fc224d527e517ce7167e03f0887"
     },
     "components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983.json": {
       "bytes": 331,
       "sha256": "19c28a2d68a620c8e84c1c6b28d569c3c6572985c410db7b81297469ec801a84"
     },
+    "components/examples/route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_e9fb65c84382.json": {
+      "bytes": 1299,
+      "sha256": "5057ebfdb400c133b5bbc306e28f4f82ef07e835721223e01f426a70c0a1f43a"
+    },
+    "components/examples/route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_2453676a0536.json": {
+      "bytes": 1281,
+      "sha256": "ec2b840f48f0a557f0af83d1fa36209cf7275ca404aeb376c1a80eccb596342c"
+    },
+    "components/examples/route_ledger_request_manuscript-delivery_author-onboarding_request-ch1_1_e1bed0eb8cc9.json": {
+      "bytes": 1227,
+      "sha256": "931328fdacf6ff7fad4388d9cfc3841e0d32e32e01ce2eb91fe7569886e329b3"
+    },
+    "components/examples/route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_9b82e83d0c54.json": {
+      "bytes": 1201,
+      "sha256": "90467eef181d555d02fa714dd175fa9101502edfa8991eab9611a4a493dda652"
+    },
+    "components/examples/route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_2594a166e2c2.json": {
+      "bytes": 1201,
+      "sha256": "b8b22403aeb4d38bceddc634b646177ea1c616bf35ac780d62e3532249b49f74"
+    },
+    "components/examples/route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_ba9134b92e80.json": {
+      "bytes": 1193,
+      "sha256": "4c8c1cd34cf7f42f268895659f820104f0c5d5a2309dd117173e1d4dc863bbdf"
+    },
+    "components/examples/route_ledger_request_royalty-settlement_monthly-author-royalty_request-royalty_1_02d1b6436ec7.json": {
+      "bytes": 1559,
+      "sha256": "fbbc8ace283772e9f5ac55295ce7342ebc74bf4851a3abb6c2bc02c690289610"
+    },
+    "components/examples/route_ledger_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_56ef73e67702.json": {
+      "bytes": 1247,
+      "sha256": "8a0df79ea791dbe84a82d333d0351a5cbead4c9f2938a52150f88464a8108a48"
+    },
     "components/examples/route_list_party_publisher_author-onboarding_register-publisher_1_c8b26e71a04d.json": {
-      "bytes": 824,
-      "sha256": "f2379dbbf4c71e581887a781acd927cf77d5107477a8249101b1695334739bc8"
+      "bytes": 832,
+      "sha256": "8501fc1c080707e9f701df26dcf018bd00434e3afc3719f143cf2d2c0c940d57"
     },
     "components/examples/route_list_party_publisher_editorial-manuscript-delivery_register-publisher_2_621a76b80aac.json": {
-      "bytes": 836,
-      "sha256": "74038b1af9176f4375484171d918b8177b27538739abfe69a07fe67edada9794"
+      "bytes": 844,
+      "sha256": "e94a25f83a105eceb379640947a4f1521bcf95613c7d05724b67f3d7994d601e"
     },
     "components/examples/route_list_party_publisher_subscribe-and-open_register-publisher_3_5b5bc3ab23c1.json": {
-      "bytes": 825,
-      "sha256": "f11548ad0564e1541fe1b43b05754cf15effd2d7fceaca9a9aa1f31740c47632"
+      "bytes": 833,
+      "sha256": "c5eb878eb84847a855f47160f24ed6210fd2b13eb9c88a95788d7e331a6ab967"
     },
     "components/examples/route_list_party_publisher_subscribe-with-prepaid_register-publisher_4_23501eea6498.json": {
-      "bytes": 829,
-      "sha256": "90ccdb42bc8fa9c38f6a60c3adfa62c74b045046255e35ff76661ae17231c608"
+      "bytes": 837,
+      "sha256": "687bebcdfddf6d90a6986be72c6d0e7daf42e3617d46ab2ecfce1b600f168a9f"
+    },
+    "components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-approved_2_067a1098c2cb.json": {
+      "bytes": 1309,
+      "sha256": "d007d3b263bbbea30938b599dc50c3a2b2220181dbf9d2f74fe387b0c61d8f41"
+    },
+    "components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-draft_1_05b36b8ce321.json": {
+      "bytes": 1201,
+      "sha256": "b319d2d15abc2ffcc11ffda64750afbc2712525b52a5d0893607f6c187208063"
     },
     "components/examples/route_list_thing_chapter_author-onboarding_register-chapter_1_efcd45fcb29c.json": {
-      "bytes": 939,
-      "sha256": "7e5123757e2571f348845e70ed28d2928c804f3f7771fb1d2349075c232ebbea"
+      "bytes": 947,
+      "sha256": "4adafd56c38c231a8e70c6368081d7dfe414b3d225f5e348c6ce778b1a768dba"
     },
     "components/examples/route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2_3ce7b4cc1c40.json": {
-      "bytes": 954,
-      "sha256": "d14b858bf5b1ffc6938fff7e492d75e1a4b8fc354639ab85b88a4445b99ac11e"
+      "bytes": 962,
+      "sha256": "7efdad1dd59bf2f1d2803f500606b7b3edc27d30978485de09dd3a38812ec457"
     },
     "components/examples/route_list_thing_chapter_editorial-manuscript-delivery_register-chapter-02_3_477a563c1f6c.json": {
-      "bytes": 954,
-      "sha256": "bd1c1541afc70dc9e9dabbb368561f4b77da155ffa9607f48227be866b4b3fe8"
+      "bytes": 962,
+      "sha256": "9e91078ea8662dfe265abf686c1828180613f07403cb85bd0fb3f8cb1709b172"
     },
     "components/examples/route_list_thing_chapter_subscribe-and-open_register-chapter_4_54b659dd0321.json": {
-      "bytes": 921,
-      "sha256": "0b888239b7ee917a8c5f00df0876493b257d9faa1edc6474239651ac9d46f7ad"
+      "bytes": 929,
+      "sha256": "06d349edbae77e81e10420e1ecd0d8eff0c5a4030db85187284739d2e4f16953"
     },
     "components/examples/route_list_thing_column_author-onboarding_register-column_1_78a21f063a30.json": {
-      "bytes": 958,
-      "sha256": "9023acdef0f78804731374c21a223e0e988e0cd9991638381c965aae95479780"
+      "bytes": 966,
+      "sha256": "aa3b64408b92eef7783bda8f47791c09b9f156db1e3c2e0a836a0ca89d4ea887"
     },
     "components/examples/route_list_thing_column_editorial-manuscript-delivery_register-column_2_d20b126980ff.json": {
-      "bytes": 972,
-      "sha256": "c29da539b7ce329b401a693bd4cc55e3e43f084ebe6c1cd0ca827476f08a69b1"
+      "bytes": 980,
+      "sha256": "9b362dce4a818b475dce277912119f1b287d86d6955ff6a8c9b2f1b763a183a1"
     },
     "components/examples/route_list_thing_column_subscribe-and-open_register-column_3_7bdd2763c7e0.json": {
-      "bytes": 880,
-      "sha256": "1086aa72eb68387794102799d9aa721f8421bf2168ab58040e466a0f40aa64fd"
+      "bytes": 888,
+      "sha256": "3df81ef4ac1e21c2bf02011e928a5516c3266e5156d0aff9fb548182d16aa4fb"
     },
     "components/examples/route_list_thing_column_subscribe-with-prepaid_register-column_4_4ac38adc7c86.json": {
-      "bytes": 963,
-      "sha256": "530ca2981aec2a8dd0a4fd3f7f987ec5109e3fec405a16c293ae6c56ec31923e"
+      "bytes": 971,
+      "sha256": "c78f03c50659085cbbb288496d78f14414c586c7e9ce0ada07d7842775376705"
     },
     "components/examples/route_open_rfp_topic-proposal_author-onboarding_topic-proposal_1_1a94c8894649.json": {
       "bytes": 337,
       "sha256": "9ae66e7c8846033e82badd8f3e9569cae653ac0f32fe5c27cf9746217f5d4e4c"
     },
     "components/examples/route_open_rfp_topic-proposal_author-onboarding_topic-proposal_1_8f20465355e9.json": {
-      "bytes": 898,
-      "sha256": "6d5b0ae63738a9ca18f380bb689199d827f62ca05c7b74e6aecb43d548f65103"
+      "bytes": 1071,
+      "sha256": "87f127d871a5e94b5614d646e3642580738211dfd3e1fcd4950a8e0ba1629b32"
     },
     "components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_8a7ddf29a0dc.json": {
-      "bytes": 895,
-      "sha256": "d5dbdbfedeb0df9b7180077a24d7649072930db878c750d3a4c53c0c6690e153"
+      "bytes": 1446,
+      "sha256": "e024d20dad132154b7af6caf379f57baf20539282c41a821044b59d66a7edf14"
     },
     "components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_925d7f05c383.json": {
-      "bytes": 318,
-      "sha256": "019e35d618a5c82cf76aa890e102a49808dc40d7de96bb5ec23abb1f76ea86be"
+      "bytes": 366,
+      "sha256": "5699b48cd9cb41f1b9810523d41f2911b97d791a031c753bfc16fd80c7d6ea3d"
     },
     "components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_455d042c6d9d.json": {
-      "bytes": 835,
-      "sha256": "5c44c383fa4bfc6dc1ade7810773911f79e1d7210aa29a9dfa6ffe7974aff94b"
+      "bytes": 1338,
+      "sha256": "7f6666fb4a863b4dec02c1df5023ed6659cc170bd3a1df23ffcc0c621f938f22"
     },
     "components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_8d43a0b2ffe5.json": {
       "bytes": 261,
       "sha256": "2a2104c0f4ad4c8fe93cf55eefe9249113bad330f58690b834c2dfe5e3a11a60"
+    },
+    "components/examples/route_read-from-contract_author-creation_request_advance-payment_author-onboarding_request-advance_1_0045ef4036a0.json": {
+      "bytes": 1333,
+      "sha256": "31182d354cdeb03c02e2bb1d88c99beca3c5bb7e824d2deabf489df46de22a00"
+    },
+    "components/examples/route_read-from-contract_payment-mandate_request_authorization_subscribe-and-open_authorize-debit_1_455276feaba3.json": {
+      "bytes": 1319,
+      "sha256": "65973409131f5080f5f0fb57043ae32fdfcc9fb982643f2095c6cdd90dba4b35"
+    },
+    "components/examples/route_read-from-contract_payment-mandate_request_transfer_subscribe-and-open_instruct_1_a870e78831b2.json": {
+      "bytes": 1269,
+      "sha256": "69b6a9de53d423045abfafa06f449722cd5f25f2a5ed7d5299df8eb9b5dac208"
+    },
+    "components/examples/route_read-from-contract_prepaid-account_request_prepaid-funding_fund-prepaid-account_request-funding_1_a2ccaedbd758.json": {
+      "bytes": 1296,
+      "sha256": "b60bb42a98870c947b210d50f32ab7e1bc09459b27cd196a7b9740322b3fb03e"
+    },
+    "components/examples/route_read-from-contract_subscription_request_access_subscribe-and-open_open_1_8170af6ead0b.json": {
+      "bytes": 1231,
+      "sha256": "eba25c95fb85162f806fd8654137e3163c242521363d01fc65e13615e0c2640d"
+    },
+    "components/examples/route_read-from-contract_subscription_request_discontinuation-refund_column-discontinued-refund_request-refund_1_aeffcc142ee1.json": {
+      "bytes": 1648,
+      "sha256": "5e6f4bff6bf1662f7fab0478b1f19d4f15632dc4d25a62406fbfa9ee12009757"
+    },
+    "components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-and-open_bill_1_3245004e846e.json": {
+      "bytes": 1407,
+      "sha256": "feb8cf2a035ec7a1245ce507eea3e340fabf25b66f151b6aac8108fc0770eab3"
+    },
+    "components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-with-prepaid_bill-1_2_0830c9171c50.json": {
+      "bytes": 1314,
+      "sha256": "4d11bda75712cbd0236383b027025f23351ddc6d5194b38ee85c379169837be0"
+    },
+    "components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_29be1cb5e070.json": {
+      "bytes": 1239,
+      "sha256": "ef7daa18ba8cba19a2fcdabc1f2540a451641b06ee2cfaa4b0640a6b832b46e1"
+    },
+    "components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_editorial-manuscript-delivery_sign-author_2_51bfb14675af.json": {
+      "bytes": 1209,
+      "sha256": "ee20f9aa7460db15eb984a34c0de98a884b5999a40c485f12314d89ab4813119"
+    },
+    "components/examples/route_read-from-request_access_confirmation_access_subscribe-and-open_grant_1_decf876e6175.json": {
+      "bytes": 945,
+      "sha256": "3a4c4b09ff5eea6d5f1bd62f0c562f73d2364fc9cf90a2da2e75b234c16cd115"
+    },
+    "components/examples/route_read-from-request_advance-payment_confirmation_advance-payment_author-onboarding_pay-advance_1_4534729e5f91.json": {
+      "bytes": 1115,
+      "sha256": "badc6cb5cb64a68f1b8e684529ad39eaa53691e7c41f7941afc178576e8b5c0f"
+    },
+    "components/examples/route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_0749e9d6c999.json": {
+      "bytes": 1000,
+      "sha256": "7e163f26d97c007458c0de97fffb4e5cd892d0347f17a2bd618237083855966b"
+    },
+    "components/examples/route_read-from-request_authorization_confirmation_authorization_subscribe-and-open_authorize_1_9bdd371609cf.json": {
+      "bytes": 1069,
+      "sha256": "15da85a3c4772165eb6e7dc4a96865e59e94dc82d8954e4f0e403950d6ae9de6"
+    },
+    "components/examples/route_read-from-request_discontinuation-refund_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_d6258d98240c.json": {
+      "bytes": 1153,
+      "sha256": "7e1dfbe8f0fa8ee912a2eb7c146051da931b02f045f96b288496b97cd04378ec"
+    },
+    "components/examples/route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_cb4f55e48808.json": {
+      "bytes": 1065,
+      "sha256": "39aafb9013363a6a5c6961e9fa81d54a2b69bb9f89fe4f96e53099f865cf15c2"
+    },
+    "components/examples/route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_fbaf83d30fab.json": {
+      "bytes": 1016,
+      "sha256": "42c3ca240b02096e26eeaba705f4f222a231150f44049b2b6a0280a166b94e4f"
+    },
+    "components/examples/route_read-from-request_manuscript-delivery-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-981802649d92.json": {
+      "bytes": 1715,
+      "sha256": "ca27404903b65de305c82edad58092e44f9af4f4d94728aad099ebf8b22378e7"
+    },
+    "components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_124fa93da309.json": {
+      "bytes": 1551,
+      "sha256": "a73a105905e48b4c8a096f1b824621b77aaad00c58f9eb087146010dfe327b75"
+    },
+    "components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_e5bcd6a209d9.json": {
+      "bytes": 1530,
+      "sha256": "c38d81c65d5d3f16d48bedae063b7d9f82cfbb9124f7a8fe9ed965a341509091"
+    },
+    "components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_0132850c1394.json": {
+      "bytes": 1530,
+      "sha256": "4f716d96893a27add825ca3149a34f6ef6ac8202c988cc3b22ec118c83c6f8ec"
+    },
+    "components/examples/route_read-from-request_prepaid-deduction_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_edc20948facc.json": {
+      "bytes": 1088,
+      "sha256": "b252f2f7600e8adb67aeee62812e4c27a831d0ee51569d0a6a7fff0247dc4ebc"
+    },
+    "components/examples/route_read-from-request_prepaid-funding_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_62cca35e5985.json": {
+      "bytes": 1054,
+      "sha256": "09312516e2219c306db2f1731c915efe137649c55d7803990b8558f615e06cb9"
+    },
+    "components/examples/route_read-from-request_royalty-settlement_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_cdee1a0c2fde.json": {
+      "bytes": 990,
+      "sha256": "0fb69ca2dc097d7c46aaec4a83336f431a8a36d90f1096c67b7d13ff41eabe05"
+    },
+    "components/examples/route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-and-open_post_1_a7df26f70f22.json": {
+      "bytes": 1887,
+      "sha256": "b96c36ce3b4b8fc3607b70b6327f7503e35cddc3d7c83c4783010209c5d13303"
+    },
+    "components/examples/route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c3078760d74d.json": {
+      "bytes": 1918,
+      "sha256": "a71ee61b6c99f14c7421ba12e6c957660a4762d5e9a0b69855f4654539378e19"
+    },
+    "components/examples/route_read-from-request_transfer_confirmation_transfer_subscribe-and-open_transfer_1_b44af2f2dce9.json": {
+      "bytes": 1007,
+      "sha256": "bb24becb9a00b3e8994a2031fcfc914e61c99adeb8441f450abe674f0f254712"
+    },
+    "components/examples/route_read-from-request_weekly-review_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_8512ab5d5993.json": {
+      "bytes": 1271,
+      "sha256": "78630aacea91d8e6aa0f5aeb1b33965b84d79fc224d527e517ce7167e03f0887"
     },
     "components/examples/route_read_confirmation_access_subscribe-and-open_grant_1.json": {
       "bytes": 669,
@@ -279,32 +431,32 @@
       "sha256": "44f80a90f1595a490ee291d42bffe71e5c9fd14acd0fb3438a7e38c5c2cf1ca6"
     },
     "components/examples/route_read_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_4026d9d10c57.json": {
-      "bytes": 1342,
-      "sha256": "0abf18804c20fc45c95d798d31e804564bb27a5fdd0a3afeb20db066e6751456"
+      "bytes": 1551,
+      "sha256": "a73a105905e48b4c8a096f1b824621b77aaad00c58f9eb087146010dfe327b75"
     },
     "components/examples/route_read_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2.json": {
       "bytes": 652,
       "sha256": "66d92edc6188fdb504197f14ebcb12cfc224644573bda9d69cd12744538c411c"
     },
     "components/examples/route_read_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_f70131e47263.json": {
-      "bytes": 1321,
-      "sha256": "492216bd6d98f7ca1a57b44806044de013e708ea5f6fb5013954113ea234b11e"
+      "bytes": 1530,
+      "sha256": "c38d81c65d5d3f16d48bedae063b7d9f82cfbb9124f7a8fe9ed965a341509091"
     },
     "components/examples/route_read_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3.json": {
       "bytes": 652,
       "sha256": "c02d68079ab92893a7aac96d191d5f8a4d5248f242ee430e98e27420bd4bed5c"
     },
     "components/examples/route_read_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_a3395b166a28.json": {
-      "bytes": 1321,
-      "sha256": "6fc56876e62e348b2f86ac2b7d9b822455be8d245d305fca8e2e353d029748ad"
+      "bytes": 1530,
+      "sha256": "4f716d96893a27add825ca3149a34f6ef6ac8202c988cc3b22ec118c83c6f8ec"
     },
     "components/examples/route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1.json": {
-      "bytes": 651,
-      "sha256": "b48b299e8abb14279041be59510b660a0f6ce9eec37b8c0baa7a466f3069bde8"
+      "bytes": 777,
+      "sha256": "dd84a4eb5e613f4af67088cec08e25f6a005cc11cb6e89c18f9b495d70416fdf"
     },
     "components/examples/route_read_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_4cd81c7caf72.json": {
-      "bytes": 962,
-      "sha256": "61ccde05f0cc81db7a377794401e25a746cdd3b04402f83ff8e92b04d207bd99"
+      "bytes": 1088,
+      "sha256": "b252f2f7600e8adb67aeee62812e4c27a831d0ee51569d0a6a7fff0247dc4ebc"
     },
     "components/examples/route_read_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1.json": {
       "bytes": 605,
@@ -331,12 +483,12 @@
       "sha256": "b96c36ce3b4b8fc3607b70b6327f7503e35cddc3d7c83c4783010209c5d13303"
     },
     "components/examples/route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2.json": {
-      "bytes": 691,
-      "sha256": "63bf875d16cc6afac50c40815e8919671c45baa0f5537e9fe564c446e82340fe"
+      "bytes": 790,
+      "sha256": "3a6d5c2ae67133d50a68739094eb63bcf02dafb4d66a5c5ac85f7c0f20411899"
     },
     "components/examples/route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c73692dc1241.json": {
-      "bytes": 1819,
-      "sha256": "dd356a1ede0f4cbfa8a8ce8f1236c3054f233a0393192f0f23c8150d0ba24ed8"
+      "bytes": 1918,
+      "sha256": "a71ee61b6c99f14c7421ba12e6c957660a4762d5e9a0b69855f4654539378e19"
     },
     "components/examples/route_read_confirmation_transfer_subscribe-and-open_transfer_1.json": {
       "bytes": 722,
@@ -351,64 +503,64 @@
       "sha256": "f39af54121cf9bca3783e0f4a15c9da5391bb4e3c6a8c7287186f79f875c518f"
     },
     "components/examples/route_read_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_3fb70ac28390.json": {
-      "bytes": 1046,
-      "sha256": "c82336398d69f168485f766b6dda19ce6722e163b9b79dae1a88fe987122a4b2"
+      "bytes": 1271,
+      "sha256": "78630aacea91d8e6aa0f5aeb1b33965b84d79fc224d527e517ce7167e03f0887"
     },
     "components/examples/route_read_contract_author-creation_author-onboarding_sign-author_1.json": {
-      "bytes": 866,
-      "sha256": "2aef65fbd7af8f1b4bc52da18ccd0fe1bed44341d65fe96345f679c7743617b7"
+      "bytes": 908,
+      "sha256": "5c7c9ce199bfd02b62c5f8fc0ea85ea29d3b07ce924d6d6f960d268b442decd3"
     },
     "components/examples/route_read_contract_author-creation_author-onboarding_sign-author_1_e29b96e16aaa.json": {
-      "bytes": 1597,
-      "sha256": "8f7117fdb8701189429ae496b07bbf1ef621398804df0b785439f6078daf9137"
+      "bytes": 2263,
+      "sha256": "6df50fcb93779445fd0e9e59f8f57dfe17d54268169bc6707fdc0e2668c49fc2"
     },
     "components/examples/route_read_contract_author-creation_editorial-manuscript-delivery_sign-author_2.json": {
-      "bytes": 761,
-      "sha256": "22167bd7ea2a6a446bdb6d26b32e0a80ada223630e26ee98e1719831d2e83cc1"
+      "bytes": 830,
+      "sha256": "668a8b19b446e5d8fe4454adcf7644e9d4f12415b4b12a2450c75498258f4572"
     },
     "components/examples/route_read_contract_author-creation_editorial-manuscript-delivery_sign-author_2_416ff951864e.json": {
-      "bytes": 1492,
-      "sha256": "8a3f75510de238aee7e87f7f33329587250d1997127cb0e937fad41dc6da3144"
+      "bytes": 2185,
+      "sha256": "25ff91bee6f56217a2004847c539e3fe094bdb6d3215a8df14127f3c0f700c56"
     },
     "components/examples/route_read_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1.json": {
       "bytes": 695,
       "sha256": "8fcf90e8165387b0d9bac8b1170873f4e1c79b9d8ca023ae57483f1a569d82fc"
     },
     "components/examples/route_read_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_432e7af085a2.json": {
-      "bytes": 975,
-      "sha256": "c23fb7b6a05e8b2acfff8bfb8b16ba487dd7f8bdade0afbca017691c00efd026"
+      "bytes": 1253,
+      "sha256": "c7caa73a9ba91ec1d4027bf9b01f8b19932002cf3fe20f534278509538e18926"
     },
     "components/examples/route_read_contract_payment-mandate_subscribe-and-open_mandate_1.json": {
       "bytes": 710,
       "sha256": "896438360c42a48023d8a1225dd69b839a2e3225aa9fb92c59030c1900cb2224"
     },
     "components/examples/route_read_contract_payment-mandate_subscribe-and-open_mandate_1_568af0873781.json": {
-      "bytes": 970,
-      "sha256": "470b0162854b93996b4d5a22d443714f1bd6495efaeb1fe747cdaa5144db57d5"
+      "bytes": 1226,
+      "sha256": "315d7bd64f6ce52d7745a7b22ec188888bf7d4b808685b6ad67233932074d162"
     },
     "components/examples/route_read_contract_prepaid-account_fund-prepaid-account_open-account_1.json": {
       "bytes": 643,
       "sha256": "4d887905664d152a3043948266eb98ece3789cb09bb800170a06ea43b35a6772"
     },
     "components/examples/route_read_contract_prepaid-account_fund-prepaid-account_open-account_1_bb2450931bd2.json": {
-      "bytes": 926,
-      "sha256": "6577506755a465e7e6ce4608157752a1f7acfe06dff84f9cb9d16b4c368ab34e"
+      "bytes": 1206,
+      "sha256": "53fa9e84436b31760e68e8990eba40cba52bb18a12c9a2603ebb6c4b0b458987"
     },
     "components/examples/route_read_contract_subscription_subscribe-and-open_subscribe_1.json": {
       "bytes": 649,
       "sha256": "95be31bcb491cde86a079bd97b2f7c951d008c7c0338aafd61443d999cd57790"
     },
     "components/examples/route_read_contract_subscription_subscribe-and-open_subscribe_1_deb0d1d7413e.json": {
-      "bytes": 1403,
-      "sha256": "0e9da7d9bccd4db55970efe5e69612d46fc03efcd556b0f16e605eaff206de6d"
+      "bytes": 1811,
+      "sha256": "c6f0be5bba8504d134e6c79453ba87088fea84c1a56bacc407e1c54413c9eb8b"
     },
     "components/examples/route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2.json": {
       "bytes": 623,
       "sha256": "688de2277951db857fb03ff8fee975fe0568ca5cc6a1c7883904bdbbaff96177"
     },
     "components/examples/route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2_02926e97b91e.json": {
-      "bytes": 1377,
-      "sha256": "febd1adff5e14ebb2b04ff08d84ef14621ca90df8171d5a69edd8360e4b45ea4"
+      "bytes": 1785,
+      "sha256": "bdbf49249554cf33df7318526ef0bee24b9743ca20d654a59da67267ed87494f"
     },
     "components/examples/route_read_party_publisher_author-onboarding_register-publisher_1.json": {
       "bytes": 409,
@@ -443,164 +595,164 @@
       "sha256": "45b2562f62a75cc1efb725ddb5df12a56d23ef207aea6a32a3264635ae7b2e2d"
     },
     "components/examples/route_read_proposal_sample-manuscript_author-onboarding_sample-approved_2.json": {
-      "bytes": 748,
-      "sha256": "6d5276fdac7a7e514fc7e6a39f42b00f4dcb4fb1c20c29d09c31eb07bcebc40a"
+      "bytes": 796,
+      "sha256": "c3981f70d71722112c71e0e2142f523ad5dcf20c430830fd20f696883837be70"
     },
     "components/examples/route_read_proposal_sample-manuscript_author-onboarding_sample-approved_2_f271a201a9e9.json": {
-      "bytes": 997,
-      "sha256": "007b7755a7fef123350c4b9f411ecc76d21f55dcbf1fd26506d2f02c0fc3061b"
+      "bytes": 1446,
+      "sha256": "e024d20dad132154b7af6caf379f57baf20539282c41a821044b59d66a7edf14"
     },
     "components/examples/route_read_proposal_sample-manuscript_author-onboarding_sample-draft_1.json": {
       "bytes": 688,
       "sha256": "443bef92148e682291bf8379cba459521c310cd9c30515cd8d01c795e8a4d9da"
     },
     "components/examples/route_read_proposal_sample-manuscript_author-onboarding_sample-draft_1_0c59fe1a2c09.json": {
-      "bytes": 937,
-      "sha256": "649f2a7185f65873d46be12ff41dfe217147eaabafdd783fffad9a131c7f4aeb"
+      "bytes": 1338,
+      "sha256": "7f6666fb4a863b4dec02c1df5023ed6659cc170bd3a1df23ffcc0c621f938f22"
     },
     "components/examples/route_read_request_access_subscribe-and-open_open_1.json": {
       "bytes": 641,
       "sha256": "6fb75ea16e7d61744f11624d3db7c0964dd06fd356742dd0ed804592bbec3d53"
     },
     "components/examples/route_read_request_access_subscribe-and-open_open_1_35b8da080915.json": {
-      "bytes": 1036,
-      "sha256": "9f6a34b58c0969256e5b903655693e48bea0fb7ea0a0e8567464f4e48270c791"
+      "bytes": 1231,
+      "sha256": "eba25c95fb85162f806fd8654137e3163c242521363d01fc65e13615e0c2640d"
     },
     "components/examples/route_read_request_advance-payment_author-onboarding_request-advance_1.json": {
       "bytes": 672,
       "sha256": "a16e9bc7e9ec5a00aff4a83ab6c5f8dc2742d2d468bf72e0a854f2850630fba8"
     },
     "components/examples/route_read_request_advance-payment_author-onboarding_request-advance_1_abdca58d1cba.json": {
-      "bytes": 1117,
-      "sha256": "61a9eeb10659ea84bb99e17d240e101905283c074c847b3ebbfb6a9c591dbff7"
+      "bytes": 1333,
+      "sha256": "31182d354cdeb03c02e2bb1d88c99beca3c5bb7e824d2deabf489df46de22a00"
     },
     "components/examples/route_read_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1.json": {
       "bytes": 848,
       "sha256": "d63691640654a94ba3ad3b5ffd42a84316879ceeb510a14084909f5f97d3c489"
     },
     "components/examples/route_read_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_6831edfa3479.json": {
-      "bytes": 1332,
-      "sha256": "5b9e527945e2b187b83d904d85c5a1140db4a8395c80f91e0f4680abd703003d"
+      "bytes": 1715,
+      "sha256": "ca27404903b65de305c82edad58092e44f9af4f4d94728aad099ebf8b22378e7"
     },
     "components/examples/route_read_request_authorization_subscribe-and-open_authorize-debit_1.json": {
       "bytes": 671,
       "sha256": "fff02b1de01e4d23108db106387be687e2a450d2468b3545ae2fb451143d8fac"
     },
     "components/examples/route_read_request_authorization_subscribe-and-open_authorize-debit_1_1c301feffac5.json": {
-      "bytes": 1107,
-      "sha256": "ebf4ff63202a1baf9107a9521a6d373831fea77efa72a01bf09c261b3ceedccc"
+      "bytes": 1319,
+      "sha256": "65973409131f5080f5f0fb57043ae32fdfcc9fb982643f2095c6cdd90dba4b35"
     },
     "components/examples/route_read_request_discontinuation-refund_column-discontinued-refund_request-refund_1.json": {
       "bytes": 947,
       "sha256": "3b6ba0ee344d748c7c5f67388d41c9c92d86822dc94f53a38e66a08c36178454"
     },
     "components/examples/route_read_request_discontinuation-refund_column-discontinued-refund_request-refund_1_641e3124bec0.json": {
-      "bytes": 1421,
-      "sha256": "b639eaa1e3a84724d2d11d9b24401ae2b8c81c34a82b8dc71383069402e20afe"
+      "bytes": 1648,
+      "sha256": "5e6f4bff6bf1662f7fab0478b1f19d4f15632dc4d25a62406fbfa9ee12009757"
     },
     "components/examples/route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1.json": {
-      "bytes": 728,
-      "sha256": "b589ff1610fbb57520f2869880db0b32de746b52f61ea22daba9356d57267f7c"
+      "bytes": 788,
+      "sha256": "9ee62d1834c5f2687c6a45d3cd1a007674be7abf650f6becc47c8593b778f28f"
     },
     "components/examples/route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_fdb7251455fa.json": {
-      "bytes": 1354,
-      "sha256": "2cefecf660dab68ccc4124fa2d48a2ce6da4cc7fc9883566d4bd1ea7342d2439"
+      "bytes": 1632,
+      "sha256": "f28198c086b3e3c326ee9e73055021001c5fc19df41d847294c60e126fec0755"
     },
     "components/examples/route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2.json": {
-      "bytes": 716,
-      "sha256": "93cc11472dc3ec01d650e2f9b7f058d466d582b93141f467e3cd4857ddad32d8"
+      "bytes": 770,
+      "sha256": "fe4112051faa6357336e5d51e525ef7364a9b62d3c053443526672c2067845ab"
     },
     "components/examples/route_read_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_2b477abb622a.json": {
-      "bytes": 1342,
-      "sha256": "37cffc9937f871e435b660f82df80bcf6dcfd9fcee17378edc69452cdc9a2bda"
+      "bytes": 1614,
+      "sha256": "83dc7936ed3af2ad5186fca91efabd997a974e3ddd2afe06bde3f85d735737d3"
     },
     "components/examples/route_read_request_manuscript-delivery_author-onboarding_request-ch1_1.json": {
       "bytes": 707,
       "sha256": "1b416cc56b5ebf06ff99d289954b7b2a4c177506f5ef3e52960a218208979e2a"
     },
     "components/examples/route_read_request_manuscript-delivery_author-onboarding_request-ch1_1_f961bf93f451.json": {
-      "bytes": 1382,
-      "sha256": "df1cc965aec9730bc291dc0288481654116d57025b6fe10c9b05a286ca1ae91c"
+      "bytes": 2034,
+      "sha256": "be11260cdf5b0a8d9c044a8054eb5292581b7c3e850a7ec1cd2a4d7e29f73440"
     },
     "components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2.json": {
       "bytes": 681,
       "sha256": "fe329308a52b3637b827f86d4c88214dcc4fa1caffac2095e4c8dae2ca7bc19d"
     },
     "components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_6d8d07fc0dc7.json": {
-      "bytes": 1356,
-      "sha256": "69ec4cdb46fb9d75ab91a2b4807c7b7d0c44404d5831868fe0847c93ae9ba36b"
+      "bytes": 2008,
+      "sha256": "ef43b93280e9ece7cd37ddbda7768afdf59c708531eaf8db034d4ca73db9ecfd"
     },
     "components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3.json": {
       "bytes": 681,
       "sha256": "64b66a95c38fddf9dc766700de367c877521c3cc8d1816ae0974248c542bcc63"
     },
     "components/examples/route_read_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_b2581433c4a4.json": {
-      "bytes": 1356,
-      "sha256": "6f414e552435bb390d81dbcfb01b8633ad4e38ffef6a29953d65fae77559a019"
+      "bytes": 2008,
+      "sha256": "560923d5cc9aec3b0529b5b511cb409b55e5f91a8a5e7d5f95caad1e1e960495"
     },
     "components/examples/route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1.json": {
       "bytes": 679,
       "sha256": "b05f8f562f615c1780b5d987db1934de59e461d6baa44f4d66acf28cf7bf0a19"
     },
     "components/examples/route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_502e337e335e.json": {
-      "bytes": 1141,
-      "sha256": "cad7cd3ab8c141857e05eb9ff4c131c8d897cbe00bfbc1a1e5d513e99ad908b4"
+      "bytes": 1368,
+      "sha256": "2920f63560be8e28139f9a15b4fee501a84551490e0ac9ce5508898a79522fe6"
     },
     "components/examples/route_read_request_prepaid-funding_fund-prepaid-account_request-funding_1.json": {
       "bytes": 635,
       "sha256": "b17630c4ce49246b5d6f6f5aef4520b92649c29b4c90b150b7f0f18e4c064e6c"
     },
     "components/examples/route_read_request_prepaid-funding_fund-prepaid-account_request-funding_1_6456a6dc0fb7.json": {
-      "bytes": 1080,
-      "sha256": "089db7dd74348ec6b8537a198a417291c8160e2234b0f8a5403461f65af6b923"
+      "bytes": 1296,
+      "sha256": "b60bb42a98870c947b210d50f32ab7e1bc09459b27cd196a7b9740322b3fb03e"
     },
     "components/examples/route_read_request_royalty-settlement_monthly-author-royalty_request-royalty_1.json": {
       "bytes": 1019,
       "sha256": "060f91c791571df3aebc7b10a647973d2383c0f79017f55c5c3b26f90f7052ec"
     },
     "components/examples/route_read_request_royalty-settlement_monthly-author-royalty_request-royalty_1_bfaba1eec877.json": {
-      "bytes": 1487,
-      "sha256": "a578b71dc35215ab7178e755be52b91e396bffc9583cb6e26087c7e5685436e7"
+      "bytes": 1717,
+      "sha256": "709ac92e5dc93623b4f3f110fa375d412eb0e2b509e38858acc38a8a2aff85ae"
     },
     "components/examples/route_read_request_subscription-payment_subscribe-and-open_bill_1.json": {
       "bytes": 720,
       "sha256": "cea0916bdca40f544935880bea7d3d0399770af808108290d70b2bc24e535e9f"
     },
     "components/examples/route_read_request_subscription-payment_subscribe-and-open_bill_1_2a958868d796.json": {
-      "bytes": 1184,
-      "sha256": "8b010dc710b8f40525e13fa03c7afb3848a8a2fe2ed587c97bd1a7c06580fbc8"
+      "bytes": 1407,
+      "sha256": "feb8cf2a035ec7a1245ce507eea3e340fabf25b66f151b6aac8108fc0770eab3"
     },
     "components/examples/route_read_request_subscription-payment_subscribe-with-prepaid_bill-1_2.json": {
       "bytes": 627,
       "sha256": "db2a9fcc392015b2fd4abfd92727870f16e938c0de0e36b36ffcb75ca01302d9"
     },
     "components/examples/route_read_request_subscription-payment_subscribe-with-prepaid_bill-1_2_ecf1184eeec4.json": {
-      "bytes": 1091,
-      "sha256": "0295ee2ca2ddb444507087e9e4f9e13f50b1d04204cf9a1bfe9af3f24c249f13"
+      "bytes": 1314,
+      "sha256": "4d11bda75712cbd0236383b027025f23351ddc6d5194b38ee85c379169837be0"
     },
     "components/examples/route_read_request_transfer_subscribe-and-open_instruct_1.json": {
       "bytes": 656,
       "sha256": "37632928cb9b1bf7e94ee601583eefa842f3ad70e15ff3fd05a02d244309f751"
     },
     "components/examples/route_read_request_transfer_subscribe-and-open_instruct_1_bf215c1c6f29.json": {
-      "bytes": 1067,
-      "sha256": "fec4b62b0adf782db4fee5c3fc5ada6f543521d311e8ab9db82ce641f98b759b"
+      "bytes": 1269,
+      "sha256": "69b6a9de53d423045abfafa06f449722cd5f25f2a5ed7d5299df8eb9b5dac208"
     },
     "components/examples/route_read_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1.json": {
       "bytes": 744,
       "sha256": "2584045e619e8a39ab8b892f42a07050e7b90495040705a6ff1fd54db47b422e"
     },
     "components/examples/route_read_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_3983b293d9e3.json": {
-      "bytes": 1185,
-      "sha256": "d19ede1c2aa4e284c743896849411cdaa1ffbbd8543a4783638c843bfba5ec89"
+      "bytes": 1400,
+      "sha256": "8bf955427d8a291b2b405676599469886bad9d40d6546292828ccf04f61ea5b4"
     },
     "components/examples/route_read_rfp_topic-proposal_author-onboarding_topic-proposal_1.json": {
       "bytes": 755,
       "sha256": "5e2047f3cb7fe4796e01f64aa89129b2007b654dadaf9288c01f474ed3a7d46b"
     },
     "components/examples/route_read_rfp_topic-proposal_author-onboarding_topic-proposal_1_cb6b154d67b7.json": {
-      "bytes": 898,
-      "sha256": "6d5b0ae63738a9ca18f380bb689199d827f62ca05c7b74e6aecb43d548f65103"
+      "bytes": 1071,
+      "sha256": "87f127d871a5e94b5614d646e3642580738211dfd3e1fcd4950a8e0ba1629b32"
     },
     "components/examples/route_read_thing_chapter_author-onboarding_register-chapter_1.json": {
       "bytes": 457,
@@ -671,12 +823,12 @@
       "sha256": "c488b81052d82d00d28d6ac51d2c45ea075fee566c609d7db0a89de71e6ea64c"
     },
     "components/examples/route_request_request_access_subscribe-and-open_open_1_eebae2b8ea10.json": {
-      "bytes": 772,
-      "sha256": "1ed3d544a4bfbc87da3a03b6d6b40da454c1de493f4c41e0bce827d362c9ff39"
+      "bytes": 1231,
+      "sha256": "eba25c95fb85162f806fd8654137e3163c242521363d01fc65e13615e0c2640d"
     },
     "components/examples/route_request_request_advance-payment_author-onboarding_request-advance_1_2528932f82cd.json": {
-      "bytes": 824,
-      "sha256": "a06001dc5ce4545dd19054fc03a8a0b29cb4ec95c3c76b711b5a8be83a90eab3"
+      "bytes": 1333,
+      "sha256": "31182d354cdeb03c02e2bb1d88c99beca3c5bb7e824d2deabf489df46de22a00"
     },
     "components/examples/route_request_request_advance-payment_author-onboarding_request-advance_1_5fc4bdc7a4f4.json": {
       "bytes": 199,
@@ -687,60 +839,60 @@
       "sha256": "f0692f3fd2432f527745703926f5af374773fffae9441a6f1ba7f3320fc4c465"
     },
     "components/examples/route_request_request_authorization_subscribe-and-open_authorize-debit_1_9c2299ea89dd.json": {
-      "bytes": 819,
-      "sha256": "7b96b94d7874b1ba533f57bf6f8f22f2dda15ef61d1ca2fde5eba5af1f524632"
+      "bytes": 1319,
+      "sha256": "65973409131f5080f5f0fb57043ae32fdfcc9fb982643f2095c6cdd90dba4b35"
     },
     "components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_504c9c8716dc.json": {
       "bytes": 466,
       "sha256": "ef3f5f61e55931c001fa29aa45a8f0d4908662d9d619df7ee1bb16536daf8532"
     },
     "components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_8f55c0e706e7.json": {
-      "bytes": 1110,
-      "sha256": "3b23efea2e3495ac9981976df72ec1f316302fd9bc90757bcf0edc35c7f4cddc"
+      "bytes": 1648,
+      "sha256": "5e6f4bff6bf1662f7fab0478b1f19d4f15632dc4d25a62406fbfa9ee12009757"
     },
     "components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_489f58b9aa43.json": {
-      "bytes": 1061,
-      "sha256": "5126cb36d862742b16c66041031f12d8c0ff7fde3f6e0c563487afbb63a8dda0"
+      "bytes": 1632,
+      "sha256": "f28198c086b3e3c326ee9e73055021001c5fc19df41d847294c60e126fec0755"
     },
     "components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_bfed7de1f282.json": {
-      "bytes": 298,
-      "sha256": "ecbd506606fba17e6a28dd49f07adabc2aca6b66d0c16925e17a28b795cdccc2"
+      "bytes": 358,
+      "sha256": "55dcc3943d3837bcf5b19a9b3c23a7a9d38fab98d1f5d4a4cec4479b275f6712"
     },
     "components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_0422f24a609d.json": {
-      "bytes": 1049,
-      "sha256": "66ec30a4c8c847ea7777edc020cb666385cc6c3d7769ea50795c8b8046353ff2"
+      "bytes": 1614,
+      "sha256": "83dc7936ed3af2ad5186fca91efabd997a974e3ddd2afe06bde3f85d735737d3"
     },
     "components/examples/route_request_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_c074c9a1456e.json": {
-      "bytes": 286,
-      "sha256": "0b1ed746fdc32a72337b3715d8f60cd552b2d8c4c45948d25e7addc294832cdd"
+      "bytes": 340,
+      "sha256": "d22ccb24495d131099a7229fb2261e88aea8004a2a86ac14767850f68d9a9957"
     },
     "components/examples/route_request_request_manuscript-delivery_author-onboarding_request-ch1_1_70a7fd4e0a77.json": {
       "bytes": 262,
       "sha256": "e222c58133b03ed6e7c02f3549a122a3fad2f0a28bce3f39e98da44a9a0fb37d"
     },
     "components/examples/route_request_request_manuscript-delivery_author-onboarding_request-ch1_1_96a12f736e7e.json": {
-      "bytes": 1077,
-      "sha256": "271480894f5041b468962c6ea47c3e97c315ad1ebcd9422f478892cb320a6a15"
+      "bytes": 2034,
+      "sha256": "be11260cdf5b0a8d9c044a8054eb5292581b7c3e850a7ec1cd2a4d7e29f73440"
     },
     "components/examples/route_request_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_dc341c250e8c.json": {
-      "bytes": 1051,
-      "sha256": "3f0237319a0241b8ba27b0d73f94f76931b5155bb318825f93ad9b0832107187"
+      "bytes": 2008,
+      "sha256": "ef43b93280e9ece7cd37ddbda7768afdf59c708531eaf8db034d4ca73db9ecfd"
     },
     "components/examples/route_request_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_ec283f3989ed.json": {
       "bytes": 232,
       "sha256": "9da547156a8a5b14b14f9e13df9d712862f4886595b00cf27197494cfccd7d77"
     },
     "components/examples/route_request_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_580be1dc9914.json": {
-      "bytes": 1051,
-      "sha256": "61d919f84e60353be52be9bfa04c052861f23875047a895a2573d1ac40ddff74"
+      "bytes": 2008,
+      "sha256": "560923d5cc9aec3b0529b5b511cb409b55e5f91a8a5e7d5f95caad1e1e960495"
     },
     "components/examples/route_request_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_db7476f437be.json": {
       "bytes": 232,
       "sha256": "5fca1db24457071938d5b246dc0732f8ee4721e9bb3b75b6b9c787edcd7a3749"
     },
     "components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_502c8056acd2.json": {
-      "bytes": 842,
-      "sha256": "563374062c63451b263243c131cd2b667cf344dcc61c81e693af750160bfbdbb"
+      "bytes": 1368,
+      "sha256": "2920f63560be8e28139f9a15b4fee501a84551490e0ac9ce5508898a79522fe6"
     },
     "components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_7b2136a227ab.json": {
       "bytes": 241,
@@ -751,28 +903,28 @@
       "sha256": "4f2df31fde46927bc176903e9d2455c56376b71f9e3871b1bb3553d17d2cfe2e"
     },
     "components/examples/route_request_request_prepaid-funding_fund-prepaid-account_request-funding_1_fbc84631cc3b.json": {
-      "bytes": 787,
-      "sha256": "aa7b55ec461e8389dfd037a8efb4845e214424a50cb8d36a31c460b219961a78"
+      "bytes": 1296,
+      "sha256": "b60bb42a98870c947b210d50f32ab7e1bc09459b27cd196a7b9740322b3fb03e"
     },
     "components/examples/route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1_7806c5af55e8.json": {
       "bytes": 476,
       "sha256": "3d2a6d63b00ce6dce263b9a3b7a55a4052e69f1a747211112b8865fb64d0b98d"
     },
     "components/examples/route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1_9f12e22b136d.json": {
-      "bytes": 1185,
-      "sha256": "4a2457b143c60c0c1cd518dbf6dbd66b6713ad6281bb904ee96c2ff97f0ee64e"
+      "bytes": 1717,
+      "sha256": "709ac92e5dc93623b4f3f110fa375d412eb0e2b509e38858acc38a8a2aff85ae"
     },
     "components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_1_18f050f23a05.json": {
       "bytes": 259,
       "sha256": "539a3e9ba05465d68aefe15fa54258d8b9aaedc6dbeb5652b5b21d962b3ebbab"
     },
     "components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_1_36b5c9d17431.json": {
-      "bytes": 879,
-      "sha256": "9490d96a7bdb92cf98aeda45098c00335ede8c643a4caef2889ccc2d6e12343f"
+      "bytes": 1407,
+      "sha256": "feb8cf2a035ec7a1245ce507eea3e340fabf25b66f151b6aac8108fc0770eab3"
     },
     "components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2_10a85ec2f45a.json": {
-      "bytes": 786,
-      "sha256": "663473b3a3a8ded413d4ffe2e69d8492ab266477867b1abc786769a3d2c073d8"
+      "bytes": 1314,
+      "sha256": "4d11bda75712cbd0236383b027025f23351ddc6d5194b38ee85c379169837be0"
     },
     "components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2_751a3a2c5a62.json": {
       "bytes": 153,
@@ -783,52 +935,52 @@
       "sha256": "1cc7138195dc10c3018cb2492a51755c5416974a0174c6253609532f4a6eeb0b"
     },
     "components/examples/route_request_request_transfer_subscribe-and-open_instruct_1_cf5620bd05a9.json": {
-      "bytes": 794,
-      "sha256": "1da9e50ad723a0e78f463b7b2c025d92fc56efc5197fc25b3f55188ecfb22736"
+      "bytes": 1269,
+      "sha256": "69b6a9de53d423045abfafa06f449722cd5f25f2a5ed7d5299df8eb9b5dac208"
     },
     "components/examples/route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_6d984b522502.json": {
-      "bytes": 895,
-      "sha256": "6bbbec32488f120a3f65ff734b2ad29edafce25201afbbe8fe5a2fb7ac260289"
+      "bytes": 1400,
+      "sha256": "8bf955427d8a291b2b405676599469886bad9d40d6546292828ccf04f61ea5b4"
     },
     "components/examples/route_request_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_84871d1b0694.json": {
       "bytes": 305,
       "sha256": "1de521e632d64cadf91f524213da7af2c1ddf01cfa0ccc297862fb577d749110"
     },
     "components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_cee16a056ad9.json": {
-      "bytes": 493,
-      "sha256": "57ac4b7d9069f52f35d64c5785461eb6600fa723c960bd8180fbbda892118ff6"
+      "bytes": 535,
+      "sha256": "87656bcfd0f6eb0d6fa9ce608ed49ddefd9355e48dbaa6c2da47030a5c6e48f9"
     },
     "components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_d026312e63ba.json": {
-      "bytes": 1479,
-      "sha256": "9bfb17e9403215f53fdbed29f8249ec29e16dc4a0a3db6bcfbc0a2848f525cd9"
+      "bytes": 2263,
+      "sha256": "6df50fcb93779445fd0e9e59f8f57dfe17d54268169bc6707fdc0e2668c49fc2"
     },
     "components/examples/route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1_3b360c4481fb.json": {
-      "bytes": 388,
-      "sha256": "6f063c5c26e4cf039a1eb3c97d6fa6be5c258f59399209fd50ead105e8912e11"
+      "bytes": 457,
+      "sha256": "80e9da3e566263217aa7f388dfacf50f4cf8b5734b4850d7f7ea5c57c6f45138"
     },
     "components/examples/route_sign_contract_author-creation_editorial-manuscript-delivery_sign-author_1_8e428290b114.json": {
-      "bytes": 1374,
-      "sha256": "0695f0cd1ed2b9b09fc8887fce7b7a7f12d70d254e94e42b8b90734824fb5387"
+      "bytes": 2185,
+      "sha256": "25ff91bee6f56217a2004847c539e3fe094bdb6d3215a8df14127f3c0f700c56"
     },
     "components/examples/route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_45f0e8274ee1.json": {
-      "bytes": 975,
-      "sha256": "c23fb7b6a05e8b2acfff8bfb8b16ba487dd7f8bdade0afbca017691c00efd026"
+      "bytes": 1253,
+      "sha256": "c7caa73a9ba91ec1d4027bf9b01f8b19932002cf3fe20f534278509538e18926"
     },
     "components/examples/route_sign_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_b7acdc06053c.json": {
       "bytes": 313,
       "sha256": "23dcab86bb8099ffc2204eaa4dedea787bb5d25567666f724e5aec3d15bca053"
     },
     "components/examples/route_sign_contract_payment-mandate_subscribe-and-open_mandate_1_543a23626115.json": {
-      "bytes": 970,
-      "sha256": "470b0162854b93996b4d5a22d443714f1bd6495efaeb1fe747cdaa5144db57d5"
+      "bytes": 1226,
+      "sha256": "315d7bd64f6ce52d7745a7b22ec188888bf7d4b808685b6ad67233932074d162"
     },
     "components/examples/route_sign_contract_payment-mandate_subscribe-and-open_mandate_1_80924308f128.json": {
       "bytes": 352,
       "sha256": "42625136efa9cc10e3c189014265d1b58c672bcf88e3837a0ba0c0891ff2673b"
     },
     "components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_bbfa5c2cf2eb.json": {
-      "bytes": 926,
-      "sha256": "6577506755a465e7e6ce4608157752a1f7acfe06dff84f9cb9d16b4c368ab34e"
+      "bytes": 1206,
+      "sha256": "53fa9e84436b31760e68e8990eba40cba52bb18a12c9a2603ebb6c4b0b458987"
     },
     "components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c.json": {
       "bytes": 269,
@@ -839,16 +991,16 @@
       "sha256": "18c03f4810986098f0132c5d596742c8a8ac8f80b5040c05619fdee4ffe6dc17"
     },
     "components/examples/route_sign_contract_subscription_subscribe-and-open_subscribe_1_8083e5e66025.json": {
-      "bytes": 1403,
-      "sha256": "0e9da7d9bccd4db55970efe5e69612d46fc03efcd556b0f16e605eaff206de6d"
+      "bytes": 1811,
+      "sha256": "c6f0be5bba8504d134e6c79453ba87088fea84c1a56bacc407e1c54413c9eb8b"
     },
     "components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2_1fa179297fe5.json": {
       "bytes": 253,
       "sha256": "d7c46ff1d254b21ce42847d63da9a0651063a70c059b14ff20f014f70f5a2492"
     },
     "components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2_c819b490eb8d.json": {
-      "bytes": 1377,
-      "sha256": "febd1adff5e14ebb2b04ff08d84ef14621ca90df8171d5a69edd8360e4b45ea4"
+      "bytes": 1785,
+      "sha256": "bdbf49249554cf33df7318526ef0bee24b9743ca20d654a59da67267ed87494f"
     },
     "components/schemas/ErrorResponse.json": {
       "bytes": 719,
@@ -939,8 +1091,8 @@
       "sha256": "78ce66662c62df3fc7e474acca4304aef2144ca100243db5ae172e3aa43f7558"
     },
     "components/schemas/evidence_editorial-approvalCollection.json": {
-      "bytes": 612,
-      "sha256": "3c7424880547e6117c25e9cc16813e3350eb34361fb65a942d9767597dc7b36a"
+      "bytes": 657,
+      "sha256": "94253abc70e7cafe1ce02c6d88a1c5e680fd4dc6bfd57002b464b2eb886ab60a"
     },
     "components/schemas/evidence_editorial-approvalSummary.json": {
       "bytes": 1144,
@@ -951,8 +1103,8 @@
       "sha256": "1cd2dffd6594055d8a393a1113ca1c671ec9b7a2d8f92ef2f9bf81ccad704a5b"
     },
     "components/schemas/party_publisherCollection.json": {
-      "bytes": 582,
-      "sha256": "dec61754a63d7a4bf201a8d6b6dde18719ef84f8fda45f18ae6b89bba4955b7b"
+      "bytes": 627,
+      "sha256": "41beadeae341d2eb08a3310d5ae89202b1403ccb4ccfe8a7a0c7071845f90597"
     },
     "components/schemas/party_publisherSummary.json": {
       "bytes": 393,
@@ -961,6 +1113,14 @@
     "components/schemas/proposal_sample-manuscript.json": {
       "bytes": 2251,
       "sha256": "dbc40e6d1ba8cdf27e99dc453e9c19b0ee0777a3712cdd26980e33beaf84ca72"
+    },
+    "components/schemas/proposal_sample-manuscriptCollection.json": {
+      "bytes": 654,
+      "sha256": "95b5a502babf0789f72bb9cd8be3e5f7f2c8d8fb57f6d7a2618e7856bd5aff6c"
+    },
+    "components/schemas/proposal_sample-manuscriptSummary.json": {
+      "bytes": 1032,
+      "sha256": "8340b2d3da888b9d68af571655600e75404c1bdac90410defa09fdbeb01ba133"
     },
     "components/schemas/request_access.json": {
       "bytes": 1258,
@@ -986,13 +1146,37 @@
       "bytes": 2442,
       "sha256": "6da314f35fbc292dd5568ef20c5609bb309d1394642739511811ff19508a2f94"
     },
+    "components/schemas/request_editorial-goalCollection.json": {
+      "bytes": 644,
+      "sha256": "1eaf41e6993ba0cff87db2004b7ab69b0e3dd16647acfd35e76a3fc06d107895"
+    },
+    "components/schemas/request_editorial-goalSummary.json": {
+      "bytes": 1207,
+      "sha256": "7cb9c86d2160b0ecf4f77434cc198272c69bb1f3b839141dd82added934035db"
+    },
     "components/schemas/request_manuscript-delivery.json": {
       "bytes": 2966,
       "sha256": "6384472e9e7769674aca08fa78740e9ebbb61d43a9407d744ff992638ea51b91"
     },
+    "components/schemas/request_manuscript-deliveryCollection.json": {
+      "bytes": 661,
+      "sha256": "34a33382955e9eea9cc5edc875cdf220490d4fe4a7431f8a6c90f18533222894"
+    },
+    "components/schemas/request_manuscript-deliverySummary.json": {
+      "bytes": 1186,
+      "sha256": "e13fb0eceace23089172edf761e6ebffd928a5da5c8c2bf47c982c5e58321791"
+    },
     "components/schemas/request_prepaid-deduction.json": {
       "bytes": 1855,
       "sha256": "15fd5f0e6ee27e00070189e4a092ca958e5f81ae3bdc12c196f562739d8fce86"
+    },
+    "components/schemas/request_prepaid-deductionCollection.json": {
+      "bytes": 653,
+      "sha256": "36a242404248cba5017c8ba2409c062946a2f856fae5b7a06f5c0e8f38c3b090"
+    },
+    "components/schemas/request_prepaid-deductionSummary.json": {
+      "bytes": 1173,
+      "sha256": "eb82f714b94d3af3fccd0c8604a734dd022843ff9ca740906d3746b26f1c6f46"
     },
     "components/schemas/request_prepaid-funding.json": {
       "bytes": 1721,
@@ -1001,6 +1185,14 @@
     "components/schemas/request_royalty-settlement.json": {
       "bytes": 3518,
       "sha256": "feb3eba211f5b7ec1a6cb4f1ad3c57cdb2eb70ad6292b7f46cbd9b01a1e1df79"
+    },
+    "components/schemas/request_royalty-settlementCollection.json": {
+      "bytes": 656,
+      "sha256": "f45323dbb7014ee255bd4d7a96b43b449a5a2e0b79fa446a6c185f597843d0d7"
+    },
+    "components/schemas/request_royalty-settlementSummary.json": {
+      "bytes": 2551,
+      "sha256": "db2b655fa5790788219612d9eb1a032eb26cd7c2d72b89b170f4ce91b46cbc3a"
     },
     "components/schemas/request_subscription-payment.json": {
       "bytes": 2226,
@@ -1014,17 +1206,25 @@
       "bytes": 1474,
       "sha256": "be28a2649bcb7a0c6e2f5357a353e1e7e7f0324dfad15ebb2154621f53be143a"
     },
+    "components/schemas/request_weekly-reviewCollection.json": {
+      "bytes": 641,
+      "sha256": "8838288426ed62a920c563269306929353eedbe97217a0852cebefc5e0d1eed8"
+    },
+    "components/schemas/request_weekly-reviewSummary.json": {
+      "bytes": 846,
+      "sha256": "b97d31983c8d7688c7a9feb8c03ed4c361c386499183af6cf07fa2315caa2b63"
+    },
     "components/schemas/rfp_topic-proposal.json": {
-      "bytes": 1664,
-      "sha256": "225e6de41d2aa5cd289e7662abd0e33924479341a9313a76f74831627f5ffca7"
+      "bytes": 1755,
+      "sha256": "bf878ac5886d902bbf1f9925f725dd599c04c0f84afc6768b69bbc1232f7e419"
     },
     "components/schemas/thing_chapter.json": {
       "bytes": 2151,
       "sha256": "9f417a2208603f39d9f0f98acda61fe35d12a3c9f207f0d94470361926537a43"
     },
     "components/schemas/thing_chapterCollection.json": {
-      "bytes": 576,
-      "sha256": "b1e9abb26ceb1d1ef394039a99ce23e01fbfd2d6eb573368964b8fad76ebbe6c"
+      "bytes": 621,
+      "sha256": "a8beb4321a50d6fea19733cd8988d46539a995ab5f7086ff6a0cb13696c8f686"
     },
     "components/schemas/thing_chapterSummary.json": {
       "bytes": 386,
@@ -1035,316 +1235,316 @@
       "sha256": "ea424e1e71049df08a4f9a78e6a986b1a415d8e688d73f6eee3e303a1db6c6a2"
     },
     "components/schemas/thing_columnCollection.json": {
-      "bytes": 573,
-      "sha256": "c23062ebfe33bfd204c263f1f30134c2a5f9163f86b6628defc58ff59630428d"
+      "bytes": 618,
+      "sha256": "2b572b623996212cab4c8fbcd5706b1d3bc2e06944058309407715f89ad42be9"
     },
     "components/schemas/thing_columnSummary.json": {
       "bytes": 903,
       "sha256": "3256a72ca2c034824d858cf56cd79f6519321d4e809b7a4a327cdfb927f209e1"
     },
     "openapi.json": {
-      "bytes": 68185,
-      "sha256": "7af6a21c8d0446378c0b42c02f59a0e7c11289136eb56cbbc284e49d66e044ed"
+      "bytes": 81261,
+      "sha256": "dab9ad064d7a9d9c9cffc8f92490684287e3f640a268f180a01804628b4dbd61"
     },
     "paths/access-confirmations--accessConfirmationId.json": {
-      "bytes": 3322,
-      "sha256": "88b280a712521bfb7f5db602c52326344235758f66705a30d9a5af7bf4dc1156"
+      "bytes": 3553,
+      "sha256": "c2b785b748fda5cc42d4412b8724a4ca62f9079aa36c364c1f949b12b7fbecad"
     },
     "paths/access-requests--accessRequestId.json": {
-      "bytes": 1965,
-      "sha256": "eb2dd71bb3cfeb9e06cb3793799634b8c353cfb004399e56c244d7ef03be6aeb"
+      "bytes": 2255,
+      "sha256": "d46594a6e6303226f77b227c3d8848ffd441bc617b8f7cfc7c7d38d6e726dffa"
     },
     "paths/advance-payment-confirmations--advancePaymentConfirmationId.json": {
-      "bytes": 3375,
-      "sha256": "b5c7b2249f2377c216c598eb35e794bff56dc87db0a34ca6ba438479dfb82b28"
+      "bytes": 3606,
+      "sha256": "b705c0746e2c2391984839799dc48464afe8da707cdb9161737d905e7a544658"
     },
     "paths/advance-payment-requests--advancePaymentRequestId.json": {
-      "bytes": 2028,
-      "sha256": "77ea0ad7458a10f9b4f6ec864dcd1e0477d4aaab5d0926c0cc425abb94688dbb"
+      "bytes": 2318,
+      "sha256": "9d54653917f74974038068498b4d5c41744dd1ce6557fa79eec4eac5b08973a9"
     },
     "paths/author-breach-penalty-confirmations--authorBreachPenaltyConfirmationId.json": {
-      "bytes": 3437,
-      "sha256": "8efd665accccf7fb0d30c23c4e26c393dba9df9f6820bbfb687766e239f4028f"
+      "bytes": 3668,
+      "sha256": "138bcc14cc5816a3a8b6efd6de86818251a406edbe75c3ac8aebbacf14065aca"
     },
     "paths/author-breach-penalty-requests--authorBreachPenaltyRequestId--confirmation.json": {
-      "bytes": 3747,
-      "sha256": "8178ed4c8d8e6f2f94e4a2b3c882c71306129080f0c44f9a5846d5557c1b8781"
+      "bytes": 7861,
+      "sha256": "01ba98b88bfc131f363a6c3dfe24ee88ddd2304da94853fcdf34b57fd4a52ef4"
     },
     "paths/author-breach-penalty-requests--authorBreachPenaltyRequestId.json": {
-      "bytes": 2072,
-      "sha256": "c26958c839e8f0656e9f7fd82e1cba0c35fe3d92297cba07ace76b32c5e3f550"
+      "bytes": 2362,
+      "sha256": "83067aed88479148c9165e4ff36046e4b36b749a40a1deb0619cdf877a243569"
     },
     "paths/author-creations--contractId--advance-payment--confirmation.json": {
-      "bytes": 3615,
-      "sha256": "98752fc04b05c1cf7ea9631d7014a3e963e0fadfd241f1a1cfc0e6464c262f7a"
+      "bytes": 7636,
+      "sha256": "2b74f505b92a091a682d4edfc8c925f7a66207efe07cb9776daa2619730c2c16"
     },
     "paths/author-creations--contractId--advance-payment.json": {
-      "bytes": 3113,
-      "sha256": "4524b29f1c3827092d42ec375f25edfb09d07d40fb03cf236a5e0098c9cb2989"
+      "bytes": 5854,
+      "sha256": "370decfa99ad18d97c18609e62f407ede04e2eb0dfcf4ff15b81deb48c38e56d"
     },
     "paths/author-creations--contractId--manuscript-deliveries.json": {
-      "bytes": 4965,
-      "sha256": "b9e433d114b051af1d06ecd0ae9363ab986d03215c58635a948a933a3b54d45d"
+      "bytes": 8795,
+      "sha256": "a2615b31e27bd03786df6bcff086ad68b7a967918996d85378745d2a8583986f"
     },
     "paths/author-creations--contractId--royalty-settlements.json": {
-      "bytes": 4194,
-      "sha256": "b40bb373c2848cb0238b29a6b3b7e892334f82bc377020588ef31e5f6d2f323b"
+      "bytes": 7476,
+      "sha256": "a3fe7cdb440edfed70dd5005b87f5c823ca62d6f910c3ca5de7c22eda9dac992"
     },
     "paths/author-creations--contractId.json": {
-      "bytes": 2274,
-      "sha256": "8184ec7099f45d40a8497e99ff8a50525791aef32829574c25b00c9a56c1d23e"
+      "bytes": 2564,
+      "sha256": "14d7956215b3d466f176e687ba8d01b0356b16a45b13f00cdb5dc54863d47549"
     },
     "paths/author-creations.json": {
-      "bytes": 5935,
-      "sha256": "e8d8ead5eaa1fc5f114e20bbda9c10a18dafb5a96b82d4d61d7216a0fcd08db6"
+      "bytes": 6284,
+      "sha256": "90e4889841ff1838c75d4bda4ad97b28f5780cbe9d35967b1907db54fd2a9d97"
     },
     "paths/authorization-confirmations--authorizationConfirmationId.json": {
-      "bytes": 3365,
-      "sha256": "dc0aac43fb19fb0a06bbcd46bf2f3d2601d75665209fd2954d50f8235ed9f4d9"
+      "bytes": 3596,
+      "sha256": "045ef1110d01f303d8c03584a7480a12b5026bbe5b37413ce52d7fbeccae094a"
     },
     "paths/authorization-requests--authorizationRequestId.json": {
-      "bytes": 2022,
-      "sha256": "3f418a9efc62e86967a7ba1d504b9106eac3aacdec8ebbc7296cfc4ef3625edd"
+      "bytes": 2312,
+      "sha256": "d02c00dfd10b943a3dc1e28ca918eb1a36195022007929b546ef35d874161c37"
     },
     "paths/discontinuation-refund-confirmations--discontinuationRefundConfirmationId.json": {
-      "bytes": 3422,
-      "sha256": "1535c6d8aaf1da4d42eade4901924640b2991b01c9035c522d8c3e056c5d100b"
+      "bytes": 3653,
+      "sha256": "f2c428a7199e2ae844527c9079766f3bf9c642892b507c7270bc8d263c37f181"
     },
     "paths/discontinuation-refund-requests--discontinuationRefundRequestId.json": {
-      "bytes": 2079,
-      "sha256": "d4543730d60c1c8bdbbd39d1ab07488b3ed062c817052375d74020e3e6c558fa"
+      "bytes": 2369,
+      "sha256": "95bc8d13eff9bffa3b51ef441f1048cef78a4b771bd66832c9c29515330ed91e"
     },
     "paths/editor-performances--contractId--editorial-goals.json": {
-      "bytes": 4403,
-      "sha256": "6b3b7fd747f2504474859c8983269b77f7770b1608df93becf4a6af9b9f06a9a"
+      "bytes": 7918,
+      "sha256": "ba4ef7d3ac851dcf1e18659a5fd14f9c6e6361f0d179551b914f03d6f5646624"
     },
     "paths/editor-performances--contractId--weekly-reviews.json": {
-      "bytes": 3412,
-      "sha256": "b16e7667259495a9ffc3dc9b3d6a7aee06ac0511413706aa839212e7845b9d6e"
+      "bytes": 6692,
+      "sha256": "3e492040f7c7be01de07670fdbe93f9a0b90faf4ab10c05fc87c7d1c9f2aacd3"
     },
     "paths/editor-performances--contractId.json": {
-      "bytes": 2059,
-      "sha256": "0b1beabd8c59461d38df6db1d4cc00b838ecfcdb41093f0194eb59edc0267f06"
+      "bytes": 2349,
+      "sha256": "527bcffb524a97f1e3412ff17bd4b016926d4c2bebc99d47d553abafc698d8d6"
     },
     "paths/editor-performances.json": {
-      "bytes": 3232,
-      "sha256": "10d00790e03ec6271c997e9ef5d2a5cf34a2fbdae6704fcb09fc29eebd19fc14"
+      "bytes": 3581,
+      "sha256": "39cd17fd4c71475518d5520959f9e6ce13abea27712b344cbc52afc6fa6c7ec9"
     },
     "paths/editorial-approvals--editorialApprovalId.json": {
-      "bytes": 3077,
-      "sha256": "b8c4e894e1a08df244a4bf663e617716a40786a7e2fd0d2af9e6d169bb373863"
+      "bytes": 3308,
+      "sha256": "2010401c3e94c5dba3f8a57083e15a859a5c12f79d8e8d4353723f063b709623"
     },
     "paths/editorial-approvals.json": {
-      "bytes": 1592,
-      "sha256": "c7a2cb271b364d91d2d8db61b9f76b4a13d4982697327d91639ed1a697ebdc36"
+      "bytes": 2479,
+      "sha256": "7991f66575326141887025f49803bcf8c7a0b497da4985674df32bbd08164568"
     },
     "paths/editorial-goal-confirmations--editorialGoalConfirmationId.json": {
-      "bytes": 3679,
-      "sha256": "38bee033cc404acb1e9ff28e7f6d5bdb7f712d55917603f331b2b3f030cd549b"
+      "bytes": 3910,
+      "sha256": "9b7c8516efaacc907d41bc74360af64235032ca550e065db1b3c6c7bfd4ddd9e"
     },
     "paths/editorial-goal-requests--editorialGoalRequestId--confirmation.json": {
-      "bytes": 4103,
-      "sha256": "015716ec58cc11e9008711363dbee3363f0544c0fff237fd8d9492bb2f6620d3"
+      "bytes": 8494,
+      "sha256": "be7d93684f4fbaf972f825070210d5970465153454b05bed6fa240f5b071e7d6"
     },
     "paths/editorial-goal-requests--editorialGoalRequestId.json": {
-      "bytes": 2278,
-      "sha256": "f7a89a13317601dba4a313262bd4c2e89405ba43d6f07012d845d31c77b14641"
+      "bytes": 2568,
+      "sha256": "ce6b68964591bac8f3b4b00b391e5d7198ea56c066a125c4f73f669ebacbf199"
     },
     "paths/manuscript-delivery-confirmations--manuscriptDeliveryConfirmationId.json": {
-      "bytes": 3953,
-      "sha256": "18c41c63a92d20f38e5fd2f2edcb2d16a7a473922b7c878142c1635f40c1086c"
+      "bytes": 4184,
+      "sha256": "466e6efd1eae7fbadd3664a924d94f4d29b2d0c27fef460d047a0f7be95e2bfc"
     },
     "paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--compensations--author-breach-penalty.json": {
-      "bytes": 3477,
-      "sha256": "ea3781fe4b90ff0b0b99f6192e80ab92c703f81cfc5f0cf643ad394b1835870c"
+      "bytes": 6460,
+      "sha256": "c8e43c2e2b602395969c2d04cbae5edf3fcfa33af4bdf3f7ba3a4377c7dd0ea8"
     },
     "paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--confirmation.json": {
-      "bytes": 4206,
-      "sha256": "b96fabb73c6e368fe4120bcfdc82adc40979feaf18e7b4e36cfc69f888e321a7"
+      "bytes": 8962,
+      "sha256": "990bec913b596b46f419415cbe4c6f687a6fb80b3da0e014c2debea85bc5e66a"
     },
     "paths/manuscript-delivery-requests--manuscriptDeliveryRequestId.json": {
-      "bytes": 2594,
-      "sha256": "862c133f7f54cac112d20e26d738767e3acd6110a30ecae6e19f53da8511aa1f"
+      "bytes": 2884,
+      "sha256": "1de8542df8f9ff1300dd0ea7732947b2fe4f1af98e4d7f523ff5391cdad15782"
     },
     "paths/payment-mandates--contractId--authorization--confirmation.json": {
-      "bytes": 3022,
-      "sha256": "561d4eec7c23eac185121fb0426e7eb4b4fcf459a418ff51fa2089ceeac08932"
+      "bytes": 7028,
+      "sha256": "a9b6ca560d96f9c2fb5043c522dea9ca2a43319b96d5d5a7d175cc9f583159c0"
     },
     "paths/payment-mandates--contractId--authorization.json": {
-      "bytes": 3106,
-      "sha256": "a83ed022713891ab3a35c6e516b03493c7dfdbb44c342e5a8704196b72009250"
+      "bytes": 5842,
+      "sha256": "e95b7b7d4b26ddb4bc571eaf1cc19f289fb06c96cd30fef955b2f7f7a509d29f"
     },
     "paths/payment-mandates--contractId--transfer--confirmation.json": {
-      "bytes": 2988,
-      "sha256": "4569b0d708f3fc9e9ce9eaabaa14f14f6c4b59017e4395494a086ac41575870f"
+      "bytes": 6957,
+      "sha256": "e99ff9c190864061cffc43e2b9097828eb9e7ef04bfd790db1147ee74d582cbf"
     },
     "paths/payment-mandates--contractId--transfer.json": {
-      "bytes": 3036,
-      "sha256": "357c84858bd5efd9125407afca5fe56833383233ccf47bd333a5782e6d14aca3"
+      "bytes": 5738,
+      "sha256": "738f6c1b75ed9948e6aa1c981d97746fce31170069eb6565464f4f878ee8b82d"
     },
     "paths/payment-mandates--contractId.json": {
-      "bytes": 2005,
-      "sha256": "bfd1be71b27ef27c24d89064d6626ad128f00eb3af53291c0fdc1464a7cf096c"
+      "bytes": 2295,
+      "sha256": "aa15056f24c7cef1ff546d6676b6f8657b3112bd8feb356da33a7495d0c4775a"
     },
     "paths/payment-mandates.json": {
-      "bytes": 3611,
-      "sha256": "d8525768776ff19b4662400e0c68d0f7f05b5f34b51bda33314ec900d62242e2"
+      "bytes": 3960,
+      "sha256": "ece43512ab1e3a287772add76e0f6b29008f3b343107b857c3671dd2fb43d9c3"
     },
     "paths/prepaid-accounts--contractId--prepaid-deductions.json": {
-      "bytes": 3851,
-      "sha256": "1cad1fd6a958696541ce65171949d29516e3c4b678a340f72c6ceb5122a57c45"
+      "bytes": 7115,
+      "sha256": "7f55c3f5ecb4a69c9db6d0fe93763fd7915381fe149963f8f99a94fde253b08b"
     },
     "paths/prepaid-accounts--contractId--prepaid-funding--confirmation.json": {
-      "bytes": 3631,
-      "sha256": "2e1c3a258790a01809ad7454e684770d079b74ad9e18fac9d02cc063cdfb8202"
+      "bytes": 7666,
+      "sha256": "12d347a2e26048469687d2e9d04eb75fd4e99906a0a2d4e9a297e52e72f7dd4f"
     },
     "paths/prepaid-accounts--contractId--prepaid-funding.json": {
-      "bytes": 3137,
-      "sha256": "bf38370c4ceafdb8d30fdd0154ecd2187915cd2f1db2e50ad402c487129fb3a1"
+      "bytes": 5884,
+      "sha256": "42889d95403839294341a5ec4f172674b99bf2226a618660f7327c03e1ed5bc6"
     },
     "paths/prepaid-accounts--contractId.json": {
-      "bytes": 2019,
-      "sha256": "98cf4dc799a7983c2873f84e013885db0b1cc4070468a02ba6eea3b0c2c28c0d"
+      "bytes": 2309,
+      "sha256": "bbe1df2a6846470d3f25861fae36957fe19e22d479e5bb890ab081cd017e0156"
     },
     "paths/prepaid-accounts.json": {
-      "bytes": 3486,
-      "sha256": "5bcdce5a23f11a8e2d89fff9f976730e2a1cdc9d9d3d2465e65e8e557569b3f9"
+      "bytes": 3835,
+      "sha256": "961ccae365d62188cc06bf953bed455efa89365718abb8baad2df841f9300b73"
     },
     "paths/prepaid-deduction-confirmations--prepaidDeductionConfirmationId.json": {
-      "bytes": 3393,
-      "sha256": "34d0ef4f8888e2f4e491aa791f9e72a3209bf826e47f651f70fbba1174e8d9a9"
+      "bytes": 3624,
+      "sha256": "e3b4b43dba5ecfcab690423010dda4bb7c28fef27d43d80c9ea20fc8ca0dd04f"
     },
     "paths/prepaid-deduction-requests--prepaidDeductionRequestId--confirmation.json": {
-      "bytes": 3086,
-      "sha256": "e2346d7bb75c16f744a10cae8e95f564ca51a42c4fcc375942e5dd8bd283dd75"
+      "bytes": 7144,
+      "sha256": "3bf1ee8e795f2d20a14d309930de4c760ef5180d3972ad84c4249269bd8f9f61"
     },
     "paths/prepaid-deduction-requests--prepaidDeductionRequestId.json": {
-      "bytes": 2034,
-      "sha256": "6191dc13df17a98a85f184c63cd4656c261682d653c35fa08cdfdccce4ed321d"
+      "bytes": 2324,
+      "sha256": "2cc089a59a1387481fc4eef9c5211724361fd0fde78c0d69814d7fb125e837e5"
     },
     "paths/prepaid-funding-confirmations--prepaidFundingConfirmationId.json": {
-      "bytes": 3389,
-      "sha256": "0f3ebcfea443a1eeb3cd7d3c25444e88e676cd5e9e22228036899b62dfabd984"
+      "bytes": 3620,
+      "sha256": "cefafecc903716f7034de114c46dcb83a4a34df3f449dc5e1c646337cc093b7a"
     },
     "paths/prepaid-funding-requests--prepaidFundingRequestId.json": {
-      "bytes": 2034,
-      "sha256": "7937e30bcb033c801b627ee7b3bf8142bc4cfd7c750a0df3227533e14fb5f602"
+      "bytes": 2324,
+      "sha256": "9ef74935bcc90ae0ba8597829425859228bb3ae830f05aef6a87d11120a5174c"
     },
     "paths/publishers--publisherId--columns--columnId--chapters--chapterId.json": {
-      "bytes": 4082,
-      "sha256": "4200f52f32309759a059d7a1210338a35180cc0af8558a5eeca2b053e9842eb1"
+      "bytes": 4313,
+      "sha256": "f0189cde35be471d271768d1b829b1cc70b0f0b5f4f8a335aea836e4c2171971"
     },
     "paths/publishers--publisherId--columns--columnId--chapters.json": {
-      "bytes": 3941,
-      "sha256": "096acb04563bc5f522f3e800917147d47e273077e07538afdc04400bb318cfd7"
+      "bytes": 4765,
+      "sha256": "bb1a3bebe799b8d608818782655a21ac517b760a2288a315dd8a3184aa46adcc"
     },
     "paths/publishers--publisherId--columns--columnId.json": {
-      "bytes": 3887,
-      "sha256": "f4d6994228519ff6c0994fe8bcbc524ea3b7a47c742d15422e05d639f8a48703"
+      "bytes": 4118,
+      "sha256": "ed20e2e00472aa78a47fadd4e17740a80775596fdafb1e7c3793122f8652ac83"
     },
     "paths/publishers--publisherId--columns.json": {
-      "bytes": 3747,
-      "sha256": "fe73f585416807f4ae28826ad3a81234cdcf30b49d75ed4f6b6041d8530fcb46"
+      "bytes": 4571,
+      "sha256": "a0ee39dc2c19d29d23cabb5d6bf862ccc830f4e96606743ab1c9b102c8429d41"
     },
     "paths/publishers--publisherId.json": {
-      "bytes": 3791,
-      "sha256": "ce91dfb2a8b7327af9a13742f801fcc63e837730acabb52abb5a24e31aeb8e88"
+      "bytes": 4022,
+      "sha256": "aa1d07fbdada64dc548cf6c35eeaf51a36d7f151bbf488ce6ca24c8e1d670fb2"
     },
     "paths/publishers.json": {
-      "bytes": 3648,
-      "sha256": "38a05d5cc34858b9b22d21e6773f7ac9e072b27c612dda3ccd80f8ce55442e7b"
+      "bytes": 4472,
+      "sha256": "5875a068230d0eb3a6ae6e31bd5c1de43e2c513d6901bb0802b4992b8f809bc8"
     },
     "paths/royalty-settlement-confirmations--royaltySettlementConfirmationId.json": {
-      "bytes": 3406,
-      "sha256": "798fcc75836555ed5b9771ff6eeae869f98859d583d18f62acea9c01d56015db"
+      "bytes": 3637,
+      "sha256": "5cb9d68869d17a6fc6f46fa0cdb6cf83623c3ab4121bf12b55fda93af2d88476"
     },
     "paths/royalty-settlement-requests--royaltySettlementRequestId--confirmation.json": {
-      "bytes": 3681,
-      "sha256": "907d03582891b4a0c6aa0c22004e4f2b4db6a74300bc6fabc6b6000effd82ba8"
+      "bytes": 7755,
+      "sha256": "0c816316eb3b8931698137f896383601fdbe5b55a1438d7431ff5b2b5801ea0a"
     },
     "paths/royalty-settlement-requests--royaltySettlementRequestId.json": {
-      "bytes": 2053,
-      "sha256": "659fe146967ada4153c484a091e21121da98546c774a64e6d1acdedad310ccbb"
+      "bytes": 2343,
+      "sha256": "584df200a724319c09de669e63fbb59b118b2cc69e7171c8b14d160b23f8cb82"
     },
     "paths/sample-manuscripts--sampleManuscriptId--author-creations.json": {
-      "bytes": 6217,
-      "sha256": "2b79a47943c90a4e7681f22d9c2e17ed7d9468d490db1376bc099bd28eb0c3cb"
+      "bytes": 9622,
+      "sha256": "d8673a59b526b68028086b478adc5f74c5bf66fbd764372ead3e055a1a502b7b"
     },
     "paths/sample-manuscripts--sampleManuscriptId.json": {
-      "bytes": 2280,
-      "sha256": "d39ad6de8d6f9aadc1815e554a05b4021530ee1fe8a9701d6a2af3dc2b55988c"
+      "bytes": 2570,
+      "sha256": "042a681b7899665b56fd1537883ce396012438434e371b1e208b8b1d64ad5ea7"
     },
     "paths/subscription-payment-confirmations--subscriptionPaymentConfirmationId.json": {
-      "bytes": 3645,
-      "sha256": "41ebb328624a1f2d549321d04732c01e3bbddcd7ccf0221c7be3f7fc375e464d"
+      "bytes": 3876,
+      "sha256": "70f741d6623557ef5e77dc9f7cfb8f54f7d8b981565d44b3f14a1cfecd125963"
     },
     "paths/subscription-payment-requests--subscriptionPaymentRequestId.json": {
-      "bytes": 2280,
-      "sha256": "d0dd94024fc9f8b5536b9a695d67c85b45e31cfc4752daa31416b2978b043129"
+      "bytes": 2570,
+      "sha256": "f32b63eaf5321f6498d3e3c11884355aaec6cc04a0bd94319e637d9eea57795e"
     },
     "paths/subscriptions--contractId--access--confirmation.json": {
-      "bytes": 2976,
-      "sha256": "230717d8b77472e0a5ee5eac75c7a27c6863d3358ec16fc309df9ca2804ac7c6"
+      "bytes": 6925,
+      "sha256": "2a29771ec8cb9ae11ee267911d8bdc1e42fa6f5998d5f6f42dbf67417d212f95"
     },
     "paths/subscriptions--contractId--access.json": {
-      "bytes": 3020,
-      "sha256": "367c4b0435c7d4cf2fdbe0371bab255c744b6593493b232de287af879ac0c171"
+      "bytes": 5697,
+      "sha256": "f96b57471bf0cd0755afc358bac06ea35700c63e1af62b57c2c3035df41574ca"
     },
     "paths/subscriptions--contractId--discontinuation-refund--confirmation.json": {
-      "bytes": 4087,
-      "sha256": "dcd23d41efed36d43ffeab4ef774150f3f9da9c846330702a6a06bd52073eb91"
+      "bytes": 8169,
+      "sha256": "faeffe334a73fb1c93793ecedb72b44fe144b4dbca96feb013d853941dc8de64"
     },
     "paths/subscriptions--contractId--discontinuation-refund.json": {
-      "bytes": 3768,
-      "sha256": "d6fb2ca4d8f138d60d04fcd63bc187a2e4942b4de15b2e9f175df123e900994d"
+      "bytes": 6544,
+      "sha256": "ee860e29444ee130b3caceb54114b3b0c447f889de67e934ac8acccfa3b137be"
     },
     "paths/subscriptions--contractId--subscription-payment--confirmation.json": {
-      "bytes": 3569,
-      "sha256": "c1d600311a577f94bf6c5cb46fbab1da4af66cab7c804d0f045da3b9433ab90c"
+      "bytes": 7938,
+      "sha256": "654759b57db562e4bf427d0a3940f17cdbb825ef0cb6e0eff01a771bb7bdc137"
     },
     "paths/subscriptions--contractId--subscription-payment.json": {
-      "bytes": 3597,
-      "sha256": "8b2671cbb712f39255109c6397e156b0fa5b5068637744ea78440a67231b98d0"
+      "bytes": 6630,
+      "sha256": "2d83121834c2d2ad6c0b7e32d015586911eb0f3654370e202be2719eb760d79e"
     },
     "paths/subscriptions--contractId.json": {
-      "bytes": 2241,
-      "sha256": "c64651555313f414d36d2e42c3ebea94b19d806a8d280e473dfb6c96bd866fbe"
+      "bytes": 2531,
+      "sha256": "2140277f5c947e81e36e5bc5cdc64ba2e0366c766840f88c83f1f4c3bad0736f"
     },
     "paths/subscriptions.json": {
-      "bytes": 4066,
-      "sha256": "f69ac444e64284b59c3208bbb80c8a02cd3fb2929dc03a52fdf5b57bb36c9984"
+      "bytes": 4415,
+      "sha256": "c8b9eb875d4804d934af11af8e7efb914d87b62296c4b62e276a403e5d9dceb1"
     },
     "paths/topic-proposals--proposalId--sample-manuscripts.json": {
-      "bytes": 4373,
-      "sha256": "514aa34f7aeda7303fad4782521f13f652ff0062e16bd5f5bba4a518b6282048"
+      "bytes": 7884,
+      "sha256": "a3207287b315208a563c0672daf4720dff6eb6b9250aecbc58f2c77f94640587"
     },
     "paths/topic-proposals--proposalId.json": {
-      "bytes": 1993,
-      "sha256": "bdc7cbda8e3ef727866d6c5c2ca0bb01be2e4cae7b72511e38ff7fdb4bc77e03"
+      "bytes": 2283,
+      "sha256": "ac1ae58f114e540c244050d3161e1026fad6a3c64fcee0bd25d18f1955ac47c7"
     },
     "paths/topic-proposals.json": {
-      "bytes": 3323,
-      "sha256": "035df5519108effd66dad5f2d459aef0ab95ce2bc797c2b738f037a4fc7b5b2b"
+      "bytes": 3755,
+      "sha256": "e807e385054a960eedfd5e3840bbf69a92a4428927e1dc2c08d1169cb5465f8c"
     },
     "paths/transfer-confirmations--transferConfirmationId.json": {
-      "bytes": 3338,
-      "sha256": "5bc241340981e40d36725157a0f8a30a660220e162458211e1a023a7c150311f"
+      "bytes": 3569,
+      "sha256": "541955dc9497cfc683e98d4ef3ad2c4fcc492f67ed103d1a97900b2a4b007d6f"
     },
     "paths/transfer-requests--transferRequestId.json": {
-      "bytes": 1983,
-      "sha256": "2e70d8d48df90d81b640e590ee1a9b6da56ad679b436ad4675daf8af8841f11f"
+      "bytes": 2273,
+      "sha256": "383e0d48a6849079ff05f2b246554675a2a6b26d526b561bb52b72044ff50559"
     },
     "paths/weekly-review-confirmations--weeklyReviewConfirmationId.json": {
-      "bytes": 3409,
-      "sha256": "a3399221b6d65a178134067f328dfb56cd48ec0d6456b3f0d95181c37b1a202e"
+      "bytes": 3640,
+      "sha256": "99c7bbba4a9510e745d54783bbfc200de4fa659fba08b55293b1a96d4f377a65"
     },
     "paths/weekly-review-requests--weeklyReviewRequestId--confirmation.json": {
-      "bytes": 3916,
-      "sha256": "b2680eb3bb9d8f1137a743397b5bd59935ade9b404aa810b6a3774bc77818171"
+      "bytes": 7978,
+      "sha256": "77c1bc87d6037f4f640c0de11efa38ab9d1a0e7838a138821b2dbeb621cdb283"
     },
     "paths/weekly-review-requests--weeklyReviewRequestId.json": {
-      "bytes": 2046,
-      "sha256": "686e2659c75d44730662495b485aeffbd3f6e0bd5ac28f154b1392cd0cc9b0f0"
+      "bytes": 2336,
+      "sha256": "5dfeea16102cbafdf36cc366d894f6c3c25d1185cf5ce2d1af8327f30299c925"
     }
   }
 }

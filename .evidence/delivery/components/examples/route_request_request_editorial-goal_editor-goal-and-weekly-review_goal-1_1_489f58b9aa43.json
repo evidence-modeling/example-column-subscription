@@ -1,5 +1,5 @@
 {
-  "description": "负责专栏编辑自主提交首份《编辑季度目标申请》，申报本季度在云原生工程实践专栏上线24章。",
+  "description": "负责专栏编辑参考《专栏立项评审凭证》，向内容主编提交首份《编辑季度目标申请》。申请列明云原生工程实践专栏本季度上线24章的目标。",
   "summary": "editor-goal-and-weekly-review#goal-1",
   "value": {
     "_links": {
@@ -12,6 +12,22 @@
       ],
       "ev:confirm-editorial-goal": {
         "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+          "name": "confirmation.editorial-goal",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+        "name": "confirmation.editorial-goal",
         "templated": true
       },
       "ev:subject": [

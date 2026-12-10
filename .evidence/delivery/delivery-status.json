@@ -66,7 +66,7 @@
     {
       "code": "API_ROLE_ISOLATED_STEP",
       "location": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "message": "角色「平台签约方」虽有权执行 /sample-manuscripts/{sampleManuscriptId}/author-creations，但无法从其可见的上游资源获取到该动作入口。",
+      "message": "角色「立项策划编辑」虽有权执行 /sample-manuscripts/{sampleManuscriptId}/author-creations，但无法从执行结果推进任何下游动作。",
       "severity": "warning",
       "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
     },
@@ -74,13 +74,6 @@
       "code": "API_ROLE_ISOLATED_STEP",
       "location": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
       "message": "角色「签约作者」虽有权执行 /author-creations，但无法从其可见的上游资源获取到该动作入口。",
-      "severity": "warning",
-      "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
-    },
-    {
-      "code": "API_ROLE_ISOLATED_STEP",
-      "location": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
-      "message": "角色「签约作者」虽有权执行 /sample-manuscripts/{sampleManuscriptId}/author-creations，但无法从其可见的上游资源获取到该动作入口。",
       "severity": "warning",
       "targetRef": "9caeefc3-5421-5800-936a-9f5a1b8db802"
     },
@@ -135,7 +128,7 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:3bdede02b5b49f64e33d3a48da2c5d429401f78bbb12537b7a1db04b7b00844c",
+  "modelDigest": "sha256:8cd9cbac465c824e2251c818f7c3db524aa0127a249b7a94fc63b25a41a60498",
   "modelId": "column-subscription",
   "releaseAuthorized": false,
   "schemaVersion": 2,

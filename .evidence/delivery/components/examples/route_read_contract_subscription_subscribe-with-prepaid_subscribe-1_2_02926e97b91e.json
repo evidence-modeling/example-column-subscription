@@ -10,6 +10,18 @@
           "templated": true
         }
       ],
+      "ev:child-access": {
+        "href": "/subscriptions/{contractId}/access",
+        "templated": true
+      },
+      "ev:child-discontinuation-refund": {
+        "href": "/subscriptions/{contractId}/discontinuation-refund",
+        "templated": true
+      },
+      "ev:child-subscription-payment": {
+        "href": "/subscriptions/{contractId}/subscription-payment",
+        "templated": true
+      },
       "ev:party": [
         {
           "href": "/publishers/{publisherId}",

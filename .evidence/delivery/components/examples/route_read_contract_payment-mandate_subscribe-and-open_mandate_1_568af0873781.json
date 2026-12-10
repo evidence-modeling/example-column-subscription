@@ -10,6 +10,14 @@
           "templated": true
         }
       ],
+      "ev:child-authorization": {
+        "href": "/payment-mandates/{contractId}/authorization",
+        "templated": true
+      },
+      "ev:child-transfer": {
+        "href": "/payment-mandates/{contractId}/transfer",
+        "templated": true
+      },
       "ev:request-authorization": {
         "href": "/payment-mandates/{contractId}/authorization",
         "templated": true

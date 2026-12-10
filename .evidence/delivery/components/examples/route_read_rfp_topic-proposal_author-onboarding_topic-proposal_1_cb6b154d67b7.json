@@ -10,6 +10,11 @@
           "templated": true
         }
       ],
+      "ev:proposals": {
+        "href": "/topic-proposals/{proposalId}/sample-manuscripts",
+        "name": "proposal.sample-manuscript",
+        "templated": true
+      },
       "ev:propose-sample-manuscript": {
         "href": "/topic-proposals/{proposalId}/sample-manuscripts",
         "templated": true

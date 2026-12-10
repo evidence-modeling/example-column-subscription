@@ -10,10 +10,21 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/weekly-review-requests/{weeklyReviewRequestId}",
           "name": "request.weekly-review",
+          "templated": true
+        }
+      ],
+      "ev:upstream": [
+        {
+          "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+          "name": "confirmation.manuscript-delivery",
           "templated": true
         }
       ],

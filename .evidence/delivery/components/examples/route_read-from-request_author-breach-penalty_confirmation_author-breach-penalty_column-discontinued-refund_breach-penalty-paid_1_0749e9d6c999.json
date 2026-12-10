@@ -1,0 +1,33 @@
+{
+  "description": "签约作者按《作者断更违约金申请》向平台赔付100元违约金，并出具《作者断更违约金回执》。",
+  "summary": "column-discontinued-refund#breach-penalty-paid",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+          "name": "request.author-breach-penalty",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-08-21T09:00:00Z",
+    "id": "column-discontinued-refund-breach-penalty-paid",
+    "paid_minor": 10000
+  }
+}

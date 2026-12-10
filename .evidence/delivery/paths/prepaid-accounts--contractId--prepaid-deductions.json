@@ -1,4 +1,120 @@
 {
+  "get": {
+    "operationId": "ledgerRequestPrepaidDeduction",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "cursor",
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      {
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "default": 10,
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
+                "$ref": "../components/examples/route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_ba9134b92e80.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_prepaid-deductionCollection.json"
+            }
+          }
+        },
+        "description": "读取资源集合",
+        "headers": {
+          "Cache-Control": {
+            "description": "当前业务表示的缓存策略。",
+            "required": true,
+            "schema": {
+              "const": "private, no-cache",
+              "type": "string"
+            }
+          },
+          "Vary": {
+            "description": "影响响应选择的请求头（字段名不区分大小写）。",
+            "required": true,
+            "schema": {
+              "example": "Accept",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "分页参数无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      }
+    },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "读取资源集合",
+    "tags": [
+      "flow:queries"
+    ]
+  },
   "post": {
     "operationId": "requestRequestPrepaidDeduction",
     "parameters": [
@@ -87,6 +203,16 @@
         },
         "description": "请求语法或媒体类型无效"
       },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
       "403": {
         "content": {
           "application/json": {
@@ -128,6 +254,12 @@
         "description": "输入内容或业务角色不成立"
       }
     },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
     "summary": "发起预付费扣款申请，开启一个有截止时间的履约窗口",
     "tags": [
       "flow:fulfillment"

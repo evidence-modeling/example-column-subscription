@@ -58,6 +58,10 @@
       ],
       "description": "拟定的专栏计划章节数"
     },
+    "topic_id": {
+      "description": "主题的实例 ID",
+      "type": "string"
+    },
     "topic_title": {
       "description": "拟定专栏选题标题",
       "type": "string"

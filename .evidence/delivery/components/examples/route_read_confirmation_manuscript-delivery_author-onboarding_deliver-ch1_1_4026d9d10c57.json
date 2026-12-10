@@ -18,6 +18,13 @@
         "href": "/author-creations/{contractId}",
         "templated": true
       },
+      "ev:downstream": [
+        {
+          "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+          "name": "confirmation.weekly-review",
+          "templated": true
+        }
+      ],
       "ev:request": [
         {
           "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",

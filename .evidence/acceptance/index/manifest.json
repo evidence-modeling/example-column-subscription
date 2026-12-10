@@ -16,7 +16,7 @@
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
     "version": "1.0.0",
-    "digest": "sha256:3547232b9c9f1ca27273ea541d59e289d75aebc686dc8f64eff1d923fd278ec9",
+    "digest": "sha256:8cd9cbac465c824e2251c818f7c3db524aa0127a249b7a94fc63b25a41a60498",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -686,7 +686,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fbebbf32afa82758bbfd4b8633465accd14400c84ce96bbc5d1b41b60175125b",
+      "digest": "sha256:df7d5e73c1a10397e99b1651ee5b6484c2eb27c4147ec543c726c35fb5cd7a7b",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
@@ -700,7 +700,7 @@
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7c20c397605cf16d4fa1e490686a0db48699f54fedf9e857c3e751e6e2ce31d6",
+      "digest": "sha256:3d2ce7b13f6342e6afb4f202d6af2cc3b37744c52e0f1c37f936b4548dad9c63",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
     },
     {
@@ -890,7 +890,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:d36d9d66bc1f2fb3e815ebfc55712ef42ba934eda873d892809a5c7a676384ae",
+      "digest": "sha256:9c370c54bb64f2d9f99b567258ca2c9ea72e9dbe50ec92ffd71301f6a3e654d1",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {

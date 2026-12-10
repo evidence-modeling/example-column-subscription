@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",

@@ -27,6 +27,10 @@
                 ],
                 "description": "拟定的专栏计划章节数"
               },
+              "topic_id": {
+                "description": "主题的实例 ID",
+                "type": "string"
+              },
               "topic_title": {
                 "description": "拟定专栏选题标题",
                 "type": "string"
@@ -56,7 +60,7 @@
             }
           }
         },
-        "description": "发起专栏选题意向，向对方征询方案",
+        "description": "发起专栏选题意向",
         "headers": {
           "Location": {
             "description": "新凭证地址",
@@ -77,6 +81,16 @@
           }
         },
         "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
       },
       "403": {
         "content": {
@@ -109,7 +123,13 @@
         "description": "输入内容或业务角色不成立"
       }
     },
-    "summary": "发起专栏选题意向，向对方征询方案",
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起专栏选题意向",
     "tags": [
       "flow:pre_contract"
     ]

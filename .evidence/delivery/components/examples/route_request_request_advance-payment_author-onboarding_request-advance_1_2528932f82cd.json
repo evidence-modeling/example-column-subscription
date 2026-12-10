@@ -14,6 +14,22 @@
         "href": "/author-creations/{contractId}/advance-payment/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/author-creations/{contractId}/advance-payment/confirmation",
+          "name": "confirmation.advance-payment",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+        "name": "confirmation.advance-payment",
+        "templated": true
+      },
       "self": {
         "href": "/advance-payment-requests/{advancePaymentRequestId}",
         "templated": true

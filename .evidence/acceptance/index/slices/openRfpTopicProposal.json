@@ -75,9 +75,21 @@
     "concurrency": {
       "shape": "collection"
     },
-    "lineageRefs": [],
+    "lineageRefs": [
+      "58c06595-1b31-5eb1-bbfa-655ee648ec13"
+    ],
     "causalPredecessors": [],
     "capabilities": [],
+    "subjectInputs": [
+      {
+        "name": "topic_id",
+        "targetRef": "58c06595-1b31-5eb1-bbfa-655ee648ec13",
+        "cardinality": {
+          "min": 0,
+          "max": 1
+        }
+      }
+    ],
     "readAllowedRoles": [
       "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"

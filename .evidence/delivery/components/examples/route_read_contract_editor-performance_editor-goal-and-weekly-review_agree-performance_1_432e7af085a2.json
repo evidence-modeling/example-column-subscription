@@ -10,6 +10,14 @@
           "templated": true
         }
       ],
+      "ev:child-editorial-goals": {
+        "href": "/editor-performances/{contractId}/editorial-goals",
+        "templated": true
+      },
+      "ev:child-weekly-reviews": {
+        "href": "/editor-performances/{contractId}/weekly-reviews",
+        "templated": true
+      },
       "ev:request-editorial-goal": {
         "href": "/editor-performances/{contractId}/editorial-goals",
         "templated": true

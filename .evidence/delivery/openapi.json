@@ -109,6 +109,30 @@
       "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983": {
         "$ref": "./components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983.json"
       },
+      "route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_e9fb65c84382": {
+        "$ref": "./components/examples/route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_e9fb65c84382.json"
+      },
+      "route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_2453676a0536": {
+        "$ref": "./components/examples/route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-2_2_2453676a0536.json"
+      },
+      "route_ledger_request_manuscript-delivery_author-onboarding_request-ch1_1_e1bed0eb8cc9": {
+        "$ref": "./components/examples/route_ledger_request_manuscript-delivery_author-onboarding_request-ch1_1_e1bed0eb8cc9.json"
+      },
+      "route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_9b82e83d0c54": {
+        "$ref": "./components/examples/route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1-req_2_9b82e83d0c54.json"
+      },
+      "route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_2594a166e2c2": {
+        "$ref": "./components/examples/route_ledger_request_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2-req_3_2594a166e2c2.json"
+      },
+      "route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_ba9134b92e80": {
+        "$ref": "./components/examples/route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_ba9134b92e80.json"
+      },
+      "route_ledger_request_royalty-settlement_monthly-author-royalty_request-royalty_1_02d1b6436ec7": {
+        "$ref": "./components/examples/route_ledger_request_royalty-settlement_monthly-author-royalty_request-royalty_1_02d1b6436ec7.json"
+      },
+      "route_ledger_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_56ef73e67702": {
+        "$ref": "./components/examples/route_ledger_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_56ef73e67702.json"
+      },
       "route_list_party_publisher_author-onboarding_register-publisher_1_c8b26e71a04d": {
         "$ref": "./components/examples/route_list_party_publisher_author-onboarding_register-publisher_1_c8b26e71a04d.json"
       },
@@ -120,6 +144,12 @@
       },
       "route_list_party_publisher_subscribe-with-prepaid_register-publisher_4_23501eea6498": {
         "$ref": "./components/examples/route_list_party_publisher_subscribe-with-prepaid_register-publisher_4_23501eea6498.json"
+      },
+      "route_list_proposal_sample-manuscript_author-onboarding_sample-approved_2_067a1098c2cb": {
+        "$ref": "./components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-approved_2_067a1098c2cb.json"
+      },
+      "route_list_proposal_sample-manuscript_author-onboarding_sample-draft_1_05b36b8ce321": {
+        "$ref": "./components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-draft_1_05b36b8ce321.json"
       },
       "route_list_thing_chapter_author-onboarding_register-chapter_1_efcd45fcb29c": {
         "$ref": "./components/examples/route_list_thing_chapter_author-onboarding_register-chapter_1_efcd45fcb29c.json"
@@ -162,6 +192,90 @@
       },
       "route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_8d43a0b2ffe5": {
         "$ref": "./components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_8d43a0b2ffe5.json"
+      },
+      "route_read-from-contract_author-creation_request_advance-payment_author-onboarding_request-advance_1_0045ef4036a0": {
+        "$ref": "./components/examples/route_read-from-contract_author-creation_request_advance-payment_author-onboarding_request-advance_1_0045ef4036a0.json"
+      },
+      "route_read-from-contract_payment-mandate_request_authorization_subscribe-and-open_authorize-debit_1_455276feaba3": {
+        "$ref": "./components/examples/route_read-from-contract_payment-mandate_request_authorization_subscribe-and-open_authorize-debit_1_455276feaba3.json"
+      },
+      "route_read-from-contract_payment-mandate_request_transfer_subscribe-and-open_instruct_1_a870e78831b2": {
+        "$ref": "./components/examples/route_read-from-contract_payment-mandate_request_transfer_subscribe-and-open_instruct_1_a870e78831b2.json"
+      },
+      "route_read-from-contract_prepaid-account_request_prepaid-funding_fund-prepaid-account_request-funding_1_a2ccaedbd758": {
+        "$ref": "./components/examples/route_read-from-contract_prepaid-account_request_prepaid-funding_fund-prepaid-account_request-funding_1_a2ccaedbd758.json"
+      },
+      "route_read-from-contract_subscription_request_access_subscribe-and-open_open_1_8170af6ead0b": {
+        "$ref": "./components/examples/route_read-from-contract_subscription_request_access_subscribe-and-open_open_1_8170af6ead0b.json"
+      },
+      "route_read-from-contract_subscription_request_discontinuation-refund_column-discontinued-refund_request-refund_1_aeffcc142ee1": {
+        "$ref": "./components/examples/route_read-from-contract_subscription_request_discontinuation-refund_column-discontinued-refund_request-refund_1_aeffcc142ee1.json"
+      },
+      "route_read-from-contract_subscription_request_subscription-payment_subscribe-and-open_bill_1_3245004e846e": {
+        "$ref": "./components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-and-open_bill_1_3245004e846e.json"
+      },
+      "route_read-from-contract_subscription_request_subscription-payment_subscribe-with-prepaid_bill-1_2_0830c9171c50": {
+        "$ref": "./components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-with-prepaid_bill-1_2_0830c9171c50.json"
+      },
+      "route_read-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_29be1cb5e070": {
+        "$ref": "./components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_29be1cb5e070.json"
+      },
+      "route_read-from-proposal_sample-manuscript_contract_author-creation_editorial-manuscript-delivery_sign-author_2_51bfb14675af": {
+        "$ref": "./components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_editorial-manuscript-delivery_sign-author_2_51bfb14675af.json"
+      },
+      "route_read-from-request_access_confirmation_access_subscribe-and-open_grant_1_decf876e6175": {
+        "$ref": "./components/examples/route_read-from-request_access_confirmation_access_subscribe-and-open_grant_1_decf876e6175.json"
+      },
+      "route_read-from-request_advance-payment_confirmation_advance-payment_author-onboarding_pay-advance_1_4534729e5f91": {
+        "$ref": "./components/examples/route_read-from-request_advance-payment_confirmation_advance-payment_author-onboarding_pay-advance_1_4534729e5f91.json"
+      },
+      "route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_0749e9d6c999": {
+        "$ref": "./components/examples/route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_0749e9d6c999.json"
+      },
+      "route_read-from-request_authorization_confirmation_authorization_subscribe-and-open_authorize_1_9bdd371609cf": {
+        "$ref": "./components/examples/route_read-from-request_authorization_confirmation_authorization_subscribe-and-open_authorize_1_9bdd371609cf.json"
+      },
+      "route_read-from-request_discontinuation-refund_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_d6258d98240c": {
+        "$ref": "./components/examples/route_read-from-request_discontinuation-refund_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_d6258d98240c.json"
+      },
+      "route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_cb4f55e48808": {
+        "$ref": "./components/examples/route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-1-rejected_1_cb4f55e48808.json"
+      },
+      "route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_fbaf83d30fab": {
+        "$ref": "./components/examples/route_read-from-request_editorial-goal_confirmation_editorial-goal_editor-goal-and-weekly-review_goal-2-approved_2_fbaf83d30fab.json"
+      },
+      "route_read-from-request_manuscript-delivery-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-refund_breach-penalty_1_ee116fc30d54": {
+        "$ref": "./components/examples/route_read-from-request_manuscript-delivery-relation_request_author-breach-penalty-request_manuscript-delivery_request_author-breach-penalty_column-discontinued-981802649d92.json"
+      },
+      "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_124fa93da309": {
+        "$ref": "./components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_124fa93da309.json"
+      },
+      "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_e5bcd6a209d9": {
+        "$ref": "./components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_e5bcd6a209d9.json"
+      },
+      "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_0132850c1394": {
+        "$ref": "./components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch2_3_0132850c1394.json"
+      },
+      "route_read-from-request_prepaid-deduction_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_edc20948facc": {
+        "$ref": "./components/examples/route_read-from-request_prepaid-deduction_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_edc20948facc.json"
+      },
+      "route_read-from-request_prepaid-funding_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_62cca35e5985": {
+        "$ref": "./components/examples/route_read-from-request_prepaid-funding_confirmation_prepaid-funding_fund-prepaid-account_confirm-funding_1_62cca35e5985.json"
+      },
+      "route_read-from-request_royalty-settlement_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_cdee1a0c2fde": {
+        "$ref": "./components/examples/route_read-from-request_royalty-settlement_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_cdee1a0c2fde.json"
+      },
+      "route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-and-open_post_1_a7df26f70f22": {
+        "$ref": "./components/examples/route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-and-open_post_1_a7df26f70f22.json"
+      },
+      "route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c3078760d74d": {
+        "$ref": "./components/examples/route_read-from-request_subscription-payment_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c3078760d74d.json"
+      },
+      "route_read-from-request_transfer_confirmation_transfer_subscribe-and-open_transfer_1_b44af2f2dce9": {
+        "$ref": "./components/examples/route_read-from-request_transfer_confirmation_transfer_subscribe-and-open_transfer_1_b44af2f2dce9.json"
+      },
+      "route_read-from-request_weekly-review_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_8512ab5d5993": {
+        "$ref": "./components/examples/route_read-from-request_weekly-review_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_8512ab5d5993.json"
       },
       "route_read_confirmation_access_subscribe-and-open_grant_1": {
         "$ref": "./components/examples/route_read_confirmation_access_subscribe-and-open_grant_1.json"
@@ -723,6 +837,12 @@
       "proposal_sample-manuscript": {
         "$ref": "./components/schemas/proposal_sample-manuscript.json"
       },
+      "proposal_sample-manuscriptCollection": {
+        "$ref": "./components/schemas/proposal_sample-manuscriptCollection.json"
+      },
+      "proposal_sample-manuscriptSummary": {
+        "$ref": "./components/schemas/proposal_sample-manuscriptSummary.json"
+      },
       "request_access": {
         "$ref": "./components/schemas/request_access.json"
       },
@@ -741,17 +861,41 @@
       "request_editorial-goal": {
         "$ref": "./components/schemas/request_editorial-goal.json"
       },
+      "request_editorial-goalCollection": {
+        "$ref": "./components/schemas/request_editorial-goalCollection.json"
+      },
+      "request_editorial-goalSummary": {
+        "$ref": "./components/schemas/request_editorial-goalSummary.json"
+      },
       "request_manuscript-delivery": {
         "$ref": "./components/schemas/request_manuscript-delivery.json"
       },
+      "request_manuscript-deliveryCollection": {
+        "$ref": "./components/schemas/request_manuscript-deliveryCollection.json"
+      },
+      "request_manuscript-deliverySummary": {
+        "$ref": "./components/schemas/request_manuscript-deliverySummary.json"
+      },
       "request_prepaid-deduction": {
         "$ref": "./components/schemas/request_prepaid-deduction.json"
+      },
+      "request_prepaid-deductionCollection": {
+        "$ref": "./components/schemas/request_prepaid-deductionCollection.json"
+      },
+      "request_prepaid-deductionSummary": {
+        "$ref": "./components/schemas/request_prepaid-deductionSummary.json"
       },
       "request_prepaid-funding": {
         "$ref": "./components/schemas/request_prepaid-funding.json"
       },
       "request_royalty-settlement": {
         "$ref": "./components/schemas/request_royalty-settlement.json"
+      },
+      "request_royalty-settlementCollection": {
+        "$ref": "./components/schemas/request_royalty-settlementCollection.json"
+      },
+      "request_royalty-settlementSummary": {
+        "$ref": "./components/schemas/request_royalty-settlementSummary.json"
       },
       "request_subscription-payment": {
         "$ref": "./components/schemas/request_subscription-payment.json"
@@ -761,6 +905,12 @@
       },
       "request_weekly-review": {
         "$ref": "./components/schemas/request_weekly-review.json"
+      },
+      "request_weekly-reviewCollection": {
+        "$ref": "./components/schemas/request_weekly-reviewCollection.json"
+      },
+      "request_weekly-reviewSummary": {
+        "$ref": "./components/schemas/request_weekly-reviewSummary.json"
       },
       "rfp_topic-proposal": {
         "$ref": "./components/schemas/rfp_topic-proposal.json"
@@ -782,6 +932,20 @@
       },
       "thing_columnSummary": {
         "$ref": "./components/schemas/thing_columnSummary.json"
+      }
+    },
+    "securitySchemes": {
+      "ActorHeader": {
+        "description": "Subject asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-actor",
+        "type": "apiKey"
+      },
+      "RoleHeader": {
+        "description": "Role asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-role",
+        "type": "apiKey"
       }
     }
   },
