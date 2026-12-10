@@ -1,0 +1,35 @@
+meta {
+  name: monthly-author-royalty__neg__settle-royalty__auth-forbidden-role#reject
+  type: http
+  seq: 51
+}
+
+post {
+  url: {{host}}/royalty-settlement-requests/{{capture_186_49_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_34}}
+}
+
+body:json {
+  {
+    "paid_minor": 840
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

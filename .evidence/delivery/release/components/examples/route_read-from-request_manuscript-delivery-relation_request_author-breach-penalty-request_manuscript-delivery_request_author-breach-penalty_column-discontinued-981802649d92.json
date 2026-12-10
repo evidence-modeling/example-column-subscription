@@ -1,0 +1,48 @@
+{
+  "description": "第1章交稿申请超过8月15日截止时间仍未交稿，触发断更违约。平台签约方在作者协议违约补偿分支上向签约作者发起100元的《作者断更违约金申请》。",
+  "summary": "column-discontinued-refund#breach-penalty",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:breached-request": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+        "templated": true
+      },
+      "ev:confirm-author-breach-penalty": {
+        "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+          "name": "confirmation.author-breach-penalty",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+        "name": "confirmation.author-breach-penalty",
+        "templated": true
+      },
+      "self": {
+        "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-08-23T09:00:00Z",
+    "id": "column-discontinued-refund-breach-penalty",
+    "missed_request_id": "author-onboarding-and-royalty-request-ch1",
+    "penalty_due_minor": 10000,
+    "started_at": "2026-08-20T09:00:00Z"
+  }
+}

@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/advance-payment-requests/{advancePaymentRequestId}",

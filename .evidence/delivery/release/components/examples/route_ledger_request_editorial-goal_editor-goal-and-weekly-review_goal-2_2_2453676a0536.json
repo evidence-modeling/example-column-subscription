@@ -1,0 +1,44 @@
+{
+  "description": "负责专栏编辑参考《专栏立项评审凭证》调整计划，向内容主编重新提交《编辑季度目标申请》。修订后的季度目标为上线12章。",
+  "summary": "editor-goal-and-weekly-review#goal-2",
+  "value": {
+    "_embedded": {
+      "ev:editorial-goals": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-cloud-native",
+          "expired_at": "2026-08-04T15:00:00Z",
+          "id": "editor-goal-and-weekly-review-goal-2",
+          "started_at": "2026-08-01T15:00:00Z",
+          "target_launched_chapters": 12
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/editor-performances/{contractId}/editorial-goals",
+        "templated": true
+      }
+    },
+    "nextCursor": null
+  }
+}

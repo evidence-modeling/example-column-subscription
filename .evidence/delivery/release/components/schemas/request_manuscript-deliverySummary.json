@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "chapter_id": {
+      "description": "约定交付的专栏章节编号",
+      "type": "string"
+    },
+    "chapter_index": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "专栏章节顺序编号"
+    },
+    "expired_at": {
+      "description": "本章文稿交付截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "requestState": {
+      "enum": [
+        "open",
+        "completed",
+        "breached"
+      ],
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id",
+    "chapter_id"
+  ],
+  "type": "object"
+}

@@ -14,6 +14,22 @@
         "href": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+          "name": "confirmation.discontinuation-refund",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+        "name": "confirmation.discontinuation-refund",
+        "templated": true
+      },
       "self": {
         "href": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
         "templated": true

@@ -1,0 +1,40 @@
+meta {
+  name: subscribe-and-open__neg__mandate__auth-forbidden-role#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/payment-mandates
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: role.unauthorized
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "amount_minor": 3900,
+    "bill_id": "subscribe-and-open-bill"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_46_3")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

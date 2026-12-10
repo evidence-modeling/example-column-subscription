@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_embedded": {
+      "additionalProperties": false,
+      "properties": {
+        "ev:editorial-goals": {
+          "items": {
+            "$ref": "./request_editorial-goalSummary.json"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "ev:editorial-goals"
+      ],
+      "type": "object"
+    },
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "nextCursor": {
+      "minLength": 1,
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "_links",
+    "_embedded",
+    "nextCursor"
+  ],
+  "type": "object"
+}

@@ -86,6 +86,13 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:rfp", function () {
+    const value = res.body?._links?.["ev:rfp"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:sign-author-creation is absent", function () {
+    expect(res.body?._links?.["ev:sign-author-creation"]).to.equal(undefined);
+  });
 }
 
 settings {

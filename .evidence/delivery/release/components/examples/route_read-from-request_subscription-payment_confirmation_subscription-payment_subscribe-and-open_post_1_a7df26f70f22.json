@@ -1,0 +1,58 @@
+{
+  "description": "订阅方向内容提供方出示《代付支付凭证》，以它作为《订阅到账依据》，对照《订阅款申请》核销账单。订阅方将核对后的39元记入《订阅款到账确认》。",
+  "summary": "subscribe-and-open#post",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:capability-payment-proof": [
+        {
+          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+          "name": "confirmation.prepaid-deduction",
+          "templated": true
+        },
+        {
+          "href": "/transfer-confirmations/{transferConfirmationId}",
+          "name": "confirmation.transfer",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "name": "request.subscription-payment",
+          "templated": true
+        }
+      ],
+      "ev:request-access": {
+        "href": "/subscriptions/{contractId}/access",
+        "templated": true
+      },
+      "ev:request-discontinuation-refund": {
+        "href": "/subscriptions/{contractId}/discontinuation-refund",
+        "templated": true
+      },
+      "ev:request-royalty-settlement": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
+      "self": {
+        "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-01T11:00:00Z",
+    "id": "subscribe-and-open-post",
+    "paid_minor": 3900,
+    "receipt_id": "subscribe-and-open-transfer"
+  }
+}

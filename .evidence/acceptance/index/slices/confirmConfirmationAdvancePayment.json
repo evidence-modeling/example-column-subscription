@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "author-onboarding",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 6,
+    "stepSeq": 9,
     "stepRef": "author-onboarding#pay-advance",
-    "bruFile": "10-happy-path/flow-001/006-pay-advance.bru",
+    "bruFile": "10-happy-path/flow-001/009-pay-advance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -97,8 +97,8 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request",
       "ev:contract",
+      "ev:request",
       "ev:request-royalty-settlement"
     ],
     "targetSlices": [
@@ -112,11 +112,14 @@
       "10-happy-path/flow-001/001-topic-proposal.bru",
       "10-happy-path/flow-001/002-sample-draft.bru",
       "10-happy-path/flow-001/003-sample-approved.bru",
-      "10-happy-path/flow-001/004-sign-author.bru",
-      "10-happy-path/flow-001/005-request-advance.bru",
-      "10-happy-path/flow-001/006-pay-advance.bru"
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-sign-author.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-request-advance.bru",
+      "10-happy-path/flow-001/008-discover.bru",
+      "10-happy-path/flow-001/009-pay-advance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-sign-author.bru 10-happy-path/flow-001/005-request-advance.bru 10-happy-path/flow-001/006-pay-advance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign-author.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-request-advance.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-pay-advance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "author-onboarding__neg__pay-advance__auth-forbidden-role",
@@ -126,7 +129,7 @@
         "key": "0a3d30d1-8b0d-5947-827e-087e487c0003",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#pay-advance",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__auth-forbidden-role --env test --bail)"
       },
       {
@@ -137,7 +140,7 @@
         "key": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#pay-advance",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__pay-advance__route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d__auth-unauthenticated --env test --bail)"
       },
       {
@@ -148,7 +151,7 @@
         "key": "paid_minor",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#pay-advance",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__input-missing-required-paid_minor --env test --bail)"
       },
       {
@@ -159,7 +162,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#pay-advance",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -170,7 +173,7 @@
         "key": "052d19e6-cf20-5983-b576-c86b86b5be5d",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#pay-advance",
-        "stepCount": 7,
+        "stepCount": 10,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__pay-advance__state-duplicate-singleton --env test --bail)"
       }
     ],

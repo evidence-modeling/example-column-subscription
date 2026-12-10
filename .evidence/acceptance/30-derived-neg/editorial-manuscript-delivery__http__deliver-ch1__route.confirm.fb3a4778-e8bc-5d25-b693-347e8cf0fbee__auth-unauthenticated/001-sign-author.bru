@@ -30,10 +30,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_50_1_1: res.body?.id
-  address_50_1: req.getUrl()
-  address_50_1_1: res.body?._links?.["ev:request-manuscript-delivery"]
-  identity_50_1: res.body?.id
+  capture_60_1_1: res.body?.id
+  address_60_1: req.getUrl()
+  address_60_1_1: res.getHeader("location")
+  identity_60_1: res.body?.id
 }
 
 assert {
@@ -69,6 +69,14 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:child-manuscript-deliveries", function () {
+    const value = res.body?._links?.["ev:child-manuscript-deliveries"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:child-royalty-settlements", function () {
+    const value = res.body?._links?.["ev:child-royalty-settlements"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
   test("HAL link ev:subject", function () {
     const value = res.body?._links?.["ev:subject"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
@@ -80,6 +88,9 @@ tests {
   test("HAL link ev:request-royalty-settlement", function () {
     const value = res.body?._links?.["ev:request-royalty-settlement"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-manuscript-delivery is absent", function () {
+    expect(res.body?._links?.["ev:request-manuscript-delivery"]).to.equal(undefined);
   });
 }
 

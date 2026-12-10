@@ -1,0 +1,43 @@
+{
+  "description": "预付账户发行方发出100元的《预付账户缴存申请》。",
+  "summary": "fund-prepaid-account#request-funding",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-prepaid-funding": {
+        "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+          "name": "confirmation.prepaid-funding",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+        "name": "confirmation.prepaid-funding",
+        "templated": true
+      },
+      "self": {
+        "href": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+        "templated": true
+      }
+    },
+    "amount_due_minor": 10000,
+    "expired_at": "2026-08-11T08:30:00Z",
+    "id": "author-onboarding-and-royalty-request-funding",
+    "started_at": "2026-08-10T08:30:00Z"
+  }
+}

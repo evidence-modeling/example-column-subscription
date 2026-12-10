@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role#reject
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{host}}/editor-performances
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: role.unauthorized
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_22}}
+}
+
+body:json {
+  {
+    "cycle_label": "2026-Q3"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "fund-prepaid-account",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 3,
+    "stepSeq": 5,
     "stepRef": "fund-prepaid-account#confirm-funding",
-    "bruFile": "00-smoke/flow-001/003-confirm-funding.bru",
+    "bruFile": "00-smoke/flow-001/005-confirm-funding.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -97,9 +97,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-prepaid-deduction",
+      "ev:contract",
       "ev:request",
-      "ev:contract"
+      "ev:request-prepaid-deduction"
     ],
     "targetSlices": [
       "requestRequestPrepaidDeduction"
@@ -110,10 +110,12 @@
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
       "00-smoke/flow-001/001-open-account.bru",
-      "00-smoke/flow-001/002-request-funding.bru",
-      "00-smoke/flow-001/003-confirm-funding.bru"
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-request-funding.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-confirm-funding.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-request-funding.bru 00-smoke/flow-001/003-confirm-funding.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-request-funding.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-confirm-funding.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "fund-prepaid-account__neg__confirm-funding__auth-forbidden-role",
@@ -123,7 +125,7 @@
         "key": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#confirm-funding",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__auth-forbidden-role --env test --bail)"
       },
       {
@@ -134,7 +136,7 @@
         "key": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#confirm-funding",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__http__confirm-funding__route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e__auth-unauthenticated --env test --bail)"
       },
       {
@@ -145,7 +147,7 @@
         "key": "paid_minor",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#confirm-funding",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-missing-required-paid_minor --env test --bail)"
       },
       {
@@ -156,7 +158,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#confirm-funding",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -167,7 +169,7 @@
         "key": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#confirm-funding",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__confirm-funding__state-duplicate-singleton --env test --bail)"
       }
     ],

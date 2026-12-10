@@ -14,6 +14,22 @@
         "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+          "name": "confirmation.prepaid-deduction",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/prepaid-accounts/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+        "name": "confirmation.prepaid-deduction",
+        "templated": true
+      },
       "self": {
         "href": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
         "templated": true

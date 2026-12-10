@@ -14,6 +14,22 @@
         "href": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+          "name": "confirmation.royalty-settlement",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+        "name": "confirmation.royalty-settlement",
+        "templated": true
+      },
       "self": {
         "href": "/royalty-settlement-requests/{royaltySettlementRequestId}",
         "templated": true

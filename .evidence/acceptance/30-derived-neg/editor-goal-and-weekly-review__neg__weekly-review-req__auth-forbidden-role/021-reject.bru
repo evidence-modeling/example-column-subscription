@@ -1,0 +1,35 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__weekly-review-req__auth-forbidden-role#reject
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{host}}/editor-performances/{{capture_146_12_1}}/weekly-reviews
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_27}}
+}
+
+body:json {
+  {
+    "week_label": "2026-W33"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

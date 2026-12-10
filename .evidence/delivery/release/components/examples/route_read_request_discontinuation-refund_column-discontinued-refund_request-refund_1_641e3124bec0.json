@@ -14,6 +14,13 @@
         "href": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+          "name": "confirmation.discontinuation-refund",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/subscriptions/{contractId}",
         "templated": true

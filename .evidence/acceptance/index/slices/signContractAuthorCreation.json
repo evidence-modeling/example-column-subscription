@@ -85,11 +85,15 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:child-manuscript-deliveries",
+      "ev:child-royalty-settlements",
       "ev:subject",
       "ev:request-advance-payment",
       "ev:request-royalty-settlement",
+      "ev:request-manuscript-delivery",
       "ev:proposal",
-      "ev:request-manuscript-delivery"
+      "ev:child-advance-payment",
+      "ev:upstream"
     ],
     "targetSlices": [
       "requestRequestAdvancePayment",

@@ -26,7 +26,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_66_2: res.body?.id
+  identity_59_2: res.body?.id
 }
 
 assert {
@@ -38,20 +38,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_66_1_1");
+  const value = bru.getVar("address_59_1_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:propose-sample-manuscript target");
   if (templated) {
-    const parameters = {"proposalId":"capture_66_1_1"};
+    const parameters = {"proposalId":"capture_59_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_66_1");
+  const base = bru.getVar("address_59_1");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -85,6 +85,13 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:rfp", function () {
+    const value = res.body?._links?.["ev:rfp"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:sign-author-creation is absent", function () {
+    expect(res.body?._links?.["ev:sign-author-creation"]).to.equal(undefined);
   });
 }
 

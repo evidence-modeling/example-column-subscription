@@ -10,6 +10,14 @@
           "templated": true
         }
       ],
+      "ev:child-prepaid-deductions": {
+        "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
+        "templated": true
+      },
+      "ev:child-prepaid-funding": {
+        "href": "/prepaid-accounts/{contractId}/prepaid-funding",
+        "templated": true
+      },
       "ev:request-prepaid-deduction": {
         "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
         "templated": true

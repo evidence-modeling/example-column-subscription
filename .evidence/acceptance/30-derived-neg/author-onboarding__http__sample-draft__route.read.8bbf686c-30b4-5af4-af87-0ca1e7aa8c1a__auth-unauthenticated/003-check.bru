@@ -21,7 +21,7 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_48_2_1");
+  const value = bru.getVar("address_38_2_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
@@ -33,7 +33,7 @@ script:pre-request {
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_48_2");
+  const base = bru.getVar("address_38_2");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -44,6 +44,12 @@ script:pre-request {
   else req.setUrl(origin + basePath.slice(0, basePath.lastIndexOf("/") + 1) + href);
   const originOf = value => /^https?:\/\/[^/\s?#]+/i.exec(value)?.[0].toLowerCase();
   if (originOf(req.getUrl()) !== originOf(bru.getEnvVar("host"))) throw new Error("Unconfigured HTTP origin in navigation");
+}
+
+tests {
+  test("HAL link ev:sign-author-creation is absent", function () {
+    expect(res.body?._links?.["ev:sign-author-creation"]).to.equal(undefined);
+  });
 }
 
 settings {

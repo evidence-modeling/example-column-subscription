@@ -10,8 +10,35 @@
           "templated": true
         }
       ],
+      "ev:child-compensations-author-breach-penalty": {
+        "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+        "templated": true
+      },
       "ev:confirm-manuscript-delivery": {
         "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+          "name": "confirmation.manuscript-delivery",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      },
+      "ev:remedy": [
+        {
+          "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+          "name": "request.author-breach-penalty",
+          "templated": true
+        }
+      ],
+      "ev:result": {
+        "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+        "name": "confirmation.manuscript-delivery",
         "templated": true
       },
       "ev:subject": [

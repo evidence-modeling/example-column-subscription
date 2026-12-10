@@ -27,6 +27,12 @@ assert {
   res.status: eq 401
 }
 
+tests {
+  test("HAL link ev:request-subscription-payment is absent", function () {
+    expect(res.body?._links?.["ev:request-subscription-payment"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000

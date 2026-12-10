@@ -1,0 +1,33 @@
+meta {
+  name: author-onboarding__neg__request-advance__state-duplicate-singleton#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_85_5_1}}/advance-payment
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_15}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

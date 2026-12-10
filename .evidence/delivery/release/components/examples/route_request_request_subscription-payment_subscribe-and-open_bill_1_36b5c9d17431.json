@@ -14,6 +14,22 @@
         "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/subscriptions/{contractId}/subscription-payment/confirmation",
+          "name": "confirmation.subscription-payment",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+        "name": "confirmation.subscription-payment",
+        "templated": true
+      },
       "self": {
         "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
         "templated": true

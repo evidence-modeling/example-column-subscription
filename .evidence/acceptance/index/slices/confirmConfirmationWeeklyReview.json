@@ -10,9 +10,9 @@
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
     "flowFolder": "10-happy-path/flow-003",
-    "stepSeq": 12,
+    "stepSeq": 23,
     "stepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-    "bruFile": "10-happy-path/flow-003/012-weekly-review-confirm.bru",
+    "bruFile": "10-happy-path/flow-003/023-weekly-review-confirm.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -100,8 +100,9 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:contract",
       "ev:request",
-      "ev:contract"
+      "ev:upstream"
     ],
     "targetSlices": []
   },
@@ -110,19 +111,30 @@
     "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
       "10-happy-path/flow-003/001-sign-author.bru",
-      "10-happy-path/flow-003/002-deliver-ch1-req.bru",
-      "10-happy-path/flow-003/003-deliver-ch1.bru",
-      "10-happy-path/flow-003/004-deliver-ch2-req.bru",
-      "10-happy-path/flow-003/005-deliver-ch2.bru",
-      "10-happy-path/flow-003/006-agree-performance.bru",
-      "10-happy-path/flow-003/007-goal-1.bru",
-      "10-happy-path/flow-003/008-goal-1-rejected.bru",
-      "10-happy-path/flow-003/009-goal-2.bru",
-      "10-happy-path/flow-003/010-goal-2-approved.bru",
-      "10-happy-path/flow-003/011-weekly-review-req.bru",
-      "10-happy-path/flow-003/012-weekly-review-confirm.bru"
+      "10-happy-path/flow-003/002-discover.bru",
+      "10-happy-path/flow-003/003-deliver-ch1-req.bru",
+      "10-happy-path/flow-003/004-discover.bru",
+      "10-happy-path/flow-003/005-deliver-ch1.bru",
+      "10-happy-path/flow-003/006-deliver-ch1-req.bru",
+      "10-happy-path/flow-003/007-discover.bru",
+      "10-happy-path/flow-003/008-deliver-ch2-req.bru",
+      "10-happy-path/flow-003/009-discover.bru",
+      "10-happy-path/flow-003/010-deliver-ch2.bru",
+      "10-happy-path/flow-003/011-deliver-ch2-req.bru",
+      "10-happy-path/flow-003/012-agree-performance.bru",
+      "10-happy-path/flow-003/013-goal-1.bru",
+      "10-happy-path/flow-003/014-discover.bru",
+      "10-happy-path/flow-003/015-goal-1-rejected.bru",
+      "10-happy-path/flow-003/016-goal-2.bru",
+      "10-happy-path/flow-003/017-discover.bru",
+      "10-happy-path/flow-003/018-goal-2-approved.bru",
+      "10-happy-path/flow-003/019-goal-2.bru",
+      "10-happy-path/flow-003/020-discover.bru",
+      "10-happy-path/flow-003/021-weekly-review-req.bru",
+      "10-happy-path/flow-003/022-discover.bru",
+      "10-happy-path/flow-003/023-weekly-review-confirm.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-sign-author.bru 10-happy-path/flow-003/002-deliver-ch1-req.bru 10-happy-path/flow-003/003-deliver-ch1.bru 10-happy-path/flow-003/004-deliver-ch2-req.bru 10-happy-path/flow-003/005-deliver-ch2.bru 10-happy-path/flow-003/006-agree-performance.bru 10-happy-path/flow-003/007-goal-1.bru 10-happy-path/flow-003/008-goal-1-rejected.bru 10-happy-path/flow-003/009-goal-2.bru 10-happy-path/flow-003/010-goal-2-approved.bru 10-happy-path/flow-003/011-weekly-review-req.bru 10-happy-path/flow-003/012-weekly-review-confirm.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-sign-author.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-deliver-ch1-req.bru 10-happy-path/flow-003/004-discover.bru 10-happy-path/flow-003/005-deliver-ch1.bru 10-happy-path/flow-003/006-deliver-ch1-req.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-deliver-ch2-req.bru 10-happy-path/flow-003/009-discover.bru 10-happy-path/flow-003/010-deliver-ch2.bru 10-happy-path/flow-003/011-deliver-ch2-req.bru 10-happy-path/flow-003/012-agree-performance.bru 10-happy-path/flow-003/013-goal-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-goal-1-rejected.bru 10-happy-path/flow-003/016-goal-2.bru 10-happy-path/flow-003/017-discover.bru 10-happy-path/flow-003/018-goal-2-approved.bru 10-happy-path/flow-003/019-goal-2.bru 10-happy-path/flow-003/020-discover.bru 10-happy-path/flow-003/021-weekly-review-req.bru 10-happy-path/flow-003/022-discover.bru 10-happy-path/flow-003/023-weekly-review-confirm.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role",
@@ -132,7 +144,7 @@
         "key": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-        "stepCount": 12,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role --env test --bail)"
       },
       {
@@ -143,7 +155,7 @@
         "key": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-        "stepCount": 12,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__http__weekly-review-confirm__route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1__auth-unauthenticated --env test --bail)"
       },
       {
@@ -154,7 +166,7 @@
         "key": "on_track",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-        "stepCount": 12,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-missing-required-on_track --env test --bail)"
       },
       {
@@ -165,7 +177,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-        "stepCount": 12,
+        "stepCount": 23,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -176,7 +188,7 @@
         "key": "0c59e394-a1a0-5266-b903-f0798371dfb1",
         "sourceFlowId": "editor-goal-and-weekly-review",
         "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm",
-        "stepCount": 13,
+        "stepCount": 24,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__neg__weekly-review-confirm__state-duplicate-singleton --env test --bail)"
       }
     ],

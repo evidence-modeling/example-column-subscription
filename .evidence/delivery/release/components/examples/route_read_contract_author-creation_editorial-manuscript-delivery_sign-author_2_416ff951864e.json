@@ -10,6 +10,18 @@
           "templated": true
         }
       ],
+      "ev:child-advance-payment": {
+        "href": "/author-creations/{contractId}/advance-payment",
+        "templated": true
+      },
+      "ev:child-manuscript-deliveries": {
+        "href": "/author-creations/{contractId}/manuscript-deliveries",
+        "templated": true
+      },
+      "ev:child-royalty-settlements": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
       "ev:proposal": {
         "href": "/sample-manuscripts/{sampleManuscriptId}",
         "templated": true
@@ -30,6 +42,13 @@
         {
           "href": "/publishers/{publisherId}/columns/{columnId}",
           "name": "thing.column",
+          "templated": true
+        }
+      ],
+      "ev:upstream": [
+        {
+          "href": "/editorial-approvals/{editorialApprovalId}",
+          "name": "evidence.editorial-approval",
           "templated": true
         }
       ],

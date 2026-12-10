@@ -26,8 +26,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_39_1_1: res.body?.id
-  identity_39_1: res.body?.id
+  capture_33_1_1: res.body?.id
+  identity_33_1: res.body?.id
 }
 
 assert {
@@ -58,6 +58,10 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:proposals", function () {
+    const value = res.body?._links?.["ev:proposals"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("HAL link ev:propose-sample-manuscript", function () {
     const value = res.body?._links?.["ev:propose-sample-manuscript"];

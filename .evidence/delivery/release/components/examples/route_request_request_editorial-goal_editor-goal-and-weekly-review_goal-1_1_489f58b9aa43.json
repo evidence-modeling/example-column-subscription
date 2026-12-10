@@ -14,6 +14,22 @@
         "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+          "name": "confirmation.editorial-goal",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/editor-performances/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+        "name": "confirmation.editorial-goal",
+        "templated": true
+      },
       "ev:subject": [
         {
           "href": "/publishers/{publisherId}/columns/{columnId}",

@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "subscribe-and-open",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 5,
+    "stepSeq": 8,
     "stepRef": "subscribe-and-open#authorize",
-    "bruFile": "00-smoke/flow-003/005-authorize.bru",
+    "bruFile": "00-smoke/flow-003/008-authorize.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -92,9 +92,9 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request-transfer",
+      "ev:contract",
       "ev:request",
-      "ev:contract"
+      "ev:request-transfer"
     ],
     "targetSlices": [
       "requestRequestTransfer"
@@ -105,12 +105,15 @@
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
       "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-bill.bru",
-      "00-smoke/flow-003/003-mandate.bru",
-      "00-smoke/flow-003/004-authorize-debit.bru",
-      "00-smoke/flow-003/005-authorize.bru"
+      "00-smoke/flow-003/002-discover.bru",
+      "00-smoke/flow-003/003-bill.bru",
+      "00-smoke/flow-003/004-mandate.bru",
+      "00-smoke/flow-003/005-discover.bru",
+      "00-smoke/flow-003/006-authorize-debit.bru",
+      "00-smoke/flow-003/007-discover.bru",
+      "00-smoke/flow-003/008-authorize.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru 00-smoke/flow-003/004-authorize-debit.bru 00-smoke/flow-003/005-authorize.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru 00-smoke/flow-003/005-discover.bru 00-smoke/flow-003/006-authorize-debit.bru 00-smoke/flow-003/007-discover.bru 00-smoke/flow-003/008-authorize.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__authorize__auth-forbidden-role",
@@ -120,7 +123,7 @@
         "key": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize__auth-forbidden-role --env test --bail)"
       },
       {
@@ -131,7 +134,7 @@
         "key": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__authorize__route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36__auth-unauthenticated --env test --bail)"
       },
       {
@@ -142,7 +145,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -153,7 +156,7 @@
         "key": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize__state-duplicate-singleton --env test --bail)"
       }
     ],

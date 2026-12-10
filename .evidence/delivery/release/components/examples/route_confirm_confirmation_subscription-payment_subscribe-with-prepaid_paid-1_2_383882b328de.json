@@ -22,6 +22,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/subscription-payment-requests/{subscriptionPaymentRequestId}",

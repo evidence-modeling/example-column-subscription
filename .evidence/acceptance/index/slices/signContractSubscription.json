@@ -82,7 +82,10 @@
       "ev:subject",
       "ev:request-access",
       "ev:request-discontinuation-refund",
-      "ev:request-subscription-payment"
+      "ev:request-subscription-payment",
+      "ev:child-access",
+      "ev:child-discontinuation-refund",
+      "ev:child-subscription-payment"
     ],
     "targetSlices": [
       "requestRequestAccess",

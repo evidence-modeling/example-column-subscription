@@ -1,0 +1,44 @@
+{
+  "description": "负责专栏编辑参考《专栏立项评审凭证》，向内容主编提交首份《编辑季度目标申请》。申请列明云原生工程实践专栏本季度上线24章的目标。",
+  "summary": "editor-goal-and-weekly-review#goal-1",
+  "value": {
+    "_embedded": {
+      "ev:editorial-goals": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/editorial-goal-requests/{editorialGoalRequestId}",
+              "templated": true
+            }
+          },
+          "column_id": "column-cloud-native",
+          "expired_at": "2026-08-04T10:30:00Z",
+          "id": "editor-goal-and-weekly-review-goal-1",
+          "started_at": "2026-08-01T10:30:00Z",
+          "target_launched_chapters": 24
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/editor-performances/{contractId}/editorial-goals",
+        "templated": true
+      }
+    },
+    "nextCursor": null
+  }
+}

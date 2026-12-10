@@ -14,6 +14,22 @@
         "href": "/subscriptions/{contractId}/access/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/subscriptions/{contractId}/access/confirmation",
+          "name": "confirmation.access",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/access-confirmations/{accessConfirmationId}",
+        "name": "confirmation.access",
+        "templated": true
+      },
       "self": {
         "href": "/access-requests/{accessRequestId}",
         "templated": true

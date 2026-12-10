@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "subscribe-and-open",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 3,
+    "stepSeq": 4,
     "stepRef": "subscribe-and-open#mandate",
-    "bruFile": "00-smoke/flow-003/003-mandate.bru",
+    "bruFile": "00-smoke/flow-003/004-mandate.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -78,7 +78,9 @@
       "self",
       "curies",
       "ev:request-transfer",
-      "ev:request-authorization"
+      "ev:request-authorization",
+      "ev:child-authorization",
+      "ev:child-transfer"
     ],
     "targetSlices": [
       "requestRequestAuthorization",
@@ -90,10 +92,11 @@
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
       "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-bill.bru",
-      "00-smoke/flow-003/003-mandate.bru"
+      "00-smoke/flow-003/002-discover.bru",
+      "00-smoke/flow-003/003-bill.bru",
+      "00-smoke/flow-003/004-mandate.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__mandate__auth-forbidden-role",
@@ -103,7 +106,7 @@
         "key": "role.unauthorized",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#mandate",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__auth-forbidden-role --env test --bail)"
       },
       {
@@ -114,7 +117,7 @@
         "key": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#mandate",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated --env test --bail)"
       },
       {
@@ -125,7 +128,7 @@
         "key": "amount_minor",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#mandate",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__input-missing-required-amount_minor --env test --bail)"
       },
       {
@@ -136,7 +139,7 @@
         "key": "signed_at",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#mandate",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

@@ -1,0 +1,39 @@
+{
+  "description": "立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。",
+  "summary": "author-onboarding#sign-author",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request-advance-payment": {
+        "href": "/author-creations/{contractId}/advance-payment",
+        "templated": true
+      },
+      "ev:request-manuscript-delivery": {
+        "href": "/author-creations/{contractId}/manuscript-deliveries",
+        "templated": true
+      },
+      "ev:request-royalty-settlement": {
+        "href": "/author-creations/{contractId}/royalty-settlements",
+        "templated": true
+      },
+      "ev:subject": [
+        {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "name": "thing.column",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/author-creations/{contractId}",
+        "templated": true
+      }
+    },
+    "id": "author-onboarding-and-royalty-sign-author"
+  }
+}

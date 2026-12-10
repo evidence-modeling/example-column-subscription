@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "fund-prepaid-account",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 2,
+    "stepSeq": 3,
     "stepRef": "fund-prepaid-account#request-funding",
-    "bruFile": "00-smoke/flow-001/002-request-funding.bru",
+    "bruFile": "00-smoke/flow-001/003-request-funding.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,8 +108,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-prepaid-funding"
+      "ev:confirm-prepaid-funding",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationPrepaidFunding"
@@ -120,9 +121,10 @@
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
       "00-smoke/flow-001/001-open-account.bru",
-      "00-smoke/flow-001/002-request-funding.bru"
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-request-funding.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-request-funding.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-open-account.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-request-funding.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "fund-prepaid-account__neg__request-funding__auth-forbidden-role",
@@ -132,7 +134,7 @@
         "key": "460a00e3-220a-54de-92eb-b71ef5a84d48",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#request-funding",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__auth-forbidden-role --env test --bail)"
       },
       {
@@ -143,7 +145,7 @@
         "key": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#request-funding",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__http__request-funding__route.request.f02c5b12-b7f2-5803-b37d-199765e738eb__auth-unauthenticated --env test --bail)"
       },
       {
@@ -154,7 +156,7 @@
         "key": "expired_at",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#request-funding",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -165,7 +167,7 @@
         "key": "f02c5b12-b7f2-5803-b37d-199765e738eb",
         "sourceFlowId": "fund-prepaid-account",
         "sourceStepRef": "fund-prepaid-account#request-funding",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/fund-prepaid-account__neg__request-funding__state-duplicate-singleton --env test --bail)"
       }
     ],

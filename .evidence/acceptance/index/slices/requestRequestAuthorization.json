@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "subscribe-and-open",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 4,
+    "stepSeq": 6,
     "stepRef": "subscribe-and-open#authorize-debit",
-    "bruFile": "00-smoke/flow-003/004-authorize-debit.bru",
+    "bruFile": "00-smoke/flow-003/006-authorize-debit.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -100,8 +100,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-authorization"
+      "ev:confirm-authorization",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationAuthorization"
@@ -112,11 +113,13 @@
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
       "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-bill.bru",
-      "00-smoke/flow-003/003-mandate.bru",
-      "00-smoke/flow-003/004-authorize-debit.bru"
+      "00-smoke/flow-003/002-discover.bru",
+      "00-smoke/flow-003/003-bill.bru",
+      "00-smoke/flow-003/004-mandate.bru",
+      "00-smoke/flow-003/005-discover.bru",
+      "00-smoke/flow-003/006-authorize-debit.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru 00-smoke/flow-003/004-authorize-debit.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru 00-smoke/flow-003/005-discover.bru 00-smoke/flow-003/006-authorize-debit.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__authorize-debit__auth-forbidden-role",
@@ -126,7 +129,7 @@
         "key": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize-debit",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize-debit__auth-forbidden-role --env test --bail)"
       },
       {
@@ -137,7 +140,7 @@
         "key": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize-debit",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__authorize-debit__route.request.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated --env test --bail)"
       },
       {
@@ -148,7 +151,7 @@
         "key": "expired_at",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize-debit",
-        "stepCount": 4,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize-debit__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -159,7 +162,7 @@
         "key": "e7363222-73e0-58e5-9a8b-cb67942e1925",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#authorize-debit",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__authorize-debit__state-duplicate-singleton --env test --bail)"
       }
     ],

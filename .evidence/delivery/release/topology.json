@@ -224,6 +224,14 @@
         "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
         "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
         "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+        "route.ledger.8e037162-f67a-523a-bef6-583816db1dea",
+        "route.ledger.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+        "route.read-from-2fcaefe7-857a-5c2c-8cc4-a01a83b65119.052d19e6-cf20-5983-b576-c86b86b5be5d",
+        "route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+        "route.read-from-8e037162-f67a-523a-bef6-583816db1dea-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+        "route.read-from-8e037162-f67a-523a-bef6-583816db1dea.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+        "route.read-from-9caeefc3-5421-5800-936a-9f5a1b8db802.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+        "route.read-from-a83ba6bc-3131-57dd-af71-9413845ad3dd.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
         "route.read.052d19e6-cf20-5983-b576-c86b86b5be5d",
         "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
@@ -261,8 +269,10 @@
       ],
       "routes": [
         "route.list.7a179103-bcba-540b-ac33-c98d53973c2b",
+        "route.list.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
         "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
         "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+        "route.read-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
         "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
         "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
         "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
@@ -303,6 +313,12 @@
         "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
         "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
         "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.read-from-1066129f-0bbb-5624-90ce-244ad5841aa3.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+        "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.1066129f-0bbb-5624-90ce-244ad5841aa3",
+        "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.925f4273-ef12-5261-ae8c-54d5c612ce49",
+        "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+        "route.read-from-925f4273-ef12-5261-ae8c-54d5c612ce49.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "route.read-from-fb07aa2d-a591-5520-b192-6e3d8ecc04ef.089cd2f9-809f-595b-854c-105042cec326",
         "route.read.089cd2f9-809f-595b-854c-105042cec326",
         "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
         "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
@@ -343,6 +359,10 @@
       "routes": [
         "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
         "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
+        "route.ledger.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+        "route.ledger.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+        "route.read-from-55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5.0c59e394-a1a0-5266-b903-f0798371dfb1",
+        "route.read-from-f7a25ae1-f192-5c1d-8968-8a2cde8b8131.cad591d4-03e1-5807-bd4d-c2e654684b00",
         "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
         "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
         "route.read.cad591d4-03e1-5807-bd4d-c2e654684b00",
@@ -380,6 +400,10 @@
       "routes": [
         "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
+        "route.ledger.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+        "route.read-from-28c0dc90-fa64-5e31-9a08-c8f5fe106bb6.61987c58-6813-585f-ab09-e5cff42129f3",
+        "route.read-from-6984198f-a156-5ee1-ac26-b777257264b9.f02c5b12-b7f2-5803-b37d-199765e738eb",
+        "route.read-from-f02c5b12-b7f2-5803-b37d-199765e738eb.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
         "route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
         "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
@@ -443,6 +467,10 @@
       "routes": [
         "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read-from-33aba223-16cb-5551-95e3-9a7657fe9036.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+        "route.read-from-33aba223-16cb-5551-95e3-9a7657fe9036.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "route.read-from-d2fdd125-dc52-5365-ac87-3d09eee11e88.a610bd19-2d1f-5054-8911-8edd4572337f",
+        "route.read-from-e7363222-73e0-58e5-9a8b-cb67942e1925.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
         "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
         "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
@@ -458,7 +486,7 @@
     }
   ],
   "limitations": [
-    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、rfp.topic-proposal.expired_at、proposal.sample-manuscript.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、request.editorial-goal.expired_at、request.weekly-review.expired_at、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 request.author-breach-penalty.expired_at、request.author-breach-penalty.missed_request_id、request.author-breach-penalty.penalty_due_minor、confirmation.manuscript-delivery.chapter_id、confirmation.manuscript-delivery.chapter_index、request.manuscript-delivery.expired_at、request.royalty-settlement.expired_at、request.royalty-settlement.gross_royalty_minor、request.royalty-settlement.advance_offset_minor、request.royalty-settlement.net_payout_minor、request.advance-payment.expired_at、request.advance-payment.amount_due_minor、proposal.sample-manuscript.expired_at、rfp.topic-proposal.expired_at、confirmation.access.column_id、confirmation.subscription-payment.receipt_id、confirmation.subscription-payment.paid_minor、request.access.expired_at、request.discontinuation-refund.expired_at、request.discontinuation-refund.refund_due_minor、request.subscription-payment.expired_at、request.subscription-payment.amount_due_minor、request.editorial-goal.expired_at、request.weekly-review.expired_at、confirmation.prepaid-deduction.bill_id、confirmation.prepaid-deduction.paid_minor、request.prepaid-deduction.expired_at、request.prepaid-funding.expired_at、request.prepaid-funding.amount_due_minor、confirmation.transfer.bill_id、confirmation.transfer.paid_minor、request.authorization.expired_at、request.transfer.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

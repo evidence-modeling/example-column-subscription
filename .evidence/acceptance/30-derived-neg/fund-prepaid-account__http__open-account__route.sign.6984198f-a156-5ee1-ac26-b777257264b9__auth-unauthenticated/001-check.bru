@@ -26,6 +26,12 @@ assert {
   res.status: eq 401
 }
 
+tests {
+  test("HAL link ev:request-prepaid-funding is absent", function () {
+    expect(res.body?._links?.["ev:request-prepaid-funding"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000

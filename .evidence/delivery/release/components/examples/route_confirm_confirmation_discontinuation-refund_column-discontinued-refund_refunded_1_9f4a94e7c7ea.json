@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/subscriptions/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",

@@ -10,6 +10,20 @@
           "templated": true
         }
       ],
+      "ev:contracts": [
+        {
+          "href": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+          "name": "contract.author-creation",
+          "templated": true
+        }
+      ],
+      "ev:downstream": [
+        {
+          "href": "/editorial-approvals/{editorialApprovalId}",
+          "name": "evidence.editorial-approval",
+          "templated": true
+        }
+      ],
       "ev:rfp": {
         "href": "/topic-proposals/{proposalId}",
         "templated": true

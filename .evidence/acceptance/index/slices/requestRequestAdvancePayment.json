@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "author-onboarding",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 5,
+    "stepSeq": 7,
     "stepRef": "author-onboarding#request-advance",
-    "bruFile": "10-happy-path/flow-001/005-request-advance.bru",
+    "bruFile": "10-happy-path/flow-001/007-request-advance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,8 +108,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-advance-payment"
+      "ev:confirm-advance-payment",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationAdvancePayment"
@@ -122,10 +123,12 @@
       "10-happy-path/flow-001/001-topic-proposal.bru",
       "10-happy-path/flow-001/002-sample-draft.bru",
       "10-happy-path/flow-001/003-sample-approved.bru",
-      "10-happy-path/flow-001/004-sign-author.bru",
-      "10-happy-path/flow-001/005-request-advance.bru"
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-sign-author.bru",
+      "10-happy-path/flow-001/006-discover.bru",
+      "10-happy-path/flow-001/007-request-advance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-sign-author.bru 10-happy-path/flow-001/005-request-advance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign-author.bru 10-happy-path/flow-001/006-discover.bru 10-happy-path/flow-001/007-request-advance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "author-onboarding__neg__request-advance__auth-forbidden-role",
@@ -135,7 +138,7 @@
         "key": "11f5265c-d1c6-566f-a963-c40e60f64626",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#request-advance",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__request-advance__auth-forbidden-role --env test --bail)"
       },
       {
@@ -146,7 +149,7 @@
         "key": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#request-advance",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__request-advance__route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated --env test --bail)"
       },
       {
@@ -157,7 +160,7 @@
         "key": "expired_at",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#request-advance",
-        "stepCount": 5,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__request-advance__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -168,7 +171,7 @@
         "key": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "sourceFlowId": "author-onboarding",
         "sourceStepRef": "author-onboarding#request-advance",
-        "stepCount": 6,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__request-advance__state-duplicate-singleton --env test --bail)"
       }
     ],

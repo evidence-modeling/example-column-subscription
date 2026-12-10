@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_89_1_1: res.body?.id
-  address_89_1: req.getUrl()
-  address_89_1_1: res.body?._links?.["ev:request-subscription-payment"]
-  identity_89_1: res.body?.id
+  capture_90_1_1: res.body?.id
+  address_90_1: req.getUrl()
+  address_90_1_1: res.getHeader("location")
+  identity_90_1: res.body?.id
 }
 
 assert {
@@ -76,6 +76,9 @@ tests {
   test("HAL link ev:request-discontinuation-refund", function () {
     const value = res.body?._links?.["ev:request-discontinuation-refund"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-subscription-payment is absent", function () {
+    expect(res.body?._links?.["ev:request-subscription-payment"]).to.equal(undefined);
   });
 }
 

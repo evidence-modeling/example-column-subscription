@@ -1,0 +1,42 @@
+meta {
+  name: author-onboarding__neg__sign-author__input-forbidden-field-signed_at#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/sample-manuscripts/{{capture_65_3_1}}/author-creations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 02bc0b92-4ba9-5fb9-91ed-0e11a40f9688
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "advance_minor": 1500,
+    "breach_penalty_minor": 10000,
+    "column_id": "column-system-design",
+    "editorial_approval_id": "approval-sd-01",
+    "planned_chapters": 30,
+    "royalty_rate_bps": 3000,
+    "settlement_cycle_days": 30,
+    "signed_at": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

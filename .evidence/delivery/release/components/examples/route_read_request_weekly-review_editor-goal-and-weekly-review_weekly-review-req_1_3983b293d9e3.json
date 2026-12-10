@@ -14,6 +14,13 @@
         "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+          "name": "confirmation.weekly-review",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/editor-performances/{contractId}",
         "templated": true

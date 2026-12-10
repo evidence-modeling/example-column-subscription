@@ -25,11 +25,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_171_1_1: res.body?.id
-  address_171_1: req.getUrl()
-  address_171_1_1: res.body?._links?.["ev:request-prepaid-funding"]
-  address_171_1_2: res.body?._links?.["ev:request-prepaid-deduction"]
-  identity_171_1: res.body?.id
+  capture_174_1_1: res.body?.id
+  address_174_1: req.getUrl()
+  address_174_1_1: res.getHeader("location")
+  address_174_1_2: res.body?._links?.["ev:request-prepaid-deduction"]
+  identity_174_1: res.body?.id
 }
 
 assert {
@@ -60,9 +60,16 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
+  test("HAL link ev:child-prepaid-deductions", function () {
+    const value = res.body?._links?.["ev:child-prepaid-deductions"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
   test("HAL link ev:request-prepaid-deduction", function () {
     const value = res.body?._links?.["ev:request-prepaid-deduction"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-prepaid-funding is absent", function () {
+    expect(res.body?._links?.["ev:request-prepaid-funding"]).to.equal(undefined);
   });
 }
 

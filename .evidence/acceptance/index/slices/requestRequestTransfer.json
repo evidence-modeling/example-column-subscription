@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "subscribe-and-open",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 6,
+    "stepSeq": 9,
     "stepRef": "subscribe-and-open#instruct",
-    "bruFile": "00-smoke/flow-003/006-instruct.bru",
+    "bruFile": "00-smoke/flow-003/009-instruct.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -104,8 +104,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-transfer"
+      "ev:confirm-transfer",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationTransfer"
@@ -116,13 +117,16 @@
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
       "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-bill.bru",
-      "00-smoke/flow-003/003-mandate.bru",
-      "00-smoke/flow-003/004-authorize-debit.bru",
-      "00-smoke/flow-003/005-authorize.bru",
-      "00-smoke/flow-003/006-instruct.bru"
+      "00-smoke/flow-003/002-discover.bru",
+      "00-smoke/flow-003/003-bill.bru",
+      "00-smoke/flow-003/004-mandate.bru",
+      "00-smoke/flow-003/005-discover.bru",
+      "00-smoke/flow-003/006-authorize-debit.bru",
+      "00-smoke/flow-003/007-discover.bru",
+      "00-smoke/flow-003/008-authorize.bru",
+      "00-smoke/flow-003/009-instruct.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-bill.bru 00-smoke/flow-003/003-mandate.bru 00-smoke/flow-003/004-authorize-debit.bru 00-smoke/flow-003/005-authorize.bru 00-smoke/flow-003/006-instruct.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru 00-smoke/flow-003/005-discover.bru 00-smoke/flow-003/006-authorize-debit.bru 00-smoke/flow-003/007-discover.bru 00-smoke/flow-003/008-authorize.bru 00-smoke/flow-003/009-instruct.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "subscribe-and-open__neg__instruct__auth-forbidden-role",
@@ -132,7 +136,7 @@
         "key": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#instruct",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__auth-forbidden-role --env test --bail)"
       },
       {
@@ -143,7 +147,7 @@
         "key": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#instruct",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__instruct__route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88__auth-unauthenticated --env test --bail)"
       },
       {
@@ -154,7 +158,7 @@
         "key": "expired_at",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#instruct",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -165,7 +169,7 @@
         "key": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
         "sourceFlowId": "subscribe-and-open",
         "sourceStepRef": "subscribe-and-open#instruct",
-        "stepCount": 7,
+        "stepCount": 10,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__instruct__state-duplicate-singleton --env test --bail)"
       }
     ],
