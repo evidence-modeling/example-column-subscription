@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_transfer_subscribe-and-open_instruct_1": {
-                "$ref": "../components/examples/route_read_request_transfer_subscribe-and-open_instruct_1_bf215c1c6f29.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_transfer.json"
             }

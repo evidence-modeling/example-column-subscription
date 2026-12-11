@@ -5,11 +5,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-              "$ref": "../components/examples/route_sign_contract_payment-mandate_subscribe-and-open_mandate_1_80924308f128.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -46,11 +41,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_sign_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                "$ref": "../components/examples/route_sign_contract_payment-mandate_subscribe-and-open_mandate_1_543a23626115.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/contract_payment-mandate.json"
             }

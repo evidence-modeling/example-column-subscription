@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_subscription_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-                "$ref": "../components/examples/route_read-from-contract_subscription_request_discontinuation-refund_column-discontinued-refund_request-refund_1_aeffcc142ee1.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_discontinuation-refund.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-              "$ref": "../components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_504c9c8716dc.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -138,11 +128,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1": {
-                "$ref": "../components/examples/route_request_request_discontinuation-refund_column-discontinued-refund_request-refund_1_8f55c0e706e7.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_discontinuation-refund.json"
             }

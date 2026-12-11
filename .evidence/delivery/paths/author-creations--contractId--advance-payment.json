@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-contract_author-creation_request_advance-payment_author-onboarding_request-advance_1": {
-                "$ref": "../components/examples/route_read-from-contract_author-creation_request_advance-payment_author-onboarding_request-advance_1_0045ef4036a0.json"
+              "route_read-from-contract_author-creation_request_advance-payment_author-contract-onboarding_request-advance_1": {
+                "$ref": "../components/examples/route_read-from-contract_author-creation_request_advance-payment_author-contract-onboarding_request-advance_1_f134e5ad5fdd.json"
               }
             },
             "schema": {
@@ -103,8 +103,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_request_request_advance-payment_author-onboarding_request-advance_1": {
-              "$ref": "../components/examples/route_request_request_advance-payment_author-onboarding_request-advance_1_5fc4bdc7a4f4.json"
+            "route_request_request_advance-payment_author-contract-onboarding_request-advance_1": {
+              "$ref": "../components/examples/route_request_request_advance-payment_author-contract-onboarding_request-advance_1_0f43d1996362.json"
             }
           },
           "schema": {
@@ -121,8 +121,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_request_request_advance-payment_author-onboarding_request-advance_1": {
-                "$ref": "../components/examples/route_request_request_advance-payment_author-onboarding_request-advance_1_2528932f82cd.json"
+              "route_request_request_advance-payment_author-contract-onboarding_request-advance_1": {
+                "$ref": "../components/examples/route_request_request_advance-payment_author-contract-onboarding_request-advance_1_e8139ade6a83.json"
               }
             },
             "schema": {

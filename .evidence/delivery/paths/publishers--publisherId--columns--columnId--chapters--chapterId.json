@@ -40,17 +40,14 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_thing_chapter_author-onboarding_register-chapter_1": {
-                "$ref": "../components/examples/route_read_thing_chapter_author-onboarding_register-chapter_1_d03b1d94be15.json"
+              "route_read_thing_chapter_author-proposal-channel_register-chapter_1": {
+                "$ref": "../components/examples/route_read_thing_chapter_author-proposal-channel_register-chapter_1_d6048f4de8aa.json"
               },
               "route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2": {
                 "$ref": "../components/examples/route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2_aa8714731ab4.json"
               },
               "route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-02_3": {
                 "$ref": "../components/examples/route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-02_3_a0c13f69d135.json"
-              },
-              "route_read_thing_chapter_subscribe-and-open_register-chapter_4": {
-                "$ref": "../components/examples/route_read_thing_chapter_subscribe-and-open_register-chapter_4_9832107158ed.json"
               }
             },
             "schema": {

@@ -39,42 +39,6 @@
       "planned_chapters": 24,
       "status": "published",
       "title": "云原生工程实践"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/publishers/{publisherId}/columns/{columnId}",
-          "templated": true
-        }
-      },
-      "id": "column-history",
-      "title": "历史专栏"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/publishers/{publisherId}/columns/{columnId}",
-          "templated": true
-        }
-      },
-      "id": "column-system-design",
-      "planned_chapters": 30,
-      "status": "published",
-      "title": "系统设计内功"
     }
   ],
   "properties": {

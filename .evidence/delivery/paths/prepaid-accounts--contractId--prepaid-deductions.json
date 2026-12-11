@@ -33,11 +33,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
-                "$ref": "../components/examples/route_ledger_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_ba9134b92e80.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_prepaid-deductionCollection.json"
             }
@@ -130,11 +125,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
-              "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_7b2136a227ab.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -171,11 +161,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
-                "$ref": "../components/examples/route_request_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_502c8056acd2.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_prepaid-deduction.json"
             }

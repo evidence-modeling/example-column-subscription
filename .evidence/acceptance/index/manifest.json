@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -15,8 +14,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "version": "1.0.0",
-    "digest": "sha256:6bcf20baf7bf1b7965dfd64856665f18b607a3d373370eada6815efaba23749d",
+    "digest": "sha256:be33f19b912f818afe402c214c263986849089f6cf7b8521f0341350239f9475",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -454,7 +452,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:12d81a6e47a9db17e93e77db1516fa42c07e9c1356523074ea970efc06757941",
+      "digest": "sha256:c8a5dea22223af03af08359f9bf3f2c257d42b1a2f0566f80f2c708e849b846e",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -468,7 +466,7 @@
         "requestRequestAccess"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:321800ee3f60d365a23efbfbb73c54a256986573e883ff061fdece734d1834d9",
+      "digest": "sha256:68cc7925bd8c129a5c1074aff65d36afd59fbf173ada495b29255c101df6c48b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
     },
     {
@@ -482,7 +480,7 @@
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fabc6baf8fa9e104c2137246d683fbfd37ac808023c91bfe5ecba0816186d2fd",
+      "digest": "sha256:75feb4097ed0dc639f67d10e801ef3969004b45402be178425db0fbbec540d8f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
@@ -496,7 +494,7 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:90aa0228731d75f012a934d448d0714aa6184388d702dfa72076b4078cd0d8c8",
+      "digest": "sha256:c26f2d1f855b1aad70041e936abf477a3ebdef7954c7e67585cff7b1d2dbe332",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
@@ -510,7 +508,7 @@
         "requestRequestAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5523ef548db44dfcbe58822e557c9cfee87fb381c300eaef84c37aab68e5f411",
+      "digest": "sha256:ac5aa0407142394a9611dcda018c95af0c5b1300026757b6ecf4ff872f39667b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
     },
     {
@@ -524,7 +522,7 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:273cd3edcec626346a19b9578a7ce7946b4abf99cb852a7f103390289e232a60",
+      "digest": "sha256:22f07c4c42c1b05220e0d49c96b68a8f61a3dce00a0ba0d80d0ee1ceaf3af245",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -538,7 +536,7 @@
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aa9df2b26aace96947a53086d3ad071c6338fcb2077ee4c86ce91f719b3aef09",
+      "digest": "sha256:5e66e64ccf4832372f50dc74b098c5b4d254584bf86c6e9c9bdc8c4de373bfbe",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
@@ -552,7 +550,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:aabef010d43c2f5ebb23d4e6cdc7aab19d88af71dd1535fd7161d825a69e67d8",
+      "digest": "sha256:7dab578004d80645d5e6cfd2a1f196a0f6e309043561c55832fe83926cac8d97",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
@@ -566,7 +564,7 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:05c0baab6238d5b251fb2ff0b976a02f963d3b61759fa7e51c720634d21fe9b6",
+      "digest": "sha256:03e7c9cd2125d5e1e5447495f964314c5851701e5e35947eefb81cb0d5f530f7",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
     },
     {
@@ -580,7 +578,7 @@
         "requestRequestPrepaidFunding"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f8b7242d2ff86af9ad09024598f9c1dcda35be69d0d5931ec0090c3be44e8fbe",
+      "digest": "sha256:14d430c0198df5e9cdac45456b8ae3ad55e03909ddf7bcd033957a90c1916c80",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
     },
     {
@@ -594,7 +592,7 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:03c1b9435285c28eb1979e3370ae438888b3c95714eeb4fe3b83e57f6fdb73b6",
+      "digest": "sha256:44674a4913608f4e273570c87711e7ebf5f928ba76d70c830b2332c907bcf16a",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -609,7 +607,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dff2e406002ad7aac2ef243ceff8c1db9e128d88096f172a80fe4c1814bc1994",
+      "digest": "sha256:3a35cddf68239641823c52d8ce6fbb8da82bf5e6979b726704967aa2ac74c3df",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -623,7 +621,7 @@
         "requestRequestTransfer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5fb6121cb46ef697feda15de773a9a8bfcb698001c208c5b28e5c88463bf0dd9",
+      "digest": "sha256:e4227055133d5284214615314a6a1cd717210e3f04f97e54a410a96ad22272e7",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
     },
     {
@@ -638,7 +636,7 @@
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b65587caf3c06a6aa8dd6ef7ab3767c1b238159797de82877c8b1aa153c464cc",
+      "digest": "sha256:5f4e2293feadf9b9fcb4317d976f5885a1c213279a0ac7ed4f2f9a7eabea6bd4",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
@@ -650,7 +648,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:135a4931e8e6090df88b7bbc214081704547c33ada4ebb5d598c6fbb8792cf6d",
+      "digest": "sha256:b237bbb6ee704111b312f883c45ab8fbd0510459bd63d2b3a5775da1c0a86b76",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
@@ -664,7 +662,7 @@
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:86fbfa10048224c6e1345e0a14a998aa02ada308ed7a861fc811e7e16493faec",
+      "digest": "sha256:5622a0a36f676cd74ef11705591fa85a7452209701c1279a5316749622a8b078",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
     },
     {
@@ -678,7 +676,7 @@
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:579a83044d57f47e16039b2db10e51a0066830850e83af980cd3e8726cd4d8a9",
+      "digest": "sha256:a83332f79fa768a0c3723b6f0e824a5d0c5a7c21618caaea8bdf6723eaa6109c",
       "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
     },
     {
@@ -692,7 +690,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c2770409259cf077cd980beec6ab37c47ae9249abaf2cfc18489be6958b06061",
+      "digest": "sha256:2dd6434f6642d0065fe8591cd9a47ca503116c061b9fb03800bee4ec3291f0fe",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
@@ -706,7 +704,7 @@
         "signContractPaymentMandate"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ba3ca7eea9e378762ab21481ad1fc0581b42b923793d5d9d9f654ddd7809dfb7",
+      "digest": "sha256:d2bb89130232ba68316eaa01983ce4662dd7ba5b06ae84499406b8d196f65f51",
       "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
     },
     {
@@ -722,7 +720,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bb8fa6aefc6caa21334de4a229df05f7174ece05cb539b4235bf84aebedce494",
+      "digest": "sha256:684ffb22c5b8f5032c0bfa4e36ecd1ea1fb15292ec9c0ec1bf323d547ff878c2",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
@@ -736,7 +734,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:72a684fecf644a5d0bf436e3b046a765c1fdc5c34c6bf38af391c585c54990ed",
+      "digest": "sha256:bf7acb7de41ba2c27e8bc1d90c3d5822a456255a4222ff0da377db014158cdde",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
@@ -750,7 +748,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:435c487e23fd8bb53e54b8d099b3d8b4da455a9237e7e7a1889d25f505105a49",
+      "digest": "sha256:86589d43e994f2afeb09e97223308e7973a9eb9c561606ae9234a98fe4a5f33c",
       "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
     },
     {
@@ -766,7 +764,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7695c7a824aa3f40d4daf456514bd3e952ccb3f7473394a3595b2101ecca9b2f",
+      "digest": "sha256:7f08e6df769be7618f2d7f66abbcf9f3039d7f0c78af33f03cf1fa71accfcef1",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
@@ -780,7 +778,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ff5431814c6b8cd0ea4dc453f87e19d1b64dcdba86e3613fb3dc4d16dd2fcd4f",
+      "digest": "sha256:51ef831558596ec85a4563022b0b28f5a04fac38bab0395d9a9c2a0f22a6cb03",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
     },
     {
@@ -796,7 +794,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:25dbc08dbbdac03bdddd2743fb1ffd9f25aa1701adf5fedf0f72eb521e5846be",
+      "digest": "sha256:a59cc9463a3ddaf5c277853e9b7119daa9e7565aa869c418a569cf112c4426d7",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -810,7 +808,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aa877ad52e28f9a8c26f49acdfe8a86d573b1e4db99c0fa77bec95fedb8cd38a",
+      "digest": "sha256:4bdd9134cf942e7fe0c91c20d39a80af1b522b21d67211d17097e1a9b70115a2",
       "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
     },
     {
@@ -824,7 +822,7 @@
         "confirmConfirmationAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:40aa442955e4a5c263977334cc05f51f6a7236b6858b4716b14d33f92b197128",
+      "digest": "sha256:144c99c625ec933080b8f1ed08667d679d27dda05e505997dec8d5f390dbbc22",
       "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
     },
     {
@@ -840,7 +838,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a925ca3f0c6d6850429886e5e2cfc9a3ce1c98e4967cf33237177561d62b9902",
+      "digest": "sha256:a2a00f6affae91f3d5359c0684b64fb510d5aeed605e003964b195968055a14f",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
@@ -854,7 +852,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:6f2cc1d122606c0abc73000c286b8479942fa57d210a38fca9a770b59b74f2b0",
+      "digest": "sha256:11d77cf45eba26083e78e6ba3e28038d0c65cf0ed321587d4cf295eb24d407ae",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -866,7 +864,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:8297f5348010b0ff9538aa793e40cef7ee62c1d6ed2c541ad3f3136ea73ea860",
+      "digest": "sha256:3f09b4eaf23deeeaba910a501436ce3cdf3c1b6ea145e8604870f82ca8f0b409",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
@@ -878,7 +876,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:488d1116f4acff284c2ac2a4a2e500ba0451dd5dacf08adb5f7ba96e3d23f2b5",
+      "digest": "sha256:71bbaf4effa6a3ee922c5ca400bfceb1f108357ef7592a75db23526042f061a7",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {
@@ -892,7 +890,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:07604917c6e6b5dcb999931fef24f1614474e1b697bece0596141a96ee977e9c",
+      "digest": "sha256:af6876d04fd7a5cf22e05dbc29571296ca910f1c7ddcb10bff76bd9576751512",
       "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
     },
     {
@@ -904,7 +902,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c215f37bc88fad37c791de1fdf86cac7ad8e030df611d22ce2bd5fadb234b9b8",
+      "digest": "sha256:f9ee200b97978911b593f208e447c53ab30a50cdf885525a9c4378ee43b71cb7",
       "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
     },
     {
@@ -916,7 +914,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:e72e1809946bfdf427dcdd0c8fee1c783ffb0297d5720a08f9aeb755de50e94e",
+      "digest": "sha256:eb7ed0023055491f80217817f7f4ed8cc76caa4fab5aac3cac9c29458c0cd886",
       "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
     }
   ],

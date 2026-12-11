@@ -1,27 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/transfer-confirmations/{transferConfirmationId}",
-          "templated": true
-        }
-      },
-      "bill_id": "subscribe-and-open-bill",
-      "confirmed_at": "2026-07-01T11:00:00Z",
-      "id": "subscribe-and-open-transfer",
-      "paid_minor": 3900
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

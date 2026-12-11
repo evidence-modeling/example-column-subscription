@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-request_advance-payment_confirmation_advance-payment_author-onboarding_pay-advance_1": {
-                "$ref": "../components/examples/route_read-from-request_advance-payment_confirmation_advance-payment_author-onboarding_pay-advance_1_4534729e5f91.json"
+              "route_read-from-request_advance-payment_confirmation_advance-payment_author-contract-onboarding_pay-advance_1": {
+                "$ref": "../components/examples/route_read-from-request_advance-payment_confirmation_advance-payment_author-contract-onboarding_pay-advance_1_7971802d1b8f.json"
               }
             },
             "schema": {
@@ -146,8 +146,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1_751e6f79c550.json"
+            "route_confirm_confirmation_advance-payment_author-contract-onboarding_pay-advance_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_advance-payment_author-contract-onboarding_pay-advance_1_371b5dd28ba0.json"
             }
           },
           "schema": {
@@ -182,8 +182,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_advance-payment_author-onboarding_pay-advance_1_8a11f932d89b.json"
+              "route_confirm_confirmation_advance-payment_author-contract-onboarding_pay-advance_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_advance-payment_author-contract-onboarding_pay-advance_1_ec0e03809e94.json"
               }
             },
             "schema": {

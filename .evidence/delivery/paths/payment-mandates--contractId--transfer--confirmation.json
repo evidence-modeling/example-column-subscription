@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_transfer_confirmation_transfer_subscribe-and-open_transfer_1": {
-                "$ref": "../components/examples/route_read-from-request_transfer_confirmation_transfer_subscribe-and-open_transfer_1_b44af2f2dce9.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_transfer.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_transfer_subscribe-and-open_transfer_1_c5cc231d592b.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -163,11 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_transfer_subscribe-and-open_transfer_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_transfer_subscribe-and-open_transfer_1_48a9520a8c39.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_transfer.json"
             }

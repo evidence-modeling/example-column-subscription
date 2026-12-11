@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_confirmation_authorization_subscribe-and-open_authorize_1": {
-                "$ref": "../components/examples/route_read_confirmation_authorization_subscribe-and-open_authorize_1_fa398975d3e6.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_authorization.json"
             }

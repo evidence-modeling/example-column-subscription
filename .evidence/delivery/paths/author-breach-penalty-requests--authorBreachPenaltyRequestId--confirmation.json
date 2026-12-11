@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1": {
-                "$ref": "../components/examples/route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_0749e9d6c999.json"
+              "route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1": {
+                "$ref": "../components/examples/route_read-from-request_author-breach-penalty_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1_13ad8d6a8f7f.json"
               }
             },
             "schema": {
@@ -146,8 +146,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_9de65f634d32.json"
+            "route_confirm_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1_b8c336d4ae05.json"
             }
           },
           "schema": {
@@ -182,8 +182,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_author-breach-penalty_column-discontinued-refund_breach-penalty-paid_1_d3d88766fd82.json"
+              "route_confirm_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_author-breach-penalty_author-breach-penalty_breach-penalty-paid_1_adf6b16ac26d.json"
               }
             },
             "schema": {

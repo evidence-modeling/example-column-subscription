@@ -1,28 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-08-29T12:00:00Z",
-      "free_reaccess_eligible": true,
-      "id": "column-discontinued-refund-refunded",
-      "original_payment_id": "author-onboarding-and-royalty-paid-1",
-      "refunded_minor": 3900
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

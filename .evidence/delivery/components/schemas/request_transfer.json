@@ -1,26 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/transfer-requests/{transferRequestId}",
-          "templated": true
-        }
-      },
-      "expired_at": "2026-07-02T11:00:00Z",
-      "id": "subscribe-and-open-instruct",
-      "started_at": "2026-07-01T11:00:00Z"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

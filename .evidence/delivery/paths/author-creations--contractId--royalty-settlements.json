@@ -33,11 +33,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_ledger_request_royalty-settlement_monthly-author-royalty_request-royalty_1": {
-                "$ref": "../components/examples/route_ledger_request_royalty-settlement_monthly-author-royalty_request-royalty_1_02d1b6436ec7.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_royalty-settlementCollection.json"
             }
@@ -130,11 +125,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1": {
-              "$ref": "../components/examples/route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1_7806c5af55e8.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -178,11 +168,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1": {
-                "$ref": "../components/examples/route_request_request_royalty-settlement_monthly-author-royalty_request-royalty_1_9f12e22b136d.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_royalty-settlement.json"
             }

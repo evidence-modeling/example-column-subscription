@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_payment-mandate_request_transfer_subscribe-and-open_instruct_1": {
-                "$ref": "../components/examples/route_read-from-contract_payment-mandate_request_transfer_subscribe-and-open_instruct_1_a870e78831b2.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_transfer.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_transfer_subscribe-and-open_instruct_1": {
-              "$ref": "../components/examples/route_request_request_transfer_subscribe-and-open_instruct_1_8c7fe6ea0bea.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -120,11 +110,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_transfer_subscribe-and-open_instruct_1": {
-                "$ref": "../components/examples/route_request_request_transfer_subscribe-and-open_instruct_1_cf5620bd05a9.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_transfer.json"
             }

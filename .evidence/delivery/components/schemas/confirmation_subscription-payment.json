@@ -1,46 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-07-01T11:00:00Z",
-      "id": "subscribe-and-open-post",
-      "paid_minor": 3900,
-      "receipt_id": "subscribe-and-open-transfer"
-    },
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
-          "templated": true
-        }
-      },
-      "confirmed_at": "2026-08-10T10:15:00Z",
-      "id": "author-onboarding-and-royalty-paid-1",
-      "paid_minor": 3900,
-      "receipt_id": "author-onboarding-and-royalty-deducted-1"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

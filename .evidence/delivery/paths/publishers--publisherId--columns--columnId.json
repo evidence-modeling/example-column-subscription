@@ -32,17 +32,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_thing_column_author-onboarding_register-column_1": {
-                "$ref": "../components/examples/route_read_thing_column_author-onboarding_register-column_1_7c936fabfae2.json"
+              "route_read_thing_column_author-proposal-channel_register-column_1": {
+                "$ref": "../components/examples/route_read_thing_column_author-proposal-channel_register-column_1_7bee8850fe89.json"
               },
               "route_read_thing_column_editorial-manuscript-delivery_register-column_2": {
                 "$ref": "../components/examples/route_read_thing_column_editorial-manuscript-delivery_register-column_2_00c8b287baee.json"
-              },
-              "route_read_thing_column_subscribe-and-open_register-column_3": {
-                "$ref": "../components/examples/route_read_thing_column_subscribe-and-open_register-column_3_d80f3db253dc.json"
-              },
-              "route_read_thing_column_subscribe-with-prepaid_register-column_4": {
-                "$ref": "../components/examples/route_read_thing_column_subscribe-with-prepaid_register-column_4_b35da1e2b37e.json"
               }
             },
             "schema": {

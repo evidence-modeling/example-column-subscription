@@ -23,14 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_confirmation_subscription-payment_subscribe-and-open_post_1": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-and-open_post_1_af07aa1163c8.json"
-              },
-              "route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2": {
-                "$ref": "../components/examples/route_read_confirmation_subscription-payment_subscribe-with-prepaid_paid-1_2_c73692dc1241.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_subscription-payment.json"
             }
