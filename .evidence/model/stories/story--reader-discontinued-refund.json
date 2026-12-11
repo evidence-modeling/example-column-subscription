@@ -1,0 +1,62 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "id": "reader-discontinued-refund",
+  "title": "专栏断更退还读者订阅款",
+  "steps": [
+    {
+      "id": "request-refund",
+      "sequence": 1,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "提交",
+      "workObjectRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-29T10:00:00Z",
+      "basedOn": [
+        "subscribe-core#subscribe-1",
+        "subscribe-core#paid-1",
+        "author-breach-penalty#breach-penalty-paid"
+      ],
+      "values": {
+        "id": "column-discontinued-refund-request-refund",
+        "column_id": "column-system-design",
+        "payment_confirmation_id": "author-onboarding-and-royalty-paid-1",
+        "refund_due_minor": 3900,
+        "reason": "作者交稿超期触发专栏断更下架",
+        "started_at": "2026-08-29T10:00:00Z",
+        "expired_at": "2026-09-05T10:00:00Z"
+      },
+      "narration": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。"
+    },
+    {
+      "id": "refunded",
+      "sequence": 2,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "activity": "出具",
+      "workObjectRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "asOf": "2026-08-29T12:00:00Z",
+      "basedOn": [
+        "request-refund"
+      ],
+      "values": {
+        "id": "column-discontinued-refund-refunded",
+        "refunded_minor": 3900,
+        "free_reaccess_eligible": true,
+        "original_payment_id": "author-onboarding-and-royalty-paid-1",
+        "confirmed_at": "2026-08-29T12:00:00Z"
+      },
+      "narration": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "subscribe-core",
+      "stepId": "paid-1"
+    },
+    {
+      "storyId": "author-breach-penalty"
+    }
+  ]
+}

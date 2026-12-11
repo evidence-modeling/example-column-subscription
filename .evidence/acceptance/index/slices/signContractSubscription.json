@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "signContractSubscription",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
-    "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-003",
+    "flowId": "journey-subscribe-third-party",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 1,
-    "stepRef": "subscribe-and-open#subscribe",
-    "bruFile": "00-smoke/flow-003/001-subscribe.bru",
+    "stepRef": "subscribe-core#subscribe-1",
+    "bruFile": "10-happy-path/flow-001/001-subscribe-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -95,55 +95,55 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-subscribe.bru"
+      "10-happy-path/flow-001/001-subscribe-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-subscribe-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "subscribe-and-open__neg__subscribe__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__auth-forbidden-role",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23subscribe-1__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#subscribe",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#subscribe-1",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__http__subscribe__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated",
-        "folder": "30-derived-neg/subscribe-and-open__http__subscribe__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated",
+        "id": "journey-subscribe-third-party__http__subscribe-1__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-third-party__http__subscribe-1__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#subscribe",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#subscribe-1",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__subscribe__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__subscribe-1__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__subscribe__input-missing-required-column_id",
-        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-column_id",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23subscribe-1__input-missing-required-column_id",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__input-missing-required-column_id",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "column_id",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#subscribe",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#subscribe-1",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-missing-required-column_id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__input-missing-required-column_id --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23subscribe-1__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__input-forbidden-field-signed_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#subscribe",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#subscribe-1",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__subscribe__input-forbidden-field-signed_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523subscribe-1__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

@@ -1,0 +1,158 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "id": "subscribe-core",
+  "title": "订阅、确认到账与开通",
+  "steps": [
+    {
+      "id": "subscribe-1",
+      "sequence": 1,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "签署",
+      "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-10T09:00:00Z",
+      "basedOn": [
+        "register-column"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-subscribe-1",
+        "column_id": "column-system-design",
+        "price_minor": 3900,
+        "signed_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
+    },
+    {
+      "id": "bill-1",
+      "sequence": 2,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "activity": "发出",
+      "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "asOf": "2026-08-10T09:00:00Z",
+      "basedOn": [
+        "subscribe-1"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-bill-1",
+        "amount_due_minor": 3900,
+        "started_at": "2026-08-10T09:00:00Z",
+        "expired_at": "2026-08-11T09:00:00Z"
+      },
+      "narration": "内容提供方就首笔订阅发出39元的《订阅款申请》。"
+    },
+    {
+      "id": "payment-proof-slot",
+      "sequence": 3,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "取得",
+      "workObjectRef": "797a9303-c00e-5ed3-a409-40b147f9393f",
+      "asOf": "2026-08-10T10:15:00Z",
+      "basedOn": [
+        "bill-1"
+      ],
+      "values": {}
+    },
+    {
+      "id": "paid-1",
+      "sequence": 4,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "登记",
+      "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-10T10:15:00Z",
+      "basedOn": [
+        "bill-1",
+        "payment-proof-slot"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-paid-1",
+        "receipt_id": "author-onboarding-and-royalty-deducted-1",
+        "paid_minor": 3900,
+        "confirmed_at": "2026-08-10T10:15:00Z"
+      }
+    },
+    {
+      "id": "open",
+      "sequence": 5,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "activity": "提交",
+      "workObjectRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "asOf": "2026-08-10T12:00:00Z",
+      "basedOn": [
+        "paid-1"
+      ],
+      "values": {
+        "id": "subscribe-and-open-open",
+        "started_at": "2026-08-10T12:00:00Z",
+        "expired_at": "2026-08-11T12:00:00Z"
+      }
+    },
+    {
+      "id": "grant",
+      "sequence": 6,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "activity": "出具",
+      "workObjectRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "asOf": "2026-08-10T12:00:00Z",
+      "basedOn": [
+        "open"
+      ],
+      "values": {
+        "id": "subscribe-and-open-grant",
+        "column_id": "column-system-design",
+        "confirmed_at": "2026-08-10T12:00:00Z"
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "register-publisher",
+      "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "values": {
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
+      },
+      "dependsOn": [
+        "register-publisher"
+      ],
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-sd-01",
+        "title": "第 1 讲：业务建模起点"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    }
+  ]
+}

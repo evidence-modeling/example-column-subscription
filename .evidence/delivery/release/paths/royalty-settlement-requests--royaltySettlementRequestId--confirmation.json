@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_royalty-settlement_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1": {
-                "$ref": "../components/examples/route_read-from-request_royalty-settlement_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_cdee1a0c2fde.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_royalty-settlement.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_e72a972b5417.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -181,11 +171,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_royalty-settlement_monthly-author-royalty_settle-royalty_1_3bf22bea780a.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_royalty-settlement.json"
             }

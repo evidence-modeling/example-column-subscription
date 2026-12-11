@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_subscription_request_access_subscribe-and-open_open_1": {
-                "$ref": "../components/examples/route_read-from-contract_subscription_request_access_subscribe-and-open_open_1_8170af6ead0b.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_access.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_access_subscribe-and-open_open_1": {
-              "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_1_7c4c9bae8193.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -120,11 +110,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_access_subscribe-and-open_open_1": {
-                "$ref": "../components/examples/route_request_request_access_subscribe-and-open_open_1_eebae2b8ea10.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_access.json"
             }

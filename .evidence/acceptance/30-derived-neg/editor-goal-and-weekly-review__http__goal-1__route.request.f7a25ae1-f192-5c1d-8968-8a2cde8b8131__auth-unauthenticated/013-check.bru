@@ -13,7 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-asof: {{asOf_23}}
+  x-evidence-asof: {{asOf_27}}
 }
 
 body:json {
@@ -28,20 +28,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_134_12_1");
+  const value = bru.getVar("address_173_12_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:request-editorial-goal target");
   if (templated) {
-    const parameters = {"contractId":"capture_134_12_1"};
+    const parameters = {"contractId":"capture_173_12_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_134_12");
+  const base = bru.getVar("address_173_12");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

@@ -1,0 +1,16 @@
+{
+  "type": "journey",
+  "id": "journey-subscribe-third-party",
+  "title": "第三方代付订阅",
+  "rootStoryId": "subscribe-core",
+  "roleBindings": [
+    {
+      "slotStepRef": "subscribe-core#payment-proof-slot",
+      "providerStoryId": "third-party-pay",
+      "returnStepId": "transfer",
+      "inputBindings": {
+        "billing_request": "bill-1"
+      }
+    }
+  ]
+}

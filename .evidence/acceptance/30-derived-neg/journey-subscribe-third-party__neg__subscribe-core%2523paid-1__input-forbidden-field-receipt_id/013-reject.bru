@@ -1,0 +1,35 @@
+meta {
+  name: journey-subscribe-third-party__neg__subscribe-core%23paid-1__input-forbidden-field-receipt_id#reject
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_102_1_1}}/subscription-payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: ad265ca1-91b0-5b37-8a39-5c6107f27dd3
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "receipt_id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

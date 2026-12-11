@@ -1,0 +1,33 @@
+meta {
+  name: journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23instruct__auth-forbidden-role#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/payment-mandates/{{capture_79_4_1}}/transfer
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 2ab3eaa8-9965-5541-b1a1-bab842905ab8
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

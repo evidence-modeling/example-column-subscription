@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_authorization_subscribe-and-open_authorize-debit_1": {
-                "$ref": "../components/examples/route_read_request_authorization_subscribe-and-open_authorize-debit_1_1c301feffac5.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_authorization.json"
             }

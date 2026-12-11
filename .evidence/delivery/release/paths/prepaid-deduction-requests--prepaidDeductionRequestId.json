@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1": {
-                "$ref": "../components/examples/route_read_request_prepaid-deduction_subscribe-with-prepaid_deduct-1_1_502e337e335e.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_prepaid-deduction.json"
             }

@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_prepaid-deduction_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1": {
-                "$ref": "../components/examples/route_read-from-request_prepaid-deduction_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_edc20948facc.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_prepaid-deduction.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_8938c63fb88a.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -163,11 +153,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_prepaid-deduction_subscribe-with-prepaid_deducted-1_1_30760ddf0015.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_prepaid-deduction.json"
             }

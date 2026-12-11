@@ -1,0 +1,37 @@
+meta {
+  name: author-proposal-channel__neg__topic-proposal__input-forbidden-field-expired_at#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/topic-proposals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: db6fc3af-2923-59dd-8d9a-4f2f62b0586e
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "expired_at": "forged-value",
+    "target_chapters": 30,
+    "topic_title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

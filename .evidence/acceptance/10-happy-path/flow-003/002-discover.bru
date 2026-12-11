@@ -1,5 +1,5 @@
 meta {
-  name: editorial-manuscript-delivery#deliver-ch1-req#discover
+  name: subscribe-core#bill-1#discover
   type: http
   seq: 2
 }
@@ -13,14 +13,14 @@ get {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_4}}
+  x-evidence-asof: {{asOf_10}}
 }
 
 vars:post-response {
   address_6_2: req.getUrl()
-  address_6_2_1: res.body?._links?.["ev:request-manuscript-delivery"]
+  address_6_2_1: res.body?._links?.["ev:request-subscription-payment"]
 }
 
 assert {
@@ -71,27 +71,23 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:child-manuscript-deliveries", function () {
-    const value = res.body?._links?.["ev:child-manuscript-deliveries"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:child-royalty-settlements", function () {
-    const value = res.body?._links?.["ev:child-royalty-settlements"];
+  test("HAL link ev:party", function () {
+    const value = res.body?._links?.["ev:party"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("HAL link ev:subject", function () {
     const value = res.body?._links?.["ev:subject"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-manuscript-delivery", function () {
-    const value = res.body?._links?.["ev:request-manuscript-delivery"];
+  test("HAL link ev:request-subscription-payment", function () {
+    const value = res.body?._links?.["ev:request-subscription-payment"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-advance-payment is absent", function () {
-    expect(res.body?._links?.["ev:request-advance-payment"]).to.equal(undefined);
+  test("HAL link ev:request-access is absent", function () {
+    expect(res.body?._links?.["ev:request-access"]).to.equal(undefined);
   });
-  test("HAL link ev:request-royalty-settlement is absent", function () {
-    expect(res.body?._links?.["ev:request-royalty-settlement"]).to.equal(undefined);
+  test("HAL link ev:request-discontinuation-refund is absent", function () {
+    expect(res.body?._links?.["ev:request-discontinuation-refund"]).to.equal(undefined);
   });
 }
 

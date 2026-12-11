@@ -1,0 +1,114 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "id": "author-proposal-channel",
+  "title": "作者提交选题并审稿",
+  "steps": [
+    {
+      "id": "topic-proposal",
+      "sequence": 1,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-01T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "author-onboarding-and-royalty-topic-proposal",
+        "topic_title": "系统设计内功",
+        "target_chapters": 30,
+        "started_at": "2026-08-01T09:00:00Z",
+        "expired_at": "2026-08-08T09:00:00Z"
+      },
+      "narration": "选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。"
+    },
+    {
+      "id": "sample-draft",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "提交",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-03T09:00:00Z",
+      "basedOn": [
+        "topic-proposal"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-draft",
+        "outline_version": "v1",
+        "sample_chapter_count": 1,
+        "started_at": "2026-08-03T09:00:00Z",
+        "expired_at": "2026-08-10T09:00:00Z"
+      },
+      "narration": "选题提案作者围绕选题意向提交第1版《试写大纲与样稿》，此时累计试写样稿为1篇。"
+    },
+    {
+      "id": "sample-approved",
+      "sequence": 3,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "activity": "修订",
+      "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "asOf": "2026-08-05T09:00:00Z",
+      "basedOn": [
+        "topic-proposal",
+        "sample-draft"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-sample-approved",
+        "outline_version": "v2",
+        "sample_chapter_count": 3,
+        "started_at": "2026-08-05T09:00:00Z",
+        "expired_at": "2026-08-12T09:00:00Z"
+      },
+      "narration": "选题提案作者根据策划编辑建议打磨大纲并补充试写，提交第2版《试写大纲与样稿》，累计试写样稿达到3篇。这一版通过评审，结果记入《专栏立项评审凭证》。"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "register-publisher",
+      "workObjectRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "values": {
+        "id": "publisher-main",
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "register-column",
+      "workObjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "values": {
+        "id": "column-system-design",
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "published"
+      },
+      "dependsOn": [
+        "register-publisher"
+      ],
+      "pathParameters": {
+        "publisherId": {
+          "stepRef": "register-publisher",
+          "jsonpath": "$.id"
+        }
+      }
+    },
+    {
+      "id": "register-chapter",
+      "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "values": {
+        "id": "chapter-sd-01",
+        "title": "第 1 讲：业务建模起点"
+      },
+      "dependsOn": [
+        "register-column"
+      ],
+      "pathParameters": {
+        "columnId": {
+          "stepRef": "register-column",
+          "jsonpath": "$.id"
+        }
+      }
+    }
+  ]
+}

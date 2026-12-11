@@ -1,0 +1,41 @@
+meta {
+  name: journey-discontinued-refund__neg__reader-discontinued-refund%23request-refund__auth-forbidden-role#reject
+  type: http
+  seq: 35
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_143_1_1}}/discontinuation-refund
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_21}}
+}
+
+body:json {
+  {
+    "column_id": "column-system-design",
+    "payment_confirmation_id": "author-onboarding-and-royalty-paid-1",
+    "reason": "作者交稿超期触发专栏断更下架"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_143_15")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

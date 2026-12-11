@@ -1,5 +1,5 @@
 meta {
-  name: editor-goal-and-weekly-review#weekly-review-confirm#discover
+  name: author-contract-onboarding#request-advance#discover
   type: http
   seq: 22
 }
@@ -13,19 +13,18 @@ get {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 91489615-bde4-5900-a033-1d89eca8a587
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_28}}
+  x-evidence-asof: {{asOf_16}}
 }
 
 vars:post-response {
   address_6_22: req.getUrl()
-  address_6_22_1: res.body?._links?.["ev:confirm-weekly-review"]
+  address_6_22_1: res.body?._links?.["ev:request-advance-payment"]
 }
 
 assert {
   res.status: eq 200
-  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
@@ -34,7 +33,7 @@ script:pre-request {
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"weeklyReviewRequestId":"capture_6_21_1"};
+    const parameters = {"contractId":"capture_6_21_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
@@ -72,13 +71,32 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:contract", function () {
-    const value = res.body?._links?.["ev:contract"];
+  test("HAL link ev:child-manuscript-deliveries", function () {
+    const value = res.body?._links?.["ev:child-manuscript-deliveries"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:confirm-weekly-review", function () {
-    const value = res.body?._links?.["ev:confirm-weekly-review"];
+  test("HAL link ev:child-royalty-settlements", function () {
+    const value = res.body?._links?.["ev:child-royalty-settlements"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:proposal", function () {
+    const value = res.body?._links?.["ev:proposal"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-advance-payment", function () {
+    const value = res.body?._links?.["ev:request-advance-payment"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-royalty-settlement", function () {
+    const value = res.body?._links?.["ev:request-royalty-settlement"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-manuscript-delivery is absent", function () {
+    expect(res.body?._links?.["ev:request-manuscript-delivery"]).to.equal(undefined);
   });
 }
 

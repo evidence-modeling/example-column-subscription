@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_contract_payment-mandate_subscribe-and-open_mandate_1": {
-                "$ref": "../components/examples/route_read_contract_payment-mandate_subscribe-and-open_mandate_1_568af0873781.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/contract_payment-mandate.json"
             }

@@ -15,14 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_subscription_request_subscription-payment_subscribe-and-open_bill_1": {
-                "$ref": "../components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-and-open_bill_1_3245004e846e.json"
-              },
-              "route_read-from-contract_subscription_request_subscription-payment_subscribe-with-prepaid_bill-1_2": {
-                "$ref": "../components/examples/route_read-from-contract_subscription_request_subscription-payment_subscribe-with-prepaid_bill-1_2_0830c9171c50.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_subscription-payment.json"
             }
@@ -105,14 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
-              "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_1_18f050f23a05.json"
-            },
-            "route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2": {
-              "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2_751a3a2c5a62.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -126,14 +110,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_subscription-payment_subscribe-and-open_bill_1": {
-                "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-and-open_bill_1_36b5c9d17431.json"
-              },
-              "route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2": {
-                "$ref": "../components/examples/route_request_request_subscription-payment_subscribe-with-prepaid_bill-1_2_10a85ec2f45a.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_subscription-payment.json"
             }

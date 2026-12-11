@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf}}
+  x-evidence-asof: {{asOf_4}}
 }
 
 body:json {
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_36_1_1: res.body?.id
-  address_36_1: req.getUrl()
-  address_36_1_1: res.getHeader("location")
-  identity_36_1: res.body?.id
+  capture_38_1_1: res.body?.id
+  address_38_1: req.getUrl()
+  address_38_1_1: res.getHeader("location")
+  identity_38_1: res.body?.id
 }
 
 assert {

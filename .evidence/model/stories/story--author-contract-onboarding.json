@@ -1,0 +1,123 @@
+{
+  "type": "story",
+  "kind": "primary",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "id": "author-contract-onboarding",
+  "title": "作者签约、预付款与首章交付",
+  "steps": [
+    {
+      "id": "sign-author",
+      "sequence": 1,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "activity": "签署",
+      "workObjectRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "targetActorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "asOf": "2026-08-06T09:00:00Z",
+      "basedOn": [
+        "author-proposal-channel#sample-approved",
+        "author-proposal-channel#register-column"
+      ],
+      "pathParameters": {
+        "sampleManuscriptId": {
+          "stepRef": "author-proposal-channel#sample-approved",
+          "jsonpath": "$.id"
+        }
+      },
+      "values": {
+        "id": "author-onboarding-and-royalty-sign-author",
+        "column_id": "column-system-design",
+        "editorial_approval_id": "approval-sd-01",
+        "planned_chapters": 30,
+        "advance_minor": 1500,
+        "royalty_rate_bps": 3000,
+        "breach_penalty_minor": 10000,
+        "settlement_cycle_days": 30,
+        "signed_at": "2026-08-06T09:00:00Z"
+      },
+      "narration": "立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
+    },
+    {
+      "id": "request-advance",
+      "sequence": 2,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "提交",
+      "workObjectRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-06T10:00:00Z",
+      "basedOn": [
+        "sign-author"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-advance",
+        "amount_due_minor": 1500,
+        "started_at": "2026-08-06T10:00:00Z",
+        "expired_at": "2026-08-09T10:00:00Z"
+      },
+      "narration": "签约作者依协议向平台签约方提交《预付稿费申请》，应收预付款自动核算为15元。"
+    },
+    {
+      "id": "pay-advance",
+      "sequence": 3,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "出具",
+      "workObjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-06T12:00:00Z",
+      "basedOn": [
+        "request-advance"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-pay-advance",
+        "paid_minor": 1500,
+        "confirmed_at": "2026-08-06T12:00:00Z"
+      },
+      "narration": "平台签约方向签约作者支付15元预付稿费并出具《预付稿费支付凭证》，后续结算分成时须先抵扣该笔预付款。"
+    },
+    {
+      "id": "request-ch1",
+      "sequence": 4,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "activity": "发出",
+      "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "asOf": "2026-08-07T09:00:00Z",
+      "basedOn": [
+        "sign-author",
+        "author-proposal-channel#register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-request-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "started_at": "2026-08-07T09:00:00Z",
+        "expired_at": "2026-08-14T09:00:00Z"
+      },
+      "narration": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。"
+    },
+    {
+      "id": "deliver-ch1",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "activity": "出具",
+      "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "asOf": "2026-08-08T15:00:00Z",
+      "basedOn": [
+        "request-ch1",
+        "author-proposal-channel#register-chapter"
+      ],
+      "values": {
+        "id": "author-onboarding-and-royalty-deliver-ch1",
+        "chapter_id": "chapter-sd-01",
+        "chapter_index": 1,
+        "confirmed_at": "2026-08-08T15:00:00Z"
+      },
+      "narration": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。"
+    }
+  ],
+  "prerequisites": [
+    {
+      "storyId": "author-proposal-channel"
+    }
+  ]
+}

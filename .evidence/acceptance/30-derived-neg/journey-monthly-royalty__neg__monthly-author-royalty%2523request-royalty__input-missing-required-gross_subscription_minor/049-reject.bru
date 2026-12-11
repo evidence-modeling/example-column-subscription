@@ -1,0 +1,36 @@
+meta {
+  name: journey-monthly-royalty__neg__monthly-author-royalty%23request-royalty__input-missing-required-gross_subscription_minor#reject
+  type: http
+  seq: 49
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_158_37_1}}/royalty-settlements
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 0a3d30d1-8b0d-5947-827e-087e487c0003
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_24}}
+}
+
+body:json {
+  {
+    "period_end": "2026-08-31T23:59:59Z",
+    "period_start": "2026-08-01T00:00:00Z"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -15,14 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_contract_subscription_subscribe-and-open_subscribe_1": {
-                "$ref": "../components/examples/route_read_contract_subscription_subscribe-and-open_subscribe_1_deb0d1d7413e.json"
-              },
-              "route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2": {
-                "$ref": "../components/examples/route_read_contract_subscription_subscribe-with-prepaid_subscribe-1_2_02926e97b91e.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/contract_subscription.json"
             }

@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "openRfpTopicProposal",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "author-onboarding",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowId": "author-proposal-channel",
+    "flowFolder": "00-smoke/flow-001",
     "stepSeq": 1,
-    "stepRef": "author-onboarding#topic-proposal",
-    "bruFile": "10-happy-path/flow-001/001-topic-proposal.bru",
+    "stepRef": "author-proposal-channel#topic-proposal",
+    "bruFile": "00-smoke/flow-001/001-topic-proposal.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,55 +108,55 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-topic-proposal.bru"
+      "00-smoke/flow-001/001-topic-proposal.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-topic-proposal.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "author-onboarding__neg__topic-proposal__auth-forbidden-role",
-        "folder": "30-derived-neg/author-onboarding__neg__topic-proposal__auth-forbidden-role",
+        "id": "author-proposal-channel__neg__topic-proposal__auth-forbidden-role",
+        "folder": "30-derived-neg/author-proposal-channel__neg__topic-proposal__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#topic-proposal",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#topic-proposal",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__topic-proposal__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "author-onboarding__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated",
-        "folder": "30-derived-neg/author-onboarding__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated",
+        "id": "author-proposal-channel__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated",
+        "folder": "30-derived-neg/author-proposal-channel__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#topic-proposal",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#topic-proposal",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "author-onboarding__neg__topic-proposal__input-missing-required-target_chapters",
-        "folder": "30-derived-neg/author-onboarding__neg__topic-proposal__input-missing-required-target_chapters",
+        "id": "author-proposal-channel__neg__topic-proposal__input-missing-required-target_chapters",
+        "folder": "30-derived-neg/author-proposal-channel__neg__topic-proposal__input-missing-required-target_chapters",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "target_chapters",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#topic-proposal",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#topic-proposal",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__topic-proposal__input-missing-required-target_chapters --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__input-missing-required-target_chapters --env test --bail)"
       },
       {
-        "id": "author-onboarding__neg__topic-proposal__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/author-onboarding__neg__topic-proposal__input-forbidden-field-expired_at",
+        "id": "author-proposal-channel__neg__topic-proposal__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/author-proposal-channel__neg__topic-proposal__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#topic-proposal",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#topic-proposal",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__topic-proposal__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

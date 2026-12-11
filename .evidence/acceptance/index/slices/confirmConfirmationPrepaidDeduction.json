@@ -7,10 +7,10 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "subscribe-with-prepaid",
+    "flowId": "journey-subscribe-prepaid",
     "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 12,
-    "stepRef": "subscribe-with-prepaid#deducted-1",
+    "stepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
     "bruFile": "10-happy-path/flow-002/012-deducted-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
@@ -124,64 +124,64 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-open-account.bru",
+      "10-happy-path/flow-002/001-subscribe-1.bru",
       "10-happy-path/flow-002/002-discover.bru",
-      "10-happy-path/flow-002/003-request-funding.bru",
-      "10-happy-path/flow-002/004-discover.bru",
-      "10-happy-path/flow-002/005-confirm-funding.bru",
+      "10-happy-path/flow-002/003-bill-1.bru",
+      "10-happy-path/flow-002/004-open-account.bru",
+      "10-happy-path/flow-002/005-discover.bru",
       "10-happy-path/flow-002/006-request-funding.bru",
-      "10-happy-path/flow-002/007-subscribe-1.bru",
-      "10-happy-path/flow-002/008-discover.bru",
-      "10-happy-path/flow-002/009-bill-1.bru",
+      "10-happy-path/flow-002/007-discover.bru",
+      "10-happy-path/flow-002/008-confirm-funding.bru",
+      "10-happy-path/flow-002/009-request-funding.bru",
       "10-happy-path/flow-002/010-deduct-1.bru",
       "10-happy-path/flow-002/011-discover.bru",
       "10-happy-path/flow-002/012-deducted-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-open-account.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-request-funding.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-confirm-funding.bru 10-happy-path/flow-002/006-request-funding.bru 10-happy-path/flow-002/007-subscribe-1.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-bill-1.bru 10-happy-path/flow-002/010-deduct-1.bru 10-happy-path/flow-002/011-discover.bru 10-happy-path/flow-002/012-deducted-1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe-1.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-bill-1.bru 10-happy-path/flow-002/004-open-account.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-request-funding.bru 10-happy-path/flow-002/007-discover.bru 10-happy-path/flow-002/008-confirm-funding.bru 10-happy-path/flow-002/009-request-funding.bru 10-happy-path/flow-002/010-deduct-1.bru 10-happy-path/flow-002/011-discover.bru 10-happy-path/flow-002/012-deducted-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "subscribe-with-prepaid__neg__deducted-1__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deducted-1__auth-forbidden-role",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deducted-1__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#deducted-1",
+        "sourceFlowId": "journey-subscribe-prepaid",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
         "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deducted-1__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-with-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated",
-        "folder": "30-derived-neg/subscribe-with-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated",
+        "id": "journey-subscribe-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#deducted-1",
+        "sourceFlowId": "journey-subscribe-prepaid",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
         "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "subscribe-with-prepaid__neg__deducted-1__input-forbidden-field-bill_id",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deducted-1__input-forbidden-field-bill_id",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deducted-1__input-forbidden-field-bill_id",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__input-forbidden-field-bill_id",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "bill_id",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#deducted-1",
+        "sourceFlowId": "journey-subscribe-prepaid",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
         "stepCount": 12,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deducted-1__input-forbidden-field-bill_id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__input-forbidden-field-bill_id --env test --bail)"
       },
       {
-        "id": "subscribe-with-prepaid__neg__deducted-1__state-duplicate-singleton",
-        "folder": "30-derived-neg/subscribe-with-prepaid__neg__deducted-1__state-duplicate-singleton",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deducted-1__state-duplicate-singleton",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "61987c58-6813-585f-ab09-e5cff42129f3",
-        "sourceFlowId": "subscribe-with-prepaid",
-        "sourceStepRef": "subscribe-with-prepaid#deducted-1",
+        "sourceFlowId": "journey-subscribe-prepaid",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
         "stepCount": 13,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-with-prepaid__neg__deducted-1__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

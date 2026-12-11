@@ -23,7 +23,7 @@
     {
       "id": "insufficient-deduction",
       "title": "扣款金额超过账户余额",
-      "storyId": "subscribe-with-prepaid",
+      "storyId": "journey-subscribe-prepaid",
       "atStepId": "deduct-1",
       "expectedStatus": 422,
       "inputs": {

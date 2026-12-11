@@ -1,0 +1,40 @@
+meta {
+  name: journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deduct-1__auth-forbidden-role#reject
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/prepaid-accounts/{{capture_84_4_1}}/prepaid-deductions
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b6dce689-1812-5587-91fb-5e8f6539b7e1
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "bill_id": "author-onboarding-and-royalty-bill-1",
+    "deduct_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_84_3")], ["deduct_minor", JSON.parse("3900")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

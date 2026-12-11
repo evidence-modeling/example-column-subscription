@@ -1,32 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/royalty-settlement-requests/{royaltySettlementRequestId}",
-          "templated": true
-        }
-      },
-      "advance_offset_minor": 1500,
-      "expired_at": "2026-09-08T09:00:00Z",
-      "gross_royalty_minor": 2340,
-      "gross_subscription_minor": 7800,
-      "id": "author-onboarding-and-royalty-request-royalty",
-      "net_payout_minor": 840,
-      "period_end": "2026-08-31T23:59:59Z",
-      "period_start": "2026-08-01T00:00:00Z",
-      "started_at": "2026-09-01T09:00:00Z"
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

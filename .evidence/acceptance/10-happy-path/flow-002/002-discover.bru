@@ -1,5 +1,5 @@
 meta {
-  name: fund-prepaid-account#request-funding#discover
+  name: subscribe-core#bill-1#discover
   type: http
   seq: 2
 }
@@ -13,14 +13,14 @@ get {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: b6dce689-1812-5587-91fb-5e8f6539b7e1
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf}}
+  x-evidence-asof: {{asOf_10}}
 }
 
 vars:post-response {
   address_5_2: req.getUrl()
-  address_5_2_1: res.body?._links?.["ev:request-prepaid-funding"]
+  address_5_2_1: res.body?._links?.["ev:request-subscription-payment"]
 }
 
 assert {
@@ -71,16 +71,23 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:child-prepaid-deductions", function () {
-    const value = res.body?._links?.["ev:child-prepaid-deductions"];
+  test("HAL link ev:party", function () {
+    const value = res.body?._links?.["ev:party"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-prepaid-funding", function () {
-    const value = res.body?._links?.["ev:request-prepaid-funding"];
+  test("HAL link ev:subject", function () {
+    const value = res.body?._links?.["ev:subject"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:request-prepaid-deduction is absent", function () {
-    expect(res.body?._links?.["ev:request-prepaid-deduction"]).to.equal(undefined);
+  test("HAL link ev:request-subscription-payment", function () {
+    const value = res.body?._links?.["ev:request-subscription-payment"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-access is absent", function () {
+    expect(res.body?._links?.["ev:request-access"]).to.equal(undefined);
+  });
+  test("HAL link ev:request-discontinuation-refund is absent", function () {
+    expect(res.body?._links?.["ev:request-discontinuation-refund"]).to.equal(undefined);
   });
 }
 

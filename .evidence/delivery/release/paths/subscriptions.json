@@ -5,14 +5,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-              "$ref": "../components/examples/route_sign_contract_subscription_subscribe-and-open_subscribe_1_807a1f1afed0.json"
-            },
-            "route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2": {
-              "$ref": "../components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2_1fa179297fe5.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -49,14 +41,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_sign_contract_subscription_subscribe-and-open_subscribe_1": {
-                "$ref": "../components/examples/route_sign_contract_subscription_subscribe-and-open_subscribe_1_8083e5e66025.json"
-              },
-              "route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2": {
-                "$ref": "../components/examples/route_sign_contract_subscription_subscribe-with-prepaid_subscribe-1_2_c819b490eb8d.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/contract_subscription.json"
             }

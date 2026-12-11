@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationAccess",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestAccess"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-003",
+    "flowId": "journey-subscribe-third-party",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 17,
-    "stepRef": "subscribe-and-open#grant",
-    "bruFile": "00-smoke/flow-003/017-grant.bru",
+    "stepRef": "subscribe-core#grant",
+    "bruFile": "10-happy-path/flow-001/017-grant.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,71 +108,71 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-discover.bru",
-      "00-smoke/flow-003/003-bill.bru",
-      "00-smoke/flow-003/004-mandate.bru",
-      "00-smoke/flow-003/005-discover.bru",
-      "00-smoke/flow-003/006-authorize-debit.bru",
-      "00-smoke/flow-003/007-discover.bru",
-      "00-smoke/flow-003/008-authorize.bru",
-      "00-smoke/flow-003/009-instruct.bru",
-      "00-smoke/flow-003/010-discover.bru",
-      "00-smoke/flow-003/011-transfer.bru",
-      "00-smoke/flow-003/012-discover.bru",
-      "00-smoke/flow-003/013-post.bru",
-      "00-smoke/flow-003/014-bill.bru",
-      "00-smoke/flow-003/015-open.bru",
-      "00-smoke/flow-003/016-discover.bru",
-      "00-smoke/flow-003/017-grant.bru"
+      "10-happy-path/flow-001/001-subscribe-1.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-bill-1.bru",
+      "10-happy-path/flow-001/004-mandate.bru",
+      "10-happy-path/flow-001/005-discover.bru",
+      "10-happy-path/flow-001/006-authorize-debit.bru",
+      "10-happy-path/flow-001/007-discover.bru",
+      "10-happy-path/flow-001/008-authorize.bru",
+      "10-happy-path/flow-001/009-instruct.bru",
+      "10-happy-path/flow-001/010-discover.bru",
+      "10-happy-path/flow-001/011-transfer.bru",
+      "10-happy-path/flow-001/012-discover.bru",
+      "10-happy-path/flow-001/013-paid-1.bru",
+      "10-happy-path/flow-001/014-bill-1.bru",
+      "10-happy-path/flow-001/015-open.bru",
+      "10-happy-path/flow-001/016-discover.bru",
+      "10-happy-path/flow-001/017-grant.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru 00-smoke/flow-003/005-discover.bru 00-smoke/flow-003/006-authorize-debit.bru 00-smoke/flow-003/007-discover.bru 00-smoke/flow-003/008-authorize.bru 00-smoke/flow-003/009-instruct.bru 00-smoke/flow-003/010-discover.bru 00-smoke/flow-003/011-transfer.bru 00-smoke/flow-003/012-discover.bru 00-smoke/flow-003/013-post.bru 00-smoke/flow-003/014-bill.bru 00-smoke/flow-003/015-open.bru 00-smoke/flow-003/016-discover.bru 00-smoke/flow-003/017-grant.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-subscribe-1.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-bill-1.bru 10-happy-path/flow-001/004-mandate.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-authorize-debit.bru 10-happy-path/flow-001/007-discover.bru 10-happy-path/flow-001/008-authorize.bru 10-happy-path/flow-001/009-instruct.bru 10-happy-path/flow-001/010-discover.bru 10-happy-path/flow-001/011-transfer.bru 10-happy-path/flow-001/012-discover.bru 10-happy-path/flow-001/013-paid-1.bru 10-happy-path/flow-001/014-bill-1.bru 10-happy-path/flow-001/015-open.bru 10-happy-path/flow-001/016-discover.bru 10-happy-path/flow-001/017-grant.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "subscribe-and-open__neg__grant__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-and-open__neg__grant__auth-forbidden-role",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23grant__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#grant",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#grant",
         "stepCount": 17,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
-        "folder": "30-derived-neg/subscribe-and-open__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
+        "id": "journey-subscribe-third-party__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-third-party__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#grant",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#grant",
         "stepCount": 17,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__grant__route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__grant__input-forbidden-field-column_id",
-        "folder": "30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-column_id",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23grant__input-forbidden-field-column_id",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__input-forbidden-field-column_id",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "column_id",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#grant",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#grant",
         "stepCount": 17,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__input-forbidden-field-column_id --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__input-forbidden-field-column_id --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__grant__state-duplicate-singleton",
-        "folder": "30-derived-neg/subscribe-and-open__neg__grant__state-duplicate-singleton",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23grant__state-duplicate-singleton",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#grant",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#grant",
         "stepCount": 18,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__grant__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523grant__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

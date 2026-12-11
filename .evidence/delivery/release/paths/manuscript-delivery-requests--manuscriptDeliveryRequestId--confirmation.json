@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1": {
-                "$ref": "../components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_124fa93da309.json"
+              "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1": {
+                "$ref": "../components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1_8541991ac0f7.json"
               },
               "route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2": {
                 "$ref": "../components/examples/route_read-from-request_manuscript-delivery_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_e5bcd6a209d9.json"
@@ -152,8 +152,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1c7141a35edf.json"
+            "route_confirm_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1_e8085d388dc1.json"
             },
             "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2": {
               "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_8784a18de0a9.json"
@@ -176,8 +176,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-onboarding_deliver-ch1_1_1a30a92ce67e.json"
+              "route_confirm_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_author-contract-onboarding_deliver-ch1_1_7934bb3a3798.json"
               },
               "route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2": {
                 "$ref": "../components/examples/route_confirm_confirmation_manuscript-delivery_editorial-manuscript-delivery_deliver-ch1_2_5ad5d54d76d3.json"

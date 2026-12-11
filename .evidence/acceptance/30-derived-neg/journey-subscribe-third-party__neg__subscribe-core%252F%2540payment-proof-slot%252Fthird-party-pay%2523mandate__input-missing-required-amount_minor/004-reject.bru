@@ -1,0 +1,39 @@
+meta {
+  name: journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__input-missing-required-amount_minor#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/payment-mandates
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: b1c1650b-95cb-5b0b-9baf-cec6c8bb1215
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "bill_id": "author-onboarding-and-royalty-bill-1"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_53_3")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

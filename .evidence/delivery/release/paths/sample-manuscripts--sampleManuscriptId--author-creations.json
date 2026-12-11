@@ -16,8 +16,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1": {
-                "$ref": "../components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_29be1cb5e070.json"
+              "route_read-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1": {
+                "$ref": "../components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1_6b5e36825125.json"
               },
               "route_read-from-proposal_sample-manuscript_contract_author-creation_editorial-manuscript-delivery_sign-author_2": {
                 "$ref": "../components/examples/route_read-from-proposal_sample-manuscript_contract_author-creation_editorial-manuscript-delivery_sign-author_2_51bfb14675af.json"
@@ -119,8 +119,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1": {
-              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_cee16a056ad9.json"
+            "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1_b1cf3e8ce144.json"
             }
           },
           "schema": {
@@ -224,8 +224,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1": {
-                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-onboarding_sign-author_1_d026312e63ba.json"
+              "route_sign-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_sample-manuscript_contract_author-creation_author-contract-onboarding_sign-author_1_006a5f17322b.json"
               }
             },
             "schema": {

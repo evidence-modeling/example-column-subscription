@@ -1,0 +1,16 @@
+{
+  "type": "journey",
+  "id": "journey-subscribe-prepaid",
+  "title": "预付账户订阅",
+  "rootStoryId": "subscribe-core",
+  "roleBindings": [
+    {
+      "slotStepRef": "subscribe-core#payment-proof-slot",
+      "providerStoryId": "prepaid-deduct",
+      "returnStepId": "deducted-1",
+      "inputBindings": {
+        "billing_request": "bill-1"
+      }
+    }
+  ]
+}

@@ -34,11 +34,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_list_proposal_sample-manuscript_author-onboarding_sample-approved_2": {
-                "$ref": "../components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-approved_2_067a1098c2cb.json"
+              "route_list_proposal_sample-manuscript_author-proposal-channel_sample-approved_2": {
+                "$ref": "../components/examples/route_list_proposal_sample-manuscript_author-proposal-channel_sample-approved_2_409367b68be2.json"
               },
-              "route_list_proposal_sample-manuscript_author-onboarding_sample-draft_1": {
-                "$ref": "../components/examples/route_list_proposal_sample-manuscript_author-onboarding_sample-draft_1_05b36b8ce321.json"
+              "route_list_proposal_sample-manuscript_author-proposal-channel_sample-draft_1": {
+                "$ref": "../components/examples/route_list_proposal_sample-manuscript_author-proposal-channel_sample-draft_1_8da717b27530.json"
               }
             },
             "schema": {
@@ -134,11 +134,11 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2": {
-              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_925d7f05c383.json"
+            "route_propose_proposal_sample-manuscript_author-proposal-channel_sample-approved_2": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-proposal-channel_sample-approved_2_81985bb9e047.json"
             },
-            "route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1": {
-              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_8d43a0b2ffe5.json"
+            "route_propose_proposal_sample-manuscript_author-proposal-channel_sample-draft_1": {
+              "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-proposal-channel_sample-draft_1_521a2d86a6da.json"
             }
           },
           "schema": {
@@ -178,11 +178,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2": {
-                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-approved_2_8a7ddf29a0dc.json"
+              "route_propose_proposal_sample-manuscript_author-proposal-channel_sample-approved_2": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-proposal-channel_sample-approved_2_f0e9c3cb5c09.json"
               },
-              "route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1": {
-                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-onboarding_sample-draft_1_455d042c6d9d.json"
+              "route_propose_proposal_sample-manuscript_author-proposal-channel_sample-draft_1": {
+                "$ref": "../components/examples/route_propose_proposal_sample-manuscript_author-proposal-channel_sample-draft_1_50bf9e65f9e7.json"
               }
             },
             "schema": {

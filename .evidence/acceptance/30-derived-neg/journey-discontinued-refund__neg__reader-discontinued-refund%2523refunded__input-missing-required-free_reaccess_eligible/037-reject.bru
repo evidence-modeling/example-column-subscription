@@ -1,0 +1,40 @@
+meta {
+  name: journey-discontinued-refund__neg__reader-discontinued-refund%23refunded__input-missing-required-free_reaccess_eligible#reject
+  type: http
+  seq: 37
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_151_1_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
+  x-evidence-actor: primary
+  x-evidence-asof: {{asOf_22}}
+}
+
+body:json {
+  {
+    "original_payment_id": "author-onboarding-and-royalty-paid-1",
+    "refunded_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.invalid"
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["original_payment_id", bru.getVar("identity_151_15")], ["refunded_minor", JSON.parse("3900")]]));
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

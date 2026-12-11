@@ -1,0 +1,39 @@
+{
+  "summary": "author-proposal-channel#register-publisher",
+  "value": {
+    "_embedded": {
+      "ev:publishers": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/publishers/{publisherId}",
+              "templated": true
+            }
+          },
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers"
+      }
+    },
+    "nextCursor": null
+  }
+}

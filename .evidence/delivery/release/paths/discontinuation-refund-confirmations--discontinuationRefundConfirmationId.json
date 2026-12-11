@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                "$ref": "../components/examples/route_read_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_a8694a8038bb.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_discontinuation-refund.json"
             }

@@ -1,0 +1,46 @@
+{
+  "description": "选题提案作者根据策划编辑建议打磨大纲并补充试写，提交第2版《试写大纲与样稿》，累计试写样稿达到3篇。这一版通过评审，结果记入《专栏立项评审凭证》。",
+  "summary": "author-proposal-channel#sample-approved",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contracts": [
+        {
+          "href": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+          "name": "contract.author-creation",
+          "templated": true
+        }
+      ],
+      "ev:downstream": [
+        {
+          "href": "/editorial-approvals/{editorialApprovalId}",
+          "name": "evidence.editorial-approval",
+          "templated": true
+        }
+      ],
+      "ev:rfp": {
+        "href": "/topic-proposals/{proposalId}",
+        "templated": true
+      },
+      "ev:sign-author-creation": {
+        "href": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+        "templated": true
+      },
+      "self": {
+        "href": "/sample-manuscripts/{sampleManuscriptId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-08-12T09:00:00Z",
+    "id": "author-onboarding-and-royalty-sample-approved",
+    "outline_version": "v2",
+    "sample_chapter_count": 3,
+    "started_at": "2026-08-05T09:00:00Z"
+  }
+}

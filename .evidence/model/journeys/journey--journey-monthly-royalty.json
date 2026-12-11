@@ -1,0 +1,16 @@
+{
+  "type": "journey",
+  "id": "journey-monthly-royalty",
+  "title": "订阅收入与月度稿酬结算",
+  "rootStoryId": "monthly-author-royalty",
+  "roleBindings": [
+    {
+      "slotStepRef": "subscribe-core#payment-proof-slot",
+      "providerStoryId": "prepaid-deduct",
+      "returnStepId": "deducted-1",
+      "inputBindings": {
+        "billing_request": "bill-1"
+      }
+    }
+  ]
+}

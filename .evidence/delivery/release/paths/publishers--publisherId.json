@@ -24,17 +24,11 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_party_publisher_author-onboarding_register-publisher_1": {
-                "$ref": "../components/examples/route_read_party_publisher_author-onboarding_register-publisher_1_8ee76d8cd122.json"
+              "route_read_party_publisher_author-proposal-channel_register-publisher_1": {
+                "$ref": "../components/examples/route_read_party_publisher_author-proposal-channel_register-publisher_1_d0fb9b30fd42.json"
               },
               "route_read_party_publisher_editorial-manuscript-delivery_register-publisher_2": {
                 "$ref": "../components/examples/route_read_party_publisher_editorial-manuscript-delivery_register-publisher_2_f0b5b7d1d532.json"
-              },
-              "route_read_party_publisher_subscribe-and-open_register-publisher_3": {
-                "$ref": "../components/examples/route_read_party_publisher_subscribe-and-open_register-publisher_3_e8525c2e6035.json"
-              },
-              "route_read_party_publisher_subscribe-with-prepaid_register-publisher_4": {
-                "$ref": "../components/examples/route_read_party_publisher_subscribe-with-prepaid_register-publisher_4_5fd8fb095b63.json"
               }
             },
             "schema": {

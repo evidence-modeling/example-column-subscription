@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_request_royalty-settlement_monthly-author-royalty_request-royalty_1": {
-                "$ref": "../components/examples/route_read_request_royalty-settlement_monthly-author-royalty_request-royalty_1_bfaba1eec877.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_royalty-settlement.json"
             }

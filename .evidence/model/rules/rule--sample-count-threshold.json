@@ -21,10 +21,13 @@
     {
       "id": "reject-insufficient-samples",
       "title": "仅有一篇有效样稿时拒绝签约",
-      "storyId": "author-onboarding",
+      "storyId": "author-contract-onboarding",
       "atStepId": "sign-author",
       "expectedStatus": 422,
-      "basedOn": ["sample-draft", "register-column"]
+      "basedOn": [
+        "author-proposal-channel#sample-draft",
+        "author-proposal-channel#register-column"
+      ]
     }
   ]
 }

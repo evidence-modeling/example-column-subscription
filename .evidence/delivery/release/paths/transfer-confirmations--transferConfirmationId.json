@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read_confirmation_transfer_subscribe-and-open_transfer_1": {
-                "$ref": "../components/examples/route_read_confirmation_transfer_subscribe-and-open_transfer_1_7a42eb5ccd40.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_transfer.json"
             }

@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf_5}}
 }
 
 body:json {
@@ -25,9 +25,9 @@ body:json {
 }
 
 vars:post-response {
-  address_71_5: req.getUrl()
-  address_71_5_1: res.getHeader("location")
-  identity_71_5: res.body?.id
+  address_69_5: req.getUrl()
+  address_69_5_1: res.getHeader("location")
+  identity_69_5: res.body?.id
 }
 
 assert {
@@ -37,20 +37,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_71_4_1");
+  const value = bru.getVar("address_69_4_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-prepaid-funding target");
   if (templated) {
-    const parameters = {"contractId":"capture_71_1_1"};
+    const parameters = {"contractId":"capture_69_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_71_4");
+  const base = bru.getVar("address_69_4");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

@@ -15,11 +15,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-contract_payment-mandate_request_authorization_subscribe-and-open_authorize-debit_1": {
-                "$ref": "../components/examples/route_read-from-contract_payment-mandate_request_authorization_subscribe-and-open_authorize-debit_1_455276feaba3.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_authorization.json"
             }
@@ -102,11 +97,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
-              "$ref": "../components/examples/route_request_request_authorization_subscribe-and-open_authorize-debit_1_54bafc653b3a.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {},
@@ -120,11 +110,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_request_request_authorization_subscribe-and-open_authorize-debit_1": {
-                "$ref": "../components/examples/route_request_request_authorization_subscribe-and-open_authorize-debit_1_9c2299ea89dd.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/request_authorization.json"
             }

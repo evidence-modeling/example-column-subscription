@@ -1,27 +1,6 @@
 {
   "additionalProperties": false,
   "description": "读取资源详情",
-  "examples": [
-    {
-      "_links": {
-        "curies": [
-          {
-            "href": "https://evidence.local/rels/{rel}",
-            "name": "ev",
-            "templated": true
-          }
-        ],
-        "self": {
-          "href": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
-          "templated": true
-        }
-      },
-      "bill_id": "author-onboarding-and-royalty-bill-1",
-      "confirmed_at": "2026-08-10T09:30:00Z",
-      "id": "author-onboarding-and-royalty-deducted-1",
-      "paid_minor": 3900
-    }
-  ],
   "properties": {
     "_links": {
       "$ref": "./HALLinks.json"

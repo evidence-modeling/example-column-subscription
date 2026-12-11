@@ -1,5 +1,5 @@
 meta {
-  name: author-onboarding#pay-advance#discover
+  name: sub2/@payment-proof-slot/fund-prepaid-account#request-funding#discover
   type: http
   seq: 24
 }
@@ -13,19 +13,18 @@ get {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 11f5265c-d1c6-566f-a963-c40e60f64626
+  x-evidence-role: b6dce689-1812-5587-91fb-5e8f6539b7e1
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_16}}
+  x-evidence-asof: {{asOf_4}}
 }
 
 vars:post-response {
   address_7_24: req.getUrl()
-  address_7_24_1: res.body?._links?.["ev:confirm-advance-payment"]
+  address_7_24_1: res.body?._links?.["ev:request-prepaid-funding"]
 }
 
 assert {
   res.status: eq 200
-  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
@@ -34,7 +33,7 @@ script:pre-request {
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"advancePaymentRequestId":"capture_7_23_1"};
+    const parameters = {"contractId":"capture_7_23_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
@@ -72,13 +71,16 @@ tests {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
   });
-  test("HAL link ev:contract", function () {
-    const value = res.body?._links?.["ev:contract"];
+  test("HAL link ev:child-prepaid-deductions", function () {
+    const value = res.body?._links?.["ev:child-prepaid-deductions"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:confirm-advance-payment", function () {
-    const value = res.body?._links?.["ev:confirm-advance-payment"];
+  test("HAL link ev:request-prepaid-funding", function () {
+    const value = res.body?._links?.["ev:request-prepaid-funding"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-prepaid-deduction is absent", function () {
+    expect(res.body?._links?.["ev:request-prepaid-deduction"]).to.equal(undefined);
   });
 }
 

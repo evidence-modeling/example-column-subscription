@@ -6,10 +6,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "editor-goal-and-weekly-review",
-    "flowFolder": "10-happy-path/flow-003",
+    "flowFolder": "10-happy-path/flow-006",
     "stepSeq": 12,
     "stepRef": "editor-goal-and-weekly-review#agree-performance",
-    "bruFile": "10-happy-path/flow-003/012-agree-performance.bru",
+    "bruFile": "10-happy-path/flow-006/012-agree-performance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -87,22 +87,22 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-003",
+    "flowFolder": "10-happy-path/flow-006",
     "prefixFiles": [
-      "10-happy-path/flow-003/001-sign-author.bru",
-      "10-happy-path/flow-003/002-discover.bru",
-      "10-happy-path/flow-003/003-deliver-ch1-req.bru",
-      "10-happy-path/flow-003/004-discover.bru",
-      "10-happy-path/flow-003/005-deliver-ch1.bru",
-      "10-happy-path/flow-003/006-deliver-ch1-req.bru",
-      "10-happy-path/flow-003/007-discover.bru",
-      "10-happy-path/flow-003/008-deliver-ch2-req.bru",
-      "10-happy-path/flow-003/009-discover.bru",
-      "10-happy-path/flow-003/010-deliver-ch2.bru",
-      "10-happy-path/flow-003/011-deliver-ch2-req.bru",
-      "10-happy-path/flow-003/012-agree-performance.bru"
+      "10-happy-path/flow-006/001-sign-author.bru",
+      "10-happy-path/flow-006/002-discover.bru",
+      "10-happy-path/flow-006/003-deliver-ch1-req.bru",
+      "10-happy-path/flow-006/004-discover.bru",
+      "10-happy-path/flow-006/005-deliver-ch1.bru",
+      "10-happy-path/flow-006/006-deliver-ch1-req.bru",
+      "10-happy-path/flow-006/007-discover.bru",
+      "10-happy-path/flow-006/008-deliver-ch2-req.bru",
+      "10-happy-path/flow-006/009-discover.bru",
+      "10-happy-path/flow-006/010-deliver-ch2.bru",
+      "10-happy-path/flow-006/011-deliver-ch2-req.bru",
+      "10-happy-path/flow-006/012-agree-performance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-sign-author.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-deliver-ch1-req.bru 10-happy-path/flow-003/004-discover.bru 10-happy-path/flow-003/005-deliver-ch1.bru 10-happy-path/flow-003/006-deliver-ch1-req.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-deliver-ch2-req.bru 10-happy-path/flow-003/009-discover.bru 10-happy-path/flow-003/010-deliver-ch2.bru 10-happy-path/flow-003/011-deliver-ch2-req.bru 10-happy-path/flow-003/012-agree-performance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-sign-author.bru 10-happy-path/flow-006/002-discover.bru 10-happy-path/flow-006/003-deliver-ch1-req.bru 10-happy-path/flow-006/004-discover.bru 10-happy-path/flow-006/005-deliver-ch1.bru 10-happy-path/flow-006/006-deliver-ch1-req.bru 10-happy-path/flow-006/007-discover.bru 10-happy-path/flow-006/008-deliver-ch2-req.bru 10-happy-path/flow-006/009-discover.bru 10-happy-path/flow-006/010-deliver-ch2.bru 10-happy-path/flow-006/011-deliver-ch2-req.bru 10-happy-path/flow-006/012-agree-performance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editor-goal-and-weekly-review__neg__agree-performance__auth-forbidden-role",

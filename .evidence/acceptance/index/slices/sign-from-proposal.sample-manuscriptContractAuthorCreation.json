@@ -7,11 +7,11 @@
   ],
   "dependsOnDomainSeeds": true,
   "introducedIn": {
-    "flowId": "author-onboarding",
-    "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 5,
-    "stepRef": "author-onboarding#sign-author",
-    "bruFile": "10-happy-path/flow-001/005-sign-author.bru",
+    "flowId": "journey-discontinued-refund",
+    "flowFolder": "10-happy-path/flow-003",
+    "stepSeq": 21,
+    "stepRef": "author-contract-onboarding#sign-author",
+    "bruFile": "10-happy-path/flow-003/021-sign-author.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -119,73 +119,90 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-topic-proposal.bru",
-      "10-happy-path/flow-001/002-sample-draft.bru",
-      "10-happy-path/flow-001/003-sample-approved.bru",
-      "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-sign-author.bru"
+      "10-happy-path/flow-003/001-subscribe-1.bru",
+      "10-happy-path/flow-003/002-discover.bru",
+      "10-happy-path/flow-003/003-bill-1.bru",
+      "10-happy-path/flow-003/004-open-account.bru",
+      "10-happy-path/flow-003/005-discover.bru",
+      "10-happy-path/flow-003/006-request-funding.bru",
+      "10-happy-path/flow-003/007-discover.bru",
+      "10-happy-path/flow-003/008-confirm-funding.bru",
+      "10-happy-path/flow-003/009-request-funding.bru",
+      "10-happy-path/flow-003/010-deduct-1.bru",
+      "10-happy-path/flow-003/011-discover.bru",
+      "10-happy-path/flow-003/012-deducted-1.bru",
+      "10-happy-path/flow-003/013-deduct-1.bru",
+      "10-happy-path/flow-003/014-discover.bru",
+      "10-happy-path/flow-003/015-paid-1.bru",
+      "10-happy-path/flow-003/016-bill-1.bru",
+      "10-happy-path/flow-003/017-topic-proposal.bru",
+      "10-happy-path/flow-003/018-sample-draft.bru",
+      "10-happy-path/flow-003/019-sample-approved.bru",
+      "10-happy-path/flow-003/020-discover.bru",
+      "10-happy-path/flow-003/021-sign-author.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-topic-proposal.bru 10-happy-path/flow-001/002-sample-draft.bru 10-happy-path/flow-001/003-sample-approved.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign-author.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-subscribe-1.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-bill-1.bru 10-happy-path/flow-003/004-open-account.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-request-funding.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-confirm-funding.bru 10-happy-path/flow-003/009-request-funding.bru 10-happy-path/flow-003/010-deduct-1.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-deducted-1.bru 10-happy-path/flow-003/013-deduct-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-paid-1.bru 10-happy-path/flow-003/016-bill-1.bru 10-happy-path/flow-003/017-topic-proposal.bru 10-happy-path/flow-003/018-sample-draft.bru 10-happy-path/flow-003/019-sample-approved.bru 10-happy-path/flow-003/020-discover.bru 10-happy-path/flow-003/021-sign-author.bru --env test --bail)",
     "inPlaceDerived": [
       {
+        "id": "journey-discontinued-refund__neg__author-contract-onboarding%23sign-author__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-contract-onboarding#sign-author",
+        "stepCount": 21,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "journey-discontinued-refund__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-discontinued-refund__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-contract-onboarding#sign-author",
+        "stepCount": 21,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "journey-discontinued-refund__neg__author-contract-onboarding%23sign-author__input-missing-required-advance_minor",
+        "folder": "30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__input-missing-required-advance_minor",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "advance_minor",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-contract-onboarding#sign-author",
+        "stepCount": 21,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__input-missing-required-advance_minor --env test --bail)"
+      },
+      {
+        "id": "journey-discontinued-refund__neg__author-contract-onboarding%23sign-author__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__input-forbidden-field-signed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "signed_at",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-contract-onboarding#sign-author",
+        "stepCount": 21,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523sign-author__input-forbidden-field-signed_at --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
         "id": "rule__rule.sample-count-threshold__reject-insufficient-samples",
-        "folder": "20-rule-counterexamples/flow-001",
+        "folder": "20-rule-counterexamples/flow-002",
         "origin": "rule_counterexample",
         "ruleRef": "rule.sample-count-threshold",
         "key": "reject-insufficient-samples",
         "title": "仅有一篇有效样稿时拒绝签约",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#sign-author",
+        "sourceFlowId": "author-contract-onboarding",
+        "sourceStepRef": "author-contract-onboarding#sign-author",
         "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-001 --env test --bail)"
-      },
-      {
-        "id": "author-onboarding__neg__sign-author__auth-forbidden-role",
-        "folder": "30-derived-neg/author-onboarding__neg__sign-author__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#sign-author",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sign-author__auth-forbidden-role --env test --bail)"
-      },
-      {
-        "id": "author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
-        "folder": "30-derived-neg/author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated",
-        "origin": "derived",
-        "rule": "auth.unauthenticated",
-        "key": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#sign-author",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__http__sign-author__route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802__auth-unauthenticated --env test --bail)"
-      },
-      {
-        "id": "author-onboarding__neg__sign-author__input-missing-required-advance_minor",
-        "folder": "30-derived-neg/author-onboarding__neg__sign-author__input-missing-required-advance_minor",
-        "origin": "derived",
-        "rule": "input.missing_required",
-        "key": "advance_minor",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#sign-author",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sign-author__input-missing-required-advance_minor --env test --bail)"
-      },
-      {
-        "id": "author-onboarding__neg__sign-author__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/author-onboarding__neg__sign-author__input-forbidden-field-signed_at",
-        "origin": "derived",
-        "rule": "input.forbidden_field",
-        "key": "signed_at",
-        "sourceFlowId": "author-onboarding",
-        "sourceStepRef": "author-onboarding#sign-author",
-        "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-onboarding__neg__sign-author__input-forbidden-field-signed_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-002 --env test --bail)"
       }
-    ],
-    "otherDerived": []
+    ]
   }
 }

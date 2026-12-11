@@ -8,10 +8,10 @@
   "dependsOnDomainSeeds": true,
   "introducedIn": {
     "flowId": "editorial-manuscript-delivery",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "stepSeq": 3,
     "stepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-    "bruFile": "00-smoke/flow-002/003-deliver-ch1-req.bru",
+    "bruFile": "00-smoke/flow-003/003-deliver-ch1-req.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -112,13 +112,13 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-002/001-sign-author.bru",
-      "00-smoke/flow-002/002-discover.bru",
-      "00-smoke/flow-002/003-deliver-ch1-req.bru"
+      "00-smoke/flow-003/001-sign-author.bru",
+      "00-smoke/flow-003/002-discover.bru",
+      "00-smoke/flow-003/003-deliver-ch1-req.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-sign-author.bru 00-smoke/flow-002/002-discover.bru 00-smoke/flow-002/003-deliver-ch1-req.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-deliver-ch1-req.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editorial-manuscript-delivery__neg__deliver-ch1-req__auth-forbidden-role",

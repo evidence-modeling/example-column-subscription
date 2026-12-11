@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "requestRequestSubscriptionPayment",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "signContractSubscription"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-003",
+    "flowId": "journey-subscribe-third-party",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 3,
-    "stepRef": "subscribe-and-open#bill",
-    "bruFile": "00-smoke/flow-003/003-bill.bru",
+    "stepRef": "subscribe-core#bill-1",
+    "bruFile": "10-happy-path/flow-001/003-bill-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -122,57 +122,57 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-discover.bru",
-      "00-smoke/flow-003/003-bill.bru"
+      "10-happy-path/flow-001/001-subscribe-1.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-bill-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-subscribe-1.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-bill-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "subscribe-and-open__neg__bill__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-and-open__neg__bill__auth-forbidden-role",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#bill",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__bill__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__http__bill__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
-        "folder": "30-derived-neg/subscribe-and-open__http__bill__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
+        "id": "journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#bill",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__bill__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__bill__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/subscribe-and-open__neg__bill__input-forbidden-field-expired_at",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#bill",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 3,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__bill__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__bill__state-duplicate-singleton",
-        "folder": "30-derived-neg/subscribe-and-open__neg__bill__state-duplicate-singleton",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__state-duplicate-singleton",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#bill",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__bill__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

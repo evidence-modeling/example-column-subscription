@@ -1,17 +1,17 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "signContractPaymentMandate",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "requestRequestSubscriptionPayment"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "subscribe-and-open",
-    "flowFolder": "00-smoke/flow-003",
+    "flowId": "journey-subscribe-third-party",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 4,
-    "stepRef": "subscribe-and-open#mandate",
-    "bruFile": "00-smoke/flow-003/004-mandate.bru",
+    "stepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
+    "bruFile": "10-happy-path/flow-001/004-mandate.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -89,58 +89,58 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-003/001-subscribe.bru",
-      "00-smoke/flow-003/002-discover.bru",
-      "00-smoke/flow-003/003-bill.bru",
-      "00-smoke/flow-003/004-mandate.bru"
+      "10-happy-path/flow-001/001-subscribe-1.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-bill-1.bru",
+      "10-happy-path/flow-001/004-mandate.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-subscribe.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-bill.bru 00-smoke/flow-003/004-mandate.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-subscribe-1.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-bill-1.bru 10-happy-path/flow-001/004-mandate.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "subscribe-and-open__neg__mandate__auth-forbidden-role",
-        "folder": "30-derived-neg/subscribe-and-open__neg__mandate__auth-forbidden-role",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "role.unauthorized",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#mandate",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
-        "folder": "30-derived-neg/subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
+        "id": "journey-subscribe-third-party__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-third-party__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#mandate",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__mandate__input-missing-required-amount_minor",
-        "folder": "30-derived-neg/subscribe-and-open__neg__mandate__input-missing-required-amount_minor",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__input-missing-required-amount_minor",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-missing-required-amount_minor",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "amount_minor",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#mandate",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__input-missing-required-amount_minor --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-missing-required-amount_minor --env test --bail)"
       },
       {
-        "id": "subscribe-and-open__neg__mandate__input-forbidden-field-signed_at",
-        "folder": "30-derived-neg/subscribe-and-open__neg__mandate__input-forbidden-field-signed_at",
+        "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__input-forbidden-field-signed_at",
+        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-forbidden-field-signed_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "signed_at",
-        "sourceFlowId": "subscribe-and-open",
-        "sourceStepRef": "subscribe-and-open#mandate",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
         "stepCount": 4,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/subscribe-and-open__neg__mandate__input-forbidden-field-signed_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-forbidden-field-signed_at --env test --bail)"
       }
     ],
     "otherDerived": []

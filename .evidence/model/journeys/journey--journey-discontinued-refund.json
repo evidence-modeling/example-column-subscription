@@ -1,0 +1,16 @@
+{
+  "type": "journey",
+  "id": "journey-discontinued-refund",
+  "title": "作者违约与读者退款",
+  "rootStoryId": "reader-discontinued-refund",
+  "roleBindings": [
+    {
+      "slotStepRef": "subscribe-core#payment-proof-slot",
+      "providerStoryId": "prepaid-deduct",
+      "returnStepId": "deducted-1",
+      "inputBindings": {
+        "billing_request": "bill-1"
+      }
+    }
+  ]
+}

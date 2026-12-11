@@ -1,0 +1,39 @@
+meta {
+  name: journey-subscribe-third-party__http__subscribe-1__route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/subscriptions
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "column_id": "column-system-design",
+    "price_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+tests {
+  test("HAL link ev:request-subscription-payment is absent", function () {
+    expect(res.body?._links?.["ev:request-subscription-payment"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

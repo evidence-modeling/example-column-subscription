@@ -23,11 +23,6 @@
       "200": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_read-from-request_discontinuation-refund_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                "$ref": "../components/examples/route_read-from-request_discontinuation-refund_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_d6258d98240c.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_discontinuation-refund.json"
             }
@@ -145,11 +140,6 @@
     "requestBody": {
       "content": {
         "application/json": {
-          "examples": {
-            "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-              "$ref": "../components/examples/route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_976a61142ab1.json"
-            }
-          },
           "schema": {
             "additionalProperties": false,
             "properties": {
@@ -191,11 +181,6 @@
       "201": {
         "content": {
           "application/hal+json": {
-            "examples": {
-              "route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1": {
-                "$ref": "../components/examples/route_confirm_confirmation_discontinuation-refund_column-discontinued-refund_refunded_1_9f4a94e7c7ea.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/confirmation_discontinuation-refund.json"
             }
