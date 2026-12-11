@@ -7898,7 +7898,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -7919,7 +7919,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -7934,7 +7934,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -7974,7 +7974,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -8029,7 +8029,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -8048,10 +8048,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -8066,9 +8066,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -8483,7 +8483,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -8509,10 +8509,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -8528,9 +8528,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -8567,7 +8567,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -8622,7 +8622,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -8641,7 +8641,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -8656,7 +8656,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -8693,7 +8693,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -8753,7 +8753,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -8809,7 +8809,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -8826,7 +8826,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -8843,7 +8843,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -8887,7 +8887,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -147745,7 +147745,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -147766,7 +147766,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -147781,7 +147781,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -147821,7 +147821,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -147876,7 +147876,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -147895,10 +147895,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -147913,9 +147913,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -148330,7 +148330,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -148356,10 +148356,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -148375,9 +148375,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -148414,7 +148414,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -148469,7 +148469,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -148488,7 +148488,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -148503,7 +148503,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -148540,7 +148540,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -148600,7 +148600,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -148656,7 +148656,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -148673,7 +148673,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -148690,7 +148690,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -148734,7 +148734,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -151059,7 +151059,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -151080,7 +151080,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -151095,7 +151095,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -151135,7 +151135,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -151190,7 +151190,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -151209,10 +151209,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -151227,9 +151227,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -151644,7 +151644,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -151670,10 +151670,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -151689,9 +151689,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -151728,7 +151728,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -151783,7 +151783,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -151802,7 +151802,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -151817,7 +151817,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -151854,7 +151854,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -151914,7 +151914,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -151970,7 +151970,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -151987,7 +151987,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -152004,7 +152004,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -152048,7 +152048,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -154369,7 +154369,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -154390,7 +154390,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -154405,7 +154405,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -154445,7 +154445,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -154500,7 +154500,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -154519,10 +154519,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -154537,9 +154537,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -154954,7 +154954,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -154980,10 +154980,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -154999,9 +154999,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -155038,7 +155038,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -155093,7 +155093,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -155112,7 +155112,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -155127,7 +155127,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -155164,7 +155164,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -155224,7 +155224,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -155280,7 +155280,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -155297,7 +155297,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -155314,7 +155314,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -155358,7 +155358,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -157682,7 +157682,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -157703,7 +157703,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -157718,7 +157718,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -157758,7 +157758,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -157813,7 +157813,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -157832,10 +157832,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -157850,9 +157850,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -158267,7 +158267,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -158293,10 +158293,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -158312,9 +158312,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -158351,7 +158351,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -158406,7 +158406,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -158425,7 +158425,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -158440,7 +158440,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -158477,7 +158477,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -158537,7 +158537,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -158593,7 +158593,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -158610,7 +158610,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -158627,7 +158627,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -158671,7 +158671,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -160997,7 +160997,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -161018,7 +161018,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -161033,7 +161033,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -161073,7 +161073,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -161128,7 +161128,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -161147,10 +161147,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -161165,9 +161165,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -161582,7 +161582,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -161608,10 +161608,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -161627,9 +161627,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -161666,7 +161666,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -161721,7 +161721,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -161740,7 +161740,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -161755,7 +161755,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -161792,7 +161792,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -161852,7 +161852,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -161908,7 +161908,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -161925,7 +161925,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -161942,7 +161942,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -161986,7 +161986,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -164392,7 +164392,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -164413,7 +164413,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -164428,7 +164428,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -164468,7 +164468,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -164523,7 +164523,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -164542,10 +164542,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -164560,9 +164560,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -164977,7 +164977,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -165003,10 +165003,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -165022,9 +165022,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -165061,7 +165061,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -165116,7 +165116,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -165135,7 +165135,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -165150,7 +165150,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -165187,7 +165187,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -165247,7 +165247,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -165303,7 +165303,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -165320,7 +165320,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -165337,7 +165337,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -165381,7 +165381,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -167859,7 +167859,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -167880,7 +167880,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -167895,7 +167895,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -167935,7 +167935,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -167990,7 +167990,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -168009,10 +168009,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -168027,9 +168027,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -168444,7 +168444,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -168470,10 +168470,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -168489,9 +168489,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -168528,7 +168528,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -168583,7 +168583,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -168602,7 +168602,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -168617,7 +168617,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -168654,7 +168654,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -168714,7 +168714,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -168770,7 +168770,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -168787,7 +168787,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -168804,7 +168804,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -168848,7 +168848,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -171319,7 +171319,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -171340,7 +171340,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -171355,7 +171355,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -171395,7 +171395,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -171450,7 +171450,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -171469,10 +171469,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -171487,9 +171487,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -171904,7 +171904,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -171930,10 +171930,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -171949,9 +171949,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -171988,7 +171988,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -172043,7 +172043,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -172062,7 +172062,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -172077,7 +172077,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -172114,7 +172114,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -172174,7 +172174,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -172230,7 +172230,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -172247,7 +172247,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -172264,7 +172264,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -172308,7 +172308,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -174784,7 +174784,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -174805,7 +174805,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -174820,7 +174820,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -174860,7 +174860,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -174915,7 +174915,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -174934,10 +174934,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -174952,9 +174952,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -175369,7 +175369,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -175395,10 +175395,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -175414,9 +175414,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -175453,7 +175453,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -175508,7 +175508,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -175527,7 +175527,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -175542,7 +175542,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -175579,7 +175579,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -175639,7 +175639,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -175695,7 +175695,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -175712,7 +175712,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -175729,7 +175729,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -175773,7 +175773,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -178252,7 +178252,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -178273,7 +178273,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -178288,7 +178288,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -178328,7 +178328,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -178383,7 +178383,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -178402,10 +178402,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -178420,9 +178420,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -178837,7 +178837,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -178863,10 +178863,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -178882,9 +178882,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -178921,7 +178921,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -178976,7 +178976,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -178995,7 +178995,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -179010,7 +179010,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -179047,7 +179047,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -179107,7 +179107,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -179163,7 +179163,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -179180,7 +179180,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -179197,7 +179197,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -179241,7 +179241,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -181768,7 +181768,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "requestBody": {
@@ -181789,7 +181789,7 @@
               "condition": "$response.body#/price_minor == 3900"
             },
             {
-              "condition": "$response.body#/signed_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/signed_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -181804,7 +181804,7 @@
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -181844,7 +181844,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -181899,7 +181899,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:00:00Z"
+              "value": "2026-08-12T09:00:00Z"
             }
           ],
           "dependsOn": [
@@ -181918,10 +181918,10 @@
               "condition": "$response.body#/amount_due_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:00:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:00:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:00:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:00:00Z\""
             }
           ],
           "outputs": {
@@ -181936,9 +181936,9 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -182353,7 +182353,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -182379,10 +182379,10 @@
               "condition": "$response.body#/deduct_minor == 3900"
             },
             {
-              "condition": "$response.body#/expired_at == \"2026-08-11T09:30:00Z\""
+              "condition": "$response.body#/expired_at == \"2026-08-13T09:30:00Z\""
             },
             {
-              "condition": "$response.body#/started_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/started_at == \"2026-08-12T09:30:00Z\""
             }
           ],
           "outputs": {
@@ -182398,9 +182398,9 @@
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "requiredLinkRels": [
               "self",
@@ -182437,7 +182437,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -182492,7 +182492,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -182511,7 +182511,7 @@
               "condition": "$response.body#/bill_id == \"story-73-75-62-32-23-62-69-6c-6c-2d-31\""
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T09:30:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T09:30:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -182526,7 +182526,7 @@
           "x-evidence-checks": {
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -182563,7 +182563,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T09:30:00Z"
+              "value": "2026-08-12T09:30:00Z"
             }
           ],
           "dependsOn": [
@@ -182623,7 +182623,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -182679,7 +182679,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [
@@ -182696,7 +182696,7 @@
               "condition": "$statusCode == 201"
             },
             {
-              "condition": "$response.body#/confirmed_at == \"2026-08-10T10:15:00Z\""
+              "condition": "$response.body#/confirmed_at == \"2026-08-12T10:15:00Z\""
             },
             {
               "condition": "$response.body#/paid_minor == 3900"
@@ -182713,7 +182713,7 @@
           },
           "x-evidence-checks": {
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -182757,7 +182757,7 @@
             {
               "name": "x-evidence-asof",
               "in": "header",
-              "value": "2026-08-10T10:15:00Z"
+              "value": "2026-08-12T10:15:00Z"
             }
           ],
           "dependsOn": [

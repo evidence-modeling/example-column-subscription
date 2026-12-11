@@ -1,5 +1,5 @@
 meta {
-  name: sub2/@payment-proof-slot/prepaid-deduct#deduct-1
+  name: 第二位订阅读者 · sub2/@payment-proof-slot/prepaid-deduct#deduct-1
   type: http
   seq: 29
 }
@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_14}}
+  x-evidence-asof: {{asOf_24}}
 }
 
 body:json {
@@ -35,8 +35,8 @@ vars:post-response {
 assert {
   res.status: eq 201
   res.body?.deduct_minor: eq 3900
-  res.body?.expired_at: eq "2026-08-11T09:30:00Z"
-  res.body?.started_at: eq "2026-08-10T09:30:00Z"
+  res.body?.expired_at: eq "2026-08-13T09:30:00Z"
+  res.body?.started_at: eq "2026-08-12T09:30:00Z"
 }
 
 script:pre-request {

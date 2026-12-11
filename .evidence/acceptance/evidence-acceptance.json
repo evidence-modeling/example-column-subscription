@@ -4821,6 +4821,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -4912,6 +4913,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -5227,6 +5229,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -5310,6 +5313,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -5446,6 +5450,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -5523,12 +5528,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -5545,6 +5550,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -5571,7 +5577,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -5616,12 +5622,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -5636,6 +5642,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -5926,13 +5933,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -5951,6 +5958,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -5977,7 +5985,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -6019,10 +6027,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -6034,6 +6042,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -6061,7 +6070,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -6108,7 +6117,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -6151,9 +6160,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -6170,6 +6179,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -6200,7 +6210,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -103046,6 +103056,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -103137,6 +103148,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -103452,6 +103464,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -103535,6 +103548,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -103671,6 +103685,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -103748,12 +103763,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -103770,6 +103785,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -103796,7 +103812,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -103841,12 +103857,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -103861,6 +103877,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -104151,13 +104168,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -104176,6 +104193,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -104202,7 +104220,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -104244,10 +104262,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -104259,6 +104277,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -104286,7 +104305,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -104333,7 +104352,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -104376,9 +104395,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -104395,6 +104414,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -104425,7 +104445,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -105356,6 +105376,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -105447,6 +105468,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -105762,6 +105784,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -105845,6 +105868,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -105981,6 +106005,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -106058,12 +106083,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -106080,6 +106105,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -106106,7 +106132,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -106151,12 +106177,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -106171,6 +106197,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -106461,13 +106488,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -106486,6 +106513,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -106512,7 +106540,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -106554,10 +106582,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -106569,6 +106597,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -106596,7 +106625,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -106643,7 +106672,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -106686,9 +106715,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -106705,6 +106734,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -106735,7 +106765,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -107669,6 +107699,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -107760,6 +107791,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -108075,6 +108107,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -108158,6 +108191,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -108294,6 +108328,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -108371,12 +108406,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -108393,6 +108428,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -108419,7 +108455,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -108464,12 +108500,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -108484,6 +108520,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -108774,13 +108811,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -108799,6 +108836,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -108825,7 +108863,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -108867,10 +108905,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -108882,6 +108920,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -108909,7 +108948,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -108956,7 +108995,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -108999,9 +109038,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -109018,6 +109057,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -109048,7 +109088,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -109978,6 +110018,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -110069,6 +110110,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -110384,6 +110426,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -110467,6 +110510,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -110603,6 +110647,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -110680,12 +110725,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -110702,6 +110747,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -110728,7 +110774,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -110773,12 +110819,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -110793,6 +110839,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -111083,13 +111130,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -111108,6 +111155,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -111134,7 +111182,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -111176,10 +111224,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -111191,6 +111239,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -111218,7 +111267,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -111265,7 +111314,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -111308,9 +111357,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -111327,6 +111376,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -111357,7 +111407,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -112289,6 +112339,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -112380,6 +112431,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -112695,6 +112747,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -112778,6 +112831,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -112914,6 +112968,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -112991,12 +113046,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -113013,6 +113068,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -113039,7 +113095,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -113084,12 +113140,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -113104,6 +113160,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -113394,13 +113451,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -113419,6 +113476,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -113445,7 +113503,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -113487,10 +113545,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -113502,6 +113560,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -113529,7 +113588,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -113576,7 +113635,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -113619,9 +113678,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -113638,6 +113697,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -113668,7 +113728,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -114656,6 +114716,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -114747,6 +114808,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -115062,6 +115124,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -115145,6 +115208,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -115281,6 +115345,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -115358,12 +115423,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -115380,6 +115445,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -115406,7 +115472,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -115451,12 +115517,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -115471,6 +115537,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -115761,13 +115828,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -115786,6 +115853,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -115812,7 +115880,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -115854,10 +115922,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -115869,6 +115937,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -115896,7 +115965,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -115943,7 +116012,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -115986,9 +116055,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -116005,6 +116074,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -116035,7 +116105,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -117061,6 +117131,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -117152,6 +117223,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -117467,6 +117539,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -117550,6 +117623,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -117686,6 +117760,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -117763,12 +117838,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -117785,6 +117860,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -117811,7 +117887,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -117856,12 +117932,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -117876,6 +117952,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -118166,13 +118243,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -118191,6 +118268,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -118217,7 +118295,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -118259,10 +118337,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -118274,6 +118352,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -118301,7 +118380,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -118348,7 +118427,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -118391,9 +118470,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -118410,6 +118489,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -118440,7 +118520,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -119466,6 +119546,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -119557,6 +119638,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -119872,6 +119954,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -119955,6 +120038,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -120091,6 +120175,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -120168,12 +120253,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -120190,6 +120275,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -120216,7 +120302,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -120261,12 +120347,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -120281,6 +120367,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -120571,13 +120658,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -120596,6 +120683,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -120622,7 +120710,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -120664,10 +120752,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -120679,6 +120767,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -120706,7 +120795,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -120753,7 +120842,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -120796,9 +120885,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -120815,6 +120904,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -120845,7 +120935,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -121869,6 +121959,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -121960,6 +122051,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -122275,6 +122367,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -122358,6 +122451,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -122494,6 +122588,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -122571,12 +122666,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -122593,6 +122688,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -122619,7 +122715,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -122664,12 +122760,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -122684,6 +122780,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -122974,13 +123071,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -122999,6 +123096,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -123025,7 +123123,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -123067,10 +123165,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -123082,6 +123180,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -123109,7 +123208,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -123156,7 +123255,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -123199,9 +123298,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -123218,6 +123317,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -123248,7 +123348,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -124275,6 +124375,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -124366,6 +124467,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -124681,6 +124783,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -124764,6 +124867,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -124900,6 +125004,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -124977,12 +125082,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -124999,6 +125104,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -125025,7 +125131,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -125070,12 +125176,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -125090,6 +125196,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -125380,13 +125487,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -125405,6 +125512,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -125431,7 +125539,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -125473,10 +125581,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -125488,6 +125596,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -125515,7 +125624,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -125562,7 +125671,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -125605,9 +125714,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -125624,6 +125733,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -125654,7 +125764,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -126724,6 +126834,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -126815,6 +126926,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#bill-1#discover",
               "kind": "follow-hal",
@@ -127130,6 +127242,7 @@
               "bill_id": "story-73-75-62-31-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -127213,6 +127326,7 @@
             ],
             "generatedId": "story-73-75-62-31-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -127349,6 +127463,7 @@
             ],
             "generatedId": "story-73-75-62-31-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第一位订阅读者",
             "navigation": {
               "fromStepRef": "sub1#paid-1#discover",
               "kind": "follow-hal",
@@ -127426,12 +127541,12 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"column_id\"]": "column-system-design",
               "$[\"id\"]": "story-73-75-62-32-23-73-75-62-73-63-72-69-62-65-2d-31",
               "$[\"price_minor\"]": 3900,
-              "$[\"signed_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"signed_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_20_0": "$.id"
@@ -127448,6 +127563,7 @@
               "column_id": "column-system-design",
               "price_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "kind": "entry",
               "path": "/subscriptions"
@@ -127474,7 +127590,7 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {},
             "captures": {},
             "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
@@ -127519,12 +127635,12 @@
           },
           {
             "actingRoleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-            "asOf": "2026-08-10T09:00:00Z",
+            "asOf": "2026-08-12T09:00:00Z",
             "assertions": {
               "$[\"amount_due_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:00:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:00:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:00:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:00:00Z"
             },
             "captures": {
               "capture_22_0": "$.id"
@@ -127539,6 +127655,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#bill-1#discover",
               "kind": "follow-hal",
@@ -127829,13 +127946,13 @@
           },
           {
             "actingRoleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "$[\"deduct_minor\"]": 3900,
-              "$[\"expired_at\"]": "2026-08-11T09:30:00Z",
+              "$[\"expired_at\"]": "2026-08-13T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-2d-31",
-              "$[\"started_at\"]": "2026-08-10T09:30:00Z"
+              "$[\"started_at\"]": "2026-08-12T09:30:00Z"
             },
             "captures": {
               "capture_29_0": "$.id"
@@ -127854,6 +127971,7 @@
               "bill_id": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
               "deduct_minor": 3900
             },
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/fund-prepaid-account#open-account",
               "kind": "follow-hal",
@@ -127880,7 +127998,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -127922,10 +128040,10 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$[\"bill_id\"]": "story-73-75-62-32-23-62-69-6c-6c-2d-31",
-              "$[\"confirmed_at\"]": "2026-08-10T09:30:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T09:30:00Z",
               "$[\"id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
               "$[\"paid_minor\"]": 3900
             },
@@ -127937,6 +128055,7 @@
             ],
             "generatedId": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2/@payment-proof-slot/prepaid-deduct#deducted-1#discover",
               "kind": "follow-hal",
@@ -127964,7 +128083,7 @@
           },
           {
             "actingRoleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
-            "asOf": "2026-08-10T09:30:00Z",
+            "asOf": "2026-08-12T09:30:00Z",
             "assertions": {
               "$.requestState": "completed"
             },
@@ -128011,7 +128130,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "open"
             },
@@ -128054,9 +128173,9 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
-              "$[\"confirmed_at\"]": "2026-08-10T10:15:00Z",
+              "$[\"confirmed_at\"]": "2026-08-12T10:15:00Z",
               "$[\"id\"]": "story-73-75-62-32-23-70-61-69-64-2d-31",
               "$[\"paid_minor\"]": 3900,
               "$[\"receipt_id\"]": "story-73-75-62-32-2f-40-70-61-79-6d-65-6e-74-2d-70-72-6f-6f-66-2d-73-6c-6f-74-2f-70-72-65-70-61-69-64-2d-64-65-64-75-63-74-23-64-65-64-75-63-74-65-64-2d-31"
@@ -128073,6 +128192,7 @@
             ],
             "generatedId": "story-73-75-62-32-23-70-61-69-64-2d-31",
             "inputs": {},
+            "instanceLabel": "第二位订阅读者",
             "navigation": {
               "fromStepRef": "sub2#paid-1#discover",
               "kind": "follow-hal",
@@ -128103,7 +128223,7 @@
           },
           {
             "actingRoleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-            "asOf": "2026-08-10T10:15:00Z",
+            "asOf": "2026-08-12T10:15:00Z",
             "assertions": {
               "$.requestState": "completed"
             },

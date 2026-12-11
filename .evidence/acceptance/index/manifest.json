@@ -14,7 +14,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:b0ff97c2c418d5a98a9d8f41c892f9c50f142ca269e6a6fa7dd0f02f1d416632",
+    "digest": "sha256:4e9359b6c8fb20cdca2806aa22e5afbfe81683eae6c950a5eb16e3664755078e",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -522,7 +522,7 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:22f07c4c42c1b05220e0d49c96b68a8f61a3dce00a0ba0d80d0ee1ceaf3af245",
+      "digest": "sha256:5e02856d86e1d68c2c954f30e8c9e2d0cc8fd5220de6fdb5aa535634123faa85",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -536,7 +536,7 @@
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5e66e64ccf4832372f50dc74b098c5b4d254584bf86c6e9c9bdc8c4de373bfbe",
+      "digest": "sha256:f7c5b43d07d776cbf3ec199ad9599438d56a9cb0ab2a50c01f12e07fcb2274f2",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
@@ -550,7 +550,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:7dab578004d80645d5e6cfd2a1f196a0f6e309043561c55832fe83926cac8d97",
+      "digest": "sha256:5248e6bfef7a568a54e355e64669211fceb76a35951e256784a9ecb16f0bc27e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
@@ -592,7 +592,7 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:44674a4913608f4e273570c87711e7ebf5f928ba76d70c830b2332c907bcf16a",
+      "digest": "sha256:12c4cf84d2db992f08f3da3a226fec1d1507ce4bb397658ef88b454038a577f3",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -607,7 +607,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:3a35cddf68239641823c52d8ce6fbb8da82bf5e6979b726704967aa2ac74c3df",
+      "digest": "sha256:2b6bcaecb6d99a2b9da7a7b5b170e4ba947bf2aa4c1fbde7753181917a76a4e0",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -636,7 +636,7 @@
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5f4e2293feadf9b9fcb4317d976f5885a1c213279a0ac7ed4f2f9a7eabea6bd4",
+      "digest": "sha256:14ea963be094fac18f8d51bcebcef73543d83b94a6fb538c5d553c8010faaba8",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
@@ -734,7 +734,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:bf7acb7de41ba2c27e8bc1d90c3d5822a456255a4222ff0da377db014158cdde",
+      "digest": "sha256:797d8080326a114de2e1ae676e6eaf2d96e4abbb6766fc192377c01b6fc2f1ae",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
@@ -794,7 +794,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a59cc9463a3ddaf5c277853e9b7119daa9e7565aa869c418a569cf112c4426d7",
+      "digest": "sha256:62a12043e8bed87c8f60fb70d7fb8b0433f95f3e3f86d2131a5fb5c6d7a7dffb",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -838,7 +838,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a2a00f6affae91f3d5359c0684b64fb510d5aeed605e003964b195968055a14f",
+      "digest": "sha256:b1a8a3fe2bcc3238c306ac2c5947ec21916d9733721dd28cea0cbec4b792d873",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
@@ -876,7 +876,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:71bbaf4effa6a3ee922c5ca400bfceb1f108357ef7592a75db23526042f061a7",
+      "digest": "sha256:0d2e6965cde985f3862e1ede5bf3acee60c00d4abbc1079e7fdf72314c7f7f94",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {

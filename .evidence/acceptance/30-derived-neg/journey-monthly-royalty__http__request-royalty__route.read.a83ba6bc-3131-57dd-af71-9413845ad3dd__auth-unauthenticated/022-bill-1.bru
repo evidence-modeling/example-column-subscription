@@ -1,5 +1,5 @@
 meta {
-  name: sub2#bill-1
+  name: 第二位订阅读者 · sub2#bill-1
   type: http
   seq: 22
 }
@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
   x-evidence-actor: primary
-  x-evidence-asof: {{asOf_10}}
+  x-evidence-asof: {{asOf_23}}
 }
 
 body:json {
@@ -32,8 +32,8 @@ vars:post-response {
 assert {
   res.status: eq 201
   res.body?.amount_due_minor: eq 3900
-  res.body?.expired_at: eq "2026-08-11T09:00:00Z"
-  res.body?.started_at: eq "2026-08-10T09:00:00Z"
+  res.body?.expired_at: eq "2026-08-13T09:00:00Z"
+  res.body?.started_at: eq "2026-08-12T09:00:00Z"
 }
 
 script:pre-request {
