@@ -13,16 +13,14 @@
       "workObjectRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-08-10T09:00:00Z",
-      "basedOn": [
-        "register-column"
-      ],
+      "basedOn": ["register-column"],
       "values": {
         "id": "author-onboarding-and-royalty-subscribe-1",
         "column_id": "column-system-design",
         "price_minor": 3900,
         "signed_at": "2026-08-10T09:00:00Z"
       },
-      "narration": "首位订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
+      "narration": "订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
     },
     {
       "id": "bill-1",
@@ -32,16 +30,14 @@
       "workObjectRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-08-10T09:00:00Z",
-      "basedOn": [
-        "subscribe-1"
-      ],
+      "basedOn": ["subscribe-1"],
       "values": {
         "id": "author-onboarding-and-royalty-bill-1",
         "amount_due_minor": 3900,
         "started_at": "2026-08-10T09:00:00Z",
         "expired_at": "2026-08-11T09:00:00Z"
       },
-      "narration": "内容提供方就首笔订阅发出39元的《订阅款申请》。"
+      "narration": "内容提供方就该笔订阅发出39元的《订阅款申请》。"
     },
     {
       "id": "payment-proof-slot",
@@ -50,9 +46,7 @@
       "activity": "取得",
       "workObjectRef": "797a9303-c00e-5ed3-a409-40b147f9393f",
       "asOf": "2026-08-10T10:15:00Z",
-      "basedOn": [
-        "bill-1"
-      ],
+      "basedOn": ["bill-1"],
       "values": {}
     },
     {
@@ -63,10 +57,7 @@
       "workObjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-08-10T10:15:00Z",
-      "basedOn": [
-        "bill-1",
-        "payment-proof-slot"
-      ],
+      "basedOn": ["bill-1", "payment-proof-slot"],
       "values": {
         "id": "author-onboarding-and-royalty-paid-1",
         "receipt_id": "author-onboarding-and-royalty-deducted-1",
@@ -82,9 +73,7 @@
       "workObjectRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
       "targetActorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
       "asOf": "2026-08-10T12:00:00Z",
-      "basedOn": [
-        "paid-1"
-      ],
+      "basedOn": ["paid-1"],
       "values": {
         "id": "subscribe-and-open-open",
         "started_at": "2026-08-10T12:00:00Z",
@@ -99,9 +88,7 @@
       "workObjectRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-08-10T12:00:00Z",
-      "basedOn": [
-        "open"
-      ],
+      "basedOn": ["open"],
       "values": {
         "id": "subscribe-and-open-grant",
         "column_id": "column-system-design",
@@ -127,9 +114,7 @@
         "planned_chapters": 30,
         "status": "published"
       },
-      "dependsOn": [
-        "register-publisher"
-      ],
+      "dependsOn": ["register-publisher"],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -144,9 +129,7 @@
         "id": "chapter-sd-01",
         "title": "第 1 讲：业务建模起点"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",

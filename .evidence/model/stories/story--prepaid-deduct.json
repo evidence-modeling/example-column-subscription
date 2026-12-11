@@ -25,7 +25,7 @@
         "started_at": "2026-08-10T09:30:00Z",
         "expired_at": "2026-08-11T09:30:00Z"
       },
-      "narration": "预付账户持有人提交首笔39元的《预付费扣款申请》。"
+      "narration": "预付账户持有人提交一笔39元的《预付费扣款申请》。"
     },
     {
       "id": "deducted-1",
@@ -35,16 +35,14 @@
       "workObjectRef": "61987c58-6813-585f-ab09-e5cff42129f3",
       "targetActorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
       "asOf": "2026-08-10T09:30:00Z",
-      "basedOn": [
-        "deduct-1"
-      ],
+      "basedOn": ["deduct-1"],
       "values": {
         "id": "author-onboarding-and-royalty-deducted-1",
         "bill_id": "author-onboarding-and-royalty-bill-1",
         "paid_minor": 3900,
         "confirmed_at": "2026-08-10T09:30:00Z"
       },
-      "narration": "预付账户发行方按首笔《预付费扣款申请》扣款39元，向预付账户持有人出具《预付费扣款凭证》。这份凭证作为该笔订阅付款的《订阅到账依据》。"
+      "narration": "预付账户发行方按《预付费扣款申请》扣款39元，向预付账户持有人出具《预付费扣款凭证》。这份凭证作为该笔订阅付款的《订阅到账依据》。"
     }
   ],
   "inputs": [
