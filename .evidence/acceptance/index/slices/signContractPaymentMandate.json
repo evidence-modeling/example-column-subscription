@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "journey-subscribe-third-party",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 4,
+    "stepSeq": 7,
     "stepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
-    "bruFile": "10-happy-path/flow-001/004-mandate.bru",
+    "bruFile": "10-happy-path/flow-001/007-mandate.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -91,12 +91,15 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-subscribe-1.bru",
-      "10-happy-path/flow-001/002-discover.bru",
-      "10-happy-path/flow-001/003-bill-1.bru",
-      "10-happy-path/flow-001/004-mandate.bru"
+      "10-happy-path/flow-001/001-register-publisher.bru",
+      "10-happy-path/flow-001/002-register-column.bru",
+      "10-happy-path/flow-001/003-register-chapter.bru",
+      "10-happy-path/flow-001/004-subscribe-1.bru",
+      "10-happy-path/flow-001/005-discover.bru",
+      "10-happy-path/flow-001/006-bill-1.bru",
+      "10-happy-path/flow-001/007-mandate.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-subscribe-1.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-bill-1.bru 10-happy-path/flow-001/004-mandate.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru 10-happy-path/flow-001/004-subscribe-1.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-bill-1.bru 10-happy-path/flow-001/007-mandate.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__auth-forbidden-role",
@@ -106,7 +109,7 @@
         "key": "role.unauthorized",
         "sourceFlowId": "journey-subscribe-third-party",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__auth-forbidden-role --env test --bail)"
       },
       {
@@ -117,7 +120,7 @@
         "key": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
         "sourceFlowId": "journey-subscribe-third-party",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__mandate__route.sign.33aba223-16cb-5551-95e3-9a7657fe9036__auth-unauthenticated --env test --bail)"
       },
       {
@@ -128,7 +131,7 @@
         "key": "amount_minor",
         "sourceFlowId": "journey-subscribe-third-party",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-missing-required-amount_minor --env test --bail)"
       },
       {
@@ -139,7 +142,7 @@
         "key": "signed_at",
         "sourceFlowId": "journey-subscribe-third-party",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#mandate",
-        "stepCount": 4,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%252F%2540payment-proof-slot%252Fthird-party-pay%2523mandate__input-forbidden-field-signed_at --env test --bail)"
       }
     ],

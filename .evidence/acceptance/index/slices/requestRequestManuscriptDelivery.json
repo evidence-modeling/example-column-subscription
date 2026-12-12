@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "editorial-manuscript-delivery",
     "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 3,
+    "stepSeq": 7,
     "stepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-    "bruFile": "00-smoke/flow-003/003-deliver-ch1-req.bru",
+    "bruFile": "00-smoke/flow-003/007-deliver-ch1-req.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -113,11 +113,15 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-003/001-sign-author.bru",
-      "00-smoke/flow-003/002-discover.bru",
-      "00-smoke/flow-003/003-deliver-ch1-req.bru"
+      "00-smoke/flow-003/001-register-publisher.bru",
+      "00-smoke/flow-003/002-register-column.bru",
+      "00-smoke/flow-003/003-register-chapter-01.bru",
+      "00-smoke/flow-003/004-register-chapter-02.bru",
+      "00-smoke/flow-003/005-sign-author.bru",
+      "00-smoke/flow-003/006-discover.bru",
+      "00-smoke/flow-003/007-deliver-ch1-req.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-sign-author.bru 00-smoke/flow-003/002-discover.bru 00-smoke/flow-003/003-deliver-ch1-req.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru 00-smoke/flow-003/004-register-chapter-02.bru 00-smoke/flow-003/005-sign-author.bru 00-smoke/flow-003/006-discover.bru 00-smoke/flow-003/007-deliver-ch1-req.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editorial-manuscript-delivery__neg__deliver-ch1-req__auth-forbidden-role",
@@ -127,7 +131,7 @@
         "key": "0a3d30d1-8b0d-5947-827e-087e487c0003",
         "sourceFlowId": "editorial-manuscript-delivery",
         "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-        "stepCount": 3,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1-req__auth-forbidden-role --env test --bail)"
       },
       {
@@ -138,7 +142,7 @@
         "key": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
         "sourceFlowId": "editorial-manuscript-delivery",
         "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-        "stepCount": 3,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__http__deliver-ch1-req__route.request.8e037162-f67a-523a-bef6-583816db1dea__auth-unauthenticated --env test --bail)"
       },
       {
@@ -149,7 +153,7 @@
         "key": "chapter_id",
         "sourceFlowId": "editorial-manuscript-delivery",
         "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-        "stepCount": 3,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1-req__input-missing-required-chapter_id --env test --bail)"
       },
       {
@@ -160,7 +164,7 @@
         "key": "expired_at",
         "sourceFlowId": "editorial-manuscript-delivery",
         "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-        "stepCount": 3,
+        "stepCount": 7,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1-req__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

@@ -1,0 +1,48 @@
+meta {
+  name: editorial-manuscript-delivery#register-chapter-01
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  capture_83_3_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "chapter-cn-01"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept","authorization"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("第 1 讲：容器编排核心");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

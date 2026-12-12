@@ -1,0 +1,50 @@
+meta {
+  name: editorial-manuscript-delivery#register-column
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+vars:post-response {
+  capture_59_2_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "column-cloud-native"
+  res.body?.planned_chapters: eq 24
+  res.body?.status: eq "published"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept","authorization"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("云原生工程实践");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

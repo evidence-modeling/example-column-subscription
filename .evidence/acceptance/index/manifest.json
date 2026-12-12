@@ -69,7 +69,7 @@
     "smoke": 3,
     "happy": 7,
     "rule_counterexample": 2,
-    "derived_negative": 181
+    "derived_negative": 193
   },
   "contract": {
     "readOnlyPaths": [
@@ -207,6 +207,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -216,6 +220,10 @@
         "routeId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId--chapters.json#/get"
+        },
+        "bruno": {
+          "reads": [],
+          "checks": []
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -227,6 +235,10 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns.json#/get"
         },
+        "bruno": {
+          "reads": [],
+          "checks": []
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -236,6 +248,101 @@
         "routeId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "author-proposal-channel",
+              "file": "00-smoke/flow-001/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-001/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-prepaid",
+              "file": "10-happy-path/flow-002/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-discontinued-refund",
+              "file": "10-happy-path/flow-003/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-monthly-royalty",
+              "file": "10-happy-path/flow-004/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-005/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-006/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-breach-penalty",
+              "file": "10-happy-path/flow-007/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-publisher",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-publisher",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated",
+              "origin": "derived",
+              "rule": "auth.unauthenticated",
+              "key": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-publisher",
+              "stepCount": 1,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-publisher",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get --env test --bail)"
+            }
+          ]
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -249,6 +356,111 @@
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId--chapters--chapterId.json#/get"
         },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "author-proposal-channel",
+              "file": "00-smoke/flow-001/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru 00-smoke/flow-003/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-001/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-prepaid",
+              "file": "10-happy-path/flow-002/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru 10-happy-path/flow-002/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-discontinued-refund",
+              "file": "10-happy-path/flow-003/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru 10-happy-path/flow-003/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-monthly-royalty",
+              "file": "10-happy-path/flow-004/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru 10-happy-path/flow-004/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-005/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-006/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-006/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter-01.bru 10-happy-path/flow-006/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-breach-penalty",
+              "file": "10-happy-path/flow-007/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru 10-happy-path/flow-007/003-register-chapter.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-chapter",
+              "stepCount": 3,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__method-notAllowed",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-chapter",
+              "stepCount": 3,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+              "origin": "derived",
+              "rule": "auth.unauthenticated",
+              "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-chapter",
+              "stepCount": 3,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-chapter",
+              "stepCount": 4,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get --env test --bail)"
+            }
+          ]
+        },
         "allowedRoles": [],
         "outgoingLinks": [
           "self"
@@ -258,6 +470,101 @@
         "routeId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId.json#/get"
+        },
+        "bruno": {
+          "reads": [
+            {
+              "flowId": "author-proposal-channel",
+              "file": "00-smoke/flow-001/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-001/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-prepaid",
+              "file": "10-happy-path/flow-002/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-discontinued-refund",
+              "file": "10-happy-path/flow-003/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-monthly-royalty",
+              "file": "10-happy-path/flow-004/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-005/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-006/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-breach-penalty",
+              "file": "10-happy-path/flow-007/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru --env test --bail)"
+            }
+          ],
+          "checks": [
+            {
+              "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing",
+              "origin": "derived",
+              "rule": "resource.missing",
+              "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-column",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__method-notAllowed",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__method-notAllowed",
+              "origin": "derived",
+              "rule": "method.notAllowed",
+              "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-column",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__method-notAllowed --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated",
+              "origin": "derived",
+              "rule": "auth.unauthenticated",
+              "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-column",
+              "stepCount": 2,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated --env test --bail)"
+            },
+            {
+              "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+              "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+              "origin": "derived",
+              "rule": "cache.conditional_get",
+              "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+              "sourceFlowId": "author-proposal-channel",
+              "sourceStepRef": "author-proposal-channel#register-column",
+              "stepCount": 3,
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get --env test --bail)"
+            }
+          ]
         },
         "allowedRoles": [],
         "outgoingLinks": [
@@ -461,7 +768,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:68e6649343fa6e034f1fe801f26b133a143141c26ee2bff94a5e1e68e90ab0c4",
+      "digest": "sha256:0a74ab50c60df483301873b9f22d13364ea06d35029ea7a5e6dfffba9c3d945a",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -475,7 +782,7 @@
         "requestRequestAccess"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cc867338a649036eb317b796555078acf347001edf3b6a02ed688c8693138c86",
+      "digest": "sha256:2e18d34baba6d454cff7b113077c2b681770e1ffe3eea61ec4c47217978c7fbb",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
     },
     {
@@ -489,7 +796,7 @@
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fc8d27d0e98103cbdca80f160d8bda4cf868ab670bd8ee76959708a758fb107f",
+      "digest": "sha256:70d0bb2f64435a7199952d8246110ec518e2a5cb78bce20bc20e0cf81cefc21b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
@@ -503,7 +810,7 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ba499d92a9278bb781d7105c3f1916356cf1ee6ef2f5d25f250e1581e5f41cdb",
+      "digest": "sha256:bfa2788c3d62a135739102c0ae0546206666788abe705396fe0cb4d685b94dfb",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
@@ -517,7 +824,7 @@
         "requestRequestAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ba6f54ded7133fded133e58262f96d555b152c642441e7ea0f9cd6da2556074a",
+      "digest": "sha256:f72d1af558afc213b237174765f92e8366fd833d4aaadddafdd9ab0dbce111ec",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
     },
     {
@@ -531,7 +838,7 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:26716d05b2bbf786001903b5d5f5f2c8e7e22b6346b6c43dc95ca78da4231345",
+      "digest": "sha256:5da7ee987c7964f5e3f2cea51183e4c1df16f324a3e7c185e402cdf69bb7f99b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -545,7 +852,7 @@
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4650326bb28420782edb6291ead29ae10d4007b35914750417d11171a643c1fa",
+      "digest": "sha256:9ecdcf1ab3a4b9d10842441cec3ae30ec83a840b5566f1bf2377de0083a308d5",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
@@ -559,7 +866,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:5ea85f13a2bfc546692531d2c27c972e08825bb4fd78ddc67af3aad316f7e334",
+      "digest": "sha256:c9e805e48e66d98c5797cf974af41b2f377e1601a6dba1ffb33b8e46de9a08ea",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
@@ -573,7 +880,7 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:19ff0aa23a57f62ae8d4280fe7c723c5d44c22c4766000f3742895455e0c4db5",
+      "digest": "sha256:5c847e5648a98a3995b0f9ea847e188c17377dc00c1963740d4a7646d1e2e747",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
     },
     {
@@ -587,7 +894,7 @@
         "requestRequestPrepaidFunding"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c115f30aae20de7f7d8e98ef469c6bb1a49e361dfdd61c87453d48965ba9a47a",
+      "digest": "sha256:d758b7d1edb5764856790950dfddffa7305d257f79c1528a669a319cd939fd07",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
     },
     {
@@ -601,7 +908,7 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cd2d1a6948dfda2b506cdb3e88c361d30b2b994353270273400beb89a2ca903b",
+      "digest": "sha256:3a9a24417b87a65d4e58526454034fb3965e3c1025cd67d574574723d951970a",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -616,7 +923,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:36d210b47349d1d46be84d4c51bfaad6d951a2deaf6e3924af103dca841b1cf1",
+      "digest": "sha256:5e34bd6ede724a6937844b4fec559bef6cc2166298fdf2ddc9fc5f736907d484",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -630,7 +937,7 @@
         "requestRequestTransfer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fc5f0f7347f4b4a6776c518c00c055320443cac2400a100fbb1887badd66ebbd",
+      "digest": "sha256:d33c178d9ad660bdb4c1563842d8f304d9660b27b022f1d3264c9813ae98010c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
     },
     {
@@ -645,7 +952,7 @@
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:24a2ee911ed09152c44cb5daaabbbf40b15a23037d25238e579470470dd1d187",
+      "digest": "sha256:a3a2ef5d3359bd333a2664338f66187bb7728c40f6663a0c3a4924cb5accb22d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
@@ -657,7 +964,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a100134418166390580d9d9c9dd26fdf37be3d7612cda6fcc1992c87b7afd067",
+      "digest": "sha256:e137751777e5718ec374f47e45aead2188a8168a3ffda11efddd982ad2fc23b9",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
@@ -671,7 +978,7 @@
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e440a4b6b24433627ab6e79cc9ce2e89e123f58c68e8259360e2e8278bd1bd4a",
+      "digest": "sha256:c3eac586b1096bb33073b55223608f085dee605baa87ecd9f6048d233a6a210f",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
     },
     {
@@ -685,7 +992,7 @@
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5f5115b3ad14d14551160153a2d8cc1b7333c201c2f8f040b9ef7fa5eddd20b4",
+      "digest": "sha256:fffb0ae61956644689fa78b764042b3b5378a0da46a757df6c2043656b9895f8",
       "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
     },
     {
@@ -699,7 +1006,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c9732b84b3a284474bda3fea42addaefa18ee1ae14b3cf8f51b9b1f5fa988f5a",
+      "digest": "sha256:0b09748758e958f8fbd2dd164328a0338361cfc7bef021b588ea8158feb7a848",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
@@ -713,7 +1020,7 @@
         "signContractPaymentMandate"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:24aabb6ce4dc4c4ce79724d1809f30c84ab5e06f25ab5e0aff70b01f0d7556fe",
+      "digest": "sha256:f024bc0c82201c8e975ebcf90f168d26abe2b7fcae6a8628d2205b5be88a005f",
       "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
     },
     {
@@ -729,7 +1036,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f71b09b10fa1f00ec28e702e072db01aec7c705d8c6d771cd10f90ff0b987df2",
+      "digest": "sha256:166f44b3fe6f07a927431583b6774ce47b3bad7295c3e18d038b4d7956a42d13",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
@@ -743,7 +1050,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:4f8b2b83d94b32ee6f0780ac98311e5673bef254d964941a09a8777683acaa9b",
+      "digest": "sha256:492a0dc0faa9c2c643b7a4302d940cf0f69b52ef645414733914245c1464df1e",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
@@ -757,7 +1064,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:e940503885ed63dd14dd7e24b73e6eede5dbf1142822bfe44f0251f0a35865c8",
+      "digest": "sha256:f6bbe2ff50d1a91d977610c8ee3e8d09fc3a926f9ddf89aebf2a72f10f98fd9a",
       "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
     },
     {
@@ -773,7 +1080,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1e290e27e890466bc7aee03c176fb0db5246a5fe3475d780e23e3a20c2eb4da5",
+      "digest": "sha256:d35b9af6177874aa4852ef84dba7a42206d11039278bf5fda7902c05ba4b2d19",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
@@ -787,7 +1094,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a696fb80305d9cbee09f35c1bb82e3dc1466da837213e648981ac1ba432b0d6c",
+      "digest": "sha256:5b83ba72d9e05116cffb70c034940f267a9733c47c3c313c6b9cc84e2e7ea580",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
     },
     {
@@ -803,7 +1110,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aef8a7013a1d7c253df91b9c01884675c5ae5af1fba2e879306332f047ab8afe",
+      "digest": "sha256:c1964074a1274206bba3078b73b5072cfeb4bf97a3165fdb07768828269e7c8a",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -817,7 +1124,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:59531d3c5203c1e7b84e7b0676cffec782810e7abfee099460551d5532b66ea5",
+      "digest": "sha256:582e165631bb0eb100caa55b15f8555648fefa66f2ffeccaf3b8f2d54ab982b4",
       "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
     },
     {
@@ -831,7 +1138,7 @@
         "confirmConfirmationAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:afa97590831977d8d9e5a77dc4699b532235813e7f490d0326eae19719788a0d",
+      "digest": "sha256:6fde5d9eb13e8096f963ba1bd90b43d059f6540d4d5d834fb56a12c5501645e2",
       "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
     },
     {
@@ -847,7 +1154,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2e8835627993eaa749bb8fe0396cb796397a5b86ddec6cf5461f5521daba1eeb",
+      "digest": "sha256:609545aed7f7e8d2540ae2ab160acf467c84b68c08f6fbaea2d09f1b275b76a1",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
@@ -861,7 +1168,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:155ce98753fa5bb248c58427ca436c3ef77799bbfbce204878d5f55516aecf55",
+      "digest": "sha256:e0a6804f13d3fc436358f0f5fa0dcc654fc3a5af68dcf8baddfa3ee8ae31cb41",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -873,7 +1180,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:f5faa4f5ae4aa7f90d8ba4595f651daa081007568b8d8303bf3a109bf180761d",
+      "digest": "sha256:e6f2695651068f24d6af75059e83d26e99ca5da98dc7f6e12423b17d911f0273",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
@@ -885,7 +1192,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:223945a81373265cff47a6b15c432b11800afec53e8ca05d10c4853b64d7636c",
+      "digest": "sha256:9b77c12296eeb6e3b10eb9b6d360cf14a180744338d90ab42d432be98e0cf4eb",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {
@@ -899,7 +1206,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d38806f75731ece8cf928ff981ef660a6126c3cd4dc91c3b53a472f13f5fbb17",
+      "digest": "sha256:b45778fd965da824d8c599ca7d8e7e8d111ce945e28fb74e76a981e2d55798db",
       "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
     },
     {
@@ -911,7 +1218,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b0d4483ce2c2042cb893d80be322a8f4b50194db6eb0afb2cedf3ff50cf69d4d",
+      "digest": "sha256:7fe999505f1e5fb1be48146ac5be5bbaff677e7713bb0ba157328ea4df6e83e8",
       "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
     },
     {
@@ -923,7 +1230,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:0c53c54c1e11aa090839c5ea7f7b272c5fc2bcceda4dff05f15af48f4817261c",
+      "digest": "sha256:82bbb8d36bc81560facddd0e016be39b5cef243efb83ee861c947c635ab655b2",
       "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
     }
   ],

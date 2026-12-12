@@ -6,9 +6,9 @@
   "introducedIn": {
     "flowId": "author-proposal-channel",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 1,
+    "stepSeq": 4,
     "stepRef": "author-proposal-channel#topic-proposal",
-    "bruFile": "00-smoke/flow-001/001-topic-proposal.bru",
+    "bruFile": "00-smoke/flow-001/004-topic-proposal.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -110,9 +110,12 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-topic-proposal.bru"
+      "00-smoke/flow-001/001-register-publisher.bru",
+      "00-smoke/flow-001/002-register-column.bru",
+      "00-smoke/flow-001/003-register-chapter.bru",
+      "00-smoke/flow-001/004-topic-proposal.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-topic-proposal.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru 00-smoke/flow-001/004-topic-proposal.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "author-proposal-channel__neg__topic-proposal__auth-forbidden-role",
@@ -122,7 +125,7 @@
         "key": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
         "sourceFlowId": "author-proposal-channel",
         "sourceStepRef": "author-proposal-channel#topic-proposal",
-        "stepCount": 1,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__auth-forbidden-role --env test --bail)"
       },
       {
@@ -133,7 +136,7 @@
         "key": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
         "sourceFlowId": "author-proposal-channel",
         "sourceStepRef": "author-proposal-channel#topic-proposal",
-        "stepCount": 1,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__topic-proposal__route.open.5f5bb769-3754-5080-938a-96f71b415ada__auth-unauthenticated --env test --bail)"
       },
       {
@@ -144,7 +147,7 @@
         "key": "target_chapters",
         "sourceFlowId": "author-proposal-channel",
         "sourceStepRef": "author-proposal-channel#topic-proposal",
-        "stepCount": 1,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__input-missing-required-target_chapters --env test --bail)"
       },
       {
@@ -155,7 +158,7 @@
         "key": "expired_at",
         "sourceFlowId": "author-proposal-channel",
         "sourceStepRef": "author-proposal-channel#topic-proposal",
-        "stepCount": 1,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__neg__topic-proposal__input-forbidden-field-expired_at --env test --bail)"
       }
     ],

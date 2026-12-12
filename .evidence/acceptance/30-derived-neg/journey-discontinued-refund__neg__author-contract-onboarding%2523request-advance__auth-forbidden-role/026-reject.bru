@@ -1,0 +1,39 @@
+meta {
+  name: journey-discontinued-refund__neg__author-contract-onboarding%23request-advance__auth-forbidden-role#reject
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{host}}/author-creations/{{capture_133_24_1}}/advance-payment
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

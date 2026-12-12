@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "journey-subscribe-prepaid",
     "flowFolder": "10-happy-path/flow-002",
-    "stepSeq": 12,
+    "stepSeq": 15,
     "stepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
-    "bruFile": "10-happy-path/flow-002/012-deducted-1.bru",
+    "bruFile": "10-happy-path/flow-002/015-deducted-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -123,20 +123,23 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-subscribe-1.bru",
-      "10-happy-path/flow-002/002-discover.bru",
-      "10-happy-path/flow-002/003-bill-1.bru",
-      "10-happy-path/flow-002/004-open-account.bru",
+      "10-happy-path/flow-002/001-register-publisher.bru",
+      "10-happy-path/flow-002/002-register-column.bru",
+      "10-happy-path/flow-002/003-register-chapter.bru",
+      "10-happy-path/flow-002/004-subscribe-1.bru",
       "10-happy-path/flow-002/005-discover.bru",
-      "10-happy-path/flow-002/006-request-funding.bru",
-      "10-happy-path/flow-002/007-discover.bru",
-      "10-happy-path/flow-002/008-confirm-funding.bru",
+      "10-happy-path/flow-002/006-bill-1.bru",
+      "10-happy-path/flow-002/007-open-account.bru",
+      "10-happy-path/flow-002/008-discover.bru",
       "10-happy-path/flow-002/009-request-funding.bru",
-      "10-happy-path/flow-002/010-deduct-1.bru",
-      "10-happy-path/flow-002/011-discover.bru",
-      "10-happy-path/flow-002/012-deducted-1.bru"
+      "10-happy-path/flow-002/010-discover.bru",
+      "10-happy-path/flow-002/011-confirm-funding.bru",
+      "10-happy-path/flow-002/012-request-funding.bru",
+      "10-happy-path/flow-002/013-deduct-1.bru",
+      "10-happy-path/flow-002/014-discover.bru",
+      "10-happy-path/flow-002/015-deducted-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-subscribe-1.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-bill-1.bru 10-happy-path/flow-002/004-open-account.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-request-funding.bru 10-happy-path/flow-002/007-discover.bru 10-happy-path/flow-002/008-confirm-funding.bru 10-happy-path/flow-002/009-request-funding.bru 10-happy-path/flow-002/010-deduct-1.bru 10-happy-path/flow-002/011-discover.bru 10-happy-path/flow-002/012-deducted-1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru 10-happy-path/flow-002/003-register-chapter.bru 10-happy-path/flow-002/004-subscribe-1.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-bill-1.bru 10-happy-path/flow-002/007-open-account.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-request-funding.bru 10-happy-path/flow-002/010-discover.bru 10-happy-path/flow-002/011-confirm-funding.bru 10-happy-path/flow-002/012-request-funding.bru 10-happy-path/flow-002/013-deduct-1.bru 10-happy-path/flow-002/014-discover.bru 10-happy-path/flow-002/015-deducted-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deducted-1__auth-forbidden-role",
@@ -146,7 +149,7 @@
         "key": "460a00e3-220a-54de-92eb-b71ef5a84d48",
         "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
-        "stepCount": 12,
+        "stepCount": 15,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__auth-forbidden-role --env test --bail)"
       },
       {
@@ -157,7 +160,7 @@
         "key": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
         "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
-        "stepCount": 12,
+        "stepCount": 15,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__http__deducted-1__route.confirm.61987c58-6813-585f-ab09-e5cff42129f3__auth-unauthenticated --env test --bail)"
       },
       {
@@ -168,7 +171,7 @@
         "key": "bill_id",
         "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
-        "stepCount": 12,
+        "stepCount": 15,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__input-forbidden-field-bill_id --env test --bail)"
       },
       {
@@ -179,7 +182,7 @@
         "key": "61987c58-6813-585f-ab09-e5cff42129f3",
         "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1",
-        "stepCount": 13,
+        "stepCount": 16,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%252F%2540payment-proof-slot%252Fprepaid-deduct%2523deducted-1__state-duplicate-singleton --env test --bail)"
       }
     ],

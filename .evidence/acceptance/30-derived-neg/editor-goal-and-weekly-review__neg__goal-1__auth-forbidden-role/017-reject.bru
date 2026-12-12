@@ -1,0 +1,42 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__goal-1__auth-forbidden-role#reject
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{host}}/editor-performances/{{capture_183_16_1}}/editorial-goals
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_30}}
+}
+
+body:json {
+  {
+    "column_id": "column-cloud-native",
+    "target_launched_chapters": 24
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

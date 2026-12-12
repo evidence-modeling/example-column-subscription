@@ -1,0 +1,35 @@
+meta {
+  name: author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing#check
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-system-design/chapters/__missing__
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 404
+  res.body?.code: eq "resource.missing"
+  res.body?.status: eq 404
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,44 @@
+meta {
+  name: author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/publishers/publisher-main
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 405
+  res.body?.code: eq "route.methodNotAllowed"
+  res.body?.status: eq 405
+}
+
+tests {
+  test("Allow lists available methods", function () {
+    const methods = (res.getHeader("allow") || "").split(",").map(method => method.trim());
+    expect(methods).to.include.members(["GET"]);
+    expect(methods).not.to.include("POST");
+  });
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

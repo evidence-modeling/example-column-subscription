@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "journey-discontinued-refund",
     "flowFolder": "10-happy-path/flow-003",
-    "stepSeq": 30,
+    "stepSeq": 33,
     "stepRef": "author-breach-penalty#breach-penalty",
-    "bruFile": "10-happy-path/flow-003/030-breach-penalty.bru",
+    "bruFile": "10-happy-path/flow-003/033-breach-penalty.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -137,38 +137,41 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-003/001-subscribe-1.bru",
-      "10-happy-path/flow-003/002-discover.bru",
-      "10-happy-path/flow-003/003-bill-1.bru",
-      "10-happy-path/flow-003/004-open-account.bru",
+      "10-happy-path/flow-003/001-register-publisher.bru",
+      "10-happy-path/flow-003/002-register-column.bru",
+      "10-happy-path/flow-003/003-register-chapter.bru",
+      "10-happy-path/flow-003/004-subscribe-1.bru",
       "10-happy-path/flow-003/005-discover.bru",
-      "10-happy-path/flow-003/006-request-funding.bru",
-      "10-happy-path/flow-003/007-discover.bru",
-      "10-happy-path/flow-003/008-confirm-funding.bru",
+      "10-happy-path/flow-003/006-bill-1.bru",
+      "10-happy-path/flow-003/007-open-account.bru",
+      "10-happy-path/flow-003/008-discover.bru",
       "10-happy-path/flow-003/009-request-funding.bru",
-      "10-happy-path/flow-003/010-deduct-1.bru",
-      "10-happy-path/flow-003/011-discover.bru",
-      "10-happy-path/flow-003/012-deducted-1.bru",
+      "10-happy-path/flow-003/010-discover.bru",
+      "10-happy-path/flow-003/011-confirm-funding.bru",
+      "10-happy-path/flow-003/012-request-funding.bru",
       "10-happy-path/flow-003/013-deduct-1.bru",
       "10-happy-path/flow-003/014-discover.bru",
-      "10-happy-path/flow-003/015-paid-1.bru",
-      "10-happy-path/flow-003/016-bill-1.bru",
-      "10-happy-path/flow-003/017-topic-proposal.bru",
-      "10-happy-path/flow-003/018-sample-draft.bru",
-      "10-happy-path/flow-003/019-sample-approved.bru",
-      "10-happy-path/flow-003/020-discover.bru",
-      "10-happy-path/flow-003/021-sign-author.bru",
-      "10-happy-path/flow-003/022-discover.bru",
-      "10-happy-path/flow-003/023-request-advance.bru",
-      "10-happy-path/flow-003/024-discover.bru",
-      "10-happy-path/flow-003/025-pay-advance.bru",
+      "10-happy-path/flow-003/015-deducted-1.bru",
+      "10-happy-path/flow-003/016-deduct-1.bru",
+      "10-happy-path/flow-003/017-discover.bru",
+      "10-happy-path/flow-003/018-paid-1.bru",
+      "10-happy-path/flow-003/019-bill-1.bru",
+      "10-happy-path/flow-003/020-topic-proposal.bru",
+      "10-happy-path/flow-003/021-sample-draft.bru",
+      "10-happy-path/flow-003/022-sample-approved.bru",
+      "10-happy-path/flow-003/023-discover.bru",
+      "10-happy-path/flow-003/024-sign-author.bru",
+      "10-happy-path/flow-003/025-discover.bru",
       "10-happy-path/flow-003/026-request-advance.bru",
       "10-happy-path/flow-003/027-discover.bru",
-      "10-happy-path/flow-003/028-request-ch1.bru",
-      "10-happy-path/flow-003/029-discover.bru",
-      "10-happy-path/flow-003/030-breach-penalty.bru"
+      "10-happy-path/flow-003/028-pay-advance.bru",
+      "10-happy-path/flow-003/029-request-advance.bru",
+      "10-happy-path/flow-003/030-discover.bru",
+      "10-happy-path/flow-003/031-request-ch1.bru",
+      "10-happy-path/flow-003/032-discover.bru",
+      "10-happy-path/flow-003/033-breach-penalty.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-subscribe-1.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-bill-1.bru 10-happy-path/flow-003/004-open-account.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-request-funding.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-confirm-funding.bru 10-happy-path/flow-003/009-request-funding.bru 10-happy-path/flow-003/010-deduct-1.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-deducted-1.bru 10-happy-path/flow-003/013-deduct-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-paid-1.bru 10-happy-path/flow-003/016-bill-1.bru 10-happy-path/flow-003/017-topic-proposal.bru 10-happy-path/flow-003/018-sample-draft.bru 10-happy-path/flow-003/019-sample-approved.bru 10-happy-path/flow-003/020-discover.bru 10-happy-path/flow-003/021-sign-author.bru 10-happy-path/flow-003/022-discover.bru 10-happy-path/flow-003/023-request-advance.bru 10-happy-path/flow-003/024-discover.bru 10-happy-path/flow-003/025-pay-advance.bru 10-happy-path/flow-003/026-request-advance.bru 10-happy-path/flow-003/027-discover.bru 10-happy-path/flow-003/028-request-ch1.bru 10-happy-path/flow-003/029-discover.bru 10-happy-path/flow-003/030-breach-penalty.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru 10-happy-path/flow-003/003-register-chapter.bru 10-happy-path/flow-003/004-subscribe-1.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-bill-1.bru 10-happy-path/flow-003/007-open-account.bru 10-happy-path/flow-003/008-discover.bru 10-happy-path/flow-003/009-request-funding.bru 10-happy-path/flow-003/010-discover.bru 10-happy-path/flow-003/011-confirm-funding.bru 10-happy-path/flow-003/012-request-funding.bru 10-happy-path/flow-003/013-deduct-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-deducted-1.bru 10-happy-path/flow-003/016-deduct-1.bru 10-happy-path/flow-003/017-discover.bru 10-happy-path/flow-003/018-paid-1.bru 10-happy-path/flow-003/019-bill-1.bru 10-happy-path/flow-003/020-topic-proposal.bru 10-happy-path/flow-003/021-sample-draft.bru 10-happy-path/flow-003/022-sample-approved.bru 10-happy-path/flow-003/023-discover.bru 10-happy-path/flow-003/024-sign-author.bru 10-happy-path/flow-003/025-discover.bru 10-happy-path/flow-003/026-request-advance.bru 10-happy-path/flow-003/027-discover.bru 10-happy-path/flow-003/028-pay-advance.bru 10-happy-path/flow-003/029-request-advance.bru 10-happy-path/flow-003/030-discover.bru 10-happy-path/flow-003/031-request-ch1.bru 10-happy-path/flow-003/032-discover.bru 10-happy-path/flow-003/033-breach-penalty.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-discontinued-refund__neg__author-breach-penalty%23breach-penalty__auth-forbidden-role",
@@ -178,7 +181,7 @@
         "key": "0a3d30d1-8b0d-5947-827e-087e487c0003",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-breach-penalty#breach-penalty",
-        "stepCount": 30,
+        "stepCount": 33,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-breach-penalty%2523breach-penalty__auth-forbidden-role --env test --bail)"
       },
       {
@@ -189,7 +192,7 @@
         "key": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-breach-penalty#breach-penalty",
-        "stepCount": 30,
+        "stepCount": 33,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__http__breach-penalty__route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81__auth-unauthenticated --env test --bail)"
       },
       {
@@ -200,7 +203,7 @@
         "key": "expired_at",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-breach-penalty#breach-penalty",
-        "stepCount": 30,
+        "stepCount": 33,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-breach-penalty%2523breach-penalty__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -211,7 +214,7 @@
         "key": "43924237-1329-5945-b9ae-d69b9a04be81",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-breach-penalty#breach-penalty",
-        "stepCount": 31,
+        "stepCount": 34,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-breach-penalty%2523breach-penalty__state-duplicate-singleton --env test --bail)"
       }
     ],
@@ -224,7 +227,7 @@
         "key": "8e037162-f67a-523a-bef6-583816db1dea",
         "sourceFlowId": "editorial-manuscript-delivery",
         "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-        "stepCount": 4,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editorial-manuscript-delivery__neg__deliver-ch1-req__state-breach-not-open-route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81 --env test --bail)"
       }
     ]

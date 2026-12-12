@@ -1,0 +1,47 @@
+meta {
+  name: journey-discontinued-refund__neg__reader-discontinued-refund%23refunded__auth-forbidden-role#reject
+  type: http
+  seq: 40
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_161_4_1}}/discontinuation-refund/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_22}}
+}
+
+body:json {
+  {
+    "free_reaccess_eligible": true,
+    "original_payment_id": "author-onboarding-and-royalty-paid-1",
+    "refunded_minor": 3900
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_161_18")], ["refunded_minor", JSON.parse("3900")]]));
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

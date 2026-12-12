@@ -1,0 +1,39 @@
+meta {
+  name: journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23transfer__auth-forbidden-role#reject
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{host}}/payment-mandates/{{capture_102_7_1}}/transfer/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_beccd78ac24418c9}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

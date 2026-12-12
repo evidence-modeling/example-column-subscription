@@ -1,0 +1,42 @@
+meta {
+  name: editor-goal-and-weekly-review__neg__weekly-review-confirm__auth-forbidden-role#reject
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{host}}/weekly-review-requests/{{capture_200_25_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_35}}
+}
+
+body:json {
+  {
+    "on_track": true,
+    "verified_chapters_count": 2
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

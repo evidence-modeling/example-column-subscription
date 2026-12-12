@@ -1,0 +1,32 @@
+meta {
+  name: author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get#check
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/publishers/publisher-main
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  test("304 has no representation", function () { expect([undefined, null, ""]).to.include(res.body); });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

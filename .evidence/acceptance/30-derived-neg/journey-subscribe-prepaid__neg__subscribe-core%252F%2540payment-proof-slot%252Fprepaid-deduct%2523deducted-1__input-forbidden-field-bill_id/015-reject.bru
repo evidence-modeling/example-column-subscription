@@ -1,0 +1,43 @@
+meta {
+  name: journey-subscribe-prepaid__neg__subscribe-core%2F%40payment-proof-slot%2Fprepaid-deduct%23deducted-1__input-forbidden-field-bill_id#reject
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{host}}/prepaid-deduction-requests/{{capture_109_13_1}}/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "bill_id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.pointer: eq "/bill_id"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

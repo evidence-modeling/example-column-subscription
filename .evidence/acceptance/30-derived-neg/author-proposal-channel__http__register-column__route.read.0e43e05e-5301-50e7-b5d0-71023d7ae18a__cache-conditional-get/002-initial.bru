@@ -1,0 +1,44 @@
+meta {
+  name: author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check#initial
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-system-design
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+vars:post-response {
+  conditional_etag: res.getHeader("etag")
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept","authorization"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

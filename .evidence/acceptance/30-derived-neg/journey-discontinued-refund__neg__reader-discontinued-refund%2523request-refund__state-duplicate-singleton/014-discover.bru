@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-core#paid-1#discover
+  name: subscribe-core/@payment-proof-slot/prepaid-deduct#deducted-1#discover
   type: http
   seq: 14
 }
@@ -13,13 +13,13 @@ get {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_12}}
+  Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
+  x-evidence-asof: {{asOf_14}}
 }
 
 vars:post-response {
-  address_148_14: req.getUrl()
-  address_148_14_1: res.body?._links?.["ev:confirm-subscription-payment"]
+  address_160_14: req.getUrl()
+  address_160_14_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
 }
 
 assert {
@@ -28,19 +28,19 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_148_3_1");
+  const value = bru.getVar("address_160_13_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"subscriptionPaymentRequestId":"capture_148_3_1"};
+    const parameters = {"prepaidDeductionRequestId":"capture_160_13_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_148_3");
+  const base = bru.getVar("address_160_13");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -75,8 +75,8 @@ tests {
     const value = res.body?._links?.["ev:contract"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:confirm-subscription-payment", function () {
-    const value = res.body?._links?.["ev:confirm-subscription-payment"];
+  test("HAL link ev:confirm-prepaid-deduction", function () {
+    const value = res.body?._links?.["ev:confirm-prepaid-deduction"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }

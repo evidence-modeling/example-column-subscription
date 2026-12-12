@@ -1,0 +1,32 @@
+meta {
+  name: author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-system-design
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  test("304 has no representation", function () { expect([undefined, null, ""]).to.include(res.body); });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

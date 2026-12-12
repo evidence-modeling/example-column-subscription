@@ -1,0 +1,46 @@
+meta {
+  name: journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23mandate__auth-forbidden-role#reject
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{host}}/payment-mandates
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_8dd9c062e25c9e39}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "amount_minor": 3900,
+    "bill_id": "author-onboarding-and-royalty-bill-1"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+script:pre-request {
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_65_6")]]));
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

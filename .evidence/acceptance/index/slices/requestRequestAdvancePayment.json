@@ -8,9 +8,9 @@
   "introducedIn": {
     "flowId": "journey-discontinued-refund",
     "flowFolder": "10-happy-path/flow-003",
-    "stepSeq": 23,
+    "stepSeq": 26,
     "stepRef": "author-contract-onboarding#request-advance",
-    "bruFile": "10-happy-path/flow-003/023-request-advance.bru",
+    "bruFile": "10-happy-path/flow-003/026-request-advance.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -119,31 +119,34 @@
     "cwd": ".evidence/acceptance",
     "flowFolder": "10-happy-path/flow-003",
     "prefixFiles": [
-      "10-happy-path/flow-003/001-subscribe-1.bru",
-      "10-happy-path/flow-003/002-discover.bru",
-      "10-happy-path/flow-003/003-bill-1.bru",
-      "10-happy-path/flow-003/004-open-account.bru",
+      "10-happy-path/flow-003/001-register-publisher.bru",
+      "10-happy-path/flow-003/002-register-column.bru",
+      "10-happy-path/flow-003/003-register-chapter.bru",
+      "10-happy-path/flow-003/004-subscribe-1.bru",
       "10-happy-path/flow-003/005-discover.bru",
-      "10-happy-path/flow-003/006-request-funding.bru",
-      "10-happy-path/flow-003/007-discover.bru",
-      "10-happy-path/flow-003/008-confirm-funding.bru",
+      "10-happy-path/flow-003/006-bill-1.bru",
+      "10-happy-path/flow-003/007-open-account.bru",
+      "10-happy-path/flow-003/008-discover.bru",
       "10-happy-path/flow-003/009-request-funding.bru",
-      "10-happy-path/flow-003/010-deduct-1.bru",
-      "10-happy-path/flow-003/011-discover.bru",
-      "10-happy-path/flow-003/012-deducted-1.bru",
+      "10-happy-path/flow-003/010-discover.bru",
+      "10-happy-path/flow-003/011-confirm-funding.bru",
+      "10-happy-path/flow-003/012-request-funding.bru",
       "10-happy-path/flow-003/013-deduct-1.bru",
       "10-happy-path/flow-003/014-discover.bru",
-      "10-happy-path/flow-003/015-paid-1.bru",
-      "10-happy-path/flow-003/016-bill-1.bru",
-      "10-happy-path/flow-003/017-topic-proposal.bru",
-      "10-happy-path/flow-003/018-sample-draft.bru",
-      "10-happy-path/flow-003/019-sample-approved.bru",
-      "10-happy-path/flow-003/020-discover.bru",
-      "10-happy-path/flow-003/021-sign-author.bru",
-      "10-happy-path/flow-003/022-discover.bru",
-      "10-happy-path/flow-003/023-request-advance.bru"
+      "10-happy-path/flow-003/015-deducted-1.bru",
+      "10-happy-path/flow-003/016-deduct-1.bru",
+      "10-happy-path/flow-003/017-discover.bru",
+      "10-happy-path/flow-003/018-paid-1.bru",
+      "10-happy-path/flow-003/019-bill-1.bru",
+      "10-happy-path/flow-003/020-topic-proposal.bru",
+      "10-happy-path/flow-003/021-sample-draft.bru",
+      "10-happy-path/flow-003/022-sample-approved.bru",
+      "10-happy-path/flow-003/023-discover.bru",
+      "10-happy-path/flow-003/024-sign-author.bru",
+      "10-happy-path/flow-003/025-discover.bru",
+      "10-happy-path/flow-003/026-request-advance.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-subscribe-1.bru 10-happy-path/flow-003/002-discover.bru 10-happy-path/flow-003/003-bill-1.bru 10-happy-path/flow-003/004-open-account.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-request-funding.bru 10-happy-path/flow-003/007-discover.bru 10-happy-path/flow-003/008-confirm-funding.bru 10-happy-path/flow-003/009-request-funding.bru 10-happy-path/flow-003/010-deduct-1.bru 10-happy-path/flow-003/011-discover.bru 10-happy-path/flow-003/012-deducted-1.bru 10-happy-path/flow-003/013-deduct-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-paid-1.bru 10-happy-path/flow-003/016-bill-1.bru 10-happy-path/flow-003/017-topic-proposal.bru 10-happy-path/flow-003/018-sample-draft.bru 10-happy-path/flow-003/019-sample-approved.bru 10-happy-path/flow-003/020-discover.bru 10-happy-path/flow-003/021-sign-author.bru 10-happy-path/flow-003/022-discover.bru 10-happy-path/flow-003/023-request-advance.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru 10-happy-path/flow-003/003-register-chapter.bru 10-happy-path/flow-003/004-subscribe-1.bru 10-happy-path/flow-003/005-discover.bru 10-happy-path/flow-003/006-bill-1.bru 10-happy-path/flow-003/007-open-account.bru 10-happy-path/flow-003/008-discover.bru 10-happy-path/flow-003/009-request-funding.bru 10-happy-path/flow-003/010-discover.bru 10-happy-path/flow-003/011-confirm-funding.bru 10-happy-path/flow-003/012-request-funding.bru 10-happy-path/flow-003/013-deduct-1.bru 10-happy-path/flow-003/014-discover.bru 10-happy-path/flow-003/015-deducted-1.bru 10-happy-path/flow-003/016-deduct-1.bru 10-happy-path/flow-003/017-discover.bru 10-happy-path/flow-003/018-paid-1.bru 10-happy-path/flow-003/019-bill-1.bru 10-happy-path/flow-003/020-topic-proposal.bru 10-happy-path/flow-003/021-sample-draft.bru 10-happy-path/flow-003/022-sample-approved.bru 10-happy-path/flow-003/023-discover.bru 10-happy-path/flow-003/024-sign-author.bru 10-happy-path/flow-003/025-discover.bru 10-happy-path/flow-003/026-request-advance.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-discontinued-refund__neg__author-contract-onboarding%23request-advance__auth-forbidden-role",
@@ -153,7 +156,7 @@
         "key": "11f5265c-d1c6-566f-a963-c40e60f64626",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-contract-onboarding#request-advance",
-        "stepCount": 23,
+        "stepCount": 26,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523request-advance__auth-forbidden-role --env test --bail)"
       },
       {
@@ -164,7 +167,7 @@
         "key": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-contract-onboarding#request-advance",
-        "stepCount": 23,
+        "stepCount": 26,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__http__request-advance__route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated --env test --bail)"
       },
       {
@@ -175,7 +178,7 @@
         "key": "expired_at",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-contract-onboarding#request-advance",
-        "stepCount": 23,
+        "stepCount": 26,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523request-advance__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -186,7 +189,7 @@
         "key": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
         "sourceFlowId": "journey-discontinued-refund",
         "sourceStepRef": "author-contract-onboarding#request-advance",
-        "stepCount": 24,
+        "stepCount": 27,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__neg__author-contract-onboarding%2523request-advance__state-duplicate-singleton --env test --bail)"
       }
     ],

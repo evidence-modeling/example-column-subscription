@@ -1,0 +1,35 @@
+meta {
+  name: author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing#check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/publishers/__missing__
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf}}
+}
+
+assert {
+  res.status: eq 404
+  res.body?.code: eq "resource.missing"
+  res.body?.status: eq 404
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
