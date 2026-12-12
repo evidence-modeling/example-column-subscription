@@ -3,6 +3,26 @@
   "id": "journey-monthly-royalty",
   "title": "订阅收入与月度稿酬结算",
   "rootStoryId": "monthly-author-royalty",
+  "prerequisiteBindings": [
+    {
+      "targetRef": "sub1",
+      "instanceOverrides": {
+        "label": "第一位订阅读者"
+      }
+    },
+    {
+      "targetRef": "sub2",
+      "instanceOverrides": {
+        "label": "第二位订阅读者",
+        "timeShift": "+P2D",
+        "steps": {
+          "subscribe-1": {
+            "asOf": "2026-08-12T09:00:00Z"
+          }
+        }
+      }
+    }
+  ],
   "roleBindings": [
     {
       "slotStepRef": "subscribe-core#payment-proof-slot",

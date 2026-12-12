@@ -11,24 +11,12 @@
     {
       "storyId": "subscribe-core",
       "alias": "sub1",
-      "stepId": "paid-1",
-      "instanceOverrides": {
-        "label": "第一位订阅读者"
-      }
+      "stepId": "paid-1"
     },
     {
       "storyId": "subscribe-core",
       "alias": "sub2",
-      "stepId": "paid-1",
-      "instanceOverrides": {
-        "label": "第二位订阅读者",
-        "timeShift": "+P2D",
-        "steps": {
-          "subscribe-1": {
-            "asOf": "2026-08-12T09:00:00Z"
-          }
-        }
-      }
+      "stepId": "paid-1"
     }
   ],
   "steps": [
