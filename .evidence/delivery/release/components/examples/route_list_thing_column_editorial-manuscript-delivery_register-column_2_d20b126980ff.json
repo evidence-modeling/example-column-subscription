@@ -15,6 +15,9 @@
             "self": {
               "href": "/publishers/{publisherId}/columns/{columnId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "id": "column-cloud-native",
@@ -32,9 +35,20 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/publishers/{publisherId}/columns?limit=10",
+        "templated": true
+      },
+      "search": {
+        "href": "/publishers/{publisherId}/columns{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/publishers/{publisherId}/columns",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

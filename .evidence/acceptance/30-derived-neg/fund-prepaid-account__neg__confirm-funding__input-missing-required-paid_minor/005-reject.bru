@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: 460a00e3-220a-54de-92eb-b71ef5a84d48
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
   x-evidence-asof: {{asOf_5}}
 }
 
@@ -25,6 +24,15 @@ body:json {
 assert {
   res.status: eq 422
   res.body?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.code: eq "input.invalid"
+  res.body?.errors?.[0]?.pointer: eq "/paid_minor"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

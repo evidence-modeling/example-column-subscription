@@ -31,6 +31,9 @@
       "self": {
         "href": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-08-14T15:00:00Z",

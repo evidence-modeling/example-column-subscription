@@ -1,0 +1,63 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "advance_minor": {
+      "description": "预付稿费金额，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "breach_penalty_minor": {
+      "description": "作者断更时的违约金金额，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "column_id": {
+      "description": "签约专栏编号",
+      "type": "string"
+    },
+    "editorial_approval_id": {
+      "description": "立项评审凭证编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "planned_chapters": {
+      "description": "约定交稿总篇数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "royalty_rate_bps": {
+      "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "settlement_cycle_days": {
+      "description": "专栏收入分成结算周期（天）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id",
+    "column_id"
+  ],
+  "type": "object"
+}

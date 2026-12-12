@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "expired_at": {
+      "description": "截止时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "started_at": {
+      "description": "发起时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "target_chapters": {
+      "description": "拟定的专栏计划章节数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
+    },
+    "topic_id": {
+      "description": "主题的实例 ID",
+      "type": "string"
+    },
+    "topic_title": {
+      "description": "拟定专栏选题标题",
+      "type": "string"
+    }
+  },
+  "required": [
+    "_links",
+    "id"
+  ],
+  "type": "object"
+}

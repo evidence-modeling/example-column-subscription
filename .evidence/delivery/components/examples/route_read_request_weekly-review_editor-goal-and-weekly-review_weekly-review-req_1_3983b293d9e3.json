@@ -12,7 +12,8 @@
       ],
       "ev:confirm-weekly-review": {
         "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记周度进度核验确认"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/weekly-review-requests/{weeklyReviewRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-08-17T09:00:00Z",

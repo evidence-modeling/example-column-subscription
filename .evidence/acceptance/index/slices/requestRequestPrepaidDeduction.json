@@ -21,9 +21,9 @@
       "routeId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
       "operation": ".evidence/delivery/release/paths/prepaid-accounts--contractId--prepaid-deductions.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_prepaid-deduction.json"
       ]
     },
@@ -31,9 +31,9 @@
       "routeId": "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
       "operation": ".evidence/delivery/release/paths/prepaid-deduction-requests--prepaidDeductionRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_prepaid-deduction.json"
       ]
     },

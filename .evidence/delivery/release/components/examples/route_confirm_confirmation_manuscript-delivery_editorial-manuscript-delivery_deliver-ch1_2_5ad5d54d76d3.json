@@ -12,7 +12,8 @@
       ],
       "ev:confirm-weekly-review": {
         "href": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记周度进度核验确认"
       },
       "ev:contract": {
         "href": "/author-creations/{contractId}",
@@ -42,6 +43,9 @@
       "self": {
         "href": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "chapter_id": "chapter-cn-01",

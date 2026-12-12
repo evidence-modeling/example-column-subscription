@@ -19,9 +19,9 @@
       "routeId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
       "operation": ".evidence/delivery/release/paths/author-creations--contractId--advance-payment--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_advance-payment.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.052d19e6-cf20-5983-b576-c86b86b5be5d",
       "operation": ".evidence/delivery/release/paths/advance-payment-confirmations--advancePaymentConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_advance-payment.json"
       ]
     },

@@ -16,7 +16,8 @@
       },
       "ev:confirm-manuscript-delivery": {
         "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记章节交稿确认"
       },
       "ev:confirmations": [
         {
@@ -51,6 +52,9 @@
       "self": {
         "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "chapter_id": "chapter-cn-02",

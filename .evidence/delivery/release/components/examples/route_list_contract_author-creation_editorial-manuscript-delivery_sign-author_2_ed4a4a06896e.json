@@ -1,0 +1,59 @@
+{
+  "description": "签约作者与平台签约方依据《专栏立项评审凭证》，签署《作者创作协议书》。双方就云原生工程实践专栏约定了创作交付。",
+  "summary": "editorial-manuscript-delivery#sign-author",
+  "value": {
+    "_embedded": {
+      "ev:author-creations": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/author-creations/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "advance_minor": 1500,
+          "breach_penalty_minor": 10000,
+          "column_id": "column-cloud-native",
+          "id": "editor-goal-and-weekly-review-sign-author",
+          "planned_chapters": 24,
+          "royalty_rate_bps": 3000,
+          "settlement_cycle_days": 30,
+          "signed_at": "2026-08-02T09:00:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/author-creations?limit=10"
+      },
+      "search": {
+        "href": "/author-creations{?cursor,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/author-creations"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "nextCursor": null
+  }
+}

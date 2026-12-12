@@ -21,9 +21,9 @@
       "routeId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
       "operation": ".evidence/delivery/release/paths/subscriptions--contractId--discontinuation-refund.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_discontinuation-refund.json"
       ]
     },
@@ -31,9 +31,9 @@
       "routeId": "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
       "operation": ".evidence/delivery/release/paths/discontinuation-refund-requests--discontinuationRefundRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_discontinuation-refund.json"
       ]
     },

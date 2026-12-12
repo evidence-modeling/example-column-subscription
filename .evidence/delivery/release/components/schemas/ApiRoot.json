@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "_links": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "./HALLink.json"
+          },
+          {
+            "items": {
+              "$ref": "./HALLink.json"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "properties": {
+        "collection": {
+          "$ref": "./HALLink.json"
+        },
+        "curies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "deprecation": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "hreflang": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "profile": {
+                "type": "string"
+              },
+              "templated": {
+                "enum": [
+                  true
+                ],
+                "type": "boolean"
+              },
+              "title": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "href",
+              "templated",
+              "name"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "ev:author-creations": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:editor-performances": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:editorial-approvals": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:open-topic-proposal": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:payment-mandates": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:prepaid-accounts": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:publishers": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:sign-editor-performance": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:sign-payment-mandate": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:sign-prepaid-account": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:sign-subscription": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:subscriptions": {
+          "$ref": "./HALLink.json"
+        },
+        "ev:topic-proposals": {
+          "$ref": "./HALLink.json"
+        },
+        "self": {
+          "$ref": "./HALLink.json"
+        },
+        "service-desc": {
+          "$ref": "./HALLink.json"
+        },
+        "service-doc": {
+          "$ref": "./HALLink.json"
+        },
+        "start": {
+          "$ref": "./HALLink.json"
+        },
+        "status": {
+          "$ref": "./HALLink.json"
+        }
+      },
+      "required": [
+        "self",
+        "service-desc"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "_links"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,54 @@
+{
+  "description": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。",
+  "summary": "fund-prepaid-account#open-account",
+  "value": {
+    "_embedded": {
+      "ev:prepaid-accounts": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/prepaid-accounts/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "balance_minor": 10000,
+          "id": "author-onboarding-and-royalty-open-account",
+          "signed_at": "2026-08-10T08:30:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/prepaid-accounts?limit=10"
+      },
+      "search": {
+        "href": "/prepaid-accounts{?cursor,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/prepaid-accounts"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "nextCursor": null
+  }
+}

@@ -15,18 +15,10 @@
       "type": "string"
     },
     "price_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "订阅标价，单位为人民币分"
+      "description": "订阅标价，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",

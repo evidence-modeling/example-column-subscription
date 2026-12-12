@@ -19,9 +19,9 @@
       "routeId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
       "operation": ".evidence/delivery/release/paths/sample-manuscripts--sampleManuscriptId--author-creations.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_author-creation.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
       "operation": ".evidence/delivery/release/paths/author-creations--contractId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_author-creation.json"
       ]
     },
@@ -100,6 +100,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:child-manuscript-deliveries",
       "ev:child-royalty-settlements",
       "ev:subject",

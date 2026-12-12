@@ -6,32 +6,16 @@
       "$ref": "./HALLinks.json"
     },
     "approved_chapters": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "立项评审核定的专栏总篇数"
+      "description": "立项评审核定的专栏总篇数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "approved_price_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "立项评审核定的专栏订阅标价，单位为人民币分"
+      "description": "立项评审核定的专栏订阅标价，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "created_at": {
       "description": "立项评审通过时间",

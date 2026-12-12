@@ -17,9 +17,9 @@
       "routeId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
       "operation": ".evidence/delivery/release/paths/topic-proposals.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/rfp_topic-proposal.json"
       ]
     },
@@ -27,9 +27,9 @@
       "routeId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
       "operation": ".evidence/delivery/release/paths/topic-proposals--proposalId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/rfp_topic-proposal.json"
       ]
     },
@@ -98,6 +98,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:proposals",
       "ev:propose-sample-manuscript"
     ],

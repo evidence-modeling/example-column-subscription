@@ -23,11 +23,15 @@
       ],
       "ev:request-prepaid-deduction": {
         "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
-        "templated": true
+        "templated": true,
+        "title": "发起预付费扣款申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-08-10T08:45:00Z",

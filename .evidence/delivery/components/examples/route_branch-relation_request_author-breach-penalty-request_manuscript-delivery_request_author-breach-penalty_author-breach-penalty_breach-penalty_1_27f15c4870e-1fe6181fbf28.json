@@ -16,7 +16,8 @@
       },
       "ev:confirm-author-breach-penalty": {
         "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记作者断更违约金回执"
       },
       "ev:confirmations": [
         {
@@ -37,6 +38,9 @@
       "self": {
         "href": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-08-23T09:00:00Z",

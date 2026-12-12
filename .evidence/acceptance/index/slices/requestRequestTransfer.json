@@ -19,9 +19,9 @@
       "routeId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "operation": ".evidence/delivery/release/paths/payment-mandates--contractId--transfer.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_transfer.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "operation": ".evidence/delivery/release/paths/transfer-requests--transferRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_transfer.json"
       ]
     },

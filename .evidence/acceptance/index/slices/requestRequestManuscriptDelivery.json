@@ -19,9 +19,9 @@
       "routeId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
       "operation": ".evidence/delivery/release/paths/author-creations--contractId--manuscript-deliveries.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_manuscript-delivery.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
       "operation": ".evidence/delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_manuscript-delivery.json"
       ]
     },

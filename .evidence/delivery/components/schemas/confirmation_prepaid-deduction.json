@@ -22,19 +22,11 @@
       "type": "string"
     },
     "paid_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "实际扣款金额，单位为人民币分",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     }
   },
   "required": [

@@ -35,18 +35,10 @@
       "type": "string"
     },
     "target_launched_chapters": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "编辑自主设定的季度计划上线章节数"
+      "description": "编辑自主设定的季度计划上线章节数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     }
   },
   "required": [

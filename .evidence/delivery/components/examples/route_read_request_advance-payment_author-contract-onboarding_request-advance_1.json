@@ -13,6 +13,9 @@
       "self": {
         "href": "/advance-payment-requests/{advancePaymentRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "amount_due_minor": 1500,

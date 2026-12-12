@@ -3,6 +3,9 @@
   "summary": "fund-prepaid-account#open-account",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/prepaid-accounts"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -20,15 +23,20 @@
       },
       "ev:request-prepaid-deduction": {
         "href": "/prepaid-accounts/{contractId}/prepaid-deductions",
-        "templated": true
+        "templated": true,
+        "title": "发起预付费扣款申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-prepaid-funding": {
         "href": "/prepaid-accounts/{contractId}/prepaid-funding",
-        "templated": true
+        "templated": true,
+        "title": "发起预付账户缴存申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/prepaid-accounts/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "balance_minor": 10000,

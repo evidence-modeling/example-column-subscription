@@ -15,6 +15,9 @@
             "self": {
               "href": "/publishers/{publisherId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "display_name": "内容平台",
@@ -30,8 +33,18 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/publishers?limit=10"
+      },
+      "search": {
+        "href": "/publishers{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/publishers"
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

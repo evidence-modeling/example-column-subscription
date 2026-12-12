@@ -12,15 +12,18 @@
       ],
       "ev:request-advance-payment": {
         "href": "/author-creations/{contractId}/advance-payment",
-        "templated": true
+        "templated": true,
+        "title": "发起预付稿费申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-manuscript-delivery": {
         "href": "/author-creations/{contractId}/manuscript-deliveries",
-        "templated": true
+        "templated": true,
+        "title": "发起章节交稿申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-royalty-settlement": {
         "href": "/author-creations/{contractId}/royalty-settlements",
-        "templated": true
+        "templated": true,
+        "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口"
       },
       "ev:subject": [
         {
@@ -32,6 +35,9 @@
       "self": {
         "href": "/author-creations/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "editor-goal-and-weekly-review-sign-author"

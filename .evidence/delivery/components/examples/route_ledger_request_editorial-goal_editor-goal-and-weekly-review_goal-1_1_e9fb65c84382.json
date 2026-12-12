@@ -16,6 +16,9 @@
             "self": {
               "href": "/editorial-goal-requests/{editorialGoalRequestId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "column_id": "column-cloud-native",
@@ -34,9 +37,20 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/editor-performances/{contractId}/editorial-goals?limit=10",
+        "templated": true
+      },
+      "search": {
+        "href": "/editor-performances/{contractId}/editorial-goals{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/editor-performances/{contractId}/editorial-goals",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

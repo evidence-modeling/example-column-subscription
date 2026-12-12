@@ -2,6 +2,9 @@
   "summary": "editorial-manuscript-delivery#register-publisher",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/publishers"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -16,6 +19,9 @@
       "self": {
         "href": "/publishers/{publisherId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "display_name": "内容平台",

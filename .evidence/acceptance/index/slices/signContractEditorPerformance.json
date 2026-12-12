@@ -17,9 +17,9 @@
       "routeId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
       "operation": ".evidence/delivery/release/paths/editor-performances.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_editor-performance.json"
       ]
     },
@@ -27,9 +27,9 @@
       "routeId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
       "operation": ".evidence/delivery/release/paths/editor-performances--contractId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_editor-performance.json"
       ]
     },
@@ -74,6 +74,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:child-editorial-goals",
       "ev:child-weekly-reviews",
       "ev:request-editorial-goal",

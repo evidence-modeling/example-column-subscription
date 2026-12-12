@@ -9,18 +9,10 @@
       "type": "string"
     },
     "chapter_index": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "专栏章节顺序编号"
+      "description": "专栏章节顺序编号",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "expired_at": {
       "description": "本章文稿交付截止时间",

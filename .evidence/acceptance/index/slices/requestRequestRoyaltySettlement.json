@@ -21,9 +21,9 @@
       "routeId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
       "operation": ".evidence/delivery/release/paths/author-creations--contractId--royalty-settlements.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_royalty-settlement.json"
       ]
     },
@@ -31,9 +31,9 @@
       "routeId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
       "operation": ".evidence/delivery/release/paths/royalty-settlement-requests--royaltySettlementRequestId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/request_royalty-settlement.json"
       ]
     },

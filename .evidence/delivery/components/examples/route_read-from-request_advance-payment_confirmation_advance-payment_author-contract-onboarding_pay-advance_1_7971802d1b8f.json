@@ -23,11 +23,15 @@
       ],
       "ev:request-royalty-settlement": {
         "href": "/author-creations/{contractId}/royalty-settlements",
-        "templated": true
+        "templated": true,
+        "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-08-06T12:00:00Z",

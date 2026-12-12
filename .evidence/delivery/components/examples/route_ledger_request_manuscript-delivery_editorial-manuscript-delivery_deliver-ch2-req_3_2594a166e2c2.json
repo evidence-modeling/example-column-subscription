@@ -16,6 +16,9 @@
             "self": {
               "href": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "chapter_id": "chapter-cn-02",
@@ -34,9 +37,20 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/author-creations/{contractId}/manuscript-deliveries?limit=10",
+        "templated": true
+      },
+      "search": {
+        "href": "/author-creations/{contractId}/manuscript-deliveries{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/author-creations/{contractId}/manuscript-deliveries",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

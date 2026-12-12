@@ -12,6 +12,9 @@
       "self": {
         "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "chapter-cn-01",

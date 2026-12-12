@@ -14,6 +14,9 @@
         "self": {
           "href": "/author-creations/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "advance_minor": 1500,
@@ -38,6 +41,9 @@
         "self": {
           "href": "/author-creations/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "advance_minor": 1500,
@@ -55,32 +61,16 @@
       "$ref": "./HALLinks.json"
     },
     "advance_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "预付稿费金额，单位为人民币分"
+      "description": "预付稿费金额，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "breach_penalty_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "作者断更时的违约金金额，单位为人民币分"
+      "description": "作者断更时的违约金金额，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "column_id": {
       "description": "签约专栏编号",
@@ -96,46 +86,22 @@
       "type": "string"
     },
     "planned_chapters": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "约定交稿总篇数"
+      "description": "约定交稿总篇数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "royalty_rate_bps": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）"
+      "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "settlement_cycle_days": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "专栏收入分成结算周期（天）"
+      "description": "专栏收入分成结算周期（天）",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",

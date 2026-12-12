@@ -14,6 +14,9 @@
         "self": {
           "href": "/topic-proposals/{proposalId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "expired_at": "2026-08-08T09:00:00Z",
@@ -45,18 +48,10 @@
       "type": "string"
     },
     "target_chapters": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "拟定的专栏计划章节数"
+      "description": "拟定的专栏计划章节数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "topic_id": {
       "description": "主题的实例 ID",

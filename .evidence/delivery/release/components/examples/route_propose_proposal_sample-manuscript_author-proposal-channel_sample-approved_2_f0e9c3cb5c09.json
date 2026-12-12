@@ -30,11 +30,15 @@
       },
       "ev:sign-author-creation": {
         "href": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
-        "templated": true
+        "templated": true,
+        "title": "接受试写大纲与样稿并签署作者创作协议书"
       },
       "self": {
         "href": "/sample-manuscripts/{sampleManuscriptId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-08-12T09:00:00Z",

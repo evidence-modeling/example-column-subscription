@@ -15,6 +15,9 @@
             "self": {
               "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "id": "chapter-sd-01",
@@ -30,9 +33,20 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters?limit=10",
+        "templated": true
+      },
+      "search": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/publishers/{publisherId}/columns/{columnId}/chapters",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

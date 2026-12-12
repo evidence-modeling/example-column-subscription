@@ -3,6 +3,9 @@
   "summary": "author-proposal-channel#topic-proposal",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/topic-proposals"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -17,11 +20,15 @@
       },
       "ev:propose-sample-manuscript": {
         "href": "/topic-proposals/{proposalId}/sample-manuscripts",
-        "templated": true
+        "templated": true,
+        "title": "提交试写大纲与样稿，回应专栏选题意向"
       },
       "self": {
         "href": "/topic-proposals/{proposalId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-08-08T09:00:00Z",

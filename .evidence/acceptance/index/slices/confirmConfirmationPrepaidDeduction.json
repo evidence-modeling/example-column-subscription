@@ -19,9 +19,9 @@
       "routeId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
       "operation": ".evidence/delivery/release/paths/prepaid-deduction-requests--prepaidDeductionRequestId--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_prepaid-deduction.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
       "operation": ".evidence/delivery/release/paths/prepaid-deduction-confirmations--prepaidDeductionConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_prepaid-deduction.json"
       ]
     },

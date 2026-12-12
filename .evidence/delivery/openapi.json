@@ -79,6 +79,18 @@
       "route_ledger_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_56ef73e67702": {
         "$ref": "./components/examples/route_ledger_request_weekly-review_editor-goal-and-weekly-review_weekly-review-req_1_56ef73e67702.json"
       },
+      "route_list_contract_author-creation_author-contract-onboarding_sign-author_1_c76ede9304d8": {
+        "$ref": "./components/examples/route_list_contract_author-creation_author-contract-onboarding_sign-author_1_c76ede9304d8.json"
+      },
+      "route_list_contract_author-creation_editorial-manuscript-delivery_sign-author_2_ed4a4a06896e": {
+        "$ref": "./components/examples/route_list_contract_author-creation_editorial-manuscript-delivery_sign-author_2_ed4a4a06896e.json"
+      },
+      "route_list_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_a7b8280c741a": {
+        "$ref": "./components/examples/route_list_contract_editor-performance_editor-goal-and-weekly-review_agree-performance_1_a7b8280c741a.json"
+      },
+      "route_list_contract_prepaid-account_fund-prepaid-account_open-account_1_88ef1fa3e2ab": {
+        "$ref": "./components/examples/route_list_contract_prepaid-account_fund-prepaid-account_open-account_1_88ef1fa3e2ab.json"
+      },
       "route_list_party_publisher_author-proposal-channel_register-publisher_1_5eecb53796db": {
         "$ref": "./components/examples/route_list_party_publisher_author-proposal-channel_register-publisher_1_5eecb53796db.json"
       },
@@ -90,6 +102,9 @@
       },
       "route_list_proposal_sample-manuscript_author-proposal-channel_sample-draft_1_8da717b27530": {
         "$ref": "./components/examples/route_list_proposal_sample-manuscript_author-proposal-channel_sample-draft_1_8da717b27530.json"
+      },
+      "route_list_rfp_topic-proposal_author-proposal-channel_topic-proposal_1_5433dc097e50": {
+        "$ref": "./components/examples/route_list_rfp_topic-proposal_author-proposal-channel_topic-proposal_1_5433dc097e50.json"
       },
       "route_list_thing_chapter_author-proposal-channel_register-chapter_1_f06cdc741746": {
         "$ref": "./components/examples/route_list_thing_chapter_author-proposal-channel_register-chapter_1_f06cdc741746.json"
@@ -432,14 +447,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_access": {
         "$ref": "./components/schemas/confirmation_access.json"
@@ -483,17 +501,47 @@
       "contract_author-creation": {
         "$ref": "./components/schemas/contract_author-creation.json"
       },
+      "contract_author-creationCollection": {
+        "$ref": "./components/schemas/contract_author-creationCollection.json"
+      },
+      "contract_author-creationSummary": {
+        "$ref": "./components/schemas/contract_author-creationSummary.json"
+      },
       "contract_editor-performance": {
         "$ref": "./components/schemas/contract_editor-performance.json"
+      },
+      "contract_editor-performanceCollection": {
+        "$ref": "./components/schemas/contract_editor-performanceCollection.json"
+      },
+      "contract_editor-performanceSummary": {
+        "$ref": "./components/schemas/contract_editor-performanceSummary.json"
       },
       "contract_payment-mandate": {
         "$ref": "./components/schemas/contract_payment-mandate.json"
       },
+      "contract_payment-mandateCollection": {
+        "$ref": "./components/schemas/contract_payment-mandateCollection.json"
+      },
+      "contract_payment-mandateSummary": {
+        "$ref": "./components/schemas/contract_payment-mandateSummary.json"
+      },
       "contract_prepaid-account": {
         "$ref": "./components/schemas/contract_prepaid-account.json"
       },
+      "contract_prepaid-accountCollection": {
+        "$ref": "./components/schemas/contract_prepaid-accountCollection.json"
+      },
+      "contract_prepaid-accountSummary": {
+        "$ref": "./components/schemas/contract_prepaid-accountSummary.json"
+      },
       "contract_subscription": {
         "$ref": "./components/schemas/contract_subscription.json"
+      },
+      "contract_subscriptionCollection": {
+        "$ref": "./components/schemas/contract_subscriptionCollection.json"
+      },
+      "contract_subscriptionSummary": {
+        "$ref": "./components/schemas/contract_subscriptionSummary.json"
       },
       "evidence_editorial-approval": {
         "$ref": "./components/schemas/evidence_editorial-approval.json"
@@ -594,6 +642,12 @@
       "rfp_topic-proposal": {
         "$ref": "./components/schemas/rfp_topic-proposal.json"
       },
+      "rfp_topic-proposalCollection": {
+        "$ref": "./components/schemas/rfp_topic-proposalCollection.json"
+      },
+      "rfp_topic-proposalSummary": {
+        "$ref": "./components/schemas/rfp_topic-proposalSummary.json"
+      },
       "thing_chapter": {
         "$ref": "./components/schemas/thing_chapter.json"
       },
@@ -614,17 +668,9 @@
       }
     },
     "securitySchemes": {
-      "ActorHeader": {
-        "description": "Subject asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-actor",
-        "type": "apiKey"
-      },
-      "RoleHeader": {
-        "description": "Role asserted by a trusted gateway or test fixture.",
-        "in": "header",
-        "name": "x-evidence-role",
-        "type": "apiKey"
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
       }
     }
   },
@@ -635,6 +681,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/access-confirmations/{accessConfirmationId}": {
       "$ref": "./paths/access-confirmations--accessConfirmationId.json"
     },
@@ -864,50 +913,23 @@
   "tags": [
     {
       "description": "发起征询与提交方案。",
-      "name": "flow:pre_contract",
-      "x-displayName": "签约前征询与提案"
+      "name": "flow:pre_contract"
     },
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "违约后发起补偿请求与登记补偿结果。",
-      "name": "flow:breach_compensation",
-      "x-displayName": "违约补偿"
+      "name": "flow:breach_compensation"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:pre_contract",
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "异常处置流（Exception & Remedy Flow）",
-      "tags": [
-        "flow:breach_compensation"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

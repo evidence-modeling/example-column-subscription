@@ -19,9 +19,9 @@
       "routeId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
       "operation": ".evidence/delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_author-breach-penalty.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300",
       "operation": ".evidence/delivery/release/paths/author-breach-penalty-confirmations--authorBreachPenaltyConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_author-breach-penalty.json"
       ]
     },

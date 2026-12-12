@@ -16,6 +16,9 @@
       "self": {
         "href": "/publishers/{publisherId}/columns/{columnId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "id": "column-cloud-native",

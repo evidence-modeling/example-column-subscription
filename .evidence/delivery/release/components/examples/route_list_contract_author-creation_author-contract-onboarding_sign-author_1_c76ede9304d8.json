@@ -1,0 +1,60 @@
+{
+  "description": "立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。",
+  "summary": "author-contract-onboarding#sign-author",
+  "value": {
+    "_embedded": {
+      "ev:author-creations": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/author-creations/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "advance_minor": 1500,
+          "breach_penalty_minor": 10000,
+          "column_id": "column-system-design",
+          "editorial_approval_id": "approval-sd-01",
+          "id": "author-onboarding-and-royalty-sign-author",
+          "planned_chapters": 30,
+          "royalty_rate_bps": 3000,
+          "settlement_cycle_days": 30,
+          "signed_at": "2026-08-06T09:00:00Z"
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/author-creations?limit=10"
+      },
+      "search": {
+        "href": "/author-creations{?cursor,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/author-creations"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "nextCursor": null
+  }
+}

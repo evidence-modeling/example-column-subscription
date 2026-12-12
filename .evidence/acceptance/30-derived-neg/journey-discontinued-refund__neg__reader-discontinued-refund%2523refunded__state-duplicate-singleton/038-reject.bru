@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: cdd95679-8fc6-56d8-a987-5fd35581e69c
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
   x-evidence-asof: {{asOf_22}}
 }
 
@@ -29,10 +28,17 @@ body:json {
 assert {
   res.status: eq 409
   res.body?.code: eq "state.conflict"
+  res.body?.status: eq 409
 }
 
 script:pre-request {
   req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_155_15")], ["refunded_minor", JSON.parse("3900")]]));
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

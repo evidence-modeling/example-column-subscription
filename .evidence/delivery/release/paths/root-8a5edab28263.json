@@ -1,0 +1,162 @@
+{
+  "get": {
+    "operationId": "getApiRoot",
+    "responses": {
+      "200": {
+        "content": {
+          "application/hal+json": {
+            "example": {
+              "_links": {
+                "curies": [
+                  {
+                    "href": "https://evidence.local/rels/{rel}",
+                    "name": "ev",
+                    "templated": true
+                  }
+                ],
+                "ev:author-creations": {
+                  "href": "/author-creations",
+                  "title": "作者创作协议书列表"
+                },
+                "ev:editor-performances": {
+                  "href": "/editor-performances",
+                  "title": "编辑绩效约定书列表"
+                },
+                "ev:editorial-approvals": {
+                  "href": "/editorial-approvals",
+                  "title": "专栏立项评审凭证列表"
+                },
+                "ev:open-topic-proposal": {
+                  "href": "/topic-proposals",
+                  "title": "发起专栏选题意向"
+                },
+                "ev:payment-mandates": {
+                  "href": "/payment-mandates",
+                  "title": "代付委托书列表"
+                },
+                "ev:prepaid-accounts": {
+                  "href": "/prepaid-accounts",
+                  "title": "预付费账户协议书列表"
+                },
+                "ev:publishers": {
+                  "href": "/publishers",
+                  "title": "内容平台列表"
+                },
+                "ev:sign-editor-performance": {
+                  "href": "/editor-performances",
+                  "title": "签署编辑绩效约定书，双方权责自此成立"
+                },
+                "ev:sign-payment-mandate": {
+                  "href": "/payment-mandates",
+                  "title": "签署代付委托书，双方权责自此成立"
+                },
+                "ev:sign-prepaid-account": {
+                  "href": "/prepaid-accounts",
+                  "title": "签署预付费账户协议书，双方权责自此成立"
+                },
+                "ev:sign-subscription": {
+                  "href": "/subscriptions",
+                  "title": "签署专栏订阅合同，双方权责自此成立"
+                },
+                "ev:subscriptions": {
+                  "href": "/subscriptions",
+                  "title": "专栏订阅合同列表"
+                },
+                "ev:topic-proposals": {
+                  "href": "/topic-proposals",
+                  "title": "专栏选题意向列表"
+                },
+                "self": {
+                  "href": "/"
+                },
+                "service-desc": {
+                  "href": "/openapi.json",
+                  "type": "application/json"
+                }
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ApiRoot.json"
+            }
+          }
+        },
+        "description": "发现服务与可用操作",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "401": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "405": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "该资源不支持此方法",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "406": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "不支持请求的响应媒体类型",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "security": [
+      {
+        "BearerAuth": []
+      }
+    ],
+    "summary": "发现服务与可用操作",
+    "tags": [
+      "flow:queries"
+    ]
+  }
+}

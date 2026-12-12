@@ -11,10 +11,9 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-role: b6dce689-1812-5587-91fb-5e8f6539b7e1
-  x-evidence-actor: primary
+  Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
   x-evidence-asof: {{asOf_14}}
 }
 
@@ -28,10 +27,17 @@ body:json {
 assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
 }
 
 script:pre-request {
   req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_84_3")], ["deduct_minor", JSON.parse("3900")]]));
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

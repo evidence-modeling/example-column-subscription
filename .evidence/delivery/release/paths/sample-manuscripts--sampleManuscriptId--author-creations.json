@@ -43,6 +43,13 @@
         },
         "description": "读取资源详情",
         "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           "Cache-Control": {
             "description": "当前业务表示的缓存策略。",
             "required": true,
@@ -55,7 +62,7 @@
             "description": "影响响应选择的请求头（字段名不区分大小写）。",
             "required": true,
             "schema": {
-              "example": "Accept",
+              "example": "Accept, Authorization",
               "type": "string"
             }
           }
@@ -63,39 +70,103 @@
       },
       "401": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "缺少有效的认证凭据"
+        "description": "缺少有效的认证凭据",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "403": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "调用方业务角色无权执行此操作"
+        "description": "调用方业务角色无权执行此操作",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "404": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "资源不存在"
+        "description": "资源不存在",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "405": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "该资源不支持此方法",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "406": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "不支持请求的响应媒体类型",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "security": [
       {
-        "ActorHeader": [],
-        "RoleHeader": []
+        "BearerAuth": []
       }
     ],
     "summary": "读取资源详情",
@@ -127,32 +198,16 @@
             "additionalProperties": false,
             "properties": {
               "advance_minor": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "预付稿费金额，单位为人民币分"
+                "description": "预付稿费金额，单位为人民币分",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "breach_penalty_minor": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "作者断更时的违约金金额，单位为人民币分"
+                "description": "作者断更时的违约金金额，单位为人民币分",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "column_id": {
                 "description": "签约专栏编号",
@@ -163,46 +218,22 @@
                 "type": "string"
               },
               "planned_chapters": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "约定交稿总篇数"
+                "description": "约定交稿总篇数",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "royalty_rate_bps": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）"
+                "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               },
               "settlement_cycle_days": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "专栏收入分成结算周期（天）"
+                "description": "专栏收入分成结算周期（天）",
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
               }
             },
             "required": [
@@ -235,6 +266,13 @@
         },
         "description": "接受试写大纲与样稿并签署作者创作协议书",
         "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
           "Location": {
             "description": "新凭证地址",
             "required": true,
@@ -247,69 +285,160 @@
       },
       "400": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "请求语法或媒体类型无效"
+        "description": "请求语法或媒体类型无效",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "401": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "缺少有效的认证凭据"
+        "description": "缺少有效的认证凭据",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "403": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "调用方业务角色无权执行此操作"
+        "description": "调用方业务角色无权执行此操作",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "404": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "资源不存在"
+        "description": "资源不存在",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "405": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "该资源不支持此方法",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "406": {
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "../components/schemas/ProblemDetails.json"
+            }
+          }
+        },
+        "description": "不支持请求的响应媒体类型",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "409": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "业务窗口已关闭或资源状态冲突"
+        "description": "业务窗口已关闭或资源状态冲突",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       },
       "422": {
         "content": {
-          "application/json": {
+          "application/problem+json": {
             "schema": {
-              "$ref": "../components/schemas/ErrorResponse.json"
+              "$ref": "../components/schemas/ProblemDetails.json"
             }
           }
         },
-        "description": "输入内容或业务角色不成立"
+        "description": "输入内容或业务角色不成立",
+        "headers": {
+          "Allow": {
+            "description": "资源支持的 HTTP 方法",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
       }
     },
     "security": [
       {
-        "ActorHeader": [],
-        "RoleHeader": []
+        "BearerAuth": []
       }
     ],
     "summary": "接受试写大纲与样稿并签署作者创作协议书",

@@ -3,6 +3,9 @@
   "summary": "editor-goal-and-weekly-review#agree-performance",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/editor-performances"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -20,15 +23,20 @@
       },
       "ev:request-editorial-goal": {
         "href": "/editor-performances/{contractId}/editorial-goals",
-        "templated": true
+        "templated": true,
+        "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-weekly-review": {
         "href": "/editor-performances/{contractId}/weekly-reviews",
-        "templated": true
+        "templated": true,
+        "title": "发起周度进度检查申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/editor-performances/{contractId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "cycle_label": "2026-Q3",

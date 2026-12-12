@@ -19,9 +19,9 @@
       "routeId": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
       "operation": ".evidence/delivery/release/paths/prepaid-accounts--contractId--prepaid-funding--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_prepaid-funding.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
       "operation": ".evidence/delivery/release/paths/prepaid-funding-confirmations--prepaidFundingConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_prepaid-funding.json"
       ]
     },

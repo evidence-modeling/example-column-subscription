@@ -16,6 +16,9 @@
             "self": {
               "href": "/sample-manuscripts/{sampleManuscriptId}",
               "templated": true
+            },
+            "start": {
+              "href": "/"
             }
           },
           "expired_at": "2026-08-12T09:00:00Z",
@@ -34,9 +37,20 @@
           "templated": true
         }
       ],
+      "first": {
+        "href": "/topic-proposals/{proposalId}/sample-manuscripts?limit=10",
+        "templated": true
+      },
+      "search": {
+        "href": "/topic-proposals/{proposalId}/sample-manuscripts{?cursor,limit}",
+        "templated": true
+      },
       "self": {
         "href": "/topic-proposals/{proposalId}/sample-manuscripts",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "nextCursor": null

@@ -19,9 +19,9 @@
       "routeId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
       "operation": ".evidence/delivery/release/paths/payment-mandates.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_payment-mandate.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
       "operation": ".evidence/delivery/release/paths/payment-mandates--contractId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_payment-mandate.json"
       ]
     },
@@ -76,6 +76,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:request-transfer",
       "ev:request-authorization",
       "ev:child-authorization",

@@ -12,7 +12,8 @@
       ],
       "ev:confirm-editorial-goal": {
         "href": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记编辑目标审批回执"
       },
       "ev:confirmations": [
         {
@@ -40,6 +41,9 @@
       "self": {
         "href": "/editorial-goal-requests/{editorialGoalRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "column_id": "column-cloud-native",

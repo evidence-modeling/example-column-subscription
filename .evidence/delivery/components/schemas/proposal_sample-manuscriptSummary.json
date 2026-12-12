@@ -20,18 +20,10 @@
       "type": "string"
     },
     "sample_chapter_count": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "累计完成并提交评审的试写样稿篇数"
+      "description": "累计完成并提交评审的试写样稿篇数",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "started_at": {
       "description": "发起时间",
