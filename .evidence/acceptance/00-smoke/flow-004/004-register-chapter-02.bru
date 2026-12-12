@@ -1,0 +1,48 @@
+meta {
+  name: editorial-manuscript-delivery#register-chapter-02
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+vars:post-response {
+  capture_4_4_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "chapter-cn-02"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept","authorization"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("第 2 讲：服务网格演进");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

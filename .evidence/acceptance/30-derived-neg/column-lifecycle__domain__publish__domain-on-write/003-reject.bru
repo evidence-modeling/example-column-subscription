@@ -1,0 +1,43 @@
+meta {
+  name: column-lifecycle__domain__publish__domain-on-write#reject
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_33_1_1}}/columns/{{capture_33_2_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-Match: {{etag_33_2}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "invariant.violated"
+  res.body?.failedRuleRef: eq "rule.column-has-chapter"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -13,7 +13,7 @@ get {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-asof: {{asOf_11}}
+  x-evidence-asof: {{asOf_33}}
 }
 
 assert {
@@ -23,7 +23,7 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_92_11_1");
+  const value = bru.getVar("address_186_11_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
@@ -35,7 +35,7 @@ script:pre-request {
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_92_11");
+  const base = bru.getVar("address_186_11");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

@@ -437,12 +437,16 @@
         "/publishers"
       ],
       "routes": [
+        "route.create.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "route.create.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
         "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
         "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+        "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "route.update.0e43e05e-5301-50e7-b5d0-71023d7ae18a"
       ],
       "supplies": []
     },

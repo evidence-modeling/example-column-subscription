@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
-  x-evidence-asof: {{asOf}}
+  x-evidence-asof: {{asOf_6}}
 }
 
 body:json {
@@ -25,11 +25,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_10_4_1: res.body?.id
-  address_10_4: req.getUrl()
-  address_10_4_1: res.body?._links?.["ev:propose-sample-manuscript"]
-  identity_10_4: res.body?.id
-  collection_10_4: req.getUrl()
+  capture_11_4_1: res.body?.id
+  address_11_4: req.getUrl()
+  address_11_4_1: res.body?._links?.["ev:propose-sample-manuscript"]
+  identity_11_4: res.body?.id
+  collection_11_4: req.getUrl()
 }
 
 assert {

@@ -1,0 +1,14 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "display_name": {
+      "description": "平台名称",
+      "title": "平台名称",
+      "type": "string"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,23 @@
+{
+  "summary": "column-lifecycle#chapter",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+        "templated": true
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "id": "thing.chapter-3",
+    "title": "第 1 讲：业务建模起点"
+  }
+}

@@ -61,6 +61,24 @@
       "route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983": {
         "$ref": "./components/examples/route_confirm_confirmation_weekly-review_editor-goal-and-weekly-review_weekly-review-confirm_1_f7537236c983.json"
       },
+      "route_create_party_publisher_column-lifecycle_publisher_1_1bc56490e0bf": {
+        "$ref": "./components/examples/route_create_party_publisher_column-lifecycle_publisher_1_1bc56490e0bf.json"
+      },
+      "route_create_party_publisher_column-lifecycle_publisher_1_7d3217b9a568": {
+        "$ref": "./components/examples/route_create_party_publisher_column-lifecycle_publisher_1_7d3217b9a568.json"
+      },
+      "route_create_thing_chapter_column-lifecycle_chapter_1_aa530fb79023": {
+        "$ref": "./components/examples/route_create_thing_chapter_column-lifecycle_chapter_1_aa530fb79023.json"
+      },
+      "route_create_thing_chapter_column-lifecycle_chapter_1_de9fb4500553": {
+        "$ref": "./components/examples/route_create_thing_chapter_column-lifecycle_chapter_1_de9fb4500553.json"
+      },
+      "route_create_thing_column_column-lifecycle_draft_1_2590b837b573": {
+        "$ref": "./components/examples/route_create_thing_column_column-lifecycle_draft_1_2590b837b573.json"
+      },
+      "route_create_thing_column_column-lifecycle_draft_1_d71ae845f0b6": {
+        "$ref": "./components/examples/route_create_thing_column_column-lifecycle_draft_1_d71ae845f0b6.json"
+      },
       "route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_e9fb65c84382": {
         "$ref": "./components/examples/route_ledger_request_editorial-goal_editor-goal-and-weekly-review_goal-1_1_e9fb65c84382.json"
       },
@@ -367,6 +385,12 @@
       "route_read_thing_column_author-proposal-channel_register-column_1_7bee8850fe89": {
         "$ref": "./components/examples/route_read_thing_column_author-proposal-channel_register-column_1_7bee8850fe89.json"
       },
+      "route_read_thing_column_column-lifecycle_verify_3": {
+        "$ref": "./components/examples/route_read_thing_column_column-lifecycle_verify_3.json"
+      },
+      "route_read_thing_column_column-lifecycle_verify_3_7696ab050cdf": {
+        "$ref": "./components/examples/route_read_thing_column_column-lifecycle_verify_3_7696ab050cdf.json"
+      },
       "route_read_thing_column_editorial-manuscript-delivery_register-column_2": {
         "$ref": "./components/examples/route_read_thing_column_editorial-manuscript-delivery_register-column_2.json"
       },
@@ -444,6 +468,12 @@
       },
       "route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c": {
         "$ref": "./components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c.json"
+      },
+      "route_update_thing_column_column-lifecycle_publish_1_2d3e93913b5f": {
+        "$ref": "./components/examples/route_update_thing_column_column-lifecycle_publish_1_2d3e93913b5f.json"
+      },
+      "route_update_thing_column_column-lifecycle_publish_1_7b190f196f22": {
+        "$ref": "./components/examples/route_update_thing_column_column-lifecycle_publish_1_7b190f196f22.json"
       }
     },
     "schemas": {
@@ -558,6 +588,9 @@
       "party_publisherCollection": {
         "$ref": "./components/schemas/party_publisherCollection.json"
       },
+      "party_publisherCreateRequest": {
+        "$ref": "./components/schemas/party_publisherCreateRequest.json"
+      },
       "party_publisherSummary": {
         "$ref": "./components/schemas/party_publisherSummary.json"
       },
@@ -654,6 +687,9 @@
       "thing_chapterCollection": {
         "$ref": "./components/schemas/thing_chapterCollection.json"
       },
+      "thing_chapterCreateRequest": {
+        "$ref": "./components/schemas/thing_chapterCreateRequest.json"
+      },
       "thing_chapterSummary": {
         "$ref": "./components/schemas/thing_chapterSummary.json"
       },
@@ -662,6 +698,12 @@
       },
       "thing_columnCollection": {
         "$ref": "./components/schemas/thing_columnCollection.json"
+      },
+      "thing_columnCreateRequest": {
+        "$ref": "./components/schemas/thing_columnCreateRequest.json"
+      },
+      "thing_columnPatchRequest": {
+        "$ref": "./components/schemas/thing_columnPatchRequest.json"
       },
       "thing_columnSummary": {
         "$ref": "./components/schemas/thing_columnSummary.json"
@@ -675,7 +717,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
+    "description": "业务上下文只创建和读取凭证。领域写入受聚合边界、角色与强 ETag 保护。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "内容专栏订阅与第三方代付",
     "version": "0.0.0"
   },
@@ -911,6 +953,10 @@
     }
   },
   "tags": [
+    {
+      "description": "维护领域聚合及其子资源。",
+      "name": "flow:domain"
+    },
     {
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract"

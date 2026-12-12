@@ -1,0 +1,41 @@
+meta {
+  name: column-lifecycle__domain__publisher__auth-forbidden-role#reject
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/publishers
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "display_name": "内容平台"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

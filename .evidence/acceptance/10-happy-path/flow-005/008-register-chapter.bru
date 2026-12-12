@@ -1,0 +1,50 @@
+meta {
+  name: subscribe-core#register-chapter
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/publishers/{{capture_9_1_1}}/columns/{{capture_9_2_1}}/chapters/{{capture_9_3_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+vars:post-response {
+  capture_9_8_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept","authorization"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
+  });
+  test("$[\"id\"]", function () {
+    expect(res.body?.id).to.deep.equal(bru.getVar("identity_9_3"));
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("第 1 讲：业务建模起点");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

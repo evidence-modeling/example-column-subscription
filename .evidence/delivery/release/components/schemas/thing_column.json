@@ -45,6 +45,28 @@
       "planned_chapters": 24,
       "status": "published",
       "title": "云原生工程实践"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/publishers/{publisherId}/columns/{columnId}",
+          "templated": true
+        },
+        "start": {
+          "href": "/"
+        }
+      },
+      "id": "thing.column-2",
+      "planned_chapters": 30,
+      "status": "published",
+      "title": "系统设计内功"
     }
   ],
   "properties": {
@@ -59,19 +81,16 @@
     },
     "planned_chapters": {
       "description": "专栏计划发布的总章节篇数",
-      "readOnly": true,
       "title": "计划总篇数",
       "type": "integer"
     },
     "status": {
       "description": "专栏出版状态（draft、published 或 discontinued）",
-      "readOnly": true,
       "title": "专栏状态",
       "type": "string"
     },
     "title": {
       "description": "专栏标题",
-      "readOnly": true,
       "title": "专栏标题",
       "type": "string"
     }

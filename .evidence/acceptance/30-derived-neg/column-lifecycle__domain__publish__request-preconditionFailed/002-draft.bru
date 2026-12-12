@@ -1,0 +1,71 @@
+meta {
+  name: column-lifecycle#draft
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/publishers/{{capture_45_1_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-Match: {{etag_45_1}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+vars:post-response {
+  capture_45_2_1: res.body?.id
+  identity_45_2: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.planned_chapters: eq 30
+  res.body?.status: eq "draft"
+}
+
+script:post-response {
+  bru.setVar("etag_45_2", res.getHeader("etag"));
+}
+
+tests {
+  test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("系统设计内功");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

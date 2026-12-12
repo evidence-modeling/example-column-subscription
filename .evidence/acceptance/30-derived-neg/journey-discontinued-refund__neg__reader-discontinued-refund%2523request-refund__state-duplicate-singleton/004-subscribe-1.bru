@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_10}}
+  x-evidence-asof: {{asOf_15}}
 }
 
 body:json {
@@ -25,11 +25,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_160_4_1: res.body?.id
-  address_160_4: req.getUrl()
-  address_160_4_1: res.headers.location
-  address_160_4_2: res.body?._links?.["ev:request-discontinuation-refund"]
-  identity_160_4: res.body?.id
+  capture_153_4_1: res.body?.id
+  address_153_4: req.getUrl()
+  address_153_4_1: res.headers.location
+  address_153_4_2: res.body?._links?.["ev:request-discontinuation-refund"]
+  identity_153_4: res.body?.id
 }
 
 assert {

@@ -1,0 +1,57 @@
+meta {
+  name: column-lifecycle#publish
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_59_1_1}}/columns/{{capture_59_2_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-Match: {{etag_59_3}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.planned_chapters: eq 30
+  res.body?.status: eq "published"
+}
+
+script:post-response {
+  bru.setVar("etag_59_4", res.getHeader("etag"));
+}
+
+tests {
+  test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"id\"]", function () {
+    expect(res.body?.id).to.deep.equal(bru.getVar("identity_59_2"));
+  });
+  test("$[\"title\"]", function () {
+    expect(res.body?.title).to.equal("系统设计内功");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

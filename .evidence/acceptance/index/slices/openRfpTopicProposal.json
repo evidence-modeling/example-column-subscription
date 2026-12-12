@@ -5,10 +5,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "author-proposal-channel",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 4,
     "stepRef": "author-proposal-channel#topic-proposal",
-    "bruFile": "00-smoke/flow-001/004-topic-proposal.bru",
+    "bruFile": "00-smoke/flow-002/004-topic-proposal.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,14 +108,14 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-register-publisher.bru",
-      "00-smoke/flow-001/002-register-column.bru",
-      "00-smoke/flow-001/003-register-chapter.bru",
-      "00-smoke/flow-001/004-topic-proposal.bru"
+      "00-smoke/flow-002/001-register-publisher.bru",
+      "00-smoke/flow-002/002-register-column.bru",
+      "00-smoke/flow-002/003-register-chapter.bru",
+      "00-smoke/flow-002/004-topic-proposal.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru 00-smoke/flow-001/004-topic-proposal.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-publisher.bru 00-smoke/flow-002/002-register-column.bru 00-smoke/flow-002/003-register-chapter.bru 00-smoke/flow-002/004-topic-proposal.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "author-proposal-channel__neg__topic-proposal__auth-forbidden-role",

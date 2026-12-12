@@ -1,0 +1,15 @@
+{
+  "type": "rule",
+  "id": "rule.column-editable",
+  "kind": "precondition",
+  "label": "专栏从草稿开始，发布后锁定",
+  "description": "专栏从草稿开始，发布后锁定",
+  "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+  "trigger": {
+    "event": "before_write",
+    "subjectRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a"
+  },
+  "bindings": {},
+  "expression": "previous == null ? next.status == 'draft' : previous.status == 'draft' && (next == null || next.status in ['draft', 'published'])",
+  "resultType": "bool"
+}

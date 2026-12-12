@@ -9,10 +9,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "journey-subscribe-prepaid",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 13,
     "stepRef": "subscribe-core/@payment-proof-slot/prepaid-deduct#deduct-1",
-    "bruFile": "10-happy-path/flow-002/013-deduct-1.bru",
+    "bruFile": "10-happy-path/flow-001/013-deduct-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -111,23 +111,23 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-002/001-register-publisher.bru",
-      "10-happy-path/flow-002/002-register-column.bru",
-      "10-happy-path/flow-002/003-register-chapter.bru",
-      "10-happy-path/flow-002/004-subscribe-1.bru",
-      "10-happy-path/flow-002/005-discover.bru",
-      "10-happy-path/flow-002/006-bill-1.bru",
-      "10-happy-path/flow-002/007-open-account.bru",
-      "10-happy-path/flow-002/008-discover.bru",
-      "10-happy-path/flow-002/009-request-funding.bru",
-      "10-happy-path/flow-002/010-discover.bru",
-      "10-happy-path/flow-002/011-confirm-funding.bru",
-      "10-happy-path/flow-002/012-request-funding.bru",
-      "10-happy-path/flow-002/013-deduct-1.bru"
+      "10-happy-path/flow-001/001-register-publisher.bru",
+      "10-happy-path/flow-001/002-register-column.bru",
+      "10-happy-path/flow-001/003-register-chapter.bru",
+      "10-happy-path/flow-001/004-subscribe-1.bru",
+      "10-happy-path/flow-001/005-discover.bru",
+      "10-happy-path/flow-001/006-bill-1.bru",
+      "10-happy-path/flow-001/007-open-account.bru",
+      "10-happy-path/flow-001/008-discover.bru",
+      "10-happy-path/flow-001/009-request-funding.bru",
+      "10-happy-path/flow-001/010-discover.bru",
+      "10-happy-path/flow-001/011-confirm-funding.bru",
+      "10-happy-path/flow-001/012-request-funding.bru",
+      "10-happy-path/flow-001/013-deduct-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru 10-happy-path/flow-002/003-register-chapter.bru 10-happy-path/flow-002/004-subscribe-1.bru 10-happy-path/flow-002/005-discover.bru 10-happy-path/flow-002/006-bill-1.bru 10-happy-path/flow-002/007-open-account.bru 10-happy-path/flow-002/008-discover.bru 10-happy-path/flow-002/009-request-funding.bru 10-happy-path/flow-002/010-discover.bru 10-happy-path/flow-002/011-confirm-funding.bru 10-happy-path/flow-002/012-request-funding.bru 10-happy-path/flow-002/013-deduct-1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru 10-happy-path/flow-001/004-subscribe-1.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-bill-1.bru 10-happy-path/flow-001/007-open-account.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-request-funding.bru 10-happy-path/flow-001/010-discover.bru 10-happy-path/flow-001/011-confirm-funding.bru 10-happy-path/flow-001/012-request-funding.bru 10-happy-path/flow-001/013-deduct-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "rule__rule.prepaid-balance-sufficient__insufficient-deduction",

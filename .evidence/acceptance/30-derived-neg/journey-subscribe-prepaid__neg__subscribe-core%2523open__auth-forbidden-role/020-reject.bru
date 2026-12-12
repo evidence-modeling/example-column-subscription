@@ -1,0 +1,39 @@
+meta {
+  name: journey-subscribe-prepaid__neg__subscribe-core%23open__auth-forbidden-role#reject
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_112_4_1}}/access
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_18}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

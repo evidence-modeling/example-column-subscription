@@ -63,6 +63,9 @@
         "ev:author-creations": {
           "$ref": "./HALLink.json"
         },
+        "ev:create-publisher": {
+          "$ref": "./HALLink.json"
+        },
         "ev:editor-performances": {
           "$ref": "./HALLink.json"
         },

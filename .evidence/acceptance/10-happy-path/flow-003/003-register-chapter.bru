@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-core#register-chapter
+  name: author-proposal-channel#register-chapter
   type: http
   seq: 3
 }
@@ -14,11 +14,11 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b716ac691764c682}}
-  x-evidence-asof: {{asOf_15}}
+  x-evidence-asof: {{asOf_19}}
 }
 
 vars:post-response {
-  capture_6_3_1: res.body?.id
+  capture_7_3_1: res.body?.id
 }
 
 assert {

@@ -13,7 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
-  x-evidence-asof: {{asOf_22}}
+  x-evidence-asof: {{asOf_26}}
 }
 
 body:json {
@@ -31,21 +31,21 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_162_18")], ["refunded_minor", JSON.parse("3900")]]));
-  const value = bru.getVar("address_162_39_1");
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_155_18")], ["refunded_minor", JSON.parse("3900")]]));
+  const value = bru.getVar("address_155_39_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-discontinuation-refund target");
   if (templated) {
-    const parameters = {"contractId":"capture_162_4_1"};
+    const parameters = {"contractId":"capture_155_4_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_162_39");
+  const base = bru.getVar("address_155_39");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

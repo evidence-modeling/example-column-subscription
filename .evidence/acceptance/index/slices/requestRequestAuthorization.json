@@ -7,10 +7,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "journey-subscribe-third-party",
-    "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 9,
+    "flowFolder": "10-happy-path/flow-005",
+    "stepSeq": 14,
     "stepRef": "subscribe-core/@payment-proof-slot/third-party-pay#authorize-debit",
-    "bruFile": "10-happy-path/flow-001/009-authorize-debit.bru",
+    "bruFile": "10-happy-path/flow-005/014-authorize-debit.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -109,19 +109,24 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-005",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-register-publisher.bru",
-      "10-happy-path/flow-001/002-register-column.bru",
-      "10-happy-path/flow-001/003-register-chapter.bru",
-      "10-happy-path/flow-001/004-subscribe-1.bru",
-      "10-happy-path/flow-001/005-discover.bru",
-      "10-happy-path/flow-001/006-bill-1.bru",
-      "10-happy-path/flow-001/007-mandate.bru",
-      "10-happy-path/flow-001/008-discover.bru",
-      "10-happy-path/flow-001/009-authorize-debit.bru"
+      "10-happy-path/flow-005/001-publisher.bru",
+      "10-happy-path/flow-005/002-draft.bru",
+      "10-happy-path/flow-005/003-chapter.bru",
+      "10-happy-path/flow-005/004-publish.bru",
+      "10-happy-path/flow-005/005-verify.bru",
+      "10-happy-path/flow-005/006-register-publisher.bru",
+      "10-happy-path/flow-005/007-register-column.bru",
+      "10-happy-path/flow-005/008-register-chapter.bru",
+      "10-happy-path/flow-005/009-subscribe-1.bru",
+      "10-happy-path/flow-005/010-discover.bru",
+      "10-happy-path/flow-005/011-bill-1.bru",
+      "10-happy-path/flow-005/012-mandate.bru",
+      "10-happy-path/flow-005/013-discover.bru",
+      "10-happy-path/flow-005/014-authorize-debit.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru 10-happy-path/flow-001/004-subscribe-1.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-bill-1.bru 10-happy-path/flow-001/007-mandate.bru 10-happy-path/flow-001/008-discover.bru 10-happy-path/flow-001/009-authorize-debit.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-publisher.bru 10-happy-path/flow-005/002-draft.bru 10-happy-path/flow-005/003-chapter.bru 10-happy-path/flow-005/004-publish.bru 10-happy-path/flow-005/005-verify.bru 10-happy-path/flow-005/006-register-publisher.bru 10-happy-path/flow-005/007-register-column.bru 10-happy-path/flow-005/008-register-chapter.bru 10-happy-path/flow-005/009-subscribe-1.bru 10-happy-path/flow-005/010-discover.bru 10-happy-path/flow-005/011-bill-1.bru 10-happy-path/flow-005/012-mandate.bru 10-happy-path/flow-005/013-discover.bru 10-happy-path/flow-005/014-authorize-debit.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23authorize-debit__auth-forbidden-role",

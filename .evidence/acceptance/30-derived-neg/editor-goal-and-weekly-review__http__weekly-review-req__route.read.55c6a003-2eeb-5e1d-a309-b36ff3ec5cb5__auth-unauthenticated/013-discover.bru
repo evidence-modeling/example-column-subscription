@@ -14,12 +14,12 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
-  x-evidence-asof: {{asOf_9}}
+  x-evidence-asof: {{asOf_14}}
 }
 
 vars:post-response {
-  address_199_13: req.getUrl()
-  address_199_13_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
+  address_217_13: req.getUrl()
+  address_217_13_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
 }
 
 assert {
@@ -28,19 +28,19 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_199_12_1");
+  const value = bru.getVar("address_217_12_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"manuscriptDeliveryRequestId":"capture_199_12_1"};
+    const parameters = {"manuscriptDeliveryRequestId":"capture_217_12_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_199_12");
+  const base = bru.getVar("address_217_12");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

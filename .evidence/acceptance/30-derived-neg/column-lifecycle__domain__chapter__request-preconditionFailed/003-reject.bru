@@ -1,0 +1,42 @@
+meta {
+  name: column-lifecycle__domain__chapter__request-preconditionFailed#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/publishers/{{capture_34_1_1}}/columns/{{capture_34_2_1}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

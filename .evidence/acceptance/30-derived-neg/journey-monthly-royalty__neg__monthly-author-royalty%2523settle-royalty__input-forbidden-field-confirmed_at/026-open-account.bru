@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
-  x-evidence-asof: {{asOf_4}}
+  x-evidence-asof: {{asOf_9}}
 }
 
 body:json {
@@ -24,11 +24,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_176_26_1: res.body?.id
-  address_176_26: req.getUrl()
-  address_176_26_1: res.headers.location
-  address_176_26_2: res.body?._links?.["ev:request-prepaid-deduction"]
-  identity_176_26: res.body?.id
+  capture_169_26_1: res.body?.id
+  address_169_26: req.getUrl()
+  address_169_26_1: res.headers.location
+  address_169_26_2: res.body?._links?.["ev:request-prepaid-deduction"]
+  identity_169_26: res.body?.id
 }
 
 assert {

@@ -1,0 +1,44 @@
+meta {
+  name: column-lifecycle__domain__draft__auth-foreign-instance#reject
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/publishers/{{capture_30_1_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  If-Match: {{etag_30_1}}
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

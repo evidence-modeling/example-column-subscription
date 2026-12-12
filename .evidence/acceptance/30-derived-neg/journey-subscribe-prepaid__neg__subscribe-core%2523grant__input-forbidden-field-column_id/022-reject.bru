@@ -1,0 +1,43 @@
+meta {
+  name: journey-subscribe-prepaid__neg__subscribe-core%23grant__input-forbidden-field-column_id#reject
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{host}}/subscriptions/{{capture_119_4_1}}/access/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_18}}
+}
+
+body:json {
+  {
+    "column_id": "forged-value"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.code: eq "input.forbiddenField"
+  res.body?.errors?.[0]?.pointer: eq "/column_id"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

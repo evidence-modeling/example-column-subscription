@@ -1,0 +1,67 @@
+meta {
+  name: column-lifecycle#publisher
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/publishers
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/problem+json
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "display_name": "内容平台"
+  }
+}
+
+vars:post-response {
+  capture_1_1_1: res.body?.id
+  identity_1_1: res.body?.id
+  collection_1_1: req.getUrl()
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("etag_1_1", res.getHeader("etag"));
+}
+
+tests {
+  test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("$[\"display_name\"]", function () {
+    expect(res.body?.display_name).to.equal("内容平台");
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

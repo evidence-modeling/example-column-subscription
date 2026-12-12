@@ -12,7 +12,8 @@
       "label": "专栏编号",
       "meaning": "专栏编号",
       "valueType": "id",
-      "required": true
+      "required": true,
+      "immutable": true
     },
     {
       "name": "title",
@@ -36,5 +37,6 @@
       "required": false
     }
   ],
-  "key": "thing.column"
+  "key": "thing.column",
+  "roleRefs": ["1bf0e138-6298-5481-a350-8c56514e66da"]
 }

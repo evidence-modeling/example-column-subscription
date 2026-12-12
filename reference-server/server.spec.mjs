@@ -1,0 +1,108 @@
+import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
+import { runPlaywrightSuite } from '../../../libs/evidence-acceptance/dist/runner/playwright/configBuilder.js';
+import { loadStubContracts } from '../../../libs/evidence-acceptance/dist/runner/stubs/loadStubContracts.js';
+import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { createReferenceServer, profiles, publishing } from './server.mjs';
+
+const root = fileURLToPath(new URL('../../..', import.meta.url));
+const server = createReferenceServer();
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+try {
+  const target = `http://127.0.0.1:${server.address().port}`;
+  const { stdout } = await promisify(execFile)(
+    process.execPath,
+    [
+      'apps/cli/dist/cli.js',
+      'test',
+      '--workspace',
+      'examples/column-subscription',
+      '--scope',
+      publishing,
+      '--target',
+      target,
+      '--no-bail',
+      '--json',
+    ],
+    {
+      cwd: root,
+      maxBuffer: 16 * 1024 * 1024,
+      env: {
+        ...process.env,
+        EVIDENCE_ACCEPTANCE_AUTH_PROFILES: JSON.stringify(profiles),
+      },
+    },
+  ).catch((error) => {
+    if (error.stdout) console.error(error.stdout);
+    throw error;
+  });
+  const report = JSON.parse(stdout);
+  assert.equal(report.passed, true);
+  const steps = report.suites.flatMap((suite) => suite.steps);
+  assert.ok(
+    steps.every(
+      (step) => !step.skipped && step.passed && !step.driftIssues?.length,
+    ),
+  );
+  assert.deepEqual(
+    new Set(steps.map((step) => step.status)),
+    new Set([200, 201, 304, 401, 403, 404, 405, 409, 412, 422]),
+  );
+  assert.ok(
+    steps.some(
+      (step) =>
+        step.flow === 'journey-subscribe-third-party' &&
+        step.name === 'column-lifecycle#publish',
+    ),
+  );
+  console.log(
+    `PASS: column-subscription publishing (${new Set(steps.map((step) => step.flow)).size} flows, ${steps.length} HTTP steps)`,
+  );
+  // Run the full journey as well. Only the contract and payment contexts are stubbed.
+  const workspace = root + '/examples/column-subscription';
+  const suite = await readAcceptanceSuite(`${workspace}/.evidence/acceptance`);
+  const flow = suite.flows.find(
+    (flow) => flow.id === 'journey-subscribe-third-party',
+  );
+  const external = [
+    ...new Set(flow.steps.map((step) => step.contextRef)),
+  ].filter((id) => id !== publishing);
+  const stubContract = await loadStubContracts(
+    workspace,
+    external,
+    suite.modelId,
+  );
+  const journey = await runPlaywrightSuite(
+    { ...suite, flows: [flow] },
+    {
+      targetUrl: target,
+      scope: publishing,
+      stubMap: new Map(),
+      authProfiles: profiles,
+      stubContract,
+      strictDrift: true,
+      timeoutMs: 5000,
+      concurrency: 1,
+    },
+  );
+  assert.deepEqual(
+    journey.filter(
+      (step) => step.skipped || !step.passed || step.driftIssues?.length,
+    ),
+    [],
+  );
+  const value = (step, key) =>
+    journey
+      .find((item) => item.name === step)
+      .assertions.find((a) => a.path === `jsonpath.$["${key}"]`).actual;
+  const id = value('column-lifecycle#draft', 'id');
+  assert.notEqual(id, 'column-system-design');
+  assert.equal(value('subscribe-core#grant', 'column_id'), id);
+  console.log(`PASS: publishing → subscription (${journey.length} HTTP steps)`);
+} finally {
+  await new Promise((resolve) => server.close(resolve));
+}

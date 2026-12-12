@@ -1,0 +1,14 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "description": "章节标题",
+      "title": "章节标题",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "type": "object"
+}

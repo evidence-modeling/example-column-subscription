@@ -12,7 +12,8 @@
       "label": "章节编号",
       "meaning": "章节编号",
       "valueType": "id",
-      "required": true
+      "required": true,
+      "immutable": true
     },
     {
       "name": "title",
@@ -22,5 +23,6 @@
       "required": true
     }
   ],
-  "key": "thing.chapter"
+  "key": "thing.chapter",
+  "roleRefs": ["1bf0e138-6298-5481-a350-8c56514e66da"]
 }

@@ -1,0 +1,66 @@
+{
+  "type": "domain_story",
+  "id": "column-lifecycle",
+  "title": "出版方建档、编排章节并发布专栏",
+  "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+  "rootEntityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+  "steps": [
+    {
+      "id": "publisher",
+      "actingRoleRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "operation": "create",
+      "asOf": "2026-08-09T09:00:00Z",
+      "values": {
+        "display_name": "内容平台"
+      }
+    },
+    {
+      "id": "draft",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "operation": "create",
+      "asOf": "2026-08-09T09:01:00Z",
+      "values": {
+        "title": "系统设计内功",
+        "planned_chapters": 30,
+        "status": "draft"
+      },
+      "parentStepRef": "publisher"
+    },
+    {
+      "id": "chapter",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "create",
+      "asOf": "2026-08-09T09:02:00Z",
+      "values": {
+        "title": "第 1 讲：业务建模起点"
+      },
+      "parentStepRef": "draft"
+    },
+    {
+      "id": "publish",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "operation": "update",
+      "asOf": "2026-08-09T09:03:00Z",
+      "values": {
+        "status": "published"
+      },
+      "targetStepRef": "draft"
+    },
+    {
+      "id": "verify",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "operation": "read",
+      "asOf": "2026-08-09T09:04:00Z",
+      "values": {},
+      "targetStepRef": "draft",
+      "expect": {
+        "$.status": "published"
+      }
+    }
+  ]
+}

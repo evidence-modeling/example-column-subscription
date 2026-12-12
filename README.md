@@ -37,6 +37,18 @@ pnpm evidence story --workspace examples/column-subscription --flow journey-subs
 pnpm evidence export --workspace examples/column-subscription --verify
 ```
 
+## 出版聚合与订阅验收
+
+[出版生命周期](.evidence/model/domain-stories/domain-story--column-lifecycle.json) 由平台运营创建出版方，再由出版方管理员创建草稿、添加章节、发布并回读专栏。每次写入都会更新整棵聚合的强 `ETag`。草稿没有章节时发布会返回 `422`，已发布的专栏和章节禁止再编辑。成交价由订阅合同记录。
+
+`journey-subscribe-third-party` 使用新建的专栏 ID 签约并开通阅读权限。单独验收订阅上下文时，执行器按预置数据的 URI 先发起 `GET`。在仓库根目录运行下列命令可以验证这两条路径。
+
+```sh
+node tools/verify-fulfillment-examples.mjs --example column-subscription
+```
+
+[参考服务](reference-server/server.mjs) 只实现出版上下文。测试在回环地址启动临时服务，用两组本地测试身份验证归属隔离，再用业务 Stub 跑完订阅旅程。
+
 ## 在桌面端体验
 
 打开 `examples/column-subscription`，按 `Cmd/Ctrl+3` 进入业务流。可分别播放 `journey-subscribe-third-party`、`journey-subscribe-prepaid`、`journey-monthly-royalty` 与 `journey-discontinued-refund`，展开「前置已达成事实」查看跨合同凭证。在付款申请处推演超期，在交付中心查看超期派生校验和余额不足规则反例。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。

@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_beccd78ac24418c9}}
-  x-evidence-asof: {{asOf_11}}
+  x-evidence-asof: {{asOf_33}}
 }
 
 body:json {
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_88_7_1: res.body?.id
-  address_88_7: req.getUrl()
-  address_88_7_1: res.headers.location
-  identity_88_7: res.body?.id
+  capture_182_7_1: res.body?.id
+  address_182_7: req.getUrl()
+  address_182_7_1: res.headers.location
+  identity_182_7: res.body?.id
 }
 
 assert {
@@ -38,7 +38,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_88_6")]]));
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_182_6")]]));
 }
 
 tests {
@@ -75,7 +75,7 @@ tests {
     expect(res.body?._links?.["ev:request-authorization"]).to.equal(undefined);
   });
   test("$[\"bill_id\"]", function () {
-    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_88_6"));
+    expect(res.body?.bill_id).to.deep.equal(bru.getVar("identity_182_6"));
   });
 }
 

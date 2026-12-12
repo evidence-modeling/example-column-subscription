@@ -7,10 +7,10 @@
   "dependsOnDomainSeeds": true,
   "introducedIn": {
     "flowId": "editorial-manuscript-delivery",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-004",
     "stepSeq": 7,
     "stepRef": "editorial-manuscript-delivery#deliver-ch1-req",
-    "bruFile": "00-smoke/flow-003/007-deliver-ch1-req.bru",
+    "bruFile": "00-smoke/flow-004/007-deliver-ch1-req.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -111,17 +111,17 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-004",
     "prefixFiles": [
-      "00-smoke/flow-003/001-register-publisher.bru",
-      "00-smoke/flow-003/002-register-column.bru",
-      "00-smoke/flow-003/003-register-chapter-01.bru",
-      "00-smoke/flow-003/004-register-chapter-02.bru",
-      "00-smoke/flow-003/005-sign-author.bru",
-      "00-smoke/flow-003/006-discover.bru",
-      "00-smoke/flow-003/007-deliver-ch1-req.bru"
+      "00-smoke/flow-004/001-register-publisher.bru",
+      "00-smoke/flow-004/002-register-column.bru",
+      "00-smoke/flow-004/003-register-chapter-01.bru",
+      "00-smoke/flow-004/004-register-chapter-02.bru",
+      "00-smoke/flow-004/005-sign-author.bru",
+      "00-smoke/flow-004/006-discover.bru",
+      "00-smoke/flow-004/007-deliver-ch1-req.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru 00-smoke/flow-003/004-register-chapter-02.bru 00-smoke/flow-003/005-sign-author.bru 00-smoke/flow-003/006-discover.bru 00-smoke/flow-003/007-deliver-ch1-req.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-register-publisher.bru 00-smoke/flow-004/002-register-column.bru 00-smoke/flow-004/003-register-chapter-01.bru 00-smoke/flow-004/004-register-chapter-02.bru 00-smoke/flow-004/005-sign-author.bru 00-smoke/flow-004/006-discover.bru 00-smoke/flow-004/007-deliver-ch1-req.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "editorial-manuscript-delivery__neg__deliver-ch1-req__auth-forbidden-role",

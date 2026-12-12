@@ -12,7 +12,8 @@
       "label": "平台编号",
       "meaning": "平台编号",
       "valueType": "id",
-      "required": true
+      "required": true,
+      "immutable": true
     },
     {
       "name": "display_name",
@@ -22,5 +23,6 @@
       "required": true
     }
   ],
-  "key": "party.publisher"
+  "key": "party.publisher",
+  "roleRefs": ["7fb6eb55-4d79-5fb2-8684-41bc85742904"]
 }

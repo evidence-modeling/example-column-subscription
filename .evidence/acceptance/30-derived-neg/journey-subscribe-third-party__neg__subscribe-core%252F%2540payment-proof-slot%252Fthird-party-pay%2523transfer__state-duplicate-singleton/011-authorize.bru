@@ -14,7 +14,7 @@ headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_beccd78ac24418c9}}
-  x-evidence-asof: {{asOf_11}}
+  x-evidence-asof: {{asOf_33}}
 }
 
 body:json {
@@ -22,9 +22,9 @@ body:json {
 }
 
 vars:post-response {
-  address_110_11: req.getUrl()
-  address_110_11_1: res.body?._links?.["ev:request-transfer"]
-  identity_110_11: res.body?.id
+  address_196_11: req.getUrl()
+  address_196_11_1: res.body?._links?.["ev:request-transfer"]
+  identity_196_11: res.body?.id
 }
 
 assert {
@@ -33,20 +33,20 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_110_10_1");
+  const value = bru.getVar("address_196_10_1");
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
   if (typeof href !== "string" || !href) throw new Error("Missing ev:confirm-authorization target");
   if (templated) {
-    const parameters = {"contractId":"capture_110_7_1"};
+    const parameters = {"contractId":"capture_196_7_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_110_10");
+  const base = bru.getVar("address_196_10");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

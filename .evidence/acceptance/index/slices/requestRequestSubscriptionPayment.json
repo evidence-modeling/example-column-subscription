@@ -6,7 +6,7 @@
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "journey-subscribe-third-party",
+    "flowId": "journey-subscribe-prepaid",
     "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 6,
     "stepRef": "subscribe-core#bill-1",
@@ -133,48 +133,48 @@
     "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru 10-happy-path/flow-001/004-subscribe-1.bru 10-happy-path/flow-001/005-discover.bru 10-happy-path/flow-001/006-bill-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__auth-forbidden-role",
-        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__auth-forbidden-role",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%23bill-1__auth-forbidden-role",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
-        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
-        "folder": "30-derived-neg/journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
+        "id": "journey-subscribe-prepaid__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__http__bill-1__route.request.1066129f-0bbb-5624-90ce-244ad5841aa3__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%23bill-1__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__input-forbidden-field-expired_at --env test --bail)"
       },
       {
-        "id": "journey-subscribe-third-party__neg__subscribe-core%23bill-1__state-duplicate-singleton",
-        "folder": "30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__state-duplicate-singleton",
+        "id": "journey-subscribe-prepaid__neg__subscribe-core%23bill-1__state-duplicate-singleton",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__state-duplicate-singleton",
         "origin": "derived",
         "rule": "state.duplicate_singleton",
         "key": "1066129f-0bbb-5624-90ce-244ad5841aa3",
-        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceFlowId": "journey-subscribe-prepaid",
         "sourceStepRef": "subscribe-core#bill-1",
         "stepCount": 7,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__neg__subscribe-core%2523bill-1__state-duplicate-singleton --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__neg__subscribe-core%2523bill-1__state-duplicate-singleton --env test --bail)"
       }
     ],
     "otherDerived": []

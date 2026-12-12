@@ -3444,6 +3444,104 @@
     },
     {
       "entryRels": [
+        "ev:publishers"
+      ],
+      "label": "出版方管理员",
+      "operations": [
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "POST",
+          "operationId": "createThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "POST",
+          "operationId": "createThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "PATCH",
+          "operationId": "updateThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "party.publisher",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "1bf0e138-6298-5481-a350-8c56514e66da"
+    },
+    {
+      "entryRels": [
         "ev:payment-mandates",
         "ev:publishers",
         "ev:sign-payment-mandate"
@@ -3912,6 +4010,77 @@
         "thing.column"
       ],
       "roleRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa"
+    },
+    {
+      "entryRels": [
+        "ev:create-publisher",
+        "ev:publishers"
+      ],
+      "label": "平台运营",
+      "operations": [
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": false,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": "ev:create-publisher",
+          "method": "POST",
+          "operationId": "createPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "party.publisher",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904"
     },
     {
       "entryRels": [
