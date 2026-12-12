@@ -156205,17 +156205,20 @@
           "column_id": {
             "description": "开通的专栏编号",
             "readOnly": true,
+            "title": "开通的专栏编号",
             "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           }
         },
@@ -156349,17 +156352,18 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实付预付稿费金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "实付预付稿费",
             "type": "integer"
           }
         },
@@ -156493,17 +156497,18 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实付违约金金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "实付违约金",
             "type": "integer"
           }
         },
@@ -156637,11 +156642,13 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           }
         },
@@ -156774,25 +156781,28 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "free_reaccess_eligible": {
             "description": "同专栏再次上架时是否免付订阅费",
+            "title": "再次上架免费阅读资格",
             "type": "boolean"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "original_payment_id": {
             "description": "原订阅款到账确认编号",
+            "title": "原订阅款到账确认编号",
             "type": "string"
           },
           "refunded_minor": {
             "description": "实退金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "实退金额",
             "type": "integer"
           }
         },
@@ -156926,21 +156936,25 @@
           },
           "approved": {
             "description": "主编是否同意编辑申报的季度目标",
+            "title": "是否同意目标",
             "type": "boolean"
           },
           "confirmed_at": {
             "description": "审批确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "审批时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "review_comment": {
             "description": "主编对目标申报的审批意见",
+            "title": "主编审批意见",
             "type": "string"
           }
         },
@@ -157074,24 +157088,26 @@
           "chapter_id": {
             "description": "实际交付的专栏章节编号",
             "readOnly": true,
+            "title": "交付章节编号",
             "type": "string"
           },
           "chapter_index": {
             "description": "实际交付章节顺序编号",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "交付章节序号",
             "type": "integer"
           },
           "confirmed_at": {
             "description": "交稿确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "交稿确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           }
         },
@@ -157225,24 +157241,26 @@
           "bill_id": {
             "description": "对应订阅款申请编号",
             "readOnly": true,
+            "title": "对应订阅款申请编号",
             "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实际扣款金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "实际扣款金额",
             "type": "integer"
           }
         },
@@ -157377,17 +157395,18 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实缴金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "实缴金额",
             "type": "integer"
           }
         },
@@ -157521,17 +157540,18 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实付作者分成金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "实付分成金额",
             "type": "integer"
           }
         },
@@ -157665,23 +157685,25 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "到账金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "到账金额",
             "type": "integer"
           },
           "receipt_id": {
             "description": "原代付回执编号",
             "readOnly": true,
+            "title": "原代付回执编号",
             "type": "string"
           }
         },
@@ -157815,24 +157837,26 @@
           "bill_id": {
             "description": "对应订阅款申请编号",
             "readOnly": true,
+            "title": "对应订阅款申请编号",
             "type": "string"
           },
           "confirmed_at": {
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "确认时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "paid_minor": {
             "description": "实际划付金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "实际划付金额",
             "type": "integer"
           }
         },
@@ -157967,21 +157991,23 @@
             "description": "周度进度核验确认时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "核验时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "on_track": {
             "description": "本周专栏推进进度是否符合目标",
+            "title": "进度是否达标",
             "type": "boolean"
           },
           "verified_chapters_count": {
             "description": "引用交稿确认凭证核验的已交付章节数量",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "核验已交稿章数",
             "type": "integer"
           }
         },
@@ -158114,51 +158140,50 @@
           },
           "advance_minor": {
             "description": "预付稿费金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "预付稿费",
             "type": "integer"
           },
           "breach_penalty_minor": {
             "description": "作者断更时的违约金金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "断更违约金",
             "type": "integer"
           },
           "column_id": {
             "description": "签约专栏编号",
+            "title": "签约专栏编号",
             "type": "string"
           },
           "editorial_approval_id": {
             "description": "立项评审凭证编号",
+            "title": "立项评审凭证编号",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "planned_chapters": {
             "description": "约定交稿总篇数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "约定交稿总篇数",
             "type": "integer"
           },
           "royalty_rate_bps": {
             "description": "作者订阅分成比例，按万分比计（如 3000 表示 30%）",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "分成比例基点",
             "type": "integer"
           },
           "settlement_cycle_days": {
             "description": "专栏收入分成结算周期（天）",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "分成结算周期天数",
             "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -158295,17 +158320,20 @@
           },
           "cycle_label": {
             "description": "编辑绩效考核周期标识（如 2026-Q3）",
+            "title": "考核周期",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -158437,23 +158465,25 @@
           },
           "amount_minor": {
             "description": "委托支付金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "委托支付金额",
             "type": "integer"
           },
           "bill_id": {
             "description": "委托支付的订阅款申请编号",
+            "title": "委托支付的订阅款申请编号",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -158586,19 +158616,20 @@
           },
           "balance_minor": {
             "description": "账户可用余额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "账户可用余额",
             "type": "integer"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -158730,23 +158761,25 @@
           },
           "column_id": {
             "description": "订阅专栏编号",
+            "title": "订阅专栏编号",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "price_minor": {
             "description": "订阅标价，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "订阅标价",
             "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "签订时间",
             "type": "string"
           }
         },
@@ -158881,27 +158914,30 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "outline_version": {
             "description": "试写大纲与目录修订版本号",
+            "title": "大纲版本",
             "type": "string"
           },
           "sample_chapter_count": {
             "description": "累计完成并提交评审的试写样稿篇数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "累计试写篇数",
             "type": "integer"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159037,26 +159073,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159188,35 +159229,39 @@
           },
           "amount_due_minor": {
             "description": "应付预付稿费金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "应付预付稿费",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159351,38 +159396,43 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "missed_request_id": {
             "description": "触发断更的章节交稿申请编号",
             "readOnly": true,
+            "title": "违约交稿申请编号",
             "type": "string"
           },
           "penalty_due_minor": {
             "description": "应付违约金金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "应付违约金",
             "type": "integer"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159518,26 +159568,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159669,47 +159724,54 @@
           },
           "column_id": {
             "description": "断更专栏编号",
+            "title": "断更专栏编号",
             "type": "string"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "payment_confirmation_id": {
             "description": "原订阅款到账确认编号",
+            "title": "原订阅款到账确认编号",
             "type": "string"
           },
           "reason": {
             "description": "断更退款原因说明",
+            "title": "断更退款原因",
             "type": "string"
           },
           "refund_due_minor": {
             "description": "应退订阅款金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "应退订阅款金额",
             "type": "integer"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -159845,38 +159907,43 @@
           },
           "column_id": {
             "description": "编辑负责推进的专栏编号",
+            "title": "负责专栏编号",
             "type": "string"
           },
           "expired_at": {
             "description": "审批截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "审批截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           },
           "target_launched_chapters": {
             "description": "编辑自主设定的季度计划上线章节数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "季度计划上线章数",
             "type": "integer"
           }
         },
@@ -160010,38 +160077,43 @@
           },
           "chapter_id": {
             "description": "约定交付的专栏章节编号",
+            "title": "约定章节编号",
             "type": "string"
           },
           "chapter_index": {
             "description": "专栏章节顺序编号",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "章节序号",
             "type": "integer"
           },
           "expired_at": {
             "description": "本章文稿交付截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "交稿截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -160175,38 +160247,44 @@
           },
           "bill_id": {
             "description": "对应订阅款申请编号",
+            "title": "对应订阅款申请编号",
             "type": "string"
           },
           "deduct_minor": {
             "description": "申请扣款金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "minimum": 1,
+            "title": "申请扣款金额",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -160340,35 +160418,39 @@
           },
           "amount_due_minor": {
             "description": "应缴存金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "应缴存金额",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -160501,65 +160583,69 @@
           },
           "advance_offset_minor": {
             "description": "本次用于抵扣已付预付稿费的金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "预付款抵扣金额",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "gross_royalty_minor": {
             "description": "按分成比例核算的毛分成金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "税前毛分成金额",
             "type": "integer"
           },
           "gross_subscription_minor": {
             "description": "周期内读者订阅实收总额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "minimum": 1,
+            "title": "周期订阅实收总额",
             "type": "integer"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "net_payout_minor": {
             "description": "扣除预付抵扣后的实际应付分成金额，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "盈余实付分成金额",
             "type": "integer"
           },
           "period_end": {
             "description": "分成核算周期结束时间",
             "format": "date-time",
+            "title": "结算周期结束时间",
             "type": "string"
           },
           "period_start": {
             "description": "分成核算周期起始时间",
             "format": "date-time",
+            "title": "结算周期起始时间",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -160697,35 +160783,39 @@
           },
           "amount_due_minor": {
             "description": "应付订阅款，单位为人民币分",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
             "readOnly": true,
+            "title": "应付订阅款",
             "type": "integer"
           },
           "expired_at": {
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -160860,26 +160950,31 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           }
         },
@@ -161013,30 +161108,36 @@
             "description": "核验截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "核验截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "requestState": {
+            "description": "履约请求当前所处的业务状态",
             "enum": [
               "open",
               "completed",
               "breached"
             ],
             "readOnly": true,
+            "title": "履约请求状态",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           },
           "week_label": {
             "description": "周度进度检查周次标识（如 2026-W33）",
+            "title": "周度周期标识",
             "type": "string"
           }
         },
@@ -161171,31 +161272,35 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "截止时间",
             "type": "string"
           },
           "id": {
             "description": "凭证编号",
             "readOnly": true,
+            "title": "凭证编号",
             "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
+            "title": "发起时间",
             "type": "string"
           },
           "target_chapters": {
             "description": "拟定的专栏计划章节数",
-            "maximum": 9007199254740991,
-            "minimum": -9007199254740991,
+            "title": "约定文章数",
             "type": "integer"
           },
           "topic_id": {
             "description": "主题的实例 ID",
+            "title": "主题",
             "type": "string"
           },
           "topic_title": {
             "description": "拟定专栏选题标题",
+            "title": "选题名称",
             "type": "string"
           }
         },

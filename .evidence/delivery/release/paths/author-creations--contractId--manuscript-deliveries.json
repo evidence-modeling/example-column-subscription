@@ -232,12 +232,12 @@
             "properties": {
               "chapter_id": {
                 "description": "约定交付的专栏章节编号",
+                "title": "约定章节编号",
                 "type": "string"
               },
               "chapter_index": {
                 "description": "专栏章节顺序编号",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "章节序号",
                 "type": "integer"
               }
             },

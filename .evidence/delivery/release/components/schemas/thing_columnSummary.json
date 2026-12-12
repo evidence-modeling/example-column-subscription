@@ -7,23 +7,7 @@
     "id": {
       "description": "专栏编号",
       "readOnly": true,
-      "type": "string"
-    },
-    "planned_chapters": {
-      "description": "专栏计划发布的总章节篇数",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
-      "readOnly": true,
-      "type": "integer"
-    },
-    "status": {
-      "description": "专栏出版状态（draft、published 或 discontinued）",
-      "readOnly": true,
-      "type": "string"
-    },
-    "title": {
-      "description": "专栏标题",
-      "readOnly": true,
+      "title": "专栏编号",
       "type": "string"
     }
   },

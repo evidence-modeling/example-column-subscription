@@ -266,12 +266,12 @@
             "properties": {
               "on_track": {
                 "description": "本周专栏推进进度是否符合目标",
+                "title": "进度是否达标",
                 "type": "boolean"
               },
               "verified_chapters_count": {
                 "description": "引用交稿确认凭证核验的已交付章节数量",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "核验已交稿章数",
                 "type": "integer"
               }
             },

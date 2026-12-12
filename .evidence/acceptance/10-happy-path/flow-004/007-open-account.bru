@@ -26,9 +26,10 @@ body:json {
 vars:post-response {
   capture_7_7_1: res.body?.id
   address_7_7: req.getUrl()
-  address_7_7_1: res.getHeader("location")
+  address_7_7_1: res.headers.location
   address_7_7_2: res.body?._links?.["ev:request-prepaid-deduction"]
   identity_7_7: res.body?.id
+  collection_7_7: req.getUrl()
 }
 
 assert {

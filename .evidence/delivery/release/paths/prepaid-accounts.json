@@ -203,8 +203,7 @@
             "properties": {
               "balance_minor": {
                 "description": "账户可用余额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "账户可用余额",
                 "type": "integer"
               }
             },

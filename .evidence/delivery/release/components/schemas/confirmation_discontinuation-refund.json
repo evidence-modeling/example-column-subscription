@@ -9,25 +9,28 @@
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "free_reaccess_eligible": {
       "description": "同专栏再次上架时是否免付订阅费",
+      "title": "再次上架免费阅读资格",
       "type": "boolean"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "original_payment_id": {
       "description": "原订阅款到账确认编号",
+      "title": "原订阅款到账确认编号",
       "type": "string"
     },
     "refunded_minor": {
       "description": "实退金额，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "实退金额",
       "type": "integer"
     }
   },

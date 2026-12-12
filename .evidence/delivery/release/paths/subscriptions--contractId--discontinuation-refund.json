@@ -173,14 +173,17 @@
             "properties": {
               "column_id": {
                 "description": "断更专栏编号",
+                "title": "断更专栏编号",
                 "type": "string"
               },
               "payment_confirmation_id": {
                 "description": "原订阅款到账确认编号",
+                "title": "原订阅款到账确认编号",
                 "type": "string"
               },
               "reason": {
                 "description": "断更退款原因说明",
+                "title": "断更退款原因",
                 "type": "string"
               }
             },

@@ -4,19 +4,17 @@
     "_links": {
       "$ref": "./HALLinks.json"
     },
-    "cycle_label": {
-      "description": "编辑绩效考核周期标识（如 2026-Q3）",
-      "type": "string"
-    },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "signed_at": {
       "description": "签订时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签订时间",
       "type": "string"
     }
   },

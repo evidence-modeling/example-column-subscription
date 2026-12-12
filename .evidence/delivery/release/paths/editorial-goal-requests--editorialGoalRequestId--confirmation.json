@@ -272,10 +272,12 @@
             "properties": {
               "approved": {
                 "description": "主编是否同意编辑申报的季度目标",
+                "title": "是否同意目标",
                 "type": "boolean"
               },
               "review_comment": {
                 "description": "主编对目标申报的审批意见",
+                "title": "主编审批意见",
                 "type": "string"
               }
             },

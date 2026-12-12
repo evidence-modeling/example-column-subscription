@@ -24,7 +24,7 @@ body:json {
 vars:post-response {
   capture_110_9_1: res.body?.id
   address_110_9: req.getUrl()
-  address_110_9_1: res.getHeader("location")
+  address_110_9_1: res.headers.location
   identity_110_9: res.body?.id
 }
 

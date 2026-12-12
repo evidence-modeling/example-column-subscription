@@ -7,38 +7,44 @@
     },
     "bill_id": {
       "description": "对应订阅款申请编号",
+      "title": "对应订阅款申请编号",
       "type": "string"
     },
     "deduct_minor": {
       "description": "申请扣款金额，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "minimum": 1,
+      "title": "申请扣款金额",
       "type": "integer"
     },
     "expired_at": {
       "description": "截止时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "截止时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "requestState": {
+      "description": "履约请求当前所处的业务状态",
       "enum": [
         "open",
         "completed",
         "breached"
       ],
       "readOnly": true,
+      "title": "履约请求状态",
       "type": "string"
     },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "发起时间",
       "type": "string"
     }
   },

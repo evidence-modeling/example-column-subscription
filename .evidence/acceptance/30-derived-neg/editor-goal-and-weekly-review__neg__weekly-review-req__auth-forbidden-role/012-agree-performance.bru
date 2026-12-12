@@ -27,7 +27,7 @@ vars:post-response {
   capture_183_12_1: res.body?.id
   address_183_12: req.getUrl()
   address_183_12_1: res.body?._links?.["ev:request-editorial-goal"]
-  address_183_12_2: res.getHeader("location")
+  address_183_12_2: res.headers.location
   identity_183_12: res.body?.id
 }
 

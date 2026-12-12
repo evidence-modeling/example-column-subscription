@@ -1,0 +1,4902 @@
+{
+  "modelId": "column-subscription",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "request.author-breach-penalty",
+      "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "initialState": "open",
+      "label": "作者断更违约金申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationAuthorBreachPenalty\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-author-breach-penalty",
+              "method": "POST",
+              "operationId": "confirmConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+              "targetResource": "confirmation.author-breach-penalty",
+              "targetState": "recorded",
+              "title": "登记作者断更违约金回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.author-breach-penalty-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "targetResource": "request.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "targetResource": "request.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:breached-request",
+              "method": "GET",
+              "operationId": "readRequestManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "targetResource": "request.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorBreachPenalty",
+              "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+              "targetResource": "confirmation.author-breach-penalty",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationAuthorBreachPenalty"
+          ],
+          "requestRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+          "ruleRef": "rule.author-breach-penalty-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "confirmation.advance-payment",
+      "entityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "initialState": "recorded",
+      "label": "预付稿费支付凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-royalty-settlement / requestRequestRoyaltySettlement",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-royalty-settlement",
+              "method": "POST",
+              "operationId": "requestRequestRoyaltySettlement",
+              "path": "/author-creations/{contractId}/royalty-settlements",
+              "targetResource": "request.royalty-settlement",
+              "targetState": "open",
+              "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAdvancePayment",
+              "path": "/advance-payment-requests/{advancePaymentRequestId}",
+              "targetResource": "request.advance-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.author-breach-penalty",
+      "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "initialState": "recorded",
+      "label": "作者断更违约金回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+              "targetResource": "request.author-breach-penalty",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.manuscript-delivery",
+      "entityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "initialState": "recorded",
+      "label": "章节交稿确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:confirm-weekly-review / confirmConfirmationWeeklyReview",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-weekly-review",
+              "method": "POST",
+              "operationId": "confirmConfirmationWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+              "targetResource": "confirmation.weekly-review",
+              "targetState": "recorded",
+              "title": "登记周度进度核验确认"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:downstream",
+              "method": "GET",
+              "operationId": "readConfirmationWeeklyReview",
+              "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+              "targetResource": "request.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingChapter",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "targetResource": "thing.chapter",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.royalty-settlement",
+      "entityRef": "f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "initialState": "recorded",
+      "label": "专栏分成结算回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestRoyaltySettlement",
+              "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+              "targetResource": "request.royalty-settlement",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.manuscript-delivery",
+      "entityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "initialState": "open",
+      "label": "章节交稿申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationManuscriptDelivery\n  open --> breached : on_deadline\n  breached : ev:compensate-author-breach-penalty / branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-manuscript-delivery",
+              "method": "POST",
+              "operationId": "confirmConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+              "targetResource": "confirmation.manuscript-delivery",
+              "targetState": "recorded",
+              "title": "登记章节交稿确认",
+              "transitions": [
+                {
+                  "ruleRef": "rule.manuscript-delivery-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingChapter",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "targetResource": "thing.chapter",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingChapter",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "targetResource": "thing.chapter",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:compensate-author-breach-penalty",
+              "method": "POST",
+              "operationId": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+              "targetResource": "request.author-breach-penalty",
+              "targetState": "open",
+              "title": "发起作者断更违约金申请"
+            },
+            {
+              "halRel": "ev:child-compensations-author-breach-penalty",
+              "method": "GET",
+              "operationId": "read-from-request.manuscript-delivery-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+              "targetResource": "request.author-breach-penalty",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:remedy",
+              "method": "GET",
+              "operationId": "readRequestAuthorBreachPenalty",
+              "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+              "targetResource": "request.author-breach-penalty",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingChapter",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+              "targetResource": "thing.chapter",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationManuscriptDelivery"
+          ],
+          "requestRef": "8e037162-f67a-523a-bef6-583816db1dea",
+          "ruleRef": "rule.manuscript-delivery-completed",
+          "to": "completed"
+        },
+        {
+          "event": "on_deadline",
+          "from": "open",
+          "operationIds": [],
+          "requestRef": "8e037162-f67a-523a-bef6-583816db1dea",
+          "ruleRef": "rule.manuscript-delivery-breach",
+          "to": "breached"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.royalty-settlement",
+      "entityRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "initialState": "open",
+      "label": "专栏分成结算申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationRoyaltySettlement\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-royalty-settlement",
+              "method": "POST",
+              "operationId": "confirmConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+              "targetResource": "confirmation.royalty-settlement",
+              "targetState": "recorded",
+              "title": "登记专栏分成结算回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.royalty-settlement-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationRoyaltySettlement",
+              "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+              "targetResource": "confirmation.royalty-settlement",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationRoyaltySettlement"
+          ],
+          "requestRef": "a83ba6bc-3131-57dd-af71-9413845ad3dd",
+          "ruleRef": "rule.royalty-settlement-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.author-creation",
+      "entityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "initialState": "recorded",
+      "label": "作者创作协议书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-advance-payment / requestRequestAdvancePayment\n  recorded : ev:request-manuscript-delivery / requestRequestManuscriptDelivery\n  recorded : ev:request-royalty-settlement / requestRequestRoyaltySettlement",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-advance-payment",
+              "method": "POST",
+              "operationId": "requestRequestAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment",
+              "targetResource": "request.advance-payment",
+              "targetState": "open",
+              "title": "发起预付稿费申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-manuscript-delivery",
+              "method": "POST",
+              "operationId": "requestRequestManuscriptDelivery",
+              "path": "/author-creations/{contractId}/manuscript-deliveries",
+              "targetResource": "request.manuscript-delivery",
+              "targetState": "open",
+              "title": "发起章节交稿申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-royalty-settlement",
+              "method": "POST",
+              "operationId": "requestRequestRoyaltySettlement",
+              "path": "/author-creations/{contractId}/royalty-settlements",
+              "targetResource": "request.royalty-settlement",
+              "targetState": "open",
+              "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingColumn",
+              "path": "/publishers/{publisherId}/columns/{columnId}",
+              "targetResource": "thing.column",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-advance-payment",
+              "method": "GET",
+              "operationId": "read-from-contract.author-creationRequestAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment",
+              "targetResource": "request.advance-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-manuscript-deliveries",
+              "method": "GET",
+              "operationId": "ledgerRequestManuscriptDelivery",
+              "path": "/author-creations/{contractId}/manuscript-deliveries",
+              "targetResource": "request.manuscript-delivery",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-royalty-settlements",
+              "method": "GET",
+              "operationId": "ledgerRequestRoyaltySettlement",
+              "path": "/author-creations/{contractId}/royalty-settlements",
+              "targetResource": "request.royalty-settlement",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalSampleManuscript",
+              "path": "/sample-manuscripts/{sampleManuscriptId}",
+              "targetResource": "proposal.sample-manuscript",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:upstream",
+              "method": "GET",
+              "operationId": "readEvidenceEditorialApproval",
+              "path": "/editorial-approvals/{editorialApprovalId}",
+              "targetResource": "evidence.editorial-approval",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.advance-payment",
+      "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "initialState": "open",
+      "label": "预付稿费申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationAdvancePayment\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-advance-payment",
+              "method": "POST",
+              "operationId": "confirmConfirmationAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment/confirmation",
+              "targetResource": "confirmation.advance-payment",
+              "targetState": "recorded",
+              "title": "登记预付稿费支付凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.advance-payment-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.advance-paymentConfirmationAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment/confirmation",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAdvancePayment",
+              "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.advance-paymentConfirmationAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment/confirmation",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAdvancePayment",
+              "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.advance-paymentConfirmationAdvancePayment",
+              "path": "/author-creations/{contractId}/advance-payment/confirmation",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAdvancePayment",
+              "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+              "targetResource": "confirmation.advance-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationAdvancePayment"
+          ],
+          "requestRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+          "ruleRef": "rule.advance-payment-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "evidence.editorial-approval",
+      "entityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+      "initialState": "recorded",
+      "label": "专栏立项评审凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-editorial-goal / requestRequestEditorialGoal\n  recorded : ev:sign-author-creation / signContractAuthorCreation",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-editorial-goal",
+              "method": "POST",
+              "operationId": "requestRequestEditorialGoal",
+              "path": "/editor-performances/{contractId}/editorial-goals",
+              "targetResource": "request.editorial-goal",
+              "targetState": "open",
+              "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:sign-author-creation",
+              "method": "POST",
+              "operationId": "signContractAuthorCreation",
+              "path": "/author-creations",
+              "targetResource": "contract.author-creation",
+              "targetState": "recorded",
+              "title": "签署作者创作协议书，双方权责自此成立"
+            },
+            {
+              "halRel": "ev:downstream",
+              "method": "GET",
+              "operationId": "readContractAuthorCreation",
+              "path": "/author-creations/{contractId}",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:upstream",
+              "method": "GET",
+              "operationId": "readProposalSampleManuscript",
+              "path": "/sample-manuscripts/{sampleManuscriptId}",
+              "targetResource": "proposal.sample-manuscript",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.sample-manuscript",
+      "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "initialState": "recorded",
+      "label": "试写大纲与样稿",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-author-creation / sign-from-proposal.sample-manuscriptContractAuthorCreation",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-author-creation",
+              "method": "POST",
+              "operationId": "sign-from-proposal.sample-manuscriptContractAuthorCreation",
+              "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+              "targetResource": "contract.author-creation",
+              "targetState": "recorded",
+              "title": "接受试写大纲与样稿并签署作者创作协议书"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.sample-manuscriptContractAuthorCreation",
+              "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+              "targetResource": "contract.author-creation",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:downstream",
+              "method": "GET",
+              "operationId": "readEvidenceEditorialApproval",
+              "path": "/editorial-approvals/{editorialApprovalId}",
+              "targetResource": "evidence.editorial-approval",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpTopicProposal",
+              "path": "/topic-proposals/{proposalId}",
+              "targetResource": "rfp.topic-proposal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "rfp.topic-proposal",
+      "entityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "initialState": "recorded",
+      "label": "专栏选题意向",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-sample-manuscript / proposeProposalSampleManuscript",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-sample-manuscript",
+              "method": "POST",
+              "operationId": "proposeProposalSampleManuscript",
+              "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+              "targetResource": "proposal.sample-manuscript",
+              "targetState": "recorded",
+              "title": "提交试写大纲与样稿，回应专栏选题意向"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "listProposalSampleManuscript",
+              "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+              "targetResource": "proposal.sample-manuscript",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.access",
+      "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "initialState": "recorded",
+      "label": "阅读权限开通回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAccess",
+              "path": "/access-requests/{accessRequestId}",
+              "targetResource": "request.access",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.discontinuation-refund",
+      "entityRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "initialState": "recorded",
+      "label": "断更退款及免付回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestDiscontinuationRefund",
+              "path": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+              "targetResource": "request.discontinuation-refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.subscription-payment",
+      "entityRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "initialState": "recorded",
+      "label": "订阅款到账确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-access / requestRequestAccess\n  recorded : ev:request-discontinuation-refund / requestRequestDiscontinuationRefund\n  recorded : ev:request-royalty-settlement / requestRequestRoyaltySettlement",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-access",
+              "method": "POST",
+              "operationId": "requestRequestAccess",
+              "path": "/subscriptions/{contractId}/access",
+              "targetResource": "request.access",
+              "targetState": "open",
+              "title": "发起专栏开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-discontinuation-refund",
+              "method": "POST",
+              "operationId": "requestRequestDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund",
+              "targetResource": "request.discontinuation-refund",
+              "targetState": "open",
+              "title": "发起专栏断更退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-royalty-settlement",
+              "method": "POST",
+              "operationId": "requestRequestRoyaltySettlement",
+              "path": "/author-creations/{contractId}/royalty-settlements",
+              "targetResource": "request.royalty-settlement",
+              "targetState": "open",
+              "title": "发起专栏分成结算申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:capability-payment-proof",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:capability-payment-proof",
+              "method": "GET",
+              "operationId": "readConfirmationTransfer",
+              "path": "/transfer-confirmations/{transferConfirmationId}",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestSubscriptionPayment",
+              "path": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+              "targetResource": "request.subscription-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.subscription",
+      "entityRef": "84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "initialState": "recorded",
+      "label": "专栏订阅合同",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-access / requestRequestAccess\n  recorded : ev:request-discontinuation-refund / requestRequestDiscontinuationRefund\n  recorded : ev:request-subscription-payment / requestRequestSubscriptionPayment",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-access",
+              "method": "POST",
+              "operationId": "requestRequestAccess",
+              "path": "/subscriptions/{contractId}/access",
+              "targetResource": "request.access",
+              "targetState": "open",
+              "title": "发起专栏开通申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-discontinuation-refund",
+              "method": "POST",
+              "operationId": "requestRequestDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund",
+              "targetResource": "request.discontinuation-refund",
+              "targetState": "open",
+              "title": "发起专栏断更退款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-subscription-payment",
+              "method": "POST",
+              "operationId": "requestRequestSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment",
+              "targetResource": "request.subscription-payment",
+              "targetState": "open",
+              "title": "发起订阅款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-access",
+              "method": "GET",
+              "operationId": "read-from-contract.subscriptionRequestAccess",
+              "path": "/subscriptions/{contractId}/access",
+              "targetResource": "request.access",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-discontinuation-refund",
+              "method": "GET",
+              "operationId": "read-from-contract.subscriptionRequestDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund",
+              "targetResource": "request.discontinuation-refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-subscription-payment",
+              "method": "GET",
+              "operationId": "read-from-contract.subscriptionRequestSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment",
+              "targetResource": "request.subscription-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:party",
+              "method": "GET",
+              "operationId": "readPartyPublisher",
+              "path": "/publishers/{publisherId}",
+              "targetResource": "party.publisher",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingColumn",
+              "path": "/publishers/{publisherId}/columns/{columnId}",
+              "targetResource": "thing.column",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.access",
+      "entityRef": "925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "initialState": "open",
+      "label": "专栏开通申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-access / confirmConfirmationAccess\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-access",
+              "method": "POST",
+              "operationId": "confirmConfirmationAccess",
+              "path": "/subscriptions/{contractId}/access/confirmation",
+              "targetResource": "confirmation.access",
+              "targetState": "recorded",
+              "title": "登记阅读权限开通回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.accessConfirmationAccess",
+              "path": "/subscriptions/{contractId}/access/confirmation",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAccess",
+              "path": "/access-confirmations/{accessConfirmationId}",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.accessConfirmationAccess",
+              "path": "/subscriptions/{contractId}/access/confirmation",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAccess",
+              "path": "/access-confirmations/{accessConfirmationId}",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.accessConfirmationAccess",
+              "path": "/subscriptions/{contractId}/access/confirmation",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAccess",
+              "path": "/access-confirmations/{accessConfirmationId}",
+              "targetResource": "confirmation.access",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.discontinuation-refund",
+      "entityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "initialState": "open",
+      "label": "专栏断更退款申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationDiscontinuationRefund\n  open --> breached : on_deadline\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-discontinuation-refund",
+              "method": "POST",
+              "operationId": "confirmConfirmationDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+              "targetResource": "confirmation.discontinuation-refund",
+              "targetState": "recorded",
+              "title": "登记断更退款及免付回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.discontinuation-refund-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDiscontinuationRefund",
+              "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDiscontinuationRefund",
+              "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+              "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDiscontinuationRefund",
+              "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+              "targetResource": "confirmation.discontinuation-refund",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationDiscontinuationRefund"
+          ],
+          "requestRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+          "ruleRef": "rule.discontinuation-refund-completed",
+          "to": "completed"
+        },
+        {
+          "event": "on_deadline",
+          "from": "open",
+          "operationIds": [],
+          "requestRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+          "ruleRef": "rule.discontinuation-refund-breach",
+          "to": "breached"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.subscription-payment",
+      "entityRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "initialState": "open",
+      "label": "订阅款申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationSubscriptionPayment\n  open --> breached : on_deadline\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-subscription-payment",
+              "method": "POST",
+              "operationId": "confirmConfirmationSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+              "targetResource": "confirmation.subscription-payment",
+              "targetState": "recorded",
+              "title": "登记订阅款到账确认",
+              "transitions": [
+                {
+                  "ruleRef": "rule.payment-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSubscriptionPayment",
+              "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSubscriptionPayment",
+              "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+              "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractSubscription",
+              "path": "/subscriptions/{contractId}",
+              "targetResource": "contract.subscription",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationSubscriptionPayment",
+              "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+              "targetResource": "confirmation.subscription-payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationSubscriptionPayment"
+          ],
+          "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+          "ruleRef": "rule.payment-completed",
+          "to": "completed"
+        },
+        {
+          "event": "on_deadline",
+          "from": "open",
+          "operationIds": [],
+          "requestRef": "1066129f-0bbb-5624-90ce-244ad5841aa3",
+          "ruleRef": "rule.payment-expired",
+          "to": "breached"
+        }
+      ]
+    },
+    {
+      "entityKey": "confirmation.editorial-goal",
+      "entityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "initialState": "recorded",
+      "label": "编辑目标审批回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestEditorialGoal",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}",
+              "targetResource": "request.editorial-goal",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.weekly-review",
+      "entityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "initialState": "recorded",
+      "label": "周度进度核验确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}",
+              "targetResource": "request.weekly-review",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:upstream",
+              "method": "GET",
+              "operationId": "readConfirmationManuscriptDelivery",
+              "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+              "targetResource": "confirmation.manuscript-delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.editorial-goal",
+      "entityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "initialState": "open",
+      "label": "编辑季度目标申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationEditorialGoal\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-editorial-goal",
+              "method": "POST",
+              "operationId": "confirmConfirmationEditorialGoal",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+              "targetResource": "confirmation.editorial-goal",
+              "targetState": "recorded",
+              "title": "登记编辑目标审批回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.editorial-goal-approved",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.editorial-goalConfirmationEditorialGoal",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationEditorialGoal",
+              "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingColumn",
+              "path": "/publishers/{publisherId}/columns/{columnId}",
+              "targetResource": "thing.column",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.editorial-goalConfirmationEditorialGoal",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationEditorialGoal",
+              "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingColumn",
+              "path": "/publishers/{publisherId}/columns/{columnId}",
+              "targetResource": "thing.column",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.editorial-goalConfirmationEditorialGoal",
+              "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationEditorialGoal",
+              "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+              "targetResource": "confirmation.editorial-goal",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:subject",
+              "method": "GET",
+              "operationId": "readThingColumn",
+              "path": "/publishers/{publisherId}/columns/{columnId}",
+              "targetResource": "thing.column",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationEditorialGoal"
+          ],
+          "requestRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+          "ruleRef": "rule.editorial-goal-approved",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.weekly-review",
+      "entityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "initialState": "open",
+      "label": "周度进度检查申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationWeeklyReview\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-weekly-review",
+              "method": "POST",
+              "operationId": "confirmConfirmationWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+              "targetResource": "confirmation.weekly-review",
+              "targetState": "recorded",
+              "title": "登记周度进度核验确认",
+              "transitions": [
+                {
+                  "ruleRef": "rule.weekly-review-evidence-backed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationWeeklyReview",
+              "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationWeeklyReview",
+              "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+              "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractEditorPerformance",
+              "path": "/editor-performances/{contractId}",
+              "targetResource": "contract.editor-performance",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationWeeklyReview",
+              "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+              "targetResource": "confirmation.weekly-review",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationWeeklyReview"
+          ],
+          "requestRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+          "ruleRef": "rule.weekly-review-evidence-backed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.editor-performance",
+      "entityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "initialState": "recorded",
+      "label": "编辑绩效约定书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-editorial-goal / requestRequestEditorialGoal\n  recorded : ev:request-weekly-review / requestRequestWeeklyReview",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-editorial-goal",
+              "method": "POST",
+              "operationId": "requestRequestEditorialGoal",
+              "path": "/editor-performances/{contractId}/editorial-goals",
+              "targetResource": "request.editorial-goal",
+              "targetState": "open",
+              "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-weekly-review",
+              "method": "POST",
+              "operationId": "requestRequestWeeklyReview",
+              "path": "/editor-performances/{contractId}/weekly-reviews",
+              "targetResource": "request.weekly-review",
+              "targetState": "open",
+              "title": "发起周度进度检查申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-editorial-goals",
+              "method": "GET",
+              "operationId": "ledgerRequestEditorialGoal",
+              "path": "/editor-performances/{contractId}/editorial-goals",
+              "targetResource": "request.editorial-goal",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-weekly-reviews",
+              "method": "GET",
+              "operationId": "ledgerRequestWeeklyReview",
+              "path": "/editor-performances/{contractId}/weekly-reviews",
+              "targetResource": "request.weekly-review",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.prepaid-deduction",
+      "entityRef": "61987c58-6813-585f-ab09-e5cff42129f3",
+      "initialState": "recorded",
+      "label": "预付费扣款凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestPrepaidDeduction",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+              "targetResource": "request.prepaid-deduction",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.prepaid-funding",
+      "entityRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "initialState": "recorded",
+      "label": "预付账户缴存确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-prepaid-deduction / requestRequestPrepaidDeduction",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-prepaid-deduction",
+              "method": "POST",
+              "operationId": "requestRequestPrepaidDeduction",
+              "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+              "targetResource": "request.prepaid-deduction",
+              "targetState": "open",
+              "title": "发起预付费扣款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestPrepaidFunding",
+              "path": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+              "targetResource": "request.prepaid-funding",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.prepaid-deduction",
+      "entityRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "initialState": "open",
+      "label": "预付费扣款申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationPrepaidDeduction\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-prepaid-deduction",
+              "method": "POST",
+              "operationId": "confirmConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+              "targetResource": "confirmation.prepaid-deduction",
+              "targetState": "recorded",
+              "title": "登记预付费扣款凭证",
+              "transitions": [
+                {
+                  "ruleRef": "rule.prepaid-deduction-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidDeduction",
+              "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+              "targetResource": "confirmation.prepaid-deduction",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationPrepaidDeduction"
+          ],
+          "requestRef": "28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+          "ruleRef": "rule.prepaid-deduction-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "contract.prepaid-account",
+      "entityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "initialState": "recorded",
+      "label": "预付费账户协议书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-prepaid-deduction / requestRequestPrepaidDeduction\n  recorded : ev:request-prepaid-funding / requestRequestPrepaidFunding",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-prepaid-deduction",
+              "method": "POST",
+              "operationId": "requestRequestPrepaidDeduction",
+              "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+              "targetResource": "request.prepaid-deduction",
+              "targetState": "open",
+              "title": "发起预付费扣款申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-prepaid-funding",
+              "method": "POST",
+              "operationId": "requestRequestPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+              "targetResource": "request.prepaid-funding",
+              "targetState": "open",
+              "title": "发起预付账户缴存申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-prepaid-deductions",
+              "method": "GET",
+              "operationId": "ledgerRequestPrepaidDeduction",
+              "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+              "targetResource": "request.prepaid-deduction",
+              "title": "读取资源集合"
+            },
+            {
+              "halRel": "ev:child-prepaid-funding",
+              "method": "GET",
+              "operationId": "read-from-contract.prepaid-accountRequestPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+              "targetResource": "request.prepaid-funding",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.prepaid-funding",
+      "entityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "initialState": "open",
+      "label": "预付账户缴存申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationPrepaidFunding\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-prepaid-funding",
+              "method": "POST",
+              "operationId": "confirmConfirmationPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+              "targetResource": "confirmation.prepaid-funding",
+              "targetState": "recorded",
+              "title": "登记预付账户缴存确认",
+              "transitions": [
+                {
+                  "ruleRef": "rule.prepaid-funding-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidFunding",
+              "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidFunding",
+              "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+              "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPrepaidAccount",
+              "path": "/prepaid-accounts/{contractId}",
+              "targetResource": "contract.prepaid-account",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPrepaidFunding",
+              "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+              "targetResource": "confirmation.prepaid-funding",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationPrepaidFunding"
+          ],
+          "requestRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+          "ruleRef": "rule.prepaid-funding-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "party.publisher",
+      "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "initialState": "recorded",
+      "label": "内容平台",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:child-columns",
+              "method": "GET",
+              "operationId": "listThingColumn",
+              "path": "/publishers/{publisherId}/columns",
+              "targetResource": "thing.column",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.chapter",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "initialState": "recorded",
+      "label": "章节",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "thing.column",
+      "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "initialState": "recorded",
+      "label": "专栏",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:child-chapters",
+              "method": "GET",
+              "operationId": "listThingChapter",
+              "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+              "targetResource": "thing.chapter",
+              "title": "读取资源集合"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.authorization",
+      "entityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "initialState": "recorded",
+      "label": "扣款授权回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-transfer / requestRequestTransfer",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-transfer",
+              "method": "POST",
+              "operationId": "requestRequestTransfer",
+              "path": "/payment-mandates/{contractId}/transfer",
+              "targetResource": "request.transfer",
+              "targetState": "open",
+              "title": "发起代付指令，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestAuthorization",
+              "path": "/authorization-requests/{authorizationRequestId}",
+              "targetResource": "request.authorization",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.transfer",
+      "entityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+      "initialState": "recorded",
+      "label": "代付支付凭证",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestTransfer",
+              "path": "/transfer-requests/{transferRequestId}",
+              "targetResource": "request.transfer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.payment-mandate",
+      "entityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "initialState": "recorded",
+      "label": "代付委托书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-authorization / requestRequestAuthorization\n  recorded : ev:request-transfer / requestRequestTransfer",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-authorization",
+              "method": "POST",
+              "operationId": "requestRequestAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization",
+              "targetResource": "request.authorization",
+              "targetState": "open",
+              "title": "发起扣款授权申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-transfer",
+              "method": "POST",
+              "operationId": "requestRequestTransfer",
+              "path": "/payment-mandates/{contractId}/transfer",
+              "targetResource": "request.transfer",
+              "targetState": "open",
+              "title": "发起代付指令，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-authorization",
+              "method": "GET",
+              "operationId": "read-from-contract.payment-mandateRequestAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization",
+              "targetResource": "request.authorization",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-transfer",
+              "method": "GET",
+              "operationId": "read-from-contract.payment-mandateRequestTransfer",
+              "path": "/payment-mandates/{contractId}/transfer",
+              "targetResource": "request.transfer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.authorization",
+      "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "initialState": "open",
+      "label": "扣款授权申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-authorization / confirmConfirmationAuthorization\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-authorization",
+              "method": "POST",
+              "operationId": "confirmConfirmationAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization/confirmation",
+              "targetResource": "confirmation.authorization",
+              "targetState": "recorded",
+              "title": "登记扣款授权回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.authorizationConfirmationAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization/confirmation",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorization",
+              "path": "/authorization-confirmations/{authorizationConfirmationId}",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.authorizationConfirmationAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization/confirmation",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorization",
+              "path": "/authorization-confirmations/{authorizationConfirmationId}",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.authorizationConfirmationAuthorization",
+              "path": "/payment-mandates/{contractId}/authorization/confirmation",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationAuthorization",
+              "path": "/authorization-confirmations/{authorizationConfirmationId}",
+              "targetResource": "confirmation.authorization",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.transfer",
+      "entityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "initialState": "open",
+      "label": "代付指令",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-transfer / confirmConfirmationTransfer\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-transfer",
+              "method": "POST",
+              "operationId": "confirmConfirmationTransfer",
+              "path": "/payment-mandates/{contractId}/transfer/confirmation",
+              "targetResource": "confirmation.transfer",
+              "targetState": "recorded",
+              "title": "登记代付支付凭证"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.transferConfirmationTransfer",
+              "path": "/payment-mandates/{contractId}/transfer/confirmation",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationTransfer",
+              "path": "/transfer-confirmations/{transferConfirmationId}",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.transferConfirmationTransfer",
+              "path": "/payment-mandates/{contractId}/transfer/confirmation",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationTransfer",
+              "path": "/transfer-confirmations/{transferConfirmationId}",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.transferConfirmationTransfer",
+              "path": "/payment-mandates/{contractId}/transfer/confirmation",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractPaymentMandate",
+              "path": "/payment-mandates/{contractId}",
+              "targetResource": "contract.payment-mandate",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationTransfer",
+              "path": "/transfer-confirmations/{transferConfirmationId}",
+              "targetResource": "confirmation.transfer",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:editorial-approvals",
+        "ev:publishers",
+        "ev:topic-proposals"
+      ],
+      "label": "立项策划编辑",
+      "operations": [
+        {
+          "halRel": "ev:editorial-approvals",
+          "method": "GET",
+          "operationId": "listEvidenceEditorialApproval",
+          "path": "/editorial-approvals",
+          "resource": "evidence.editorial-approval"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalSampleManuscript",
+          "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+          "resource": "proposal.sample-manuscript"
+        },
+        {
+          "halRel": "ev:topic-proposals",
+          "method": "GET",
+          "operationId": "listRfpTopicProposal",
+          "path": "/topic-proposals",
+          "resource": "rfp.topic-proposal"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.sample-manuscriptContractAuthorCreation",
+          "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:downstream",
+          "method": "GET",
+          "operationId": "readEvidenceEditorialApproval",
+          "otherRels": [
+            "ev:upstream"
+          ],
+          "path": "/editorial-approvals/{editorialApprovalId}",
+          "resource": "evidence.editorial-approval"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalSampleManuscript",
+          "otherRels": [
+            "ev:upstream"
+          ],
+          "path": "/sample-manuscripts/{sampleManuscriptId}",
+          "resource": "proposal.sample-manuscript"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpTopicProposal",
+          "path": "/topic-proposals/{proposalId}",
+          "resource": "rfp.topic-proposal"
+        },
+        {
+          "halRel": "ev:sign-author-creation",
+          "method": "POST",
+          "operationId": "sign-from-proposal.sample-manuscriptContractAuthorCreation",
+          "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "contract.author-creation",
+        "evidence.editorial-approval",
+        "party.publisher",
+        "proposal.sample-manuscript",
+        "rfp.topic-proposal",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688"
+    },
+    {
+      "entryRels": [
+        "ev:author-creations",
+        "ev:publishers"
+      ],
+      "label": "签约作者",
+      "operations": [
+        {
+          "halRel": "ev:confirm-author-breach-penalty",
+          "method": "POST",
+          "operationId": "confirmConfirmationAuthorBreachPenalty",
+          "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+          "resource": "confirmation.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:confirm-manuscript-delivery",
+          "method": "POST",
+          "operationId": "confirmConfirmationManuscriptDelivery",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+          "resource": "confirmation.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:child-manuscript-deliveries",
+          "method": "GET",
+          "operationId": "ledgerRequestManuscriptDelivery",
+          "path": "/author-creations/{contractId}/manuscript-deliveries",
+          "resource": "request.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:child-royalty-settlements",
+          "method": "GET",
+          "operationId": "ledgerRequestRoyaltySettlement",
+          "path": "/author-creations/{contractId}/royalty-settlements",
+          "resource": "request.royalty-settlement"
+        },
+        {
+          "halRel": "ev:author-creations",
+          "method": "GET",
+          "operationId": "listContractAuthorCreation",
+          "path": "/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:child-advance-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.author-creationRequestAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment",
+          "resource": "request.advance-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.advance-paymentConfirmationAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment/confirmation",
+          "resource": "confirmation.advance-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+          "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+          "resource": "confirmation.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:child-compensations-author-breach-penalty",
+          "method": "GET",
+          "operationId": "read-from-request.manuscript-delivery-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+          "resource": "request.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+          "resource": "confirmation.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+          "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+          "resource": "confirmation.royalty-settlement"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAdvancePayment",
+          "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+          "resource": "confirmation.advance-payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAuthorBreachPenalty",
+          "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+          "resource": "confirmation.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:upstream",
+          "method": "GET",
+          "operationId": "readConfirmationManuscriptDelivery",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+          "resource": "confirmation.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRoyaltySettlement",
+          "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+          "resource": "confirmation.royalty-settlement"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractAuthorCreation",
+          "otherRels": [
+            "ev:downstream"
+          ],
+          "path": "/author-creations/{contractId}",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAdvancePayment",
+          "path": "/advance-payment-requests/{advancePaymentRequestId}",
+          "resource": "request.advance-payment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAuthorBreachPenalty",
+          "otherRels": [
+            "ev:remedy"
+          ],
+          "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+          "resource": "request.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:breached-request",
+          "method": "GET",
+          "operationId": "readRequestManuscriptDelivery",
+          "otherRels": [
+            "ev:request"
+          ],
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "resource": "request.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRoyaltySettlement",
+          "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+          "resource": "request.royalty-settlement"
+        },
+        {
+          "halRel": "ev:request-advance-payment",
+          "method": "POST",
+          "operationId": "requestRequestAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment",
+          "resource": "request.advance-payment"
+        },
+        {
+          "halRel": "ev:request-royalty-settlement",
+          "method": "POST",
+          "operationId": "requestRequestRoyaltySettlement",
+          "path": "/author-creations/{contractId}/royalty-settlements",
+          "resource": "request.royalty-settlement"
+        },
+        {
+          "halRel": "ev:sign-author-creation",
+          "method": "POST",
+          "operationId": "signContractAuthorCreation",
+          "path": "/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.advance-payment",
+        "confirmation.author-breach-penalty",
+        "confirmation.manuscript-delivery",
+        "confirmation.royalty-settlement",
+        "contract.author-creation",
+        "party.publisher",
+        "request.advance-payment",
+        "request.author-breach-penalty",
+        "request.manuscript-delivery",
+        "request.royalty-settlement",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "0a3d30d1-8b0d-5947-827e-087e487c0003"
+    },
+    {
+      "entryRels": [
+        "ev:author-creations",
+        "ev:publishers"
+      ],
+      "label": "平台签约方",
+      "operations": [
+        {
+          "halRel": "ev:compensate-author-breach-penalty",
+          "method": "POST",
+          "operationId": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+          "resource": "request.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:confirm-advance-payment",
+          "method": "POST",
+          "operationId": "confirmConfirmationAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment/confirmation",
+          "resource": "confirmation.advance-payment"
+        },
+        {
+          "halRel": "ev:confirm-royalty-settlement",
+          "method": "POST",
+          "operationId": "confirmConfirmationRoyaltySettlement",
+          "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+          "resource": "confirmation.royalty-settlement"
+        },
+        {
+          "halRel": "ev:child-manuscript-deliveries",
+          "method": "GET",
+          "operationId": "ledgerRequestManuscriptDelivery",
+          "path": "/author-creations/{contractId}/manuscript-deliveries",
+          "resource": "request.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:child-royalty-settlements",
+          "method": "GET",
+          "operationId": "ledgerRequestRoyaltySettlement",
+          "path": "/author-creations/{contractId}/royalty-settlements",
+          "resource": "request.royalty-settlement"
+        },
+        {
+          "halRel": "ev:author-creations",
+          "method": "GET",
+          "operationId": "listContractAuthorCreation",
+          "path": "/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:child-advance-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.author-creationRequestAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment",
+          "resource": "request.advance-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.advance-paymentConfirmationAdvancePayment",
+          "path": "/author-creations/{contractId}/advance-payment/confirmation",
+          "resource": "confirmation.advance-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+          "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+          "resource": "confirmation.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:child-compensations-author-breach-penalty",
+          "method": "GET",
+          "operationId": "read-from-request.manuscript-delivery-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+          "resource": "request.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+          "resource": "confirmation.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+          "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+          "resource": "confirmation.royalty-settlement"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAdvancePayment",
+          "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+          "resource": "confirmation.advance-payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAuthorBreachPenalty",
+          "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+          "resource": "confirmation.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:upstream",
+          "method": "GET",
+          "operationId": "readConfirmationManuscriptDelivery",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+          "resource": "confirmation.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationRoyaltySettlement",
+          "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+          "resource": "confirmation.royalty-settlement"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractAuthorCreation",
+          "otherRels": [
+            "ev:downstream"
+          ],
+          "path": "/author-creations/{contractId}",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAdvancePayment",
+          "path": "/advance-payment-requests/{advancePaymentRequestId}",
+          "resource": "request.advance-payment"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAuthorBreachPenalty",
+          "otherRels": [
+            "ev:remedy"
+          ],
+          "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+          "resource": "request.author-breach-penalty"
+        },
+        {
+          "halRel": "ev:breached-request",
+          "method": "GET",
+          "operationId": "readRequestManuscriptDelivery",
+          "otherRels": [
+            "ev:request"
+          ],
+          "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+          "resource": "request.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestRoyaltySettlement",
+          "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+          "resource": "request.royalty-settlement"
+        },
+        {
+          "halRel": "ev:request-manuscript-delivery",
+          "method": "POST",
+          "operationId": "requestRequestManuscriptDelivery",
+          "path": "/author-creations/{contractId}/manuscript-deliveries",
+          "resource": "request.manuscript-delivery"
+        },
+        {
+          "halRel": "ev:sign-author-creation",
+          "method": "POST",
+          "operationId": "signContractAuthorCreation",
+          "path": "/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.advance-payment",
+        "confirmation.author-breach-penalty",
+        "confirmation.manuscript-delivery",
+        "confirmation.royalty-settlement",
+        "contract.author-creation",
+        "party.publisher",
+        "request.advance-payment",
+        "request.author-breach-penalty",
+        "request.manuscript-delivery",
+        "request.royalty-settlement",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "11f5265c-d1c6-566f-a963-c40e60f64626"
+    },
+    {
+      "entryRels": [
+        "ev:payment-mandates",
+        "ev:publishers",
+        "ev:sign-payment-mandate"
+      ],
+      "label": "代付服务方",
+      "operations": [
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:confirm-transfer",
+          "method": "POST",
+          "operationId": "confirmConfirmationTransfer",
+          "path": "/payment-mandates/{contractId}/transfer/confirmation",
+          "resource": "confirmation.transfer"
+        },
+        {
+          "halRel": "ev:payment-mandates",
+          "method": "GET",
+          "operationId": "listContractPaymentMandate",
+          "path": "/payment-mandates",
+          "resource": "contract.payment-mandate"
+        },
+        {
+          "halRel": "ev:child-authorization",
+          "method": "GET",
+          "operationId": "read-from-contract.payment-mandateRequestAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization",
+          "resource": "request.authorization"
+        },
+        {
+          "halRel": "ev:child-transfer",
+          "method": "GET",
+          "operationId": "read-from-contract.payment-mandateRequestTransfer",
+          "path": "/payment-mandates/{contractId}/transfer",
+          "resource": "request.transfer"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.authorizationConfirmationAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization/confirmation",
+          "resource": "confirmation.authorization"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.transferConfirmationTransfer",
+          "path": "/payment-mandates/{contractId}/transfer/confirmation",
+          "resource": "confirmation.transfer"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAuthorization",
+          "path": "/authorization-confirmations/{authorizationConfirmationId}",
+          "resource": "confirmation.authorization"
+        },
+        {
+          "halRel": "ev:capability-payment-proof",
+          "method": "GET",
+          "operationId": "readConfirmationTransfer",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/transfer-confirmations/{transferConfirmationId}",
+          "resource": "confirmation.transfer"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPaymentMandate",
+          "path": "/payment-mandates/{contractId}",
+          "resource": "contract.payment-mandate"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAuthorization",
+          "path": "/authorization-requests/{authorizationRequestId}",
+          "resource": "request.authorization"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestTransfer",
+          "path": "/transfer-requests/{transferRequestId}",
+          "resource": "request.transfer"
+        },
+        {
+          "halRel": "ev:request-authorization",
+          "method": "POST",
+          "operationId": "requestRequestAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization",
+          "resource": "request.authorization"
+        },
+        {
+          "halRel": "ev:sign-payment-mandate",
+          "method": "POST",
+          "operationId": "signContractPaymentMandate",
+          "path": "/payment-mandates",
+          "resource": "contract.payment-mandate"
+        }
+      ],
+      "resources": [
+        "confirmation.authorization",
+        "confirmation.transfer",
+        "contract.payment-mandate",
+        "party.publisher",
+        "request.authorization",
+        "request.transfer",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8"
+    },
+    {
+      "entryRels": [
+        "ev:prepaid-accounts",
+        "ev:publishers",
+        "ev:sign-prepaid-account"
+      ],
+      "label": "预付账户持有人",
+      "operations": [
+        {
+          "halRel": "ev:confirm-prepaid-funding",
+          "method": "POST",
+          "operationId": "confirmConfirmationPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+          "resource": "confirmation.prepaid-funding"
+        },
+        {
+          "halRel": "ev:child-prepaid-deductions",
+          "method": "GET",
+          "operationId": "ledgerRequestPrepaidDeduction",
+          "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+          "resource": "request.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:prepaid-accounts",
+          "method": "GET",
+          "operationId": "listContractPrepaidAccount",
+          "path": "/prepaid-accounts",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:child-prepaid-funding",
+          "method": "GET",
+          "operationId": "read-from-contract.prepaid-accountRequestPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+          "resource": "request.prepaid-funding"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+          "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+          "resource": "confirmation.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+          "resource": "confirmation.prepaid-funding"
+        },
+        {
+          "halRel": "ev:capability-payment-proof",
+          "method": "GET",
+          "operationId": "readConfirmationPrepaidDeduction",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+          "resource": "confirmation.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPrepaidFunding",
+          "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+          "resource": "confirmation.prepaid-funding"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPrepaidAccount",
+          "path": "/prepaid-accounts/{contractId}",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPrepaidDeduction",
+          "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "resource": "request.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPrepaidFunding",
+          "path": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+          "resource": "request.prepaid-funding"
+        },
+        {
+          "halRel": "ev:request-prepaid-deduction",
+          "method": "POST",
+          "operationId": "requestRequestPrepaidDeduction",
+          "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+          "resource": "request.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:sign-prepaid-account",
+          "method": "POST",
+          "operationId": "signContractPrepaidAccount",
+          "path": "/prepaid-accounts",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.prepaid-deduction",
+        "confirmation.prepaid-funding",
+        "contract.prepaid-account",
+        "party.publisher",
+        "request.prepaid-deduction",
+        "request.prepaid-funding",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "460a00e3-220a-54de-92eb-b71ef5a84d48"
+    },
+    {
+      "entryRels": [
+        "ev:editor-performances",
+        "ev:publishers",
+        "ev:sign-editor-performance"
+      ],
+      "label": "内容主编",
+      "operations": [
+        {
+          "halRel": "ev:confirm-editorial-goal",
+          "method": "POST",
+          "operationId": "confirmConfirmationEditorialGoal",
+          "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+          "resource": "confirmation.editorial-goal"
+        },
+        {
+          "halRel": "ev:child-editorial-goals",
+          "method": "GET",
+          "operationId": "ledgerRequestEditorialGoal",
+          "path": "/editor-performances/{contractId}/editorial-goals",
+          "resource": "request.editorial-goal"
+        },
+        {
+          "halRel": "ev:child-weekly-reviews",
+          "method": "GET",
+          "operationId": "ledgerRequestWeeklyReview",
+          "path": "/editor-performances/{contractId}/weekly-reviews",
+          "resource": "request.weekly-review"
+        },
+        {
+          "halRel": "ev:editor-performances",
+          "method": "GET",
+          "operationId": "listContractEditorPerformance",
+          "path": "/editor-performances",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.editorial-goalConfirmationEditorialGoal",
+          "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+          "resource": "confirmation.editorial-goal"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+          "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+          "resource": "confirmation.weekly-review"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationEditorialGoal",
+          "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+          "resource": "confirmation.editorial-goal"
+        },
+        {
+          "halRel": "ev:downstream",
+          "method": "GET",
+          "operationId": "readConfirmationWeeklyReview",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+          "resource": "confirmation.weekly-review"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractEditorPerformance",
+          "path": "/editor-performances/{contractId}",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestEditorialGoal",
+          "path": "/editorial-goal-requests/{editorialGoalRequestId}",
+          "resource": "request.editorial-goal"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestWeeklyReview",
+          "path": "/weekly-review-requests/{weeklyReviewRequestId}",
+          "resource": "request.weekly-review"
+        },
+        {
+          "halRel": "ev:request-weekly-review",
+          "method": "POST",
+          "operationId": "requestRequestWeeklyReview",
+          "path": "/editor-performances/{contractId}/weekly-reviews",
+          "resource": "request.weekly-review"
+        },
+        {
+          "halRel": "ev:sign-editor-performance",
+          "method": "POST",
+          "operationId": "signContractEditorPerformance",
+          "path": "/editor-performances",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.editorial-goal",
+        "confirmation.weekly-review",
+        "contract.editor-performance",
+        "party.publisher",
+        "request.editorial-goal",
+        "request.weekly-review",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa"
+    },
+    {
+      "entryRels": [
+        "ev:editor-performances",
+        "ev:publishers",
+        "ev:sign-editor-performance"
+      ],
+      "label": "负责专栏编辑",
+      "operations": [
+        {
+          "halRel": "ev:confirm-weekly-review",
+          "method": "POST",
+          "operationId": "confirmConfirmationWeeklyReview",
+          "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+          "resource": "confirmation.weekly-review"
+        },
+        {
+          "halRel": "ev:child-editorial-goals",
+          "method": "GET",
+          "operationId": "ledgerRequestEditorialGoal",
+          "path": "/editor-performances/{contractId}/editorial-goals",
+          "resource": "request.editorial-goal"
+        },
+        {
+          "halRel": "ev:child-weekly-reviews",
+          "method": "GET",
+          "operationId": "ledgerRequestWeeklyReview",
+          "path": "/editor-performances/{contractId}/weekly-reviews",
+          "resource": "request.weekly-review"
+        },
+        {
+          "halRel": "ev:editor-performances",
+          "method": "GET",
+          "operationId": "listContractEditorPerformance",
+          "path": "/editor-performances",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.editorial-goalConfirmationEditorialGoal",
+          "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+          "resource": "confirmation.editorial-goal"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+          "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+          "resource": "confirmation.weekly-review"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationEditorialGoal",
+          "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+          "resource": "confirmation.editorial-goal"
+        },
+        {
+          "halRel": "ev:downstream",
+          "method": "GET",
+          "operationId": "readConfirmationWeeklyReview",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+          "resource": "confirmation.weekly-review"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractEditorPerformance",
+          "path": "/editor-performances/{contractId}",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestEditorialGoal",
+          "path": "/editorial-goal-requests/{editorialGoalRequestId}",
+          "resource": "request.editorial-goal"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestWeeklyReview",
+          "path": "/weekly-review-requests/{weeklyReviewRequestId}",
+          "resource": "request.weekly-review"
+        },
+        {
+          "halRel": "ev:request-editorial-goal",
+          "method": "POST",
+          "operationId": "requestRequestEditorialGoal",
+          "path": "/editor-performances/{contractId}/editorial-goals",
+          "resource": "request.editorial-goal"
+        },
+        {
+          "halRel": "ev:sign-editor-performance",
+          "method": "POST",
+          "operationId": "signContractEditorPerformance",
+          "path": "/editor-performances",
+          "resource": "contract.editor-performance"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.editorial-goal",
+        "confirmation.weekly-review",
+        "contract.editor-performance",
+        "party.publisher",
+        "request.editorial-goal",
+        "request.weekly-review",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "91489615-bde4-5900-a033-1d89eca8a587"
+    },
+    {
+      "entryRels": [
+        "ev:publishers",
+        "ev:sign-subscription",
+        "ev:subscriptions"
+      ],
+      "label": "订阅方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-subscription-payment",
+          "method": "POST",
+          "operationId": "confirmConfirmationSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+          "resource": "confirmation.subscription-payment"
+        },
+        {
+          "halRel": "ev:subscriptions",
+          "method": "GET",
+          "operationId": "listContractSubscription",
+          "path": "/subscriptions",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:child-access",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestAccess",
+          "path": "/subscriptions/{contractId}/access",
+          "resource": "request.access"
+        },
+        {
+          "halRel": "ev:child-discontinuation-refund",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund",
+          "resource": "request.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:child-subscription-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment",
+          "resource": "request.subscription-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.accessConfirmationAccess",
+          "path": "/subscriptions/{contractId}/access/confirmation",
+          "resource": "confirmation.access"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+          "resource": "confirmation.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+          "resource": "confirmation.subscription-payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAccess",
+          "path": "/access-confirmations/{accessConfirmationId}",
+          "resource": "confirmation.access"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationDiscontinuationRefund",
+          "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+          "resource": "confirmation.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationSubscriptionPayment",
+          "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "resource": "confirmation.subscription-payment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractSubscription",
+          "path": "/subscriptions/{contractId}",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAccess",
+          "path": "/access-requests/{accessRequestId}",
+          "resource": "request.access"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestDiscontinuationRefund",
+          "path": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+          "resource": "request.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestSubscriptionPayment",
+          "path": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "resource": "request.subscription-payment"
+        },
+        {
+          "halRel": "ev:request-access",
+          "method": "POST",
+          "operationId": "requestRequestAccess",
+          "path": "/subscriptions/{contractId}/access",
+          "resource": "request.access"
+        },
+        {
+          "halRel": "ev:request-discontinuation-refund",
+          "method": "POST",
+          "operationId": "requestRequestDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund",
+          "resource": "request.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:sign-subscription",
+          "method": "POST",
+          "operationId": "signContractSubscription",
+          "path": "/subscriptions",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.access",
+        "confirmation.discontinuation-refund",
+        "confirmation.subscription-payment",
+        "contract.subscription",
+        "party.publisher",
+        "request.access",
+        "request.discontinuation-refund",
+        "request.subscription-payment",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+    },
+    {
+      "entryRels": [
+        "ev:payment-mandates",
+        "ev:publishers",
+        "ev:sign-payment-mandate"
+      ],
+      "label": "付款委托方",
+      "operations": [
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:confirm-authorization",
+          "method": "POST",
+          "operationId": "confirmConfirmationAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization/confirmation",
+          "resource": "confirmation.authorization"
+        },
+        {
+          "halRel": "ev:payment-mandates",
+          "method": "GET",
+          "operationId": "listContractPaymentMandate",
+          "path": "/payment-mandates",
+          "resource": "contract.payment-mandate"
+        },
+        {
+          "halRel": "ev:child-authorization",
+          "method": "GET",
+          "operationId": "read-from-contract.payment-mandateRequestAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization",
+          "resource": "request.authorization"
+        },
+        {
+          "halRel": "ev:child-transfer",
+          "method": "GET",
+          "operationId": "read-from-contract.payment-mandateRequestTransfer",
+          "path": "/payment-mandates/{contractId}/transfer",
+          "resource": "request.transfer"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.authorizationConfirmationAuthorization",
+          "path": "/payment-mandates/{contractId}/authorization/confirmation",
+          "resource": "confirmation.authorization"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.transferConfirmationTransfer",
+          "path": "/payment-mandates/{contractId}/transfer/confirmation",
+          "resource": "confirmation.transfer"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAuthorization",
+          "path": "/authorization-confirmations/{authorizationConfirmationId}",
+          "resource": "confirmation.authorization"
+        },
+        {
+          "halRel": "ev:capability-payment-proof",
+          "method": "GET",
+          "operationId": "readConfirmationTransfer",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/transfer-confirmations/{transferConfirmationId}",
+          "resource": "confirmation.transfer"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPaymentMandate",
+          "path": "/payment-mandates/{contractId}",
+          "resource": "contract.payment-mandate"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAuthorization",
+          "path": "/authorization-requests/{authorizationRequestId}",
+          "resource": "request.authorization"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestTransfer",
+          "path": "/transfer-requests/{transferRequestId}",
+          "resource": "request.transfer"
+        },
+        {
+          "halRel": "ev:request-transfer",
+          "method": "POST",
+          "operationId": "requestRequestTransfer",
+          "path": "/payment-mandates/{contractId}/transfer",
+          "resource": "request.transfer"
+        },
+        {
+          "halRel": "ev:sign-payment-mandate",
+          "method": "POST",
+          "operationId": "signContractPaymentMandate",
+          "path": "/payment-mandates",
+          "resource": "contract.payment-mandate"
+        }
+      ],
+      "resources": [
+        "confirmation.authorization",
+        "confirmation.transfer",
+        "contract.payment-mandate",
+        "party.publisher",
+        "request.authorization",
+        "request.transfer",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    },
+    {
+      "entryRels": [
+        "ev:prepaid-accounts",
+        "ev:publishers",
+        "ev:sign-prepaid-account"
+      ],
+      "label": "预付账户发行方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-prepaid-deduction",
+          "method": "POST",
+          "operationId": "confirmConfirmationPrepaidDeduction",
+          "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+          "resource": "confirmation.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:child-prepaid-deductions",
+          "method": "GET",
+          "operationId": "ledgerRequestPrepaidDeduction",
+          "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+          "resource": "request.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:prepaid-accounts",
+          "method": "GET",
+          "operationId": "listContractPrepaidAccount",
+          "path": "/prepaid-accounts",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:child-prepaid-funding",
+          "method": "GET",
+          "operationId": "read-from-contract.prepaid-accountRequestPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+          "resource": "request.prepaid-funding"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+          "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+          "resource": "confirmation.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+          "resource": "confirmation.prepaid-funding"
+        },
+        {
+          "halRel": "ev:capability-payment-proof",
+          "method": "GET",
+          "operationId": "readConfirmationPrepaidDeduction",
+          "otherRels": [
+            "ev:result"
+          ],
+          "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+          "resource": "confirmation.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPrepaidFunding",
+          "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+          "resource": "confirmation.prepaid-funding"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractPrepaidAccount",
+          "path": "/prepaid-accounts/{contractId}",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPrepaidDeduction",
+          "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+          "resource": "request.prepaid-deduction"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPrepaidFunding",
+          "path": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+          "resource": "request.prepaid-funding"
+        },
+        {
+          "halRel": "ev:request-prepaid-funding",
+          "method": "POST",
+          "operationId": "requestRequestPrepaidFunding",
+          "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+          "resource": "request.prepaid-funding"
+        },
+        {
+          "halRel": "ev:sign-prepaid-account",
+          "method": "POST",
+          "operationId": "signContractPrepaidAccount",
+          "path": "/prepaid-accounts",
+          "resource": "contract.prepaid-account"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.prepaid-deduction",
+        "confirmation.prepaid-funding",
+        "contract.prepaid-account",
+        "party.publisher",
+        "request.prepaid-deduction",
+        "request.prepaid-funding",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1"
+    },
+    {
+      "entryRels": [
+        "ev:publishers",
+        "ev:sign-subscription",
+        "ev:subscriptions"
+      ],
+      "label": "内容提供方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-access",
+          "method": "POST",
+          "operationId": "confirmConfirmationAccess",
+          "path": "/subscriptions/{contractId}/access/confirmation",
+          "resource": "confirmation.access"
+        },
+        {
+          "halRel": "ev:confirm-discontinuation-refund",
+          "method": "POST",
+          "operationId": "confirmConfirmationDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+          "resource": "confirmation.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:subscriptions",
+          "method": "GET",
+          "operationId": "listContractSubscription",
+          "path": "/subscriptions",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:child-access",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestAccess",
+          "path": "/subscriptions/{contractId}/access",
+          "resource": "request.access"
+        },
+        {
+          "halRel": "ev:child-discontinuation-refund",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund",
+          "resource": "request.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:child-subscription-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.subscriptionRequestSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment",
+          "resource": "request.subscription-payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.accessConfirmationAccess",
+          "path": "/subscriptions/{contractId}/access/confirmation",
+          "resource": "confirmation.access"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+          "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+          "resource": "confirmation.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+          "resource": "confirmation.subscription-payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationAccess",
+          "path": "/access-confirmations/{accessConfirmationId}",
+          "resource": "confirmation.access"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationDiscontinuationRefund",
+          "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+          "resource": "confirmation.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationSubscriptionPayment",
+          "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+          "resource": "confirmation.subscription-payment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractSubscription",
+          "path": "/subscriptions/{contractId}",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestAccess",
+          "path": "/access-requests/{accessRequestId}",
+          "resource": "request.access"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestDiscontinuationRefund",
+          "path": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+          "resource": "request.discontinuation-refund"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestSubscriptionPayment",
+          "path": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+          "resource": "request.subscription-payment"
+        },
+        {
+          "halRel": "ev:request-subscription-payment",
+          "method": "POST",
+          "operationId": "requestRequestSubscriptionPayment",
+          "path": "/subscriptions/{contractId}/subscription-payment",
+          "resource": "request.subscription-payment"
+        },
+        {
+          "halRel": "ev:sign-subscription",
+          "method": "POST",
+          "operationId": "signContractSubscription",
+          "path": "/subscriptions",
+          "resource": "contract.subscription"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "confirmation.access",
+        "confirmation.discontinuation-refund",
+        "confirmation.subscription-payment",
+        "contract.subscription",
+        "party.publisher",
+        "request.access",
+        "request.discontinuation-refund",
+        "request.subscription-payment",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c"
+    },
+    {
+      "entryRels": [
+        "ev:editorial-approvals",
+        "ev:open-topic-proposal",
+        "ev:publishers",
+        "ev:topic-proposals"
+      ],
+      "label": "选题提案作者",
+      "operations": [
+        {
+          "halRel": "ev:editorial-approvals",
+          "method": "GET",
+          "operationId": "listEvidenceEditorialApproval",
+          "path": "/editorial-approvals",
+          "resource": "evidence.editorial-approval"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "listProposalSampleManuscript",
+          "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+          "resource": "proposal.sample-manuscript"
+        },
+        {
+          "halRel": "ev:topic-proposals",
+          "method": "GET",
+          "operationId": "listRfpTopicProposal",
+          "path": "/topic-proposals",
+          "resource": "rfp.topic-proposal"
+        },
+        {
+          "halRel": "ev:open-topic-proposal",
+          "method": "POST",
+          "operationId": "openRfpTopicProposal",
+          "path": "/topic-proposals",
+          "resource": "rfp.topic-proposal"
+        },
+        {
+          "halRel": "ev:propose-sample-manuscript",
+          "method": "POST",
+          "operationId": "proposeProposalSampleManuscript",
+          "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+          "resource": "proposal.sample-manuscript"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.sample-manuscriptContractAuthorCreation",
+          "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+          "resource": "contract.author-creation"
+        },
+        {
+          "halRel": "ev:downstream",
+          "method": "GET",
+          "operationId": "readEvidenceEditorialApproval",
+          "otherRels": [
+            "ev:upstream"
+          ],
+          "path": "/editorial-approvals/{editorialApprovalId}",
+          "resource": "evidence.editorial-approval"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalSampleManuscript",
+          "otherRels": [
+            "ev:upstream"
+          ],
+          "path": "/sample-manuscripts/{sampleManuscriptId}",
+          "resource": "proposal.sample-manuscript"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpTopicProposal",
+          "path": "/topic-proposals/{proposalId}",
+          "resource": "rfp.topic-proposal"
+        },
+        {
+          "halRel": "ev:publishers",
+          "method": "GET",
+          "operationId": "listPartyPublisher",
+          "path": "/publishers",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:child-chapters",
+          "method": "GET",
+          "operationId": "listThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:child-columns",
+          "method": "GET",
+          "operationId": "listThingColumn",
+          "path": "/publishers/{publisherId}/columns",
+          "resource": "thing.column"
+        },
+        {
+          "halRel": "ev:party",
+          "method": "GET",
+          "operationId": "readPartyPublisher",
+          "path": "/publishers/{publisherId}",
+          "resource": "party.publisher"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "halRel": "ev:subject",
+          "method": "GET",
+          "operationId": "readThingColumn",
+          "path": "/publishers/{publisherId}/columns/{columnId}",
+          "resource": "thing.column"
+        }
+      ],
+      "resources": [
+        "contract.author-creation",
+        "evidence.editorial-approval",
+        "party.publisher",
+        "proposal.sample-manuscript",
+        "rfp.topic-proposal",
+        "thing.chapter",
+        "thing.column"
+      ],
+      "roleRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    }
+  ]
+}

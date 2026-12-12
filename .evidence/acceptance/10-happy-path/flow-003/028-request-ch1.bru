@@ -27,8 +27,9 @@ body:json {
 vars:post-response {
   capture_6_28_1: res.body?.id
   address_6_28: req.getUrl()
-  address_6_28_1: res.getHeader("location")
+  address_6_28_1: res.headers.location
   identity_6_28: res.body?.id
+  collection_6_28: req.getUrl()
 }
 
 assert {

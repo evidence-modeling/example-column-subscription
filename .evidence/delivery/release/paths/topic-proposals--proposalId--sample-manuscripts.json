@@ -226,12 +226,12 @@
             "properties": {
               "outline_version": {
                 "description": "试写大纲与目录修订版本号",
+                "title": "大纲版本",
                 "type": "string"
               },
               "sample_chapter_count": {
                 "description": "累计完成并提交评审的试写样稿篇数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "累计试写篇数",
                 "type": "integer"
               }
             },

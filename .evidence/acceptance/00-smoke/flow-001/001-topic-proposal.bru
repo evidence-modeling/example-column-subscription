@@ -29,6 +29,7 @@ vars:post-response {
   address_1_1: req.getUrl()
   address_1_1_1: res.body?._links?.["ev:propose-sample-manuscript"]
   identity_1_1: res.body?.id
+  collection_1_1: req.getUrl()
 }
 
 assert {

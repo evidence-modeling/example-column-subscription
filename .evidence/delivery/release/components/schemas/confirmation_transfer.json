@@ -8,24 +8,26 @@
     "bill_id": {
       "description": "对应订阅款申请编号",
       "readOnly": true,
+      "title": "对应订阅款申请编号",
       "type": "string"
     },
     "confirmed_at": {
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "paid_minor": {
       "description": "实际划付金额，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "实际划付金额",
       "type": "integer"
     }
   },

@@ -226,12 +226,12 @@
             "properties": {
               "column_id": {
                 "description": "编辑负责推进的专栏编号",
+                "title": "负责专栏编号",
                 "type": "string"
               },
               "target_launched_chapters": {
                 "description": "编辑自主设定的季度计划上线章节数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "季度计划上线章数",
                 "type": "integer"
               }
             },

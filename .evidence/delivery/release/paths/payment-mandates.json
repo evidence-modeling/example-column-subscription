@@ -193,12 +193,12 @@
             "properties": {
               "amount_minor": {
                 "description": "委托支付金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "委托支付金额",
                 "type": "integer"
               },
               "bill_id": {
                 "description": "委托支付的订阅款申请编号",
+                "title": "委托支付的订阅款申请编号",
                 "type": "string"
               }
             },

@@ -266,8 +266,7 @@
             "properties": {
               "paid_minor": {
                 "description": "实付预付稿费金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "实付预付稿费",
                 "type": "integer"
               }
             },

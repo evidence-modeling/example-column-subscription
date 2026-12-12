@@ -210,12 +210,13 @@
             "properties": {
               "bill_id": {
                 "description": "对应订阅款申请编号",
+                "title": "对应订阅款申请编号",
                 "type": "string"
               },
               "deduct_minor": {
                 "description": "申请扣款金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "minimum": 1,
+                "title": "申请扣款金额",
                 "type": "integer"
               }
             },

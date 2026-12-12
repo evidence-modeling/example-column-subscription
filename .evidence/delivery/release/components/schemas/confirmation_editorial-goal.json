@@ -53,21 +53,25 @@
     },
     "approved": {
       "description": "主编是否同意编辑申报的季度目标",
+      "title": "是否同意目标",
       "type": "boolean"
     },
     "confirmed_at": {
       "description": "审批确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "审批时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "review_comment": {
       "description": "主编对目标申报的审批意见",
+      "title": "主编审批意见",
       "type": "string"
     }
   },

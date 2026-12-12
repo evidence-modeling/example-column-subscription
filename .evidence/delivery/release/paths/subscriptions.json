@@ -193,12 +193,12 @@
             "properties": {
               "column_id": {
                 "description": "订阅专栏编号",
+                "title": "订阅专栏编号",
                 "type": "string"
               },
               "price_minor": {
                 "description": "订阅标价，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "订阅标价",
                 "type": "integer"
               }
             },

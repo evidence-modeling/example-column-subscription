@@ -76,24 +76,26 @@
     "chapter_id": {
       "description": "实际交付的专栏章节编号",
       "readOnly": true,
+      "title": "交付章节编号",
       "type": "string"
     },
     "chapter_index": {
       "description": "实际交付章节顺序编号",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "交付章节序号",
       "type": "integer"
     },
     "confirmed_at": {
       "description": "交稿确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "交稿确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     }
   },

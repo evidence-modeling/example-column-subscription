@@ -1,0 +1,35 @@
+meta {
+  name: listContractAuthorCreation
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{collection_9_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("HAL collection summaries match the published schema", function () {
+    const items = res.body?._embedded?.["ev:author-creations"];
+    expect(items).to.be.an("array").and.not.empty;
+    const schema = JSON.parse("\u007b\"type\":\"object\",\"properties\":\u007b\"_links\":\u007b\"$ref\":\"#/components/schemas/HALLinks\"},\"id\":\u007b\"type\":\"string\",\"title\":\"凭证编号\",\"description\":\"凭证编号\",\"readOnly\":true},\"signed_at\":\u007b\"type\":\"string\",\"format\":\"date-time\",\"title\":\"签订时间\",\"description\":\"签订时间\",\"readOnly\":true},\"column_id\":\u007b\"type\":\"string\",\"title\":\"签约专栏编号\",\"description\":\"签约专栏编号\"},\"advance_minor\":\u007b\"type\":\"integer\",\"title\":\"预付稿费\",\"description\":\"预付稿费金额，单位为人民币分\"},\"breach_penalty_minor\":\u007b\"type\":\"integer\",\"title\":\"断更违约金\",\"description\":\"作者断更时的违约金金额，单位为人民币分\"}},\"required\":[\"_links\",\"id\",\"column_id\"],\"additionalProperties\":false,\"components\":\u007b\"schemas\":\u007b\"HALLink\":\u007b\"type\":\"object\",\"properties\":\u007b\"href\":\u007b\"type\":\"string\"},\"templated\":\u007b\"type\":\"boolean\"},\"name\":\u007b\"type\":\"string\"},\"title\":\u007b\"type\":\"string\"},\"type\":\u007b\"type\":\"string\"},\"deprecation\":\u007b\"type\":\"string\"},\"profile\":\u007b\"type\":\"string\"},\"hreflang\":\u007b\"type\":\"string\"}},\"required\":[\"href\"],\"additionalProperties\":false},\"HALLinks\":\u007b\"type\":\"object\",\"properties\":\u007b\"self\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"start\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"collection\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"status\":\u007b\"$ref\":\"#/components/schemas/HALLink\"},\"curies\":\u007b\"type\":\"array\",\"items\":\u007b\"type\":\"object\",\"properties\":\u007b\"href\":\u007b\"type\":\"string\"},\"templated\":\u007b\"type\":\"boolean\",\"enum\":[true]},\"name\":\u007b\"type\":\"string\"},\"title\":\u007b\"type\":\"string\"},\"type\":\u007b\"type\":\"string\"},\"deprecation\":\u007b\"type\":\"string\"},\"profile\":\u007b\"type\":\"string\"},\"hreflang\":\u007b\"type\":\"string\"}},\"required\":[\"href\",\"templated\",\"name\"],\"additionalProperties\":false}}},\"required\":[\"self\"],\"additionalProperties\":\u007b\"anyOf\":[\u007b\"$ref\":\"#/components/schemas/HALLink\"},\u007b\"type\":\"array\",\"items\":\u007b\"$ref\":\"#/components/schemas/HALLink\"}}]}}}}}");
+    for (const item of items) expect(item).to.have.jsonSchema(schema, { strict: false });
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

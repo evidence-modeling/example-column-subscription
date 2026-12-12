@@ -4,14 +4,10 @@
     "_links": {
       "$ref": "./HALLinks.json"
     },
-    "display_name": {
-      "description": "平台名称",
-      "readOnly": true,
-      "type": "string"
-    },
     "id": {
       "description": "平台编号",
       "readOnly": true,
+      "title": "平台编号",
       "type": "string"
     }
   },

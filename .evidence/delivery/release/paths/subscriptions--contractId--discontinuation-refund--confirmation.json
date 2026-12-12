@@ -256,16 +256,17 @@
             "properties": {
               "free_reaccess_eligible": {
                 "description": "同专栏再次上架时是否免付订阅费",
+                "title": "再次上架免费阅读资格",
                 "type": "boolean"
               },
               "original_payment_id": {
                 "description": "原订阅款到账确认编号",
+                "title": "原订阅款到账确认编号",
                 "type": "string"
               },
               "refunded_minor": {
                 "description": "实退金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "实退金额",
                 "type": "integer"
               }
             },

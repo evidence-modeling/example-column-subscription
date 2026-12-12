@@ -27,9 +27,10 @@ body:json {
 vars:post-response {
   capture_6_1_1: res.body?.id
   address_6_1: req.getUrl()
-  address_6_1_1: res.getHeader("location")
+  address_6_1_1: res.headers.location
   address_6_1_2: res.body?._links?.["ev:request-discontinuation-refund"]
   identity_6_1: res.body?.id
+  collection_6_1: req.getUrl()
 }
 
 assert {

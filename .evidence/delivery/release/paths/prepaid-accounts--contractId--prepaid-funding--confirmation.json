@@ -266,8 +266,7 @@
             "properties": {
               "paid_minor": {
                 "description": "实缴金额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "实缴金额",
                 "type": "integer"
               }
             },

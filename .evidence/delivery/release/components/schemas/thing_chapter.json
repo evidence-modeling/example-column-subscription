@@ -70,11 +70,13 @@
     "id": {
       "description": "章节编号",
       "readOnly": true,
+      "title": "章节编号",
       "type": "string"
     },
     "title": {
       "description": "章节标题",
       "readOnly": true,
+      "title": "章节标题",
       "type": "string"
     }
   },

@@ -26,7 +26,7 @@ body:json {
 vars:post-response {
   capture_132_4_1: res.body?.id
   address_132_4: req.getUrl()
-  address_132_4_1: res.getHeader("location")
+  address_132_4_1: res.headers.location
   address_132_4_2: res.body?._links?.["ev:request-prepaid-deduction"]
   identity_132_4: res.body?.id
 }

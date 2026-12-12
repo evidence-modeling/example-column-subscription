@@ -210,18 +210,20 @@
             "properties": {
               "gross_subscription_minor": {
                 "description": "周期内读者订阅实收总额，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "minimum": 1,
+                "title": "周期订阅实收总额",
                 "type": "integer"
               },
               "period_end": {
                 "description": "分成核算周期结束时间",
                 "format": "date-time",
+                "title": "结算周期结束时间",
                 "type": "string"
               },
               "period_start": {
                 "description": "分成核算周期起始时间",
                 "format": "date-time",
+                "title": "结算周期起始时间",
                 "type": "string"
               }
             },

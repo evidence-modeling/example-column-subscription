@@ -50,11 +50,13 @@
     "display_name": {
       "description": "平台名称",
       "readOnly": true,
+      "title": "平台名称",
       "type": "string"
     },
     "id": {
       "description": "平台编号",
       "readOnly": true,
+      "title": "平台编号",
       "type": "string"
     }
   },
