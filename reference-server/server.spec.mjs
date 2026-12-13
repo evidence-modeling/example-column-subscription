@@ -62,7 +62,6 @@ try {
   console.log(
     `PASS: column-subscription publishing (${new Set(steps.map((step) => step.flow)).size} flows, ${steps.length} HTTP steps)`,
   );
-  // Run the full journey as well. Only the contract and payment contexts are stubbed.
   const workspace = root + '/examples/column-subscription';
   const suite = await readAcceptanceSuite(`${workspace}/.evidence/acceptance`);
   const { url: chapterUrl } = steps.find(
@@ -71,11 +70,11 @@ try {
       step.name === 'column-lifecycle#verify-chapter',
   );
   const lifecycle = suite.flows.find(({ id }) => id === 'column-lifecycle');
-  const { actingRoleRef } = lifecycle.steps.find(
+  const readChapter = lifecycle.steps.find(
     ({ ref }) => ref === 'column-lifecycle#verify-chapter',
   );
   const headers = {
-    authorization: `Bearer ${profiles.primary[actingRoleRef].token}`,
+    authorization: `Bearer ${profiles.primary[readChapter.actingRoleRef].token}`,
   };
   const chapter = await fetch(chapterUrl, { headers });
   assert.equal(chapter.status, 200);
@@ -96,6 +95,52 @@ try {
   });
   assert.equal(unchanged.status, 304);
 
+  const deleteChapter = lifecycle.steps.find(
+    ({ ref }) => ref === 'column-lifecycle#delete-chapter',
+  );
+  const publishedDelete = {
+    ...lifecycle,
+    id: 'published-chapter-delete',
+    steps: [
+      ...lifecycle.steps,
+      {
+        ...deleteChapter,
+        ref: 'published-chapter-delete#reject',
+        parameters: readChapter.parameters,
+        dependencies: [readChapter.ref],
+        ifMatchFrom: readChapter.ref,
+        status: 409,
+        assertions: {
+          '$.code': 'guard.rejected',
+          '$.failedRuleRef': 'rule.chapter-deletable',
+        },
+      },
+    ],
+  };
+  const publishedDeleteResult = await runPlaywrightSuite(
+    { ...suite, flows: [publishedDelete] },
+    {
+      targetUrl: 'http://stub.evidence.invalid',
+      scope: '@stub',
+      stubMap: new Map(),
+      stubContract: await loadStubContracts(
+        workspace,
+        [publishing],
+        suite.modelId,
+      ),
+      strictDrift: true,
+      timeoutMs: suite.execution.acceptance.timeoutMs,
+      concurrency: 1,
+    },
+  );
+  assert.deepEqual(
+    publishedDeleteResult.filter(
+      (step) => step.skipped || !step.passed || step.driftIssues?.length,
+    ),
+    [],
+  );
+
+  // Run the full journey with the contract and payment contexts stubbed.
   const flow = suite.flows.find(
     (flow) => flow.id === 'journey-subscribe-third-party',
   );
