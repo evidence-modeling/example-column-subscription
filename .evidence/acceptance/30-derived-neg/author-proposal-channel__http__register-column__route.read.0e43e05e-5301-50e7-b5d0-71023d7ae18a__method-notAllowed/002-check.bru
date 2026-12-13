@@ -11,7 +11,6 @@ put {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
   x-evidence-asof: {{asOf_6}}
@@ -28,14 +27,7 @@ assert {
 }
 
 tests {
-  test("Allow lists available methods", function () {
-    const methods = (res.getHeader("allow") || "").split(",").map(method => method.trim());
-    expect(methods).to.include.members(["GET","PATCH"]);
-    expect(methods).not.to.include("PUT");
-  });
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
-  });
+  evidenceChecks.response(405, {"allow":{"expected":["GET","PATCH"],"method":"PUT"}});
 }
 
 settings {

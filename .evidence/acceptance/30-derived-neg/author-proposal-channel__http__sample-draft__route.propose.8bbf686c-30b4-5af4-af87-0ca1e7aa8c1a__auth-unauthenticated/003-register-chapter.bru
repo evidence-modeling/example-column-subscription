@@ -11,7 +11,6 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
   x-evidence-asof: {{asOf_6}}
@@ -27,19 +26,8 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("GET cache contract", function () {
-    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
-    const cacheControl = tokens("cache-control");
-    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
-    expect(tokens("vary")).to.include.members(["accept","authorization"]);
-    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
-  });
-  test("$[\"title\"]", function () {
-    expect(res.body?.title).to.equal("第 1 讲：业务建模起点");
-  });
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
 }
 
 settings {

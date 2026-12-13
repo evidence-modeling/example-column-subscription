@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   If-Match: {{etag_47_2}}
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
@@ -38,27 +37,8 @@ script:post-response {
 }
 
 tests {
-  test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("201 requires a non-empty Location header", function () {
-    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
-  });
-  test("Generated ID matches Location and self", function () {
-    const id = res.body?.id;
-    expect(id).to.be.a("string").and.not.empty;
-    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-    expect(resourceId(res.getHeader("location"))).to.equal(id);
-    expect(resourceId(res.body._links.self.href)).to.equal(id);
-  });
-  test("HAL link self", function () {
-    const value = res.body?._links?.["self"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("$[\"title\"]", function () {
-    expect(res.body?.title).to.equal("第 1 讲：业务建模起点");
-  });
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
 }
 
 settings {

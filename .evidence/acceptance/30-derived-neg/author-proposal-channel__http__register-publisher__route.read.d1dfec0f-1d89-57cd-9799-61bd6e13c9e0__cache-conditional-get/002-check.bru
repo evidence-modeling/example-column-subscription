@@ -11,7 +11,6 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   If-None-Match: {{conditional_etag}}
   Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
@@ -23,7 +22,7 @@ assert {
 }
 
 tests {
-  test("304 has no representation", function () { expect([undefined, null, ""]).to.include(res.body); });
+  evidenceChecks.response(304, {"empty":true});
 }
 
 settings {

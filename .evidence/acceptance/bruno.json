@@ -1,5 +1,8 @@
 {
   "version": "1",
   "name": "column-subscription acceptance",
-  "type": "collection"
+  "type": "collection",
+  "scripts": {
+    "flow": "sequential"
+  }
 }

@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_dcf9346ad3b9b803}}
   x-evidence-asof: {{asOf_34}}
@@ -35,46 +34,7 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("201 requires a non-empty Location header", function () {
-    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
-  });
-  test("Generated ID matches Location and self", function () {
-    const id = res.body?.id;
-    expect(id).to.be.a("string").and.not.empty;
-    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-    expect(resourceId(res.getHeader("location"))).to.equal(id);
-    expect(resourceId(res.body._links.self.href)).to.equal(id);
-  });
-  test("HAL link self", function () {
-    const value = res.body?._links?.["self"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link curies", function () {
-    const value = res.body?._links?.["curies"];
-    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
-  });
-  test("HAL link collection", function () {
-    const value = res.body?._links?.["collection"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:child-editorial-goals", function () {
-    const value = res.body?._links?.["ev:child-editorial-goals"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:child-weekly-reviews", function () {
-    const value = res.body?._links?.["ev:child-weekly-reviews"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-editorial-goal", function () {
-    const value = res.body?._links?.["ev:request-editorial-goal"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-weekly-review is absent", function () {
-    expect(res.body?._links?.["ev:request-weekly-review"]).to.equal(undefined);
-  });
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:child-editorial-goals","ev:child-weekly-reviews","ev:request-editorial-goal"],"forbidden":["ev:request-weekly-review"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

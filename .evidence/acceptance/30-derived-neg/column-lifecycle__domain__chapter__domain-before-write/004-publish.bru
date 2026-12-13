@@ -11,7 +11,6 @@ patch {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   If-Match: {{etag_59_3}}
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
@@ -35,20 +34,9 @@ script:post-response {
 }
 
 tests {
-  test("Strong aggregate version", function () { expect(res.getHeader("etag")).to.match(/^"[^" ]+"$/); });
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
-  });
-  test("HAL link self", function () {
-    const value = res.body?._links?.["self"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("$[\"id\"]", function () {
-    expect(res.body?.id).to.deep.equal(bru.getVar("identity_59_2"));
-  });
-  test("$[\"title\"]", function () {
-    expect(res.body?.title).to.equal("系统设计内功");
-  });
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_59_2"), true);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "系统设计内功", false);
 }
 
 settings {
