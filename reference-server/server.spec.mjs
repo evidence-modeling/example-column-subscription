@@ -1,5 +1,5 @@
 import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
-import { runPlaywrightSuite } from '../../../libs/evidence-acceptance/dist/runner/playwright/configBuilder.js';
+import { runPlaywrightSuite } from '../../../libs/evidence-acceptance/dist/runner/playwright/runSuite.js';
 import { loadStubContracts } from '../../../libs/evidence-acceptance/dist/runner/stubs/loadStubContracts.js';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -76,8 +76,9 @@ try {
     external,
     suite.modelId,
   );
+  const journeys = [flow, { ...flow, id: `${flow.id}-repeat` }];
   const journey = await runPlaywrightSuite(
-    { ...suite, flows: [flow] },
+    { ...suite, flows: journeys },
     {
       targetUrl: target,
       scope: publishing,
@@ -95,13 +96,20 @@ try {
     ),
     [],
   );
-  const value = (step, key) =>
-    journey
-      .find((item) => item.name === step)
-      .assertions.find((a) => a.path === `jsonpath.$["${key}"]`).actual;
-  const id = value('column-lifecycle#draft', 'id');
-  assert.notEqual(id, 'column-system-design');
-  assert.equal(value('subscribe-core#grant', 'column_id'), id);
+  const columnIds = journeys.map(({ id: journeyId }) => {
+    const value = (step, key) =>
+      journey
+        .find((item) => item.flow === journeyId && item.name === step)
+        .assertions.find(
+          (assertion) => assertion.path === `jsonpath.$["${key}"]`,
+        ).actual;
+    const id = value('column-lifecycle#draft', 'id');
+    assert.notEqual(id, 'column-system-design');
+    assert.equal(value('subscribe-core#subscribe-1', 'column_id'), id);
+    assert.equal(value('subscribe-core#grant', 'column_id'), id);
+    return id;
+  });
+  assert.equal(new Set(columnIds).size, journeys.length);
   console.log(`PASS: publishing → subscription (${journey.length} HTTP steps)`);
 } finally {
   await new Promise((resolve) => server.close(resolve));
