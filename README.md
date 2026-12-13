@@ -39,7 +39,7 @@ pnpm evidence export --workspace examples/column-subscription --verify
 
 ## 出版聚合与订阅验收
 
-[出版生命周期](.evidence/model/domain-stories/domain-story--column-lifecycle.json) 由平台运营创建出版方，再由出版方管理员创建草稿、添加章节、发布并回读专栏。每次写入都会更新整棵聚合的强 `ETag`。草稿没有章节时发布会返回 `422`，已发布的专栏和章节禁止再编辑。成交价由订阅合同记录。
+[出版生命周期](.evidence/model/domain-stories/domain-story--column-lifecycle.json) 由平台运营创建出版方，再由出版方管理员创建草稿、添加和更新章节、删除临时章节，最后发布并回读专栏。`PUT` 清除未重传的章节摘要，保留创建时写入的 `chapter_code`。`DELETE` 返回空的 `204`，每次成功写入都会推进整棵聚合的强 `ETag`。草稿没有章节时发布会返回 `422`，已发布的章节禁止编辑或删除。成交价由订阅合同记录。
 
 `journey-subscribe-third-party` 使用新建的专栏 ID 签约并开通阅读权限。单独验收订阅上下文时，执行器按预置数据的 URI 先发起 `GET`。在仓库根目录运行下列命令可以验证这两条路径。
 

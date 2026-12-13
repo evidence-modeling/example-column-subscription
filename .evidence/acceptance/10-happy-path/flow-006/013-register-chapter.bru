@@ -1,0 +1,37 @@
+meta {
+  name: subscribe-core#register-chapter
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{host}}/publishers/{{capture_10_1_1}}/columns/{{capture_10_2_1}}/chapters/{{capture_10_3_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+vars:post-response {
+  capture_10_13_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.chapter_code: eq "SD-01"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_10_3"), true);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

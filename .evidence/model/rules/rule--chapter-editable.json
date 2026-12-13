@@ -14,6 +14,6 @@
       "ref": "0e43e05e-5301-50e7-b5d0-71023d7ae18a"
     }
   },
-  "expression": "column.status == 'draft'",
+  "expression": "operation == 'delete' || column.status == 'draft'",
   "resultType": "bool"
 }

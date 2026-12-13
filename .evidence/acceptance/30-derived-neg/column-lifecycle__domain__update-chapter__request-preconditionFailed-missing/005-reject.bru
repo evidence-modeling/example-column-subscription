@@ -1,0 +1,38 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__request-preconditionFailed-missing#reject
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_61_1_1}}/columns/{{capture_61_2_1}}/chapters/{{capture_61_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

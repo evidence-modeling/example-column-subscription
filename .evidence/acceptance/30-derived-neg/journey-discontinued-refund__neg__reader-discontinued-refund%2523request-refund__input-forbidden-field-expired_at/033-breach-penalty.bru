@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b716ac691764c682}}
-  x-evidence-asof: {{asOf_23}}
+  x-evidence-asof: {{asOf_28}}
 }
 
 body:json {
@@ -21,10 +21,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_151_33_1: res.body?.id
-  address_151_33: req.getUrl()
-  address_151_33_1: res.headers.location
-  identity_151_33: res.body?.id
+  capture_177_33_1: res.body?.id
+  address_177_33: req.getUrl()
+  address_177_33_1: res.headers.location
+  identity_177_33: res.body?.id
 }
 
 assert {
@@ -35,12 +35,12 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_151_32", "address_151_32_1", "ev:compensate-author-breach-penalty", null, {"manuscriptDeliveryRequestId":"capture_151_31_1"});
+  globalThis.followEvidenceLink("address_177_32", "address_177_32_1", "ev:compensate-author-breach-penalty", null, {"manuscriptDeliveryRequestId":"capture_177_31_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:breached-request","ev:contract"],"forbidden":["ev:confirm-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"missed_request_id\"]", () => res.body?.missed_request_id, () => bru.getVar("identity_151_31"), true);
+  evidenceChecks.value("$[\"missed_request_id\"]", () => res.body?.missed_request_id, () => bru.getVar("identity_177_31"), true);
 }
 
 settings {

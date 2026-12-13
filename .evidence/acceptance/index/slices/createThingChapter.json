@@ -8,10 +8,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "column-lifecycle",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-003",
     "stepSeq": 3,
     "stepRef": "column-lifecycle#chapter",
-    "bruFile": "00-smoke/flow-001/003-chapter.bru",
+    "bruFile": "00-smoke/flow-003/003-chapter.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -49,6 +49,10 @@
       ]
     },
     "rules": [
+      {
+        "id": "rule.chapter-deletable",
+        "file": ".evidence/model/rules/rule--chapter-deletable.json"
+      },
       {
         "id": "rule.chapter-editable",
         "file": ".evidence/model/rules/rule--chapter-editable.json"
@@ -90,13 +94,13 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-003",
     "prefixFiles": [
-      "00-smoke/flow-001/001-publisher.bru",
-      "00-smoke/flow-001/002-draft.bru",
-      "00-smoke/flow-001/003-chapter.bru"
+      "00-smoke/flow-003/001-publisher.bru",
+      "00-smoke/flow-003/002-draft.bru",
+      "00-smoke/flow-003/003-chapter.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-publisher.bru 00-smoke/flow-001/002-draft.bru 00-smoke/flow-001/003-chapter.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "column-lifecycle__domain__chapter__request-preconditionFailed",
@@ -110,6 +114,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__chapter__request-preconditionFailed --env test --bail)"
       },
       {
+        "id": "column-lifecycle__domain__chapter__request-preconditionFailed-missing",
+        "folder": "30-derived-neg/column-lifecycle__domain__chapter__request-preconditionFailed-missing",
+        "origin": "derived",
+        "rule": "request.preconditionFailed",
+        "key": "route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "column-lifecycle",
+        "sourceStepRef": "column-lifecycle#chapter",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__chapter__request-preconditionFailed-missing --env test --bail)"
+      },
+      {
         "id": "column-lifecycle__domain__chapter__auth-forbidden-role",
         "folder": "30-derived-neg/column-lifecycle__domain__chapter__auth-forbidden-role",
         "origin": "derived",
@@ -119,6 +134,17 @@
         "sourceStepRef": "column-lifecycle#chapter",
         "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__chapter__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-lifecycle__http__chapter__route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+        "folder": "30-derived-neg/column-lifecycle__http__chapter__route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "column-lifecycle",
+        "sourceStepRef": "column-lifecycle#chapter",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__http__chapter__route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated --env test --bail)"
       },
       {
         "id": "column-lifecycle__domain__chapter__auth-foreign-instance",
@@ -150,7 +176,7 @@
         "key": "rule.chapter-editable",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#chapter",
-        "stepCount": 5,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__chapter__domain-before-write --env test --bail)"
       }
     ],

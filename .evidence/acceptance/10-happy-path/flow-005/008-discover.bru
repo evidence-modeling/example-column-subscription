@@ -1,0 +1,40 @@
+meta {
+  name: editorial-manuscript-delivery#deliver-ch1#discover
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_18}}
+}
+
+vars:post-response {
+  address_9_8: req.getUrl()
+  address_9_8_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_9_7", "address_9_7_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:confirm-manuscript-delivery"],"forbidden":["ev:compensate-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

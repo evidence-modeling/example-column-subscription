@@ -1,0 +1,38 @@
+meta {
+  name: column-lifecycle__http__update-chapter__route.update.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated#check
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_68_1_1}}/columns/{{capture_68_2_1}}/chapters/{{capture_68_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_68_4}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

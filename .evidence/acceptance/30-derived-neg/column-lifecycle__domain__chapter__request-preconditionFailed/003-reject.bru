@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/publishers/{{capture_34_1_1}}/columns/{{capture_34_2_1}}/chapters
+  url: {{host}}/publishers/{{capture_37_1_1}}/columns/{{capture_37_2_1}}/chapters
   body: json
   auth: none
 }
@@ -14,11 +14,13 @@ headers {
   Content-Type: application/json
   If-Match: "stale"
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
-  x-evidence-asof: {{asOf_3}}
+  x-evidence-asof: {{asOf_8}}
 }
 
 body:json {
   {
+    "chapter_code": "SD-01",
+    "summary": "初稿提纲",
     "title": "第 1 讲：业务建模起点"
   }
 }

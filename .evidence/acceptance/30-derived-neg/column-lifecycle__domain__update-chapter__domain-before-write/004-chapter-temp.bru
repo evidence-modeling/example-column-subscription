@@ -1,0 +1,49 @@
+meta {
+  name: column-lifecycle#chapter-temp
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/publishers/{{capture_115_1_1}}/columns/{{capture_115_2_1}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_115_3}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {
+    "chapter_code": "SD-TEMP",
+    "title": "待删草稿"
+  }
+}
+
+vars:post-response {
+  capture_115_4_1: res.body?.id
+  identity_115_4: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.chapter_code: eq "SD-TEMP"
+}
+
+script:post-response {
+  bru.setVar("etag_115_4", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "待删草稿", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

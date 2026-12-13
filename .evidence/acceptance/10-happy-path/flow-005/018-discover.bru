@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-core/@payment-proof-slot/third-party-pay#transfer#discover
+  name: editor-goal-and-weekly-review#goal-1-rejected#discover
   type: http
   seq: 18
 }
@@ -12,13 +12,13 @@ get {
 
 headers {
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
-  x-evidence-asof: {{asOf_33}}
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_40}}
 }
 
 vars:post-response {
   address_9_18: req.getUrl()
-  address_9_18_1: res.body?._links?.["ev:confirm-transfer"]
+  address_9_18_1: res.body?._links?.["ev:confirm-editorial-goal"]
 }
 
 assert {
@@ -31,7 +31,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-transfer"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:confirm-editorial-goal"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

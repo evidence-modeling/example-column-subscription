@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
-  x-evidence-asof: {{asOf_15}}
+  x-evidence-asof: {{asOf_20}}
 }
 
 body:json {
@@ -21,8 +21,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_194_6_1: res.body?.id
-  identity_194_6: res.body?.id
+  capture_220_6_1: res.body?.id
+  identity_220_6: res.body?.id
 }
 
 assert {
@@ -33,7 +33,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_194_5", "address_194_5_1", "ev:request-subscription-payment", null, {"contractId":"capture_194_4_1"});
+  globalThis.followEvidenceLink("address_220_5", "address_220_5_1", "ev:request-subscription-payment", null, {"contractId":"capture_220_4_1"});
 }
 
 tests {

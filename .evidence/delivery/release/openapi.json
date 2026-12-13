@@ -67,6 +67,12 @@
       "route_create_party_publisher_column-lifecycle_publisher_1_7d3217b9a568": {
         "$ref": "./components/examples/route_create_party_publisher_column-lifecycle_publisher_1_7d3217b9a568.json"
       },
+      "route_create_thing_chapter_column-lifecycle_chapter-temp_2_7b5b59f6ff1f": {
+        "$ref": "./components/examples/route_create_thing_chapter_column-lifecycle_chapter-temp_2_7b5b59f6ff1f.json"
+      },
+      "route_create_thing_chapter_column-lifecycle_chapter-temp_2_b3fbc24186bb": {
+        "$ref": "./components/examples/route_create_thing_chapter_column-lifecycle_chapter-temp_2_b3fbc24186bb.json"
+      },
       "route_create_thing_chapter_column-lifecycle_chapter_1_aa530fb79023": {
         "$ref": "./components/examples/route_create_thing_chapter_column-lifecycle_chapter_1_aa530fb79023.json"
       },
@@ -367,6 +373,12 @@
       "route_read_thing_chapter_author-proposal-channel_register-chapter_1_d6048f4de8aa": {
         "$ref": "./components/examples/route_read_thing_chapter_author-proposal-channel_register-chapter_1_d6048f4de8aa.json"
       },
+      "route_read_thing_chapter_column-lifecycle_verify-chapter_4": {
+        "$ref": "./components/examples/route_read_thing_chapter_column-lifecycle_verify-chapter_4.json"
+      },
+      "route_read_thing_chapter_column-lifecycle_verify-chapter_4_055d361bdb70": {
+        "$ref": "./components/examples/route_read_thing_chapter_column-lifecycle_verify-chapter_4_055d361bdb70.json"
+      },
       "route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2": {
         "$ref": "./components/examples/route_read_thing_chapter_editorial-manuscript-delivery_register-chapter-01_2.json"
       },
@@ -396,6 +408,12 @@
       },
       "route_read_thing_column_editorial-manuscript-delivery_register-column_2_00c8b287baee": {
         "$ref": "./components/examples/route_read_thing_column_editorial-manuscript-delivery_register-column_2_00c8b287baee.json"
+      },
+      "route_replace_thing_chapter_column-lifecycle_replace-chapter_1_b6513864269c": {
+        "$ref": "./components/examples/route_replace_thing_chapter_column-lifecycle_replace-chapter_1_b6513864269c.json"
+      },
+      "route_replace_thing_chapter_column-lifecycle_replace-chapter_1_db652f75396f": {
+        "$ref": "./components/examples/route_replace_thing_chapter_column-lifecycle_replace-chapter_1_db652f75396f.json"
       },
       "route_request_request_advance-payment_author-contract-onboarding_request-advance_1_0f43d1996362": {
         "$ref": "./components/examples/route_request_request_advance-payment_author-contract-onboarding_request-advance_1_0f43d1996362.json"
@@ -468,6 +486,12 @@
       },
       "route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c": {
         "$ref": "./components/examples/route_sign_contract_prepaid-account_fund-prepaid-account_open-account_1_cfc60ad8397c.json"
+      },
+      "route_update_thing_chapter_column-lifecycle_update-chapter_1_5a97596335cc": {
+        "$ref": "./components/examples/route_update_thing_chapter_column-lifecycle_update-chapter_1_5a97596335cc.json"
+      },
+      "route_update_thing_chapter_column-lifecycle_update-chapter_1_c1739b1bf9ae": {
+        "$ref": "./components/examples/route_update_thing_chapter_column-lifecycle_update-chapter_1_c1739b1bf9ae.json"
       },
       "route_update_thing_column_column-lifecycle_publish_1_2d3e93913b5f": {
         "$ref": "./components/examples/route_update_thing_column_column-lifecycle_publish_1_2d3e93913b5f.json"
@@ -689,6 +713,12 @@
       },
       "thing_chapterCreateRequest": {
         "$ref": "./components/schemas/thing_chapterCreateRequest.json"
+      },
+      "thing_chapterPatchRequest": {
+        "$ref": "./components/schemas/thing_chapterPatchRequest.json"
+      },
+      "thing_chapterReplaceRequest": {
+        "$ref": "./components/schemas/thing_chapterReplaceRequest.json"
       },
       "thing_chapterSummary": {
         "$ref": "./components/schemas/thing_chapterSummary.json"

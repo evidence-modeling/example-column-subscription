@@ -5,16 +5,16 @@ meta {
 }
 
 post {
-  url: {{host}}/publishers/{{capture_60_1_1}}/columns
+  url: {{host}}/publishers/{{capture_113_1_1}}/columns
   body: json
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_60_1}}
+  If-Match: {{etag_113_1}}
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
-  x-evidence-asof: {{asOf_2}}
+  x-evidence-asof: {{asOf_7}}
 }
 
 body:json {
@@ -26,8 +26,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_60_2_1: res.body?.id
-  identity_60_2: res.body?.id
+  capture_113_2_1: res.body?.id
+  identity_113_2: res.body?.id
 }
 
 assert {
@@ -37,7 +37,7 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_60_2", res.getHeader("etag"));
+  bru.setVar("etag_113_2", res.getHeader("etag"));
 }
 
 tests {

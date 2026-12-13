@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b716ac691764c682}}
-  x-evidence-asof: {{asOf_32}}
+  x-evidence-asof: {{asOf_37}}
 }
 
 body:json {
@@ -23,7 +23,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_171_54: res.body?.id
+  identity_197_54: res.body?.id
 }
 
 assert {
@@ -33,7 +33,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_171_53", "address_171_53_1", "ev:confirm-royalty-settlement", null, {"royaltySettlementRequestId":"capture_171_52_1"});
+  globalThis.followEvidenceLink("address_197_53", "address_197_53_1", "ev:confirm-royalty-settlement", null, {"royaltySettlementRequestId":"capture_197_52_1"});
 }
 
 tests {

@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__replace-chapter__input-forbidden-field#reject
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{host}}/publishers/{{capture_90_1_1}}/columns/{{capture_90_2_1}}/chapters/{{capture_90_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_90_5}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "chapter_code": "forbidden",
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

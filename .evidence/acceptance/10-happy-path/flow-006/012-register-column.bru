@@ -1,0 +1,38 @@
+meta {
+  name: subscribe-core#register-column
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{host}}/publishers/{{capture_10_1_1}}/columns/{{capture_10_2_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+vars:post-response {
+  capture_10_12_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.planned_chapters: eq 30
+  res.body?.status: eq "published"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_10_2"), true);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "系统设计内功", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

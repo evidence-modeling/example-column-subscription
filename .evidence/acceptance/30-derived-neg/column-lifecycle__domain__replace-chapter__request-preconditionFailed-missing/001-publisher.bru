@@ -1,0 +1,46 @@
+meta {
+  name: column-lifecycle#publisher
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/publishers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "display_name": "内容平台"
+  }
+}
+
+vars:post-response {
+  capture_81_1_1: res.body?.id
+  identity_81_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("etag_81_1", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"display_name\"]", () => res.body?.display_name, () => "内容平台", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

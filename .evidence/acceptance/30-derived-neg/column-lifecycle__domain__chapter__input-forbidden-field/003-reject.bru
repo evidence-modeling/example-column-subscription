@@ -5,21 +5,23 @@ meta {
 }
 
 post {
-  url: {{host}}/publishers/{{capture_43_1_1}}/columns/{{capture_43_2_1}}/chapters
+  url: {{host}}/publishers/{{capture_48_1_1}}/columns/{{capture_48_2_1}}/chapters
   body: json
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_43_2}}
+  If-Match: {{etag_48_2}}
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
-  x-evidence-asof: {{asOf_3}}
+  x-evidence-asof: {{asOf_8}}
 }
 
 body:json {
   {
+    "chapter_code": "SD-01",
     "id": "forbidden",
+    "summary": "初稿提纲",
     "title": "第 1 讲：业务建模起点"
   }
 }

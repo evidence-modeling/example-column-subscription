@@ -14,7 +14,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:8edaefc21f185b247343938dafcfb946dc1005ae26dd4c82a0429f0d6a7d2714",
+    "digest": "sha256:f664d68bb16bbb00c04958e40c415dc7ce35e0bf2482794243b590957559e1e8",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -56,7 +56,7 @@
       "id": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "kind": "domain",
       "name": "专栏出版",
-      "routeCount": 10
+      "routeCount": 13
     },
     {
       "id": "85fe38d7-592d-58c1-b742-015d970fd273",
@@ -69,7 +69,7 @@
     "smoke": 4,
     "happy": 7,
     "rule_counterexample": 2,
-    "derived_negative": 210
+    "derived_negative": 236
   },
   "contract": {
     "readOnlyPaths": [
@@ -252,8 +252,8 @@
           "reads": [
             {
               "flowId": "author-proposal-channel",
-              "file": "00-smoke/flow-002/001-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-publisher.bru --env test --bail)"
+              "file": "00-smoke/flow-001/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru --env test --bail)"
             },
             {
               "flowId": "editorial-manuscript-delivery",
@@ -281,14 +281,14 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru --env test --bail)"
             },
             {
-              "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-005/006-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-publisher.bru 10-happy-path/flow-005/002-draft.bru 10-happy-path/flow-005/003-chapter.bru 10-happy-path/flow-005/004-publish.bru 10-happy-path/flow-005/005-verify.bru 10-happy-path/flow-005/006-register-publisher.bru --env test --bail)"
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-005/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru --env test --bail)"
             },
             {
-              "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-006/001-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru --env test --bail)"
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-006/011-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
@@ -359,8 +359,13 @@
           "reads": [
             {
               "flowId": "author-proposal-channel",
-              "file": "00-smoke/flow-002/003-register-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-publisher.bru 00-smoke/flow-002/002-register-column.bru 00-smoke/flow-002/003-register-chapter.bru --env test --bail)"
+              "file": "00-smoke/flow-001/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-003/010-verify-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru 00-smoke/flow-003/004-chapter-temp.bru 00-smoke/flow-003/005-update-chapter.bru 00-smoke/flow-003/006-replace-chapter.bru 00-smoke/flow-003/007-delete-chapter.bru 00-smoke/flow-003/008-publish.bru 00-smoke/flow-003/009-verify.bru 00-smoke/flow-003/010-verify-chapter.bru --env test --bail)"
             },
             {
               "flowId": "editorial-manuscript-delivery",
@@ -393,19 +398,24 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru 10-happy-path/flow-004/003-register-chapter.bru --env test --bail)"
             },
             {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-005/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-005/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter-01.bru 10-happy-path/flow-005/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
               "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-005/008-register-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-publisher.bru 10-happy-path/flow-005/002-draft.bru 10-happy-path/flow-005/003-chapter.bru 10-happy-path/flow-005/004-publish.bru 10-happy-path/flow-005/005-verify.bru 10-happy-path/flow-005/006-register-publisher.bru 10-happy-path/flow-005/007-register-column.bru 10-happy-path/flow-005/008-register-chapter.bru --env test --bail)"
+              "file": "10-happy-path/flow-006/010-verify-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru --env test --bail)"
             },
             {
-              "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-006/003-register-chapter-01.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter-01.bru --env test --bail)"
-            },
-            {
-              "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-006/004-register-chapter-02.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter-01.bru 10-happy-path/flow-006/004-register-chapter-02.bru --env test --bail)"
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-006/013-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru 10-happy-path/flow-006/012-register-column.bru 10-happy-path/flow-006/013-register-chapter.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
@@ -473,14 +483,14 @@
         "bruno": {
           "reads": [
             {
-              "flowId": "column-lifecycle",
-              "file": "00-smoke/flow-001/005-verify.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-publisher.bru 00-smoke/flow-001/002-draft.bru 00-smoke/flow-001/003-chapter.bru 00-smoke/flow-001/004-publish.bru 00-smoke/flow-001/005-verify.bru --env test --bail)"
+              "flowId": "author-proposal-channel",
+              "file": "00-smoke/flow-001/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "author-proposal-channel",
-              "file": "00-smoke/flow-002/002-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-register-publisher.bru 00-smoke/flow-002/002-register-column.bru --env test --bail)"
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-003/009-verify.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru 00-smoke/flow-003/004-chapter-temp.bru 00-smoke/flow-003/005-update-chapter.bru 00-smoke/flow-003/006-replace-chapter.bru 00-smoke/flow-003/007-delete-chapter.bru 00-smoke/flow-003/008-publish.bru 00-smoke/flow-003/009-verify.bru --env test --bail)"
             },
             {
               "flowId": "editorial-manuscript-delivery",
@@ -508,19 +518,19 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-005/005-verify.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-publisher.bru 10-happy-path/flow-005/002-draft.bru 10-happy-path/flow-005/003-chapter.bru 10-happy-path/flow-005/004-publish.bru 10-happy-path/flow-005/005-verify.bru --env test --bail)"
-            },
-            {
-              "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-005/007-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-publisher.bru 10-happy-path/flow-005/002-draft.bru 10-happy-path/flow-005/003-chapter.bru 10-happy-path/flow-005/004-publish.bru 10-happy-path/flow-005/005-verify.bru 10-happy-path/flow-005/006-register-publisher.bru 10-happy-path/flow-005/007-register-column.bru --env test --bail)"
-            },
-            {
               "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-006/002-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru --env test --bail)"
+              "file": "10-happy-path/flow-005/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-006/009-verify.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-006/012-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru 10-happy-path/flow-006/012-register-column.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
@@ -629,6 +639,7 @@
           "author-proposal-channel#register-column"
         ],
         "values": {
+          "chapter_code": "SD-01",
           "id": "chapter-sd-01",
           "title": "第 1 讲：业务建模起点"
         },
@@ -682,6 +693,7 @@
           "editorial-manuscript-delivery#register-column"
         ],
         "values": {
+          "chapter_code": "CN-01",
           "id": "chapter-cn-01",
           "title": "第 1 讲：容器编排核心"
         },
@@ -699,6 +711,7 @@
           "editorial-manuscript-delivery#register-column"
         ],
         "values": {
+          "chapter_code": "CN-02",
           "id": "chapter-cn-02",
           "title": "第 2 讲：服务网格演进"
         },
@@ -752,6 +765,7 @@
           "subscribe-core#register-column"
         ],
         "values": {
+          "chapter_code": "SD-01",
           "id": "chapter-sd-01",
           "title": "第 1 讲：业务建模起点"
         },
@@ -777,7 +791,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:26b77e71bba738e620986717cebffc1dd6e32519002138b667b4d9ece441cd9d",
+      "digest": "sha256:d8747087b501470a5948282012e1a4c6b175e20840095b8ad87265de803b0fd6",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -791,7 +805,7 @@
         "requestRequestAccess"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d7cb6853e750b3e4db0a672769c163ac8350ab19d9fedc4f4a80418b13840919",
+      "digest": "sha256:fd096bc3319771ac371d83333e073a0427b1b39d19c7129b02b1c454d94e3e43",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
     },
     {
@@ -805,7 +819,7 @@
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9dbc5dedf1fb1533eb6e1fb96d2a25e8377fc5072eb3b62c02bfbb6f58931cba",
+      "digest": "sha256:38028829024ca7e8298eda65e04c0e40d3e8be5e121c812a27f74e6047ab9f04",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
@@ -819,7 +833,7 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b0e216f139e54f0eeb80a718dcd9d8bce7ac5c337f1f649ac05418b221ccb683",
+      "digest": "sha256:56aaacbf8afe566b94a1c8aa123184fb20eca55baad21394997674556d45034c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
@@ -833,7 +847,7 @@
         "requestRequestAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7a938567cd993c11f9ba396584fd4d217157fd61d7869f465db72719b5cf89e7",
+      "digest": "sha256:30535b281d8452fcc62bd57839850490a43513004cb15fa0063f4dab324975a5",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
     },
     {
@@ -847,7 +861,7 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5544e51bc7df6a3a351ef12271393996392c068d6b1b44b74e385aab51925e33",
+      "digest": "sha256:5447c7366c1923aa742a0e8551137301b59f2c3139df3507569f458b78946cee",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -861,7 +875,7 @@
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:76461530e1a6830074460a7255bcb66749829b9f58268bc3334127d153bf7f95",
+      "digest": "sha256:a36715207706f853494e69824c2726a63d835ceafbe1d2b8ac043f8d84050bf4",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
@@ -875,7 +889,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:2ccce54a33e669aacdfee4c895381a92cfd31dae38f339d2ef4473c3b7e05309",
+      "digest": "sha256:cb07dac0a0b6ebed710fa0069ab77a1c23b2851dc2e3e87898968f51638ce46e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
@@ -889,7 +903,7 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:27bbb5cc20990df9df572b04859f56e43e98179826bb869142fe4de9824b7035",
+      "digest": "sha256:46851abfe7396542437587b1fb50d342afa8ab1d0933958e996d582490e9967c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
     },
     {
@@ -903,7 +917,7 @@
         "requestRequestPrepaidFunding"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:40e8c2a702f6c1aa0f800aac46f188818de0de32278be59be96627f89316a89d",
+      "digest": "sha256:25786716da3c83f21b4ad42b3c7fd56b14586c431c2ee05685bfe5ddc4ebe1dc",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
     },
     {
@@ -917,7 +931,7 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d90a5e529553edd65725b17f992e4400a65ceaaa181300333b689aafb025b91e",
+      "digest": "sha256:596aef656dd422a487b948b0e4d3736e70c24c787088eec9096c603afe2cacab",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -932,7 +946,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c0063ccf297a3c2a1ca08d5c4ae06f814b9d2b1db2d2f3502e3c2bcbacc52b37",
+      "digest": "sha256:916db4e43fba38c0b359d2473a5e8c0949fd56b453ee81dd47fd46dbb0aa8537",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -946,7 +960,7 @@
         "requestRequestTransfer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fe3c4213516d493776180d25de4346a25f599f04a88aca9489d29266804dc111",
+      "digest": "sha256:bdd790b4cc7e5f9d506e365c6526399aab744e2dba0f674a6a1bc53efe25c463",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
     },
     {
@@ -961,7 +975,7 @@
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a7036342c6dd3fd5166bd063240d995441c1a2c1554163e74e09883dd6e97061",
+      "digest": "sha256:5ecdc8025301d34eb0d5690d8007f9357f3cf3787cd1cd8f22426d29b9519577",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
@@ -974,7 +988,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2af39d10aee459c953b2c847d348a4b1e2f0d1e56d28622fe436f2ee30950ad5",
+      "digest": "sha256:d909dd07dd7bfb8cf45679d8e055a6c1ee8e4a5bc9aa37dfe9aa9829cdb96d69",
       "file": ".evidence/acceptance/index/slices/createPartyPublisher.json"
     },
     {
@@ -989,7 +1003,7 @@
         "createThingColumn"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ff2edb803964331ff15cc0bf4b923cbd17ff5e4a62269bb7e74cfab8750c6a53",
+      "digest": "sha256:6e23f32e0457ff73327b0b06ae77d1af53e0eb679e0632b6f1c2ef392fd07543",
       "file": ".evidence/acceptance/index/slices/createThingChapter.json"
     },
     {
@@ -1004,8 +1018,24 @@
         "createPartyPublisher"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5d56bdddb2b510133790beb29c417937e4d0b49237ca6028c305265b9ecaff7f",
+      "digest": "sha256:8303169788bda9bce178218921f6a78ed77d8e864a0f3a08c010a000e88f249f",
       "file": ".evidence/acceptance/index/slices/createThingColumn.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "deleteThingChapter",
+      "routeId": "route.delete.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "DELETE",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingChapter",
+        "replaceThingChapter"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:3e6847444fd8005cd5ebb316c7e12a0e1f1a159a8ac857a9694ac4416925075e",
+      "file": ".evidence/acceptance/index/slices/deleteThingChapter.json"
     },
     {
       "sliceKey": "openRfpTopicProposal",
@@ -1016,7 +1046,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:895c84767c47796909b05ea9934f62ccc65bd31c41ce4bc327ed4e3471284afe",
+      "digest": "sha256:e868e47832c347f3f69b8d0a61b4d96a0cf9fddd4b7399ff1d95e34d64addd34",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
@@ -1030,8 +1060,24 @@
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fc9baefe4788c57505752c686605d457ec438faf4cc52e99ffd4d23be84afff1",
+      "digest": "sha256:bb8f4d28a26c5aa8d6109335ac6c9cb96224ade9c2f772f92fd200dfe42979fc",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "replaceThingChapter",
+      "routeId": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "PUT",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingChapter",
+        "updateThingChapter"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7620f2ec7acfff8c3b7f3762fcfce35acb9e6d17a28ead92d3b42158029d24d0",
+      "file": ".evidence/acceptance/index/slices/replaceThingChapter.json"
     },
     {
       "sliceKey": "requestRequestAccess",
@@ -1044,7 +1090,7 @@
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2a31e795786111cc9ca46e15bcfb848767fc7dfc81f224378a86433f9173ab6c",
+      "digest": "sha256:dfa82249367434187811e9041c3a57667fd1d19a3bb5faf15efc0e5da932f065",
       "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
     },
     {
@@ -1058,7 +1104,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e7269b828e730ffbe86c1c8f9c3c280ed6d823f2226681105eeac2b2126b33ea",
+      "digest": "sha256:4ae564898ff9052651fc40a835cc097133b610537a6035a1336cc6558cc728ca",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
@@ -1072,7 +1118,7 @@
         "signContractPaymentMandate"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5b7d3919f02ab47754f533906649e85dfef83470d37e2a7778f6600cd60ac3ee",
+      "digest": "sha256:dd7c1fa7368d95480a84716858d2f76cf10b40b11700d523132ab069c4596675",
       "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
     },
     {
@@ -1088,7 +1134,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0fed11f991e3b58ddcc42a8aece40df0832a9fe03849841695f70d5c260522f2",
+      "digest": "sha256:cbe81c720647232f9fc269114c68af70ccfb59b90a4c7d5911f7aa497d7436c9",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
@@ -1102,7 +1148,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:ed63f75bcb64af9916eff4f70f93cad94e291bcf507fe0be18ad034ca983a14f",
+      "digest": "sha256:3b7affb1c9e06e4ad3cdba537fb96d67d5404d8cee4c24f49b6922875c2a287e",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
@@ -1116,7 +1162,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:9473c4fdc396532949c3bba58fcc34418c33f88828240694ece9bc32c431a8fe",
+      "digest": "sha256:309a3835e4c649d145b8d7ff8f5dee81f798719b29dca92b06e0391e83c741ef",
       "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
     },
     {
@@ -1132,7 +1178,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6b92e47519dc4d504be9c620088cf6af73a5fd8e96eb0c0c8819534f324cea04",
+      "digest": "sha256:90be9d06c417882f1c544c0b3cb031ae2070553bcfe20af63f420803a06e22b4",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
@@ -1146,7 +1192,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a4ad94a4ed09437a69d4ef6aa80972ac79cac1be5353548d89f85083ffbaa46d",
+      "digest": "sha256:d8ff4fde153f2a25971316f1f8bd13886688af3df2ff07e1043016294cccf0f5",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
     },
     {
@@ -1162,7 +1208,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0871567e9908aa889d320c3f160397013bdc71ad48ee9ea3ff9d0204796adecb",
+      "digest": "sha256:dd9c6f1b3744bbe65318be5b189eea012513bcfcc6343d10a291217997c3d7d8",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -1176,7 +1222,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2c055593e675f7918602be0836a7a652866c7024e55886b0a4a03243819854f1",
+      "digest": "sha256:36050e9fa9f3c22dfd23b61df1ddc71be0b7f1bf2d0aa7207c3e62520aec6023",
       "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
     },
     {
@@ -1190,7 +1236,7 @@
         "confirmConfirmationAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:355838ad253c00ba9a8799c2a8c2fbe7593f15f75cd4d7aa558ae62922caafa8",
+      "digest": "sha256:30b7d5b5214935e4190a84e472529208c1e142de95065c7706ddbab91f2101d4",
       "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
     },
     {
@@ -1206,7 +1252,7 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6fc610dd24c1b925cd34e8f73cb8a7e2d21c8cbdddc4807268fada1c59c8a4f2",
+      "digest": "sha256:b87758ac4b949dbce9aa4d10756f9595fa54c4d07ca8f55aa8b5405b14df64fd",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
@@ -1220,7 +1266,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:1b5e817dbc578a14c02941142580d6ba4bd63964dd95f87b05284b8ee68fcaae",
+      "digest": "sha256:473109372210108497a40af6620cfc58b790e222293b13b05b96acd7c2fc06da",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -1232,7 +1278,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:f746a291c5c6900cd65e804e7890da54d1584f2fb2595cf71db039767af40b10",
+      "digest": "sha256:2868250607582baf6055cec8f5731956a02615f469496764e4d5157280c164de",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
@@ -1244,7 +1290,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4d24a9a21a29d58183c62c20cadd0e44cc5ac6a25c09d11cb1b2ddb0ec6e63eb",
+      "digest": "sha256:9a91ef7d4f5c7ebb42b086b7c4cca6b25b177d44ec4c4e14d3f5516620a33c01",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {
@@ -1258,7 +1304,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d46c7ab0ea4f54f7da04ea503e62699650de2ace420bb0eae1c353c0d0974756",
+      "digest": "sha256:58be2256d79232283f724992599aae65c45bb3620d78e6d541663c32d96529f5",
       "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
     },
     {
@@ -1270,7 +1316,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:05e54cd14cbd3e68e11f9442609987ef75ec248c8a3fe247434bf29b6013ca3d",
+      "digest": "sha256:7660b2512482dd9e30ffefbc486f621a98d6a8d83c1f75eaba8e879aa299bd23",
       "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
     },
     {
@@ -1284,8 +1330,23 @@
         "updateThingColumn"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:5f2a10ffa562df2c92b8a95046b4ae1303aae959ad2ba4b076a3c87d8c25db00",
+      "digest": "sha256:aedfa60dcb106e501f7678b9625859c4903464f5f19d5a370c4e65f027f71320",
       "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
+    },
+    {
+      "scope": "domain",
+      "sliceKey": "updateThingChapter",
+      "routeId": "route.update.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "PATCH",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [
+        "createThingChapter"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9a06556d83dd766efb3dd18ec09926a88b43308d4f9d3cfaed784e41e5d3cfe3",
+      "file": ".evidence/acceptance/index/slices/updateThingChapter.json"
     },
     {
       "scope": "domain",
@@ -1296,11 +1357,11 @@
       "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "tier": "smoke",
       "dependsOn": [
-        "createThingChapter",
-        "createThingColumn"
+        "createThingColumn",
+        "deleteThingChapter"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:81f328eb4d65c3600656ee5592fee5ca946b47e58df07b3b77aae33750b75c61",
+      "digest": "sha256:c4a1e8f5953c8a3f691a05e3557bdd670e37e0a07aeb8eb0dee9d92acb0ce751",
       "file": ".evidence/acceptance/index/slices/updateThingColumn.json"
     }
   ],

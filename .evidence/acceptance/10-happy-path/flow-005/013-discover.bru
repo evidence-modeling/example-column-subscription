@@ -1,5 +1,5 @@
 meta {
-  name: subscribe-core/@payment-proof-slot/third-party-pay#authorize-debit#discover
+  name: editorial-manuscript-delivery#deliver-ch2#discover
   type: http
   seq: 13
 }
@@ -12,17 +12,18 @@ get {
 
 headers {
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
-  x-evidence-asof: {{asOf_33}}
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_19}}
 }
 
 vars:post-response {
   address_9_13: req.getUrl()
-  address_9_13_1: res.body?._links?.["ev:request-authorization"]
+  address_9_13_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
 }
 
 assert {
   res.status: eq 200
+  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
@@ -30,7 +31,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:request-authorization"],"forbidden":["ev:request-transfer"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:confirm-manuscript-delivery"],"forbidden":["ev:compensate-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

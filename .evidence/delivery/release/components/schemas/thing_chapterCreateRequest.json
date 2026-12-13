@@ -1,6 +1,16 @@
 {
   "additionalProperties": false,
   "properties": {
+    "chapter_code": {
+      "description": "登记时确定的章节代码",
+      "title": "章节代码",
+      "type": "string"
+    },
+    "summary": {
+      "description": "可选的章节摘要",
+      "title": "章节摘要",
+      "type": "string"
+    },
     "title": {
       "description": "章节标题",
       "title": "章节标题",
@@ -8,7 +18,8 @@
     }
   },
   "required": [
-    "title"
+    "title",
+    "chapter_code"
   ],
   "type": "object"
 }

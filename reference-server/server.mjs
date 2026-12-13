@@ -42,7 +42,7 @@ const parentOf = (path) => path.slice(0, path.lastIndexOf('/'));
 const fields = {
   publishers: ['display_name'],
   columns: ['title', 'planned_chapters', 'status'],
-  chapters: ['title'],
+  chapters: ['title', 'summary'],
 };
 const string = (value) => typeof value === 'string' && value.length > 0;
 
@@ -92,6 +92,7 @@ export function createReferenceServer() {
           etag,
         };
         if (location) headers.Location = location;
+        if (status === 204) return res.writeHead(status, headers).end();
         if (
           ['GET', 'HEAD'].includes(req.method) &&
           ['*', etag].includes(req.headers['if-none-match'])
@@ -126,17 +127,20 @@ export function createReferenceServer() {
         return send(200, body, etag);
       }
       const create = req.method === 'POST';
+      const remove = req.method === 'DELETE';
       const kind = (create ? path : parentOf(path)).split('/').at(-1);
       const newRoot = path === '/publishers';
       if (
         actor.role !== (newRoot ? 'role.platform-ops' : 'role.publisher-admin')
       )
         return fail(403, 'role.forbidden');
-      let input;
-      try {
-        input = await json(req);
-      } catch {
-        return fail(400, 'request.malformed');
+      let input = {};
+      if (!remove) {
+        try {
+          input = await json(req);
+        } catch {
+          return fail(400, 'request.malformed');
+        }
       }
       // Read the latest revision after consuming the body. Commit synchronously.
       const parent = create ? parentOf(path) : path;
@@ -150,19 +154,42 @@ export function createReferenceServer() {
         return fail(412, 'request.preconditionFailed');
       if (!input || typeof input !== 'object' || Array.isArray(input))
         return fail(422, 'input.invalid');
-      const extra = Object.keys(input).find(
-        (key) => !fields[kind].includes(key),
-      );
+      const writable =
+        create && kind === 'chapters'
+          ? [...fields.chapters, 'chapter_code']
+          : fields[kind];
+      const extra = Object.keys(input).find((key) => !writable.includes(key));
       if (extra)
         return sendProblem(res, 422, 'input.forbiddenField', { field: extra });
       const prior = records.get(path);
+      if (kind === 'chapters') {
+        const column = records.get(create ? parent : parentOf(parentOf(path)));
+        if (column.status !== 'draft')
+          return fail(
+            409,
+            'guard.rejected',
+            remove ? 'rule.chapter-deletable' : 'rule.chapter-editable',
+          );
+      }
+      if (remove) {
+        records.delete(path);
+        return send(204, undefined, tag(root, ++state.revision));
+      }
       const candidate = create
         ? { ...input, id: randomUUID() }
-        : { ...prior, ...input };
+        : req.method === 'PUT'
+          ? { id: prior.id, chapter_code: prior.chapter_code, ...input }
+          : { ...prior, ...input };
       if (
         !string(candidate[newRoot ? 'display_name' : 'title']) ||
         ('planned_chapters' in candidate &&
           !Number.isSafeInteger(candidate.planned_chapters))
+      )
+        return fail(422, 'input.invalid');
+      if (
+        kind === 'chapters' &&
+        (!string(candidate.chapter_code) ||
+          ('summary' in candidate && typeof candidate.summary !== 'string'))
       )
         return fail(422, 'input.invalid');
       if (kind === 'columns') {
@@ -179,8 +206,6 @@ export function createReferenceServer() {
         )
           return fail(422, 'invariant.violated', 'rule.column-has-chapter');
       }
-      if (kind === 'chapters' && records.get(parent).status !== 'draft')
-        return fail(409, 'guard.rejected', 'rule.chapter-editable');
       const self = create ? `${path}/${candidate.id}` : path;
       state.revision++;
       owners.set(rootOf(self), state);

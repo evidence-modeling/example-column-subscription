@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
-  x-evidence-asof: {{asOf_36}}
+  x-evidence-asof: {{asOf_40}}
 }
 
 body:json {
@@ -24,7 +24,7 @@ body:json {
 }
 
 vars:post-response {
-  identity_221_19: res.body?.id
+  identity_247_19: res.body?.id
 }
 
 assert {
@@ -34,7 +34,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_221_18", "address_221_18_1", "ev:confirm-editorial-goal", null, {"editorialGoalRequestId":"capture_221_17_1"});
+  globalThis.followEvidenceLink("address_247_18", "address_247_18_1", "ev:confirm-editorial-goal", null, {"editorialGoalRequestId":"capture_247_17_1"});
 }
 
 tests {

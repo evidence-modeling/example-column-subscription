@@ -21,6 +21,21 @@
       "meaning": "章节标题",
       "valueType": "string",
       "required": true
+    },
+    {
+      "name": "chapter_code",
+      "label": "章节代码",
+      "meaning": "登记时确定的章节代码",
+      "valueType": "string",
+      "required": true,
+      "immutable": true
+    },
+    {
+      "name": "summary",
+      "label": "章节摘要",
+      "meaning": "可选的章节摘要",
+      "valueType": "string",
+      "required": false
     }
   ],
   "key": "thing.chapter",

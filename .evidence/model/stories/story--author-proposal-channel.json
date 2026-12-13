@@ -31,9 +31,7 @@
       "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
       "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "asOf": "2026-08-03T09:00:00Z",
-      "basedOn": [
-        "topic-proposal"
-      ],
+      "basedOn": ["topic-proposal"],
       "values": {
         "id": "author-onboarding-and-royalty-sample-draft",
         "outline_version": "v1",
@@ -51,10 +49,7 @@
       "workObjectRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
       "targetActorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
       "asOf": "2026-08-05T09:00:00Z",
-      "basedOn": [
-        "topic-proposal",
-        "sample-draft"
-      ],
+      "basedOn": ["topic-proposal", "sample-draft"],
       "values": {
         "id": "author-onboarding-and-royalty-sample-approved",
         "outline_version": "v2",
@@ -83,9 +78,7 @@
         "planned_chapters": 30,
         "status": "published"
       },
-      "dependsOn": [
-        "register-publisher"
-      ],
+      "dependsOn": ["register-publisher"],
       "pathParameters": {
         "publisherId": {
           "stepRef": "register-publisher",
@@ -98,11 +91,10 @@
       "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "values": {
         "id": "chapter-sd-01",
+        "chapter_code": "SD-01",
         "title": "第 1 讲：业务建模起点"
       },
-      "dependsOn": [
-        "register-column"
-      ],
+      "dependsOn": ["register-column"],
       "pathParameters": {
         "columnId": {
           "stepRef": "register-column",

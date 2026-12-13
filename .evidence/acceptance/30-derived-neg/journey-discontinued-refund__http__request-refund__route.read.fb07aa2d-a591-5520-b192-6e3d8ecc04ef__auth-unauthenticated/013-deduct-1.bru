@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
-  x-evidence-asof: {{asOf_16}}
+  x-evidence-asof: {{asOf_21}}
 }
 
 body:json {
@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_152_13_1: res.body?.id
-  address_152_13: req.getUrl()
-  address_152_13_1: res.headers.location
-  identity_152_13: res.body?.id
+  capture_178_13_1: res.body?.id
+  address_178_13: req.getUrl()
+  address_178_13_1: res.headers.location
+  identity_178_13: res.body?.id
 }
 
 assert {
@@ -38,13 +38,13 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_152_6")], ["deduct_minor", JSON.parse("3900")]]));
-  globalThis.followEvidenceLink("address_152_7", "address_152_7_2", "ev:request-prepaid-deduction", null, {"contractId":"capture_152_7_1"});
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_178_6")], ["deduct_minor", JSON.parse("3900")]]));
+  globalThis.followEvidenceLink("address_178_7", "address_178_7_2", "ev:request-prepaid-deduction", null, {"contractId":"capture_178_7_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-prepaid-deduction"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"bill_id\"]", () => res.body?.bill_id, () => bru.getVar("identity_152_6"), true);
+  evidenceChecks.value("$[\"bill_id\"]", () => res.body?.bill_id, () => bru.getVar("identity_178_6"), true);
 }
 
 settings {

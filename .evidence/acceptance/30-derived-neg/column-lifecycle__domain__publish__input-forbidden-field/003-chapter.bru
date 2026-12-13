@@ -5,39 +5,43 @@ meta {
 }
 
 post {
-  url: {{host}}/publishers/{{capture_56_1_1}}/columns/{{capture_56_2_1}}/chapters
+  url: {{host}}/publishers/{{capture_110_1_1}}/columns/{{capture_110_2_1}}/chapters
   body: json
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  If-Match: {{etag_56_2}}
+  If-Match: {{etag_110_2}}
   Authorization: Bearer {{auth_primary_a910724ede267eb3}}
-  x-evidence-asof: {{asOf_3}}
+  x-evidence-asof: {{asOf_8}}
 }
 
 body:json {
   {
+    "chapter_code": "SD-01",
+    "summary": "初稿提纲",
     "title": "第 1 讲：业务建模起点"
   }
 }
 
 vars:post-response {
-  capture_56_3_1: res.body?.id
-  identity_56_3: res.body?.id
+  capture_110_3_1: res.body?.id
+  identity_110_3: res.body?.id
 }
 
 assert {
   res.status: eq 201
+  res.body?.chapter_code: eq "SD-01"
 }
 
 script:post-response {
-  bru.setVar("etag_56_3", res.getHeader("etag"));
+  bru.setVar("etag_110_3", res.getHeader("etag"));
 }
 
 tests {
   evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"summary\"]", () => res.body?.summary, () => "初稿提纲", false);
   evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
 }
 

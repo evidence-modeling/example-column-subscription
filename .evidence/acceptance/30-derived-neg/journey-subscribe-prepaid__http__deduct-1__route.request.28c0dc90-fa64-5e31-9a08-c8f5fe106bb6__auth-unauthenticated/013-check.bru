@@ -12,7 +12,7 @@ post {
 
 headers {
   Content-Type: application/json
-  x-evidence-asof: {{asOf_16}}
+  x-evidence-asof: {{asOf_21}}
 }
 
 body:json {
@@ -29,8 +29,8 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_97_6")], ["deduct_minor", JSON.parse("3900")]]));
-  globalThis.followEvidenceLink("address_97_7", "address_97_7_2", "ev:request-prepaid-deduction", null, {"contractId":"capture_97_7_1"});
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_123_6")], ["deduct_minor", JSON.parse("3900")]]));
+  globalThis.followEvidenceLink("address_123_7", "address_123_7_2", "ev:request-prepaid-deduction", null, {"contractId":"capture_123_7_1"});
 }
 
 tests {

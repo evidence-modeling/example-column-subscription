@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__input-forbidden-field#reject
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_77_1_1}}/columns/{{capture_77_2_1}}/chapters/{{capture_77_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_77_4}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "chapter_code": "forbidden",
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

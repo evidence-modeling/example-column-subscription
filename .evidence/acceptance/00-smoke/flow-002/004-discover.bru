@@ -1,0 +1,40 @@
+meta {
+  name: fund-prepaid-account#confirm-funding#discover
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+vars:post-response {
+  address_2_4: req.getUrl()
+  address_2_4_1: res.body?._links?.["ev:confirm-prepaid-funding"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_2_3", "address_2_3_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-prepaid-funding"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

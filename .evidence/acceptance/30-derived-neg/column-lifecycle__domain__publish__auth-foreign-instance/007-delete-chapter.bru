@@ -1,0 +1,35 @@
+meta {
+  name: column-lifecycle#delete-chapter
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{host}}/publishers/{{capture_109_1_1}}/columns/{{capture_109_2_1}}/chapters/{{capture_109_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_109_6}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+script:post-response {
+  bru.setVar("etag_109_7", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(204, {"strongVersion":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

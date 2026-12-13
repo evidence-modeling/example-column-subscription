@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__http__draft__route.create.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated#check
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{host}}/publishers/{{capture_31_1_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_31_1}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

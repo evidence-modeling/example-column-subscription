@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__auth-forbidden-role#reject
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_63_1_1}}/columns/{{capture_63_2_1}}/chapters/{{capture_63_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_63_4}}
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

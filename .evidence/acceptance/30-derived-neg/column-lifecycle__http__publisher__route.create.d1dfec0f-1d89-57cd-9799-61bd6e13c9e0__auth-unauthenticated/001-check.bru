@@ -1,0 +1,37 @@
+meta {
+  name: column-lifecycle__http__publisher__route.create.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/publishers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {
+    "display_name": "内容平台"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

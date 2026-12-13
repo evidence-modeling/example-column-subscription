@@ -50,7 +50,7 @@ try {
   );
   assert.deepEqual(
     new Set(steps.map((step) => step.status)),
-    new Set([200, 201, 304, 401, 403, 404, 405, 409, 412, 422]),
+    new Set([200, 201, 204, 304, 401, 403, 404, 405, 409, 412, 422]),
   );
   assert.ok(
     steps.some(
@@ -65,6 +65,37 @@ try {
   // Run the full journey as well. Only the contract and payment contexts are stubbed.
   const workspace = root + '/examples/column-subscription';
   const suite = await readAcceptanceSuite(`${workspace}/.evidence/acceptance`);
+  const { url: chapterUrl } = steps.find(
+    (step) =>
+      step.flow === 'column-lifecycle' &&
+      step.name === 'column-lifecycle#verify-chapter',
+  );
+  const lifecycle = suite.flows.find(({ id }) => id === 'column-lifecycle');
+  const { actingRoleRef } = lifecycle.steps.find(
+    ({ ref }) => ref === 'column-lifecycle#verify-chapter',
+  );
+  const headers = {
+    authorization: `Bearer ${profiles.primary[actingRoleRef].token}`,
+  };
+  const chapter = await fetch(chapterUrl, { headers });
+  assert.equal(chapter.status, 200);
+  const etag = chapter.headers.get('etag');
+  const values = await chapter.json();
+  assert.equal(values.chapter_code, 'SD-01');
+  assert.equal(Object.hasOwn(values, 'summary'), false);
+  const rejected = await fetch(chapterUrl, {
+    method: 'DELETE',
+    headers: { ...headers, 'if-match': etag },
+  });
+  assert.equal(rejected.status, 409);
+  const { code, failedRuleRef } = await rejected.json();
+  assert.equal(code, 'guard.rejected');
+  assert.equal(failedRuleRef, 'rule.chapter-deletable');
+  const unchanged = await fetch(chapterUrl, {
+    headers: { ...headers, 'if-none-match': etag },
+  });
+  assert.equal(unchanged.status, 304);
+
   const flow = suite.flows.find(
     (flow) => flow.id === 'journey-subscribe-third-party',
   );

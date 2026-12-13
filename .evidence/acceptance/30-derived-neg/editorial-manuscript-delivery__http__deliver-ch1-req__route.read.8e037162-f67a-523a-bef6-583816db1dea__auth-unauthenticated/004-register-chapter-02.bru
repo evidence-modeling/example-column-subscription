@@ -13,15 +13,16 @@ get {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_b716ac691764c682}}
-  x-evidence-asof: {{asOf_12}}
+  x-evidence-asof: {{asOf_17}}
 }
 
 vars:post-response {
-  capture_88_4_1: res.body?.id
+  capture_108_4_1: res.body?.id
 }
 
 assert {
   res.status: eq 200
+  res.body?.chapter_code: eq "CN-02"
   res.body?.id: eq "chapter-cn-02"
 }
 

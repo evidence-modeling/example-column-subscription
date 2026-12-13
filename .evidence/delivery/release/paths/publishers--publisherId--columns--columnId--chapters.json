@@ -307,6 +307,9 @@
       "content": {
         "application/json": {
           "examples": {
+            "route_create_thing_chapter_column-lifecycle_chapter-temp_2": {
+              "$ref": "../components/examples/route_create_thing_chapter_column-lifecycle_chapter-temp_2_b3fbc24186bb.json"
+            },
             "route_create_thing_chapter_column-lifecycle_chapter_1": {
               "$ref": "../components/examples/route_create_thing_chapter_column-lifecycle_chapter_1_aa530fb79023.json"
             }
@@ -323,6 +326,9 @@
         "content": {
           "application/hal+json": {
             "examples": {
+              "route_create_thing_chapter_column-lifecycle_chapter-temp_2": {
+                "$ref": "../components/examples/route_create_thing_chapter_column-lifecycle_chapter-temp_2_7b5b59f6ff1f.json"
+              },
               "route_create_thing_chapter_column-lifecycle_chapter_1": {
                 "$ref": "../components/examples/route_create_thing_chapter_column-lifecycle_chapter_1_de9fb4500553.json"
               }

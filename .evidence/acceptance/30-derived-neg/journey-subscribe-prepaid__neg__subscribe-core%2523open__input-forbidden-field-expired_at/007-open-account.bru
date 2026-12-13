@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
-  x-evidence-asof: {{asOf_9}}
+  x-evidence-asof: {{asOf_4}}
 }
 
 body:json {
@@ -23,11 +23,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_114_7_1: res.body?.id
-  address_114_7: req.getUrl()
-  address_114_7_1: res.headers.location
-  address_114_7_2: res.body?._links?.["ev:request-prepaid-deduction"]
-  identity_114_7: res.body?.id
+  capture_140_7_1: res.body?.id
+  address_140_7: req.getUrl()
+  address_140_7_1: res.headers.location
+  address_140_7_2: res.body?._links?.["ev:request-prepaid-deduction"]
+  identity_140_7: res.body?.id
 }
 
 assert {

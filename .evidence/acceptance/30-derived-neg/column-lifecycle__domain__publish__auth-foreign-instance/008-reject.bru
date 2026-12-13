@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__publish__auth-foreign-instance#reject
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_109_1_1}}/columns/{{capture_109_2_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_109_7}}
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_13}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -3477,6 +3477,20 @@
           "resource": "thing.column"
         },
         {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "DELETE",
+          "operationId": "deleteThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
           "halRel": "ev:publishers",
           "method": "GET",
           "operationId": "listPartyPublisher",
@@ -3517,6 +3531,34 @@
           "operationId": "readThingColumn",
           "path": "/publishers/{publisherId}/columns/{columnId}",
           "resource": "thing.column"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "PUT",
+          "operationId": "replaceThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
+        },
+        {
+          "domainWrite": {
+            "ownerRoleRefs": [
+              "1bf0e138-6298-5481-a350-8c56514e66da"
+            ],
+            "requiresIfMatch": true,
+            "rootRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0"
+          },
+          "halRel": null,
+          "method": "PATCH",
+          "operationId": "updateThingChapter",
+          "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+          "resource": "thing.chapter"
         },
         {
           "domainWrite": {

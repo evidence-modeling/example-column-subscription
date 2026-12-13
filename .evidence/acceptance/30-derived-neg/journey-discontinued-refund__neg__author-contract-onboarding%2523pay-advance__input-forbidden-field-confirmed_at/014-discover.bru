@@ -13,12 +13,12 @@ get {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
-  x-evidence-asof: {{asOf_16}}
+  x-evidence-asof: {{asOf_21}}
 }
 
 vars:post-response {
-  address_134_14: req.getUrl()
-  address_134_14_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
+  address_160_14: req.getUrl()
+  address_160_14_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
 }
 
 assert {
@@ -27,7 +27,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_134_13", "address_134_13_1", null);
+  globalThis.followEvidenceLink("address_160_13", "address_160_13_1", null);
 }
 
 tests {

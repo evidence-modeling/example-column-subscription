@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__replace-chapter__domain-before-write#reject
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{host}}/publishers/{{capture_114_1_1}}/columns/{{capture_114_2_1}}/chapters/{{capture_114_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_114_8}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.chapter-editable"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

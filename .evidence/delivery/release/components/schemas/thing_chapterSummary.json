@@ -4,6 +4,12 @@
     "_links": {
       "$ref": "./HALLinks.json"
     },
+    "chapter_code": {
+      "description": "登记时确定的章节代码",
+      "readOnly": true,
+      "title": "章节代码",
+      "type": "string"
+    },
     "id": {
       "description": "章节编号",
       "readOnly": true,

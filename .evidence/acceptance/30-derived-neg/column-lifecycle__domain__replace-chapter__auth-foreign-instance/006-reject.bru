@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__replace-chapter__auth-foreign-instance#reject
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{host}}/publishers/{{capture_89_1_1}}/columns/{{capture_89_2_1}}/chapters/{{capture_89_3_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_89_5}}
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

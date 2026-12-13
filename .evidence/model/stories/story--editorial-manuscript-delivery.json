@@ -35,6 +35,7 @@
       "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "values": {
         "id": "chapter-cn-01",
+        "chapter_code": "CN-01",
         "title": "第 1 讲：容器编排核心"
       },
       "dependsOn": ["register-column"],
@@ -50,6 +51,7 @@
       "workObjectRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "values": {
         "id": "chapter-cn-02",
+        "chapter_code": "CN-02",
         "title": "第 2 讲：服务网格演进"
       },
       "dependsOn": ["register-column"],

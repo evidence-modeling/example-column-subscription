@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
-  x-evidence-asof: {{asOf}}
+  x-evidence-asof: {{asOf_6}}
 }
 
 body:json {
@@ -23,8 +23,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_27_1_1: res.body?.id
-  identity_27_1: res.body?.id
+  capture_29_1_1: res.body?.id
+  identity_29_1: res.body?.id
 }
 
 assert {
@@ -32,7 +32,7 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("etag_27_1", res.getHeader("etag"));
+  bru.setVar("etag_29_1", res.getHeader("etag"));
 }
 
 tests {

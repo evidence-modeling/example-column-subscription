@@ -35,16 +35,61 @@
       "operation": "create",
       "asOf": "2026-08-09T09:02:00Z",
       "values": {
-        "title": "第 1 讲：业务建模起点"
+        "title": "第 1 讲：业务建模起点",
+        "chapter_code": "SD-01",
+        "summary": "初稿提纲"
       },
       "parentStepRef": "draft"
+    },
+    {
+      "id": "chapter-temp",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "create",
+      "asOf": "2026-08-09T09:03:00Z",
+      "values": {
+        "title": "待删草稿",
+        "chapter_code": "SD-TEMP"
+      },
+      "parentStepRef": "draft"
+    },
+    {
+      "id": "update-chapter",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "update",
+      "values": {
+        "summary": "已复核提纲"
+      },
+      "targetStepRef": "chapter",
+      "asOf": "2026-08-09T09:04:00Z"
+    },
+    {
+      "id": "replace-chapter",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "replace",
+      "values": {
+        "title": "第 1 讲：业务建模起点"
+      },
+      "targetStepRef": "chapter",
+      "asOf": "2026-08-09T09:05:00Z"
+    },
+    {
+      "id": "delete-chapter",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "delete",
+      "values": {},
+      "targetStepRef": "chapter-temp",
+      "asOf": "2026-08-09T09:06:00Z"
     },
     {
       "id": "publish",
       "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
       "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
       "operation": "update",
-      "asOf": "2026-08-09T09:03:00Z",
+      "asOf": "2026-08-09T09:07:00Z",
       "values": {
         "status": "published"
       },
@@ -55,12 +100,24 @@
       "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
       "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
       "operation": "read",
-      "asOf": "2026-08-09T09:04:00Z",
+      "asOf": "2026-08-09T09:08:00Z",
       "values": {},
       "targetStepRef": "draft",
       "expect": {
         "$.status": "published"
       }
+    },
+    {
+      "id": "verify-chapter",
+      "actingRoleRef": "1bf0e138-6298-5481-a350-8c56514e66da",
+      "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": "read",
+      "values": {},
+      "targetStepRef": "chapter",
+      "expect": {
+        "$.chapter_code": "SD-01"
+      },
+      "asOf": "2026-08-09T09:09:00Z"
     }
   ]
 }
