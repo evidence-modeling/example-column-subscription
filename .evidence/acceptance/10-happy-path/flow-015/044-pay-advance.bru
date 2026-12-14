@@ -1,0 +1,46 @@
+meta {
+  name: author-contract-onboarding#pay-advance
+  type: http
+  seq: 44
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_28}}
+}
+
+body:json {
+  {
+    "paid_minor": 1500
+  }
+}
+
+vars:post-response {
+  identity_19_44: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-08-06T12:00:00Z"
+  res.body?.paid_minor: eq 1500
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_19_43", "address_19_43_1", "ev:confirm-advance-payment", null, {"contractId":"capture_19_40_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"forbidden":["ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

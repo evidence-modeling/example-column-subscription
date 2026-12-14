@@ -1,0 +1,33 @@
+meta {
+  name: column-lifecycle__domain__delete-chapter__request-preconditionFailed#reject
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{host}}/publishers/{{capture_122_2_1}}/columns/{{capture_122_4_1}}/chapters/{{capture_122_8_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

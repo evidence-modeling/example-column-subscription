@@ -1,0 +1,47 @@
+meta {
+  name: subscribe-core/@payment-proof-slot/third-party-pay#authorize-debit
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_46}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_293_27_1: res.body?.id
+  address_293_27: req.getUrl()
+  address_293_27_1: res.headers.location
+  identity_293_27: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-08-11T10:00:00Z"
+  res.body?.started_at: eq "2026-08-10T10:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_293_26", "address_293_26_1", "ev:request-authorization", null, {"contractId":"capture_293_25_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-authorization"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

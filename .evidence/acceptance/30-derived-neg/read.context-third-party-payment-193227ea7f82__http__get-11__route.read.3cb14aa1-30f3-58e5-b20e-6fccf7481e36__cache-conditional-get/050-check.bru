@@ -1,0 +1,31 @@
+meta {
+  name: read.context-third-party-payment-193227ea7f82__http__get-11__route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36__cache-conditional-get#check
+  type: http
+  seq: 50
+}
+
+get {
+  url: {{host}}/authorization-confirmations/{{capture_293_29_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,53 @@
+meta {
+  name: column-lifecycle#chapter-temp
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_143_7}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_13}}
+}
+
+body:json {
+  {
+    "chapter_code": "SD-TEMP",
+    "title": "待删草稿"
+  }
+}
+
+vars:post-response {
+  capture_143_8_1: res.body?.id
+  identity_143_8: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.chapter_code: eq "SD-TEMP"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_143_7", "address_143_7_1", "ev:create-chapter", null, {"columnId":"capture_143_4_1","publisherId":"capture_143_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_143_8", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "待删草稿", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

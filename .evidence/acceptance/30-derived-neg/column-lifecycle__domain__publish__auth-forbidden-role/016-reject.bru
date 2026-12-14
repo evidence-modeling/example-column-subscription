@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__publish__auth-forbidden-role#reject
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_139_2_1}}/columns/{{capture_139_4_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_139_15}}
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

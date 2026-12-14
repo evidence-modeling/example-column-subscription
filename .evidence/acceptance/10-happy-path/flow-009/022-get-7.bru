@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-4b3b04265360#get-7
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}/manuscript-delivery-confirmations/{{capture_13_9_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

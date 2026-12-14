@@ -1,0 +1,35 @@
+meta {
+  name: reader-discontinued-refund#refunded#completed-reader-discontinued-refund#request-refund
+  type: http
+  seq: 41
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_32}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "completed"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_18_38", "address_18_38_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:confirmations","ev:contract","ev:result"],"forbidden":["ev:confirm-discontinuation-refund"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,7 +1,11 @@
 {
+  "activatedByStories": [
+    "fund-prepaid-account"
+  ],
   "sliceKey": "confirmConfirmationPrepaidFunding",
   "tier": "smoke",
   "dependsOn": [
+    "readRequestPrepaidFunding",
     "requestRequestPrepaidFunding"
   ],
   "dependsOnDomainSeeds": false,
@@ -101,6 +105,9 @@
       "ev:request-prepaid-deduction"
     ],
     "targetSlices": [
+      "readConfirmationPrepaidFunding",
+      "readContractPrepaidAccount",
+      "readRequestPrepaidFunding",
       "requestRequestPrepaidDeduction"
     ]
   },

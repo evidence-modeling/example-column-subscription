@@ -1,0 +1,34 @@
+meta {
+  name: read.context-prepaid-account-7a9541634335__http__get-5__route.read.61987c58-6813-585f-ab09-e5cff42129f3__cache-conditional-get#check#initial
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{host}}/prepaid-deduction-confirmations/{{capture_272_15_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

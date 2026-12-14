@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#draft-discover
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/publishers/{{capture_70_2_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+vars:post-response {
+  address_70_3: req.getUrl()
+  address_70_3_1: res.body?._links?.["ev:create-column"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_70_3", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:create-column"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

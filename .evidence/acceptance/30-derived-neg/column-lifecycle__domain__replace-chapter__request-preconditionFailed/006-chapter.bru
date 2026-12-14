@@ -1,0 +1,55 @@
+meta {
+  name: column-lifecycle#chapter
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_116_5}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "chapter_code": "SD-01",
+    "summary": "初稿提纲",
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+vars:post-response {
+  capture_116_6_1: res.body?.id
+  identity_116_6: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.chapter_code: eq "SD-01"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_116_5", "address_116_5_1", "ev:create-chapter", null, {"columnId":"capture_116_4_1","publisherId":"capture_116_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_116_6", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.value("$[\"summary\"]", () => res.body?.summary, () => "初稿提纲", false);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

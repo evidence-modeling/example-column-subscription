@@ -1,0 +1,155 @@
+{
+  "activatedByStories": [
+    "read.context-content-subscription-7a9541634335"
+  ],
+  "sliceKey": "readConfirmationAccess",
+  "tier": "happy",
+  "dependsOn": [
+    "confirmConfirmationAccess"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-content-subscription-7a9541634335",
+    "flowFolder": "10-happy-path/flow-013",
+    "stepSeq": 33,
+    "stepRef": "read.context-content-subscription-7a9541634335#get-11",
+    "bruFile": "10-happy-path/flow-013/033-get-11.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "operation": ".evidence/delivery/release/paths/access-confirmations--accessConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/confirmation_access.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.access-column",
+        "file": ".evidence/model/rules/rule--access-column.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+    "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+    "purpose": "read",
+    "allowedRoles": [
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "column_id",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contract",
+      "ev:request"
+    ],
+    "targetSlices": [
+      "readContractSubscription",
+      "readRequestAccess"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-013",
+    "prefixFiles": [
+      "10-happy-path/flow-013/001-register-publisher.bru",
+      "10-happy-path/flow-013/002-register-column.bru",
+      "10-happy-path/flow-013/003-register-chapter.bru",
+      "10-happy-path/flow-013/004-subscribe-1.bru",
+      "10-happy-path/flow-013/005-discover.bru",
+      "10-happy-path/flow-013/006-bill-1.bru",
+      "10-happy-path/flow-013/007-open-account.bru",
+      "10-happy-path/flow-013/008-discover.bru",
+      "10-happy-path/flow-013/009-request-funding.bru",
+      "10-happy-path/flow-013/010-discover.bru",
+      "10-happy-path/flow-013/011-confirm-funding.bru",
+      "10-happy-path/flow-013/012-request-funding.bru",
+      "10-happy-path/flow-013/013-deduct-1.bru",
+      "10-happy-path/flow-013/014-discover.bru",
+      "10-happy-path/flow-013/015-deducted-1.bru",
+      "10-happy-path/flow-013/016-deduct-1.bru",
+      "10-happy-path/flow-013/017-discover.bru",
+      "10-happy-path/flow-013/018-paid-1.bru",
+      "10-happy-path/flow-013/019-bill-1.bru",
+      "10-happy-path/flow-013/020-open.bru",
+      "10-happy-path/flow-013/021-discover.bru",
+      "10-happy-path/flow-013/022-grant.bru",
+      "10-happy-path/flow-013/023-get-1.bru",
+      "10-happy-path/flow-013/024-get-2.bru",
+      "10-happy-path/flow-013/025-get-3.bru",
+      "10-happy-path/flow-013/026-get-4.bru",
+      "10-happy-path/flow-013/027-get-5.bru",
+      "10-happy-path/flow-013/028-get-6.bru",
+      "10-happy-path/flow-013/029-get-7.bru",
+      "10-happy-path/flow-013/030-get-8.bru",
+      "10-happy-path/flow-013/031-get-9.bru",
+      "10-happy-path/flow-013/032-get-10.bru",
+      "10-happy-path/flow-013/033-get-11.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-013/001-register-publisher.bru 10-happy-path/flow-013/002-register-column.bru 10-happy-path/flow-013/003-register-chapter.bru 10-happy-path/flow-013/004-subscribe-1.bru 10-happy-path/flow-013/005-discover.bru 10-happy-path/flow-013/006-bill-1.bru 10-happy-path/flow-013/007-open-account.bru 10-happy-path/flow-013/008-discover.bru 10-happy-path/flow-013/009-request-funding.bru 10-happy-path/flow-013/010-discover.bru 10-happy-path/flow-013/011-confirm-funding.bru 10-happy-path/flow-013/012-request-funding.bru 10-happy-path/flow-013/013-deduct-1.bru 10-happy-path/flow-013/014-discover.bru 10-happy-path/flow-013/015-deducted-1.bru 10-happy-path/flow-013/016-deduct-1.bru 10-happy-path/flow-013/017-discover.bru 10-happy-path/flow-013/018-paid-1.bru 10-happy-path/flow-013/019-bill-1.bru 10-happy-path/flow-013/020-open.bru 10-happy-path/flow-013/021-discover.bru 10-happy-path/flow-013/022-grant.bru 10-happy-path/flow-013/023-get-1.bru 10-happy-path/flow-013/024-get-2.bru 10-happy-path/flow-013/025-get-3.bru 10-happy-path/flow-013/026-get-4.bru 10-happy-path/flow-013/027-get-5.bru 10-happy-path/flow-013/028-get-6.bru 10-happy-path/flow-013/029-get-7.bru 10-happy-path/flow-013/030-get-8.bru 10-happy-path/flow-013/031-get-9.bru 10-happy-path/flow-013/032-get-10.bru 10-happy-path/flow-013/033-get-11.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.context-content-subscription-7a9541634335__http__get-11__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-content-subscription-7a9541634335__http__get-11__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "sourceFlowId": "read.context-content-subscription-7a9541634335",
+        "sourceStepRef": "read.context-content-subscription-7a9541634335#get-11",
+        "stepCount": 34,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-content-subscription-7a9541634335__http__get-11__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "journey-subscribe-prepaid__http__grant__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-prepaid__http__grant__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+        "sourceFlowId": "journey-subscribe-prepaid",
+        "sourceStepRef": "subscribe-core#grant",
+        "stepCount": 23,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-prepaid__http__grant__route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

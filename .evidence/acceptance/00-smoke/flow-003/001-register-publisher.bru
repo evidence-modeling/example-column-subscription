@@ -1,0 +1,36 @@
+meta {
+  name: editorial-manuscript-delivery#register-publisher
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/publishers/publisher-main
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+vars:post-response {
+  capture_3_1_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "publisher-main"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"display_name\"]", () => res.body?.display_name, () => "内容平台", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

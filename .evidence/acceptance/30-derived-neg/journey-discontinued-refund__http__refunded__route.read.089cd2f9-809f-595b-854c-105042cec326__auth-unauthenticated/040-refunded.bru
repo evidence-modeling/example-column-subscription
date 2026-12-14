@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
-  x-evidence-asof: {{asOf_31}}
+  x-evidence-asof: {{asOf_32}}
 }
 
 body:json {
@@ -25,9 +25,9 @@ body:json {
 }
 
 vars:post-response {
-  address_185_40: req.getUrl()
-  address_185_40_1: res.headers.location
-  identity_185_40: res.body?.id
+  address_200_40: req.getUrl()
+  address_200_40_1: res.headers.location
+  identity_200_40: res.body?.id
 }
 
 assert {
@@ -38,13 +38,13 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_185_18")], ["refunded_minor", JSON.parse("3900")]]));
-  globalThis.followEvidenceLink("address_185_39", "address_185_39_1", "ev:confirm-discontinuation-refund", null, {"contractId":"capture_185_4_1"});
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_200_18")], ["refunded_minor", JSON.parse("3900")]]));
+  globalThis.followEvidenceLink("address_200_39", "address_200_39_1", "ev:confirm-discontinuation-refund", null, {"contractId":"capture_200_4_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"original_payment_id\"]", () => res.body?.original_payment_id, () => bru.getVar("identity_185_18"), true);
+  evidenceChecks.value("$[\"original_payment_id\"]", () => res.body?.original_payment_id, () => bru.getVar("identity_200_18"), true);
 }
 
 settings {

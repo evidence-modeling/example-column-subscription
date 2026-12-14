@@ -1,0 +1,31 @@
+meta {
+  name: read.context-author-creation-e9e119e0688f__http__get-5__route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300__cache-conditional-get#check
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{host}}/author-breach-penalty-confirmations/{{capture_296_20_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_30}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

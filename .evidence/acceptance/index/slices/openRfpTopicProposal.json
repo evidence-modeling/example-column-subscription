@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "author-proposal-channel"
+  ],
   "sliceKey": "openRfpTopicProposal",
   "tier": "smoke",
   "dependsOn": [],
@@ -103,7 +106,10 @@
       "ev:propose-sample-manuscript"
     ],
     "targetSlices": [
-      "proposeProposalSampleManuscript"
+      "listProposalSampleManuscript",
+      "listRfpTopicProposal",
+      "proposeProposalSampleManuscript",
+      "readRfpTopicProposal"
     ]
   },
   "bruno": {

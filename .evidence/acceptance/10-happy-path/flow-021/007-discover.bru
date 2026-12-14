@@ -1,0 +1,39 @@
+meta {
+  name: author-contract-onboarding#sign-author#discover
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08dc8ffd48308e76}}
+  x-evidence-asof: {{asOf_26}}
+}
+
+vars:post-response {
+  address_25_7: req.getUrl()
+  address_25_7_1: res.body?._links?.["ev:sign-author-creation"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_25_6", "address_25_6_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:rfp","ev:sign-author-creation"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,40 @@
+meta {
+  name: author-contract-onboarding#pay-advance#discover
+  type: http
+  seq: 43
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_28}}
+}
+
+vars:post-response {
+  address_283_43: req.getUrl()
+  address_283_43_1: res.body?._links?.["ev:confirm-advance-payment"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_283_42", "address_283_42_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-advance-payment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

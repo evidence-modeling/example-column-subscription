@@ -1,0 +1,41 @@
+meta {
+  name: column-lifecycle__domain__draft__auth-foreign-instance#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/publishers/{{capture_62_2_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_62_3}}
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

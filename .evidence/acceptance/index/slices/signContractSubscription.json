@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "subscribe-core"
+  ],
   "sliceKey": "signContractSubscription",
   "tier": "happy",
   "dependsOn": [
@@ -7,10 +10,10 @@
   "dependsOnDomainSeeds": true,
   "introducedIn": {
     "flowId": "journey-subscribe-prepaid",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 4,
     "stepRef": "subscribe-core#subscribe-1",
-    "bruFile": "10-happy-path/flow-001/004-subscribe-1.bru",
+    "bruFile": "10-happy-path/flow-002/004-subscribe-1.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -71,8 +74,8 @@
     "causalPredecessors": [],
     "capabilities": [],
     "readAllowedRoles": [
-      "cdd95679-8fc6-56d8-a987-5fd35581e69c",
-      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3"
+      "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "cdd95679-8fc6-56d8-a987-5fd35581e69c"
     ]
   },
   "navigation": {
@@ -90,6 +93,13 @@
       "ev:child-subscription-payment"
     ],
     "targetSlices": [
+      "listContractSubscription",
+      "read-from-contract.subscriptionRequestAccess",
+      "read-from-contract.subscriptionRequestDiscontinuationRefund",
+      "read-from-contract.subscriptionRequestSubscriptionPayment",
+      "readContractSubscription",
+      "readPartyPublisher",
+      "readThingColumn",
       "requestRequestAccess",
       "requestRequestDiscontinuationRefund",
       "requestRequestSubscriptionPayment"
@@ -97,14 +107,14 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-register-publisher.bru",
-      "10-happy-path/flow-001/002-register-column.bru",
-      "10-happy-path/flow-001/003-register-chapter.bru",
-      "10-happy-path/flow-001/004-subscribe-1.bru"
+      "10-happy-path/flow-002/001-register-publisher.bru",
+      "10-happy-path/flow-002/002-register-column.bru",
+      "10-happy-path/flow-002/003-register-chapter.bru",
+      "10-happy-path/flow-002/004-subscribe-1.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru 10-happy-path/flow-001/004-subscribe-1.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru 10-happy-path/flow-002/003-register-chapter.bru 10-happy-path/flow-002/004-subscribe-1.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-subscribe-prepaid__neg__subscribe-core%23subscribe-1__auth-forbidden-role",

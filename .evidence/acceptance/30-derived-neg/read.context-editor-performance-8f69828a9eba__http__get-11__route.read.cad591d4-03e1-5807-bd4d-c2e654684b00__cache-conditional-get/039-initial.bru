@@ -1,0 +1,34 @@
+meta {
+  name: read.context-editor-performance-8f69828a9eba__http__get-11__route.read.cad591d4-03e1-5807-bd4d-c2e654684b00__cache-conditional-get#check#initial
+  type: http
+  seq: 39
+}
+
+get {
+  url: {{host}}/editorial-goal-confirmations/{{capture_289_19_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_45}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

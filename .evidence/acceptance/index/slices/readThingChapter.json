@@ -1,0 +1,149 @@
+{
+  "activatedByStories": [
+    "column-lifecycle",
+    "read.context-publishing-b6a2538a47b4"
+  ],
+  "sliceKey": "readThingChapter",
+  "tier": "smoke",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": true,
+  "introducedIn": {
+    "flowId": "author-proposal-channel",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 3,
+    "stepRef": "author-proposal-channel#register-chapter",
+    "bruFile": "00-smoke/flow-001/003-register-chapter.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId--chapters--chapterId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/thing_chapter.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.chapter-deletable",
+        "file": ".evidence/model/rules/rule--chapter-deletable.json"
+      },
+      {
+        "id": "rule.chapter-editable",
+        "file": ".evidence/model/rules/rule--chapter-editable.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+    "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+    "purpose": "read",
+    "allowedRoles": [
+      "1bf0e138-6298-5481-a350-8c56514e66da",
+      "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "chapter_code",
+        "reason": "service-value"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "1bf0e138-6298-5481-a350-8c56514e66da",
+      "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:update-chapter",
+      "ev:replace-chapter",
+      "ev:delete-chapter"
+    ],
+    "targetSlices": [
+      "deleteThingChapter",
+      "replaceThingChapter",
+      "updateThingChapter"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-register-publisher.bru",
+      "00-smoke/flow-001/002-register-column.bru",
+      "00-smoke/flow-001/003-register-chapter.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing",
+        "origin": "derived",
+        "rule": "resource.missing",
+        "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-chapter",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing --env test --bail)"
+      },
+      {
+        "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-chapter",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-chapter",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "read.context-publishing-b6a2538a47b4__http__get-5__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-publishing-b6a2538a47b4__http__get-5__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "read.context-publishing-b6a2538a47b4",
+        "sourceStepRef": "read.context-publishing-b6a2538a47b4#get-5",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-publishing-b6a2538a47b4__http__get-5__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get --env test --bail)"
+      }
+    ]
+  }
+}

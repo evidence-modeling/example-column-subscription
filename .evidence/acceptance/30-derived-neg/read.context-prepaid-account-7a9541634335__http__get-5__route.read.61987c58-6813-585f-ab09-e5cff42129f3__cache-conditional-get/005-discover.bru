@@ -1,0 +1,39 @@
+meta {
+  name: subscribe-core#bill-1#discover
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_21}}
+}
+
+vars:post-response {
+  address_272_5: req.getUrl()
+  address_272_5_1: res.body?._links?.["ev:request-subscription-payment"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_272_4", "address_272_4_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:party","ev:subject","ev:request-subscription-payment"],"forbidden":["ev:request-access","ev:request-discontinuation-refund"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

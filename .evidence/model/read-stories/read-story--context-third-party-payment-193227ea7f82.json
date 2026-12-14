@@ -1,0 +1,154 @@
+{
+  "type": "read_story",
+  "id": "read.context-third-party-payment-193227ea7f82",
+  "title": "查阅第三方代付订阅 · 第三方代付协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+  "prerequisites": [
+    {
+      "storyId": "journey-subscribe-third-party"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-13",
+      "sequence": 13,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-14",
+      "sequence": 14,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "a610bd19-2d1f-5054-8911-8edd4572337f",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-15",
+      "sequence": 15,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-16",
+      "sequence": 16,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "33aba223-16cb-5551-95e3-9a7657fe9036",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-17",
+      "sequence": 17,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-18",
+      "sequence": 18,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-19",
+      "sequence": 19,
+      "actorRef": "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "targetEntityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-20",
+      "sequence": 20,
+      "actorRef": "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215",
+      "targetEntityRef": "d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

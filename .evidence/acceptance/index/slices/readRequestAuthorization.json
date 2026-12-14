@@ -1,0 +1,172 @@
+{
+  "activatedByStories": [
+    "read.context-third-party-payment-193227ea7f82"
+  ],
+  "sliceKey": "readRequestAuthorization",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestAuthorization"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-third-party-payment-193227ea7f82",
+    "flowFolder": "10-happy-path/flow-020",
+    "stepSeq": 55,
+    "stepRef": "read.context-third-party-payment-193227ea7f82#get-17",
+    "bruFile": "10-happy-path/flow-020/055-get-17.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "operation": ".evidence/delivery/release/paths/authorization-requests--authorizationRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_authorization.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.authorization-deadline",
+        "file": ".evidence/model/rules/rule--request-authorization-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.e7363222-73e0-58e5-9a8b-cb67942e1925"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "e7363222-73e0-58e5-9a8b-cb67942e1925",
+    "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+    "purpose": "read",
+    "allowedRoles": [
+      "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "2ab3eaa8-9965-5541-b1a1-bab842905ab8",
+      "b1c1650b-95cb-5b0b-9baf-cec6c8bb1215"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-authorization",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationAuthorization",
+      "read-from-request.authorizationConfirmationAuthorization",
+      "readConfirmationAuthorization",
+      "readContractPaymentMandate"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-020",
+    "prefixFiles": [
+      "10-happy-path/flow-020/001-publisher-discover.bru",
+      "10-happy-path/flow-020/002-publisher.bru",
+      "10-happy-path/flow-020/003-draft-discover.bru",
+      "10-happy-path/flow-020/004-draft.bru",
+      "10-happy-path/flow-020/005-chapter-discover.bru",
+      "10-happy-path/flow-020/006-chapter.bru",
+      "10-happy-path/flow-020/007-chapter-temp-discover.bru",
+      "10-happy-path/flow-020/008-chapter-temp.bru",
+      "10-happy-path/flow-020/009-update-chapter-discover.bru",
+      "10-happy-path/flow-020/010-update-chapter.bru",
+      "10-happy-path/flow-020/011-replace-chapter-discover.bru",
+      "10-happy-path/flow-020/012-replace-chapter.bru",
+      "10-happy-path/flow-020/013-delete-chapter-discover.bru",
+      "10-happy-path/flow-020/014-delete-chapter.bru",
+      "10-happy-path/flow-020/015-publish-discover.bru",
+      "10-happy-path/flow-020/016-publish.bru",
+      "10-happy-path/flow-020/017-verify.bru",
+      "10-happy-path/flow-020/018-verify-chapter.bru",
+      "10-happy-path/flow-020/019-register-publisher.bru",
+      "10-happy-path/flow-020/020-register-column.bru",
+      "10-happy-path/flow-020/021-register-chapter.bru",
+      "10-happy-path/flow-020/022-subscribe-1.bru",
+      "10-happy-path/flow-020/023-discover.bru",
+      "10-happy-path/flow-020/024-bill-1.bru",
+      "10-happy-path/flow-020/025-mandate.bru",
+      "10-happy-path/flow-020/026-discover.bru",
+      "10-happy-path/flow-020/027-authorize-debit.bru",
+      "10-happy-path/flow-020/028-discover.bru",
+      "10-happy-path/flow-020/029-authorize.bru",
+      "10-happy-path/flow-020/030-instruct.bru",
+      "10-happy-path/flow-020/031-discover.bru",
+      "10-happy-path/flow-020/032-transfer.bru",
+      "10-happy-path/flow-020/033-discover.bru",
+      "10-happy-path/flow-020/034-paid-1.bru",
+      "10-happy-path/flow-020/035-bill-1.bru",
+      "10-happy-path/flow-020/036-open.bru",
+      "10-happy-path/flow-020/037-discover.bru",
+      "10-happy-path/flow-020/038-grant.bru",
+      "10-happy-path/flow-020/039-get-1.bru",
+      "10-happy-path/flow-020/040-get-2.bru",
+      "10-happy-path/flow-020/041-get-3.bru",
+      "10-happy-path/flow-020/042-get-4.bru",
+      "10-happy-path/flow-020/043-get-5.bru",
+      "10-happy-path/flow-020/044-get-6.bru",
+      "10-happy-path/flow-020/045-get-7.bru",
+      "10-happy-path/flow-020/046-get-8.bru",
+      "10-happy-path/flow-020/047-get-9.bru",
+      "10-happy-path/flow-020/048-get-10.bru",
+      "10-happy-path/flow-020/049-get-11.bru",
+      "10-happy-path/flow-020/050-get-12.bru",
+      "10-happy-path/flow-020/051-get-13.bru",
+      "10-happy-path/flow-020/052-get-14.bru",
+      "10-happy-path/flow-020/053-get-15.bru",
+      "10-happy-path/flow-020/054-get-16.bru",
+      "10-happy-path/flow-020/055-get-17.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru 10-happy-path/flow-020/018-verify-chapter.bru 10-happy-path/flow-020/019-register-publisher.bru 10-happy-path/flow-020/020-register-column.bru 10-happy-path/flow-020/021-register-chapter.bru 10-happy-path/flow-020/022-subscribe-1.bru 10-happy-path/flow-020/023-discover.bru 10-happy-path/flow-020/024-bill-1.bru 10-happy-path/flow-020/025-mandate.bru 10-happy-path/flow-020/026-discover.bru 10-happy-path/flow-020/027-authorize-debit.bru 10-happy-path/flow-020/028-discover.bru 10-happy-path/flow-020/029-authorize.bru 10-happy-path/flow-020/030-instruct.bru 10-happy-path/flow-020/031-discover.bru 10-happy-path/flow-020/032-transfer.bru 10-happy-path/flow-020/033-discover.bru 10-happy-path/flow-020/034-paid-1.bru 10-happy-path/flow-020/035-bill-1.bru 10-happy-path/flow-020/036-open.bru 10-happy-path/flow-020/037-discover.bru 10-happy-path/flow-020/038-grant.bru 10-happy-path/flow-020/039-get-1.bru 10-happy-path/flow-020/040-get-2.bru 10-happy-path/flow-020/041-get-3.bru 10-happy-path/flow-020/042-get-4.bru 10-happy-path/flow-020/043-get-5.bru 10-happy-path/flow-020/044-get-6.bru 10-happy-path/flow-020/045-get-7.bru 10-happy-path/flow-020/046-get-8.bru 10-happy-path/flow-020/047-get-9.bru 10-happy-path/flow-020/048-get-10.bru 10-happy-path/flow-020/049-get-11.bru 10-happy-path/flow-020/050-get-12.bru 10-happy-path/flow-020/051-get-13.bru 10-happy-path/flow-020/052-get-14.bru 10-happy-path/flow-020/053-get-15.bru 10-happy-path/flow-020/054-get-16.bru 10-happy-path/flow-020/055-get-17.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": [
+      {
+        "id": "journey-subscribe-third-party__http__authorize-debit__route.read.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-subscribe-third-party__http__authorize-debit__route.read.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+        "sourceFlowId": "journey-subscribe-third-party",
+        "sourceStepRef": "subscribe-core/@payment-proof-slot/third-party-pay#authorize-debit",
+        "stepCount": 10,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-subscribe-third-party__http__authorize-debit__route.read.e7363222-73e0-58e5-9a8b-cb67942e1925__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "type": "read_story",
+  "id": "read.context-prepaid-account-8c94e6206e4b",
+  "title": "查阅预付费账户开户与缴存 · 预付费账户协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+  "prerequisites": [
+    {
+      "storyId": "fund-prepaid-account"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "fund-prepaid-account#open-account"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "fund-prepaid-account#open-account"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "fund-prepaid-account#request-funding"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "fund-prepaid-account#request-funding"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "fund-prepaid-account#confirm-funding"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "fund-prepaid-account#confirm-funding"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#confirm-funding"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#confirm-funding"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#open-account"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "6984198f-a156-5ee1-ac26-b777257264b9",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#open-account"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "targetEntityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#request-funding"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "b6dce689-1812-5587-91fb-5e8f6539b7e1",
+      "targetEntityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "fund-prepaid-account#request-funding"
+    }
+  ]
+}

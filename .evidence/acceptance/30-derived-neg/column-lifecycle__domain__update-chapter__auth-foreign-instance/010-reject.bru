@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__auth-foreign-instance#reject
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_114_2_1}}/columns/{{capture_114_4_1}}/chapters/{{capture_114_6_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_114_9}}
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

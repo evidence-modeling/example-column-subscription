@@ -1,0 +1,31 @@
+meta {
+  name: read.context-author-creation-4b3b04265360__http__get-7__route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee__cache-conditional-get#check
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{host}}/manuscript-delivery-confirmations/{{capture_263_9_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

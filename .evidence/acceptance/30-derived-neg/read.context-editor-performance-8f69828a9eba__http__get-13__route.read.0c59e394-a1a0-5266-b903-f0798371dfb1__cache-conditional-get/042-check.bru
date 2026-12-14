@@ -1,0 +1,31 @@
+meta {
+  name: read.context-editor-performance-8f69828a9eba__http__get-13__route.read.0c59e394-a1a0-5266-b903-f0798371dfb1__cache-conditional-get#check
+  type: http
+  seq: 42
+}
+
+get {
+  url: {{host}}/weekly-review-confirmations/{{capture_290_27_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_45}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

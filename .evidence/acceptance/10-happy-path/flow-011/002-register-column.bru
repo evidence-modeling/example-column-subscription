@@ -1,0 +1,38 @@
+meta {
+  name: subscribe-core#register-column
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-system-design
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_21}}
+}
+
+vars:post-response {
+  capture_15_2_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "column-system-design"
+  res.body?.planned_chapters: eq 30
+  res.body?.status: eq "published"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "系统设计内功", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

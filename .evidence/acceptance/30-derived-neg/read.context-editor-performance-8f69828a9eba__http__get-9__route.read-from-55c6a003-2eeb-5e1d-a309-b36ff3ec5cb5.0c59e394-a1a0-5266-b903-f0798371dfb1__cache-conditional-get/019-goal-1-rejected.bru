@@ -1,0 +1,49 @@
+meta {
+  name: editor-goal-and-weekly-review#goal-1-rejected
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_41}}
+}
+
+body:json {
+  {
+    "approved": false,
+    "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
+  }
+}
+
+vars:post-response {
+  capture_288_19_1: res.body?.id
+  identity_288_19: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.approved: eq false
+  res.body?.confirmed_at: eq "2026-08-01T14:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_288_18", "address_288_18_1", "ev:confirm-editorial-goal", null, {"editorialGoalRequestId":"capture_288_17_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"review_comment\"]", () => res.body?.review_comment, () => "首季排期偏高，建议先聚焦前12章打磨质量", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

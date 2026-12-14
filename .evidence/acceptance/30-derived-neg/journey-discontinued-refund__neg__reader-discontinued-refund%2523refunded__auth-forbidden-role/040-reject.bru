@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/subscriptions/{{capture_180_4_1}}/discontinuation-refund/confirmation
+  url: {{host}}/subscriptions/{{capture_195_4_1}}/discontinuation-refund/confirmation
   body: json
   auth: none
 }
@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_31}}
+  x-evidence-asof: {{asOf_32}}
 }
 
 body:json {
@@ -31,7 +31,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_180_18")], ["refunded_minor", JSON.parse("3900")]]));
+  req.setBody(Object.fromEntries([["free_reaccess_eligible", JSON.parse("true")], ["original_payment_id", bru.getVar("identity_195_18")], ["refunded_minor", JSON.parse("3900")]]));
 }
 
 tests {

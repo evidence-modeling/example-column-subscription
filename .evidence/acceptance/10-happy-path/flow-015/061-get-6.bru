@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-0ad5b1432534#get-6
+  type: http
+  seq: 61
+}
+
+get {
+  url: {{host}}/royalty-settlement-confirmations/{{capture_19_54_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_38}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

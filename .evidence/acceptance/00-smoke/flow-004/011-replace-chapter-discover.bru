@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#replace-chapter-discover
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{host}}/publishers/{{capture_4_2_1}}/columns/{{capture_4_4_1}}/chapters/{{capture_4_6_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+vars:post-response {
+  address_4_11: req.getUrl()
+  address_4_11_1: res.body?._links?.["ev:replace-chapter"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_4_11", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:replace-chapter"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

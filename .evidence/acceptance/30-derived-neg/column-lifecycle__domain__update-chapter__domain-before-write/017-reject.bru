@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__domain-before-write#reject
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_146_2_1}}/columns/{{capture_146_4_1}}/chapters/{{capture_146_6_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_146_16}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.chapter-editable"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

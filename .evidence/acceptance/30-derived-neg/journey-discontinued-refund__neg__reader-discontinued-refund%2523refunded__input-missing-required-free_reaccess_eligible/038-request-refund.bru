@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_30}}
+  x-evidence-asof: {{asOf_31}}
 }
 
 body:json {
@@ -25,10 +25,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_182_38_1: res.body?.id
-  address_182_38: req.getUrl()
-  address_182_38_1: res.headers.location
-  identity_182_38: res.body?.id
+  capture_197_38_1: res.body?.id
+  address_197_38: req.getUrl()
+  address_197_38_1: res.headers.location
+  identity_197_38: res.body?.id
 }
 
 assert {
@@ -40,13 +40,13 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_182_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
-  globalThis.followEvidenceLink("address_182_4", "address_182_4_2", "ev:request-discontinuation-refund", null, {"contractId":"capture_182_4_1"});
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_197_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+  globalThis.followEvidenceLink("address_197_4", "address_197_4_2", "ev:request-discontinuation-refund", null, {"contractId":"capture_197_4_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-discontinuation-refund"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"payment_confirmation_id\"]", () => res.body?.payment_confirmation_id, () => bru.getVar("identity_182_18"), true);
+  evidenceChecks.value("$[\"payment_confirmation_id\"]", () => res.body?.payment_confirmation_id, () => bru.getVar("identity_197_18"), true);
   evidenceChecks.value("$[\"reason\"]", () => res.body?.reason, () => "作者交稿超期触发专栏断更下架", false);
 }
 

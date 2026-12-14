@@ -106,6 +106,7 @@ try {
       {
         ...deleteChapter,
         ref: 'published-chapter-delete#reject',
+        navigation: { kind: 'entry', path: deleteChapter.route.path },
         parameters: readChapter.parameters,
         dependencies: [readChapter.ref],
         ifMatchFrom: readChapter.ref,

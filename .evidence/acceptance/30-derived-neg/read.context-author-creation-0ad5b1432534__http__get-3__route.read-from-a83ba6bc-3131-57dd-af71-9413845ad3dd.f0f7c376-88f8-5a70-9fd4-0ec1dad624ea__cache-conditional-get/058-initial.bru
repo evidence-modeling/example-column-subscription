@@ -1,0 +1,34 @@
+meta {
+  name: read.context-author-creation-0ad5b1432534__http__get-3__route.read-from-a83ba6bc-3131-57dd-af71-9413845ad3dd.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea__cache-conditional-get#check#initial
+  type: http
+  seq: 58
+}
+
+get {
+  url: {{host}}/royalty-settlement-requests/{{capture_283_52_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_38}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

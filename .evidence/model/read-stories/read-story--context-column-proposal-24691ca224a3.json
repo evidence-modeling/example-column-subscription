@@ -1,0 +1,30 @@
+{
+  "type": "read_story",
+  "id": "read.context-column-proposal-24691ca224a3",
+  "title": "查阅作者签约、预付款与首章交付 · 专栏立项磋商",
+  "origin": "ai_derived",
+  "primaryContextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "prerequisites": [
+    {
+      "storyId": "author-contract-onboarding"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#sign-author"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#sign-author"
+    }
+  ]
+}

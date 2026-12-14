@@ -1,0 +1,154 @@
+{
+  "activatedByStories": [
+    "read.context-author-creation-e9e119e0688f"
+  ],
+  "sliceKey": "readRequestAuthorBreachPenalty",
+  "tier": "happy",
+  "dependsOn": [
+    "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "author-breach-penalty",
+    "flowFolder": "10-happy-path/flow-017",
+    "stepSeq": 19,
+    "stepRef": "author-breach-penalty#breach-penalty-paid#discover",
+    "bruFile": "10-happy-path/flow-017/019-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
+      "operation": ".evidence/delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_author-breach-penalty.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.author-breach-penalty-amount",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-amount.json"
+      },
+      {
+        "id": "rule.author-breach-penalty-missed",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-missed.json"
+      },
+      {
+        "id": "rule.request.author-breach-penalty-deadline",
+        "file": ".evidence/model/rules/rule--request-author-breach-penalty-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.43924237-1329-5945-b9ae-d69b9a04be81"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "read",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "missed_request_id",
+        "reason": "derived"
+      },
+      {
+        "name": "penalty_due_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:breached-request",
+      "ev:contract",
+      "ev:confirm-author-breach-penalty",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationAuthorBreachPenalty",
+      "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+      "readConfirmationAuthorBreachPenalty",
+      "readContractAuthorCreation",
+      "readRequestManuscriptDelivery"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-017",
+    "prefixFiles": [
+      "10-happy-path/flow-017/001-register-publisher.bru",
+      "10-happy-path/flow-017/002-register-column.bru",
+      "10-happy-path/flow-017/003-register-chapter.bru",
+      "10-happy-path/flow-017/004-topic-proposal.bru",
+      "10-happy-path/flow-017/005-sample-draft.bru",
+      "10-happy-path/flow-017/006-sample-approved.bru",
+      "10-happy-path/flow-017/007-discover.bru",
+      "10-happy-path/flow-017/008-sign-author.bru",
+      "10-happy-path/flow-017/009-discover.bru",
+      "10-happy-path/flow-017/010-request-advance.bru",
+      "10-happy-path/flow-017/011-discover.bru",
+      "10-happy-path/flow-017/012-pay-advance.bru",
+      "10-happy-path/flow-017/013-request-advance.bru",
+      "10-happy-path/flow-017/014-discover.bru",
+      "10-happy-path/flow-017/015-request-ch1.bru",
+      "10-happy-path/flow-017/016-discover.bru",
+      "10-happy-path/flow-017/017-breach-penalty.bru",
+      "10-happy-path/flow-017/018-remedies.bru",
+      "10-happy-path/flow-017/019-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-017/001-register-publisher.bru 10-happy-path/flow-017/002-register-column.bru 10-happy-path/flow-017/003-register-chapter.bru 10-happy-path/flow-017/004-topic-proposal.bru 10-happy-path/flow-017/005-sample-draft.bru 10-happy-path/flow-017/006-sample-approved.bru 10-happy-path/flow-017/007-discover.bru 10-happy-path/flow-017/008-sign-author.bru 10-happy-path/flow-017/009-discover.bru 10-happy-path/flow-017/010-request-advance.bru 10-happy-path/flow-017/011-discover.bru 10-happy-path/flow-017/012-pay-advance.bru 10-happy-path/flow-017/013-request-advance.bru 10-happy-path/flow-017/014-discover.bru 10-happy-path/flow-017/015-request-ch1.bru 10-happy-path/flow-017/016-discover.bru 10-happy-path/flow-017/017-breach-penalty.bru 10-happy-path/flow-017/018-remedies.bru 10-happy-path/flow-017/019-discover.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": [
+      {
+        "id": "journey-discontinued-refund__http__breach-penalty__route.read.43924237-1329-5945-b9ae-d69b9a04be81__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-discontinued-refund__http__breach-penalty__route.read.43924237-1329-5945-b9ae-d69b9a04be81__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-breach-penalty#breach-penalty",
+        "stepCount": 34,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__http__breach-penalty__route.read.43924237-1329-5945-b9ae-d69b9a04be81__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

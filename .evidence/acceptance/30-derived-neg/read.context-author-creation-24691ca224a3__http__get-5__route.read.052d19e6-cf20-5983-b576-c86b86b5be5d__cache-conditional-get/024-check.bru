@@ -1,0 +1,31 @@
+meta {
+  name: read.context-author-creation-24691ca224a3__http__get-5__route.read.052d19e6-cf20-5983-b576-c86b86b5be5d__cache-conditional-get#check
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{host}}/advance-payment-confirmations/{{capture_286_12_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_36}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

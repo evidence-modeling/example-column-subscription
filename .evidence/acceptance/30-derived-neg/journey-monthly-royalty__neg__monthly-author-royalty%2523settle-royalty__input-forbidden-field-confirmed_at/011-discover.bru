@@ -17,8 +17,8 @@ headers {
 }
 
 vars:post-response {
-  address_195_11: req.getUrl()
-  address_195_11_1: res.body?._links?.["ev:request-prepaid-funding"]
+  address_210_11: req.getUrl()
+  address_210_11_1: res.body?._links?.["ev:request-prepaid-funding"]
 }
 
 assert {
@@ -26,7 +26,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_195_10", "address_195_10_1", null);
+  globalThis.followEvidenceLink("address_210_10", "address_210_10_1", null);
 }
 
 tests {

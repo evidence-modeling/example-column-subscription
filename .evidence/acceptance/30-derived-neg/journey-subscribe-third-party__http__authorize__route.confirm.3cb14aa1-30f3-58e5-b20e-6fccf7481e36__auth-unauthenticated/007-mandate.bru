@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_beccd78ac24418c9}}
-  x-evidence-asof: {{asOf_45}}
+  x-evidence-asof: {{asOf_46}}
 }
 
 body:json {
@@ -24,10 +24,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_209_7_1: res.body?.id
-  address_209_7: req.getUrl()
-  address_209_7_1: res.headers.location
-  identity_209_7: res.body?.id
+  capture_228_7_1: res.body?.id
+  address_228_7: req.getUrl()
+  address_228_7_1: res.headers.location
+  identity_228_7: res.body?.id
 }
 
 assert {
@@ -37,12 +37,12 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_209_6")]]));
+  req.setBody(Object.fromEntries([["amount_minor", JSON.parse("3900")], ["bill_id", bru.getVar("identity_228_6")]]));
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:request-transfer"],"forbidden":["ev:request-authorization"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"bill_id\"]", () => res.body?.bill_id, () => bru.getVar("identity_209_6"), true);
+  evidenceChecks.value("$[\"bill_id\"]", () => res.body?.bill_id, () => bru.getVar("identity_228_6"), true);
 }
 
 settings {

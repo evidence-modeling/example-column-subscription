@@ -1,0 +1,30 @@
+meta {
+  name: column-lifecycle__domain__publisher__auth-forbidden-role#reject-discover
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"required":["self"],"forbidden":["ev:create-publisher"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

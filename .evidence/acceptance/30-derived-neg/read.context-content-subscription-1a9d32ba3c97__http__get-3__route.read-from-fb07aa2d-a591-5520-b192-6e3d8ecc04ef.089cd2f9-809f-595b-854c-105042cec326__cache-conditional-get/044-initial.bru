@@ -1,0 +1,34 @@
+meta {
+  name: read.context-content-subscription-1a9d32ba3c97__http__get-3__route.read-from-fb07aa2d-a591-5520-b192-6e3d8ecc04ef.089cd2f9-809f-595b-854c-105042cec326__cache-conditional-get#check#initial
+  type: http
+  seq: 44
+}
+
+get {
+  url: {{host}}/subscriptions/{{capture_281_4_1}}/discontinuation-refund/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_32}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

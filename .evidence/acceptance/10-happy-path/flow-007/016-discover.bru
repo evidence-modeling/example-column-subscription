@@ -1,5 +1,5 @@
 meta {
-  name: author-breach-penalty#breach-penalty#discover
+  name: author-contract-onboarding#deliver-ch1#discover
   type: http
   seq: 16
 }
@@ -12,18 +12,18 @@ get {
 
 headers {
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_b716ac691764c682}}
-  x-evidence-asof: {{asOf_28}}
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_36}}
 }
 
 vars:post-response {
   address_11_16: req.getUrl()
-  address_11_16_1: res.body?._links?.["ev:compensate-author-breach-penalty"]
+  address_11_16_1: res.body?._links?.["ev:confirm-manuscript-delivery"]
 }
 
 assert {
   res.status: eq 200
-  res.body?.requestState: eq "breached"
+  res.body?.requestState: eq "open"
 }
 
 script:pre-request {
@@ -31,7 +31,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:compensate-author-breach-penalty"],"forbidden":["ev:confirm-manuscript-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:confirm-manuscript-delivery"],"forbidden":["ev:compensate-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
 }
 
 settings {

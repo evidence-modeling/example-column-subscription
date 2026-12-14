@@ -1,0 +1,30 @@
+meta {
+  name: read.context-editor-performance-8f69828a9eba#get-7
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{host}}/editorial-goal-requests/{{capture_288_20_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_45}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

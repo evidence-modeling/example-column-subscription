@@ -1,0 +1,48 @@
+meta {
+  name: subscribe-core#paid-1
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_23}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_278_18_1: res.body?.id
+  address_278_18: req.getUrl()
+  address_278_18_1: res.body?._links?.["ev:request-access"]
+  identity_278_18: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-08-10T10:15:00Z"
+  res.body?.paid_minor: eq 3900
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_278_17", "address_278_17_1", "ev:confirm-subscription-payment", null, {"contractId":"capture_278_4_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:capability-payment-proof","ev:contract","ev:request","ev:request-access","ev:request-discontinuation-refund"],"forbidden":["ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"receipt_id\"]", () => res.body?.receipt_id, () => bru.getVar("identity_278_15"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

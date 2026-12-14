@@ -1,0 +1,70 @@
+{
+  "type": "read_story",
+  "id": "read.context-content-subscription-1a9d32ba3c97",
+  "title": "查阅作者违约与读者退款 · 内容订阅协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "prerequisites": [
+    {
+      "storyId": "journey-discontinued-refund"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "targetEntityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "targetEntityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "targetEntityRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "targetEntityRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "targetEntityRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "targetEntityRef": "089cd2f9-809f-595b-854c-105042cec326",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "cdd95679-8fc6-56d8-a987-5fd35581e69c",
+      "targetEntityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
+      "targetEntityRef": "fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

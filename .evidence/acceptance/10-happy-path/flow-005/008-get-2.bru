@@ -1,0 +1,30 @@
+meta {
+  name: read.context-publishing-b6a2538a47b4#get-2
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/publishers/{{capture_9_1_1}}/columns/{{capture_9_2_1}}/chapters
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

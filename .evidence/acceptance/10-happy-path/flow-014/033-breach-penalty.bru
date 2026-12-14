@@ -1,0 +1,49 @@
+meta {
+  name: author-breach-penalty#breach-penalty
+  type: http
+  seq: 33
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_29}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_18_33_1: res.body?.id
+  address_18_33: req.getUrl()
+  address_18_33_1: res.headers.location
+  identity_18_33: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-08-23T09:00:00Z"
+  res.body?.penalty_due_minor: eq 10000
+  res.body?.started_at: eq "2026-08-20T09:00:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_18_32", "address_18_32_1", "ev:compensate-author-breach-penalty", null, {"manuscriptDeliveryRequestId":"capture_18_31_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:breached-request","ev:contract"],"forbidden":["ev:confirm-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"missed_request_id\"]", () => res.body?.missed_request_id, () => bru.getVar("identity_18_31"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

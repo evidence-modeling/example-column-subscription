@@ -1,0 +1,30 @@
+meta {
+  name: read.context-content-subscription-7a9541634335#get-9
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{host}}/subscriptions/{{capture_280_4_1}}/subscription-payment/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

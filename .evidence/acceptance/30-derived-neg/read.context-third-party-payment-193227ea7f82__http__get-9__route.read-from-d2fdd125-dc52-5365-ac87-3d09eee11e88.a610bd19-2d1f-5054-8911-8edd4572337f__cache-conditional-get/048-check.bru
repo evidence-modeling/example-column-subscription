@@ -1,0 +1,31 @@
+meta {
+  name: read.context-third-party-payment-193227ea7f82__http__get-9__route.read-from-d2fdd125-dc52-5365-ac87-3d09eee11e88.a610bd19-2d1f-5054-8911-8edd4572337f__cache-conditional-get#check
+  type: http
+  seq: 48
+}
+
+get {
+  url: {{host}}/payment-mandates/{{capture_292_25_1}}/transfer/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

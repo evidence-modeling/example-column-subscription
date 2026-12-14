@@ -1,0 +1,48 @@
+meta {
+  name: fund-prepaid-account#request-funding
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_12_3_1: res.body?.id
+  address_12_3: req.getUrl()
+  address_12_3_1: res.headers.location
+  identity_12_3: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.amount_due_minor: eq 10000
+  res.body?.expired_at: eq "2026-08-11T08:30:00Z"
+  res.body?.started_at: eq "2026-08-10T08:30:00Z"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_12_2", "address_12_2_1", "ev:request-prepaid-funding", null, {"contractId":"capture_12_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract"],"forbidden":["ev:confirm-prepaid-funding"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,174 @@
+{
+  "type": "read_story",
+  "id": "read.context-editor-performance-8f69828a9eba",
+  "title": "查阅编辑季度目标审批与周度进度核验 · 编辑绩效约定",
+  "origin": "ai_derived",
+  "primaryContextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+  "prerequisites": [
+    {
+      "storyId": "editor-goal-and-weekly-review"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#agree-performance"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#agree-performance"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1-rejected"
+    },
+    {
+      "id": "get-13",
+      "sequence": 13,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm"
+    },
+    {
+      "id": "get-14",
+      "sequence": 14,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-confirm"
+    },
+    {
+      "id": "get-15",
+      "sequence": 15,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#agree-performance"
+    },
+    {
+      "id": "get-16",
+      "sequence": 16,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#agree-performance"
+    },
+    {
+      "id": "get-17",
+      "sequence": 17,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1"
+    },
+    {
+      "id": "get-18",
+      "sequence": 18,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#goal-1"
+    },
+    {
+      "id": "get-19",
+      "sequence": 19,
+      "actorRef": "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "targetEntityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req"
+    },
+    {
+      "id": "get-20",
+      "sequence": 20,
+      "actorRef": "91489615-bde4-5900-a033-1d89eca8a587",
+      "targetEntityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req"
+    }
+  ]
+}

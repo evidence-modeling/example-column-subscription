@@ -1,0 +1,37 @@
+meta {
+  name: editorial-manuscript-delivery#register-chapter-01
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  capture_14_3_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.chapter_code: eq "CN-01"
+  res.body?.id: eq "chapter-cn-01"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：容器编排核心", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

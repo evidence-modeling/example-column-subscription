@@ -1,0 +1,30 @@
+meta {
+  name: read.column-reviews#get-4
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/editorial-approvals/{{capture_5_3_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf_20}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

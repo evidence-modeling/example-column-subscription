@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__publish__domain-before-write#reject
+  type: http
+  seq: 17
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_144_2_1}}/columns/{{capture_144_4_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_144_16}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "guard.rejected"
+  res.body?.failedRuleRef: eq "rule.column-editable"
+  res.body?.status: eq 409
+}
+
+tests {
+  evidenceChecks.response(409);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

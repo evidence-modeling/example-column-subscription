@@ -1,0 +1,34 @@
+meta {
+  name: read.context-third-party-payment-193227ea7f82__http__get-13__route.read.a610bd19-2d1f-5054-8911-8edd4572337f__cache-conditional-get#check#initial
+  type: http
+  seq: 51
+}
+
+get {
+  url: {{host}}/transfer-confirmations/{{capture_294_32_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

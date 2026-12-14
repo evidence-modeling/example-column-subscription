@@ -1,0 +1,40 @@
+meta {
+  name: author-breach-penalty#breach-penalty-paid#discover
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_30}}
+}
+
+vars:post-response {
+  address_281_35: req.getUrl()
+  address_281_35_1: res.body?._links?.["ev:confirm-author-breach-penalty"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_281_33", "address_281_33_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:breached-request","ev:contract","ev:confirm-author-breach-penalty"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

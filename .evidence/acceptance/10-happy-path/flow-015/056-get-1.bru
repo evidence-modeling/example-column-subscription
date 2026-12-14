@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-0ad5b1432534#get-1
+  type: http
+  seq: 56
+}
+
+get {
+  url: {{host}}/author-creations/{{capture_19_40_1}}/royalty-settlements
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_38}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

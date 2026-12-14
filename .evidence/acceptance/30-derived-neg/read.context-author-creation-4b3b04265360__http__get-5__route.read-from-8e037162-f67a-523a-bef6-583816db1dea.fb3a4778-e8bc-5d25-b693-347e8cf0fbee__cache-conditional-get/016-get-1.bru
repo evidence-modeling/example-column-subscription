@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-4b3b04265360#get-1
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{host}}/author-creations/{{capture_261_5_1}}/manuscript-deliveries
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

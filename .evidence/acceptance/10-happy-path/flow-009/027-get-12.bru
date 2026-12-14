@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-4b3b04265360#get-12
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{host}}/manuscript-delivery-requests/{{capture_13_7_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

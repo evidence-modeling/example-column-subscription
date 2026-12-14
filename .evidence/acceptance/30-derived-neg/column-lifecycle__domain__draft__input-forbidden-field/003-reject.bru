@@ -1,0 +1,42 @@
+meta {
+  name: column-lifecycle__domain__draft__input-forbidden-field#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/publishers/{{capture_54_2_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_54_2}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "id": "forbidden",
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

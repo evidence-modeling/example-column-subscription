@@ -1,0 +1,56 @@
+{
+  "type": "read_story",
+  "id": "read.context-publishing-b6a2538a47b4",
+  "title": "查阅作者提交选题并审稿 · 专栏出版",
+  "origin": "ai_derived",
+  "primaryContextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+  "prerequisites": [
+    {
+      "storyId": "author-proposal-channel"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "readKind": "contextual_collection"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "7fb6eb55-4d79-5fb2-8684-41bc85742904",
+      "targetEntityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

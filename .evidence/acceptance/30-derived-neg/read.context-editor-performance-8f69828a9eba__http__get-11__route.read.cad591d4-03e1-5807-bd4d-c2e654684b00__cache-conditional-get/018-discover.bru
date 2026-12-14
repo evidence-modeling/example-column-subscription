@@ -1,0 +1,40 @@
+meta {
+  name: editor-goal-and-weekly-review#goal-1-rejected#discover
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_41}}
+}
+
+vars:post-response {
+  address_289_18: req.getUrl()
+  address_289_18_1: res.body?._links?.["ev:confirm-editorial-goal"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_289_17", "address_289_17_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:subject","ev:confirm-editorial-goal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

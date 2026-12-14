@@ -1,0 +1,31 @@
+meta {
+  name: read.context-prepaid-account-8c94e6206e4b__http__get-5__route.read-from-f02c5b12-b7f2-5803-b37d-199765e738eb.35686bd3-15ff-5312-8cb3-83f3bfb9918e__cache-conditional-get#check
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{host}}/prepaid-accounts/{{capture_229_1_1}}/prepaid-funding/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

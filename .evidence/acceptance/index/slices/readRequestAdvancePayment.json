@@ -1,0 +1,136 @@
+{
+  "activatedByStories": [
+    "read.context-author-creation-24691ca224a3"
+  ],
+  "sliceKey": "readRequestAdvancePayment",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestAdvancePayment"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "author-contract-onboarding",
+    "flowFolder": "10-happy-path/flow-007",
+    "stepSeq": 11,
+    "stepRef": "author-contract-onboarding#pay-advance#discover",
+    "bruFile": "10-happy-path/flow-007/011-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "operation": ".evidence/delivery/release/paths/advance-payment-requests--advancePaymentRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_advance-payment.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.advance-payment-amount",
+        "file": ".evidence/model/rules/rule--advance-payment-amount.json"
+      },
+      {
+        "id": "rule.request.advance-payment-deadline",
+        "file": ".evidence/model/rules/rule--request-advance-payment-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.2fcaefe7-857a-5c2c-8cc4-a01a83b65119"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "read",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "amount_due_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-advance-payment",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationAdvancePayment",
+      "read-from-request.advance-paymentConfirmationAdvancePayment",
+      "readConfirmationAdvancePayment",
+      "readContractAuthorCreation"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-007",
+    "prefixFiles": [
+      "10-happy-path/flow-007/001-register-publisher.bru",
+      "10-happy-path/flow-007/002-register-column.bru",
+      "10-happy-path/flow-007/003-register-chapter.bru",
+      "10-happy-path/flow-007/004-topic-proposal.bru",
+      "10-happy-path/flow-007/005-sample-draft.bru",
+      "10-happy-path/flow-007/006-sample-approved.bru",
+      "10-happy-path/flow-007/007-discover.bru",
+      "10-happy-path/flow-007/008-sign-author.bru",
+      "10-happy-path/flow-007/009-discover.bru",
+      "10-happy-path/flow-007/010-request-advance.bru",
+      "10-happy-path/flow-007/011-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru 10-happy-path/flow-007/003-register-chapter.bru 10-happy-path/flow-007/004-topic-proposal.bru 10-happy-path/flow-007/005-sample-draft.bru 10-happy-path/flow-007/006-sample-approved.bru 10-happy-path/flow-007/007-discover.bru 10-happy-path/flow-007/008-sign-author.bru 10-happy-path/flow-007/009-discover.bru 10-happy-path/flow-007/010-request-advance.bru 10-happy-path/flow-007/011-discover.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": [
+      {
+        "id": "journey-discontinued-refund__http__request-advance__route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated",
+        "folder": "30-derived-neg/journey-discontinued-refund__http__request-advance__route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+        "sourceFlowId": "journey-discontinued-refund",
+        "sourceStepRef": "author-contract-onboarding#request-advance",
+        "stepCount": 27,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/journey-discontinued-refund__http__request-advance__route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119__auth-unauthenticated --env test --bail)"
+      }
+    ]
+  }
+}

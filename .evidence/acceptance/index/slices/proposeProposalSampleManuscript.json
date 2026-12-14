@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "author-proposal-channel"
+  ],
   "sliceKey": "proposeProposalSampleManuscript",
   "tier": "smoke",
   "dependsOn": [
@@ -99,6 +102,10 @@
       "ev:downstream"
     ],
     "targetSlices": [
+      "read-from-proposal.sample-manuscriptContractAuthorCreation",
+      "readEvidenceEditorialApproval",
+      "readProposalSampleManuscript",
+      "readRfpTopicProposal",
       "sign-from-proposal.sample-manuscriptContractAuthorCreation"
     ]
   },

@@ -1,0 +1,30 @@
+meta {
+  name: read.context-prepaid-account-8c94e6206e4b#get-3
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/prepaid-accounts/{{capture_12_1_1}}/prepaid-funding
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,46 @@
+meta {
+  name: editor-goal-and-weekly-review#agree-performance
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{host}}/editor-performances
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_dcf9346ad3b9b803}}
+  x-evidence-asof: {{asOf_39}}
+}
+
+body:json {
+  {
+    "cycle_label": "2026-Q3"
+  }
+}
+
+vars:post-response {
+  capture_289_16_1: res.body?.id
+  address_289_16: req.getUrl()
+  address_289_16_1: res.body?._links?.["ev:request-editorial-goal"]
+  address_289_16_2: res.headers.location
+  identity_289_16: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.cycle_label: eq "2026-Q3"
+  res.body?.signed_at: eq "2026-08-01T10:00:00Z"
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:child-editorial-goals","ev:child-weekly-reviews","ev:request-editorial-goal"],"forbidden":["ev:request-weekly-review"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

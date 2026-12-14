@@ -56,19 +56,23 @@ export function createReferenceServer() {
       { revision: 1, owner: 'primary' },
     ]),
   );
-  const represent = (path, values) => ({
-    ...values,
-    _links: surface.decorate({
-      self: { href: path },
-      curies: [
-        {
-          name: 'ev',
-          href: 'https://evidence.local/rels/{rel}',
-          templated: true,
-        },
-      ],
-    }),
-  });
+  const represent = (path, values, actor) => {
+    const data = {
+      ...values,
+      _links: surface.decorate({
+        self: { href: path },
+        curies: [
+          {
+            name: 'ev',
+            href: 'https://evidence.local/rels/{rel}',
+            templated: true,
+          },
+        ],
+      }),
+    };
+    surface.domainActions(data._links, actor, owners.get(rootOf(path))?.owner);
+    return data;
+  };
   const entries = (path) =>
     [...records].filter(([key]) => parentOf(key) === path);
   return createServer(async (req, res) => {
@@ -113,9 +117,9 @@ export function createReferenceServer() {
         const body = collection
           ? surface.page(
               req,
-              entries(path).map(([key, value]) => represent(key, value)),
+              entries(path).map(([key, value]) => represent(key, value, actor)),
             )
-          : represent(path, records.get(path));
+          : represent(path, records.get(path), actor);
         const etag = collection
           ? tag(req.url, JSON.stringify(body))
           : tag(root, owners.get(root).revision);
@@ -212,7 +216,7 @@ export function createReferenceServer() {
       records.set(self, candidate);
       return send(
         create ? 201 : 200,
-        represent(self, candidate),
+        represent(self, candidate, actor),
         tag(rootOf(self), state.revision),
         create ? self : undefined,
       );

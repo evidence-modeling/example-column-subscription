@@ -1,0 +1,40 @@
+meta {
+  name: subscribe-core#paid-1#discover
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_23}}
+}
+
+vars:post-response {
+  address_266_17: req.getUrl()
+  address_266_17_1: res.body?._links?.["ev:confirm-subscription-payment"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_266_6", "address_266_6_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-subscription-payment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

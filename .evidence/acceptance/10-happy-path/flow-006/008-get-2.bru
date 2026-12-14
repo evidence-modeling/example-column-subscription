@@ -1,0 +1,30 @@
+meta {
+  name: read.context-column-proposal-b6a2538a47b4#get-2
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/topic-proposals/{{capture_10_4_1}}/sample-manuscripts
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b649883bfb0411ff}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

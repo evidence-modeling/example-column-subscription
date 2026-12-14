@@ -13,7 +13,7 @@ get {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
-  x-evidence-asof: {{asOf_40}}
+  x-evidence-asof: {{asOf_41}}
 }
 
 assert {
@@ -22,7 +22,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_235_17", "address_235_17_1", null);
+  globalThis.followEvidenceLink("address_258_17", "address_258_17_1", null);
 }
 
 tests {

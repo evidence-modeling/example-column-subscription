@@ -1,0 +1,45 @@
+meta {
+  name: 第二位订阅读者 · sub2#paid-1
+  type: http
+  seq: 37
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_35}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  identity_19_37: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-08-12T10:15:00Z"
+  res.body?.paid_minor: eq 3900
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_19_36", "address_19_36_1", "ev:confirm-subscription-payment", null, {"contractId":"capture_19_23_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:capability-payment-proof","ev:contract","ev:request","ev:request-access","ev:request-discontinuation-refund"],"forbidden":["ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"receipt_id\"]", () => res.body?.receipt_id, () => bru.getVar("identity_19_34"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

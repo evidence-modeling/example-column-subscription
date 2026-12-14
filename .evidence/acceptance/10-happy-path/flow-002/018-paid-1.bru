@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_22}}
+  x-evidence-asof: {{asOf_23}}
 }
 
 body:json {
@@ -21,6 +21,8 @@ body:json {
 }
 
 vars:post-response {
+  address_6_18: req.getUrl()
+  address_6_18_1: res.body?._links?.["ev:request-access"]
   identity_6_18: res.body?.id
 }
 

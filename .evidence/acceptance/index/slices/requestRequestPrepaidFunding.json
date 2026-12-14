@@ -1,7 +1,11 @@
 {
+  "activatedByStories": [
+    "fund-prepaid-account"
+  ],
   "sliceKey": "requestRequestPrepaidFunding",
   "tier": "smoke",
   "dependsOn": [
+    "readContractPrepaidAccount",
     "signContractPrepaidAccount"
   ],
   "dependsOnDomainSeeds": false,
@@ -112,7 +116,11 @@
       "ev:result"
     ],
     "targetSlices": [
-      "confirmConfirmationPrepaidFunding"
+      "confirmConfirmationPrepaidFunding",
+      "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+      "readConfirmationPrepaidFunding",
+      "readContractPrepaidAccount",
+      "readRequestPrepaidFunding"
     ]
   },
   "bruno": {

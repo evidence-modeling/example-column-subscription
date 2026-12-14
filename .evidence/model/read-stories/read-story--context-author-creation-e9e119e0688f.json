@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-author-creation-e9e119e0688f",
+  "title": "查阅作者逾期交稿违约金 · 作者创作协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "prerequisites": [
+    {
+      "storyId": "author-breach-penalty"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-breach-penalty#breach-penalty-paid"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-breach-penalty#breach-penalty-paid"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "readKind": "contextual_collection",
+      "halRel": "ev:child-compensations-author-breach-penalty"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "readKind": "contextual_collection",
+      "halRel": "ev:child-compensations-author-breach-penalty"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-breach-penalty#breach-penalty-paid"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-breach-penalty#breach-penalty-paid"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-breach-penalty#breach-penalty"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-breach-penalty#breach-penalty"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle__domain__update-chapter__request-preconditionFailed#reject
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_104_2_1}}/columns/{{capture_104_4_1}}/chapters/{{capture_104_6_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

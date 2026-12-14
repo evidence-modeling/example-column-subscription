@@ -1,0 +1,152 @@
+{
+  "activatedByStories": [
+    "read.context-author-creation-e9e119e0688f"
+  ],
+  "sliceKey": "get-manuscript-delivery-requests-manuscriptdeliveryrequestid-compensations-author-b",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestManuscriptDelivery"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-author-creation-e9e119e0688f",
+    "flowFolder": "10-happy-path/flow-021",
+    "stepSeq": 24,
+    "stepRef": "read.context-author-creation-e9e119e0688f#get-3",
+    "bruFile": "10-happy-path/flow-021/024-get-3.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-8e037162-f67a-523a-bef6-583816db1dea-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+      "operation": ".evidence/delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--compensations--author-breach-penalty.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_author-breach-penalty.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.author-breach-penalty-amount",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-amount.json"
+      },
+      {
+        "id": "rule.author-breach-penalty-missed",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-missed.json"
+      },
+      {
+        "id": "rule.request.author-breach-penalty-deadline",
+        "file": ".evidence/model/rules/rule--request-author-breach-penalty-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.43924237-1329-5945-b9ae-d69b9a04be81"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "43924237-1329-5945-b9ae-d69b9a04be81",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "read",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "missed_request_id",
+        "reason": "derived"
+      },
+      {
+        "name": "penalty_due_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": {
+      "relationshipRef": "relation.request.author-breach-penalty-request.manuscript-delivery",
+      "breachedRequestRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "condition": "作者未在约定截止时间前完成交稿即触发断更违约金赔付",
+      "kind": "breach_compensation"
+    },
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:breached-request",
+      "ev:confirmations",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-author-breach-penalty"
+    ],
+    "targetSlices": [
+      "confirmConfirmationAuthorBreachPenalty",
+      "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+      "readConfirmationAuthorBreachPenalty",
+      "readContractAuthorCreation",
+      "readRequestAuthorBreachPenalty",
+      "readRequestManuscriptDelivery"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-021",
+    "prefixFiles": [
+      "10-happy-path/flow-021/001-register-publisher.bru",
+      "10-happy-path/flow-021/002-register-column.bru",
+      "10-happy-path/flow-021/003-register-chapter.bru",
+      "10-happy-path/flow-021/004-topic-proposal.bru",
+      "10-happy-path/flow-021/005-sample-draft.bru",
+      "10-happy-path/flow-021/006-sample-approved.bru",
+      "10-happy-path/flow-021/007-discover.bru",
+      "10-happy-path/flow-021/008-sign-author.bru",
+      "10-happy-path/flow-021/009-discover.bru",
+      "10-happy-path/flow-021/010-request-advance.bru",
+      "10-happy-path/flow-021/011-discover.bru",
+      "10-happy-path/flow-021/012-pay-advance.bru",
+      "10-happy-path/flow-021/013-request-advance.bru",
+      "10-happy-path/flow-021/014-discover.bru",
+      "10-happy-path/flow-021/015-request-ch1.bru",
+      "10-happy-path/flow-021/016-discover.bru",
+      "10-happy-path/flow-021/017-breach-penalty.bru",
+      "10-happy-path/flow-021/018-remedies.bru",
+      "10-happy-path/flow-021/019-discover.bru",
+      "10-happy-path/flow-021/020-breach-penalty-paid.bru",
+      "10-happy-path/flow-021/021-breach-penalty.bru",
+      "10-happy-path/flow-021/022-get-1.bru",
+      "10-happy-path/flow-021/023-get-2.bru",
+      "10-happy-path/flow-021/024-get-3.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-021/001-register-publisher.bru 10-happy-path/flow-021/002-register-column.bru 10-happy-path/flow-021/003-register-chapter.bru 10-happy-path/flow-021/004-topic-proposal.bru 10-happy-path/flow-021/005-sample-draft.bru 10-happy-path/flow-021/006-sample-approved.bru 10-happy-path/flow-021/007-discover.bru 10-happy-path/flow-021/008-sign-author.bru 10-happy-path/flow-021/009-discover.bru 10-happy-path/flow-021/010-request-advance.bru 10-happy-path/flow-021/011-discover.bru 10-happy-path/flow-021/012-pay-advance.bru 10-happy-path/flow-021/013-request-advance.bru 10-happy-path/flow-021/014-discover.bru 10-happy-path/flow-021/015-request-ch1.bru 10-happy-path/flow-021/016-discover.bru 10-happy-path/flow-021/017-breach-penalty.bru 10-happy-path/flow-021/018-remedies.bru 10-happy-path/flow-021/019-discover.bru 10-happy-path/flow-021/020-breach-penalty-paid.bru 10-happy-path/flow-021/021-breach-penalty.bru 10-happy-path/flow-021/022-get-1.bru 10-happy-path/flow-021/023-get-2.bru 10-happy-path/flow-021/024-get-3.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

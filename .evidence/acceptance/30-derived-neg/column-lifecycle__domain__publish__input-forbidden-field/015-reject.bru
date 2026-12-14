@@ -1,0 +1,40 @@
+meta {
+  name: column-lifecycle__domain__publish__input-forbidden-field#reject
+  type: http
+  seq: 15
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_137_2_1}}/columns/{{capture_137_4_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_137_14}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {
+    "id": "forbidden",
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+  res.body?.status: eq 422
+}
+
+tests {
+  evidenceChecks.response(422);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

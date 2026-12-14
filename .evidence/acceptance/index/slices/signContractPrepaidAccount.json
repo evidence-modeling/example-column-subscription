@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "fund-prepaid-account"
+  ],
   "sliceKey": "signContractPrepaidAccount",
   "tier": "smoke",
   "dependsOn": [],
@@ -81,6 +84,10 @@
       "ev:child-prepaid-funding"
     ],
     "targetSlices": [
+      "ledgerRequestPrepaidDeduction",
+      "listContractPrepaidAccount",
+      "read-from-contract.prepaid-accountRequestPrepaidFunding",
+      "readContractPrepaidAccount",
       "requestRequestPrepaidDeduction",
       "requestRequestPrepaidFunding"
     ]

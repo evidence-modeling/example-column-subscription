@@ -1,0 +1,49 @@
+meta {
+  name: column-lifecycle#publish
+  type: http
+  seq: 16
+}
+
+patch {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_24_15}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.planned_chapters: eq 30
+  res.body?.status: eq "published"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_24_15", "address_24_15_1", "ev:update-column", null, {"columnId":"capture_24_4_1","publisherId":"capture_24_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_24_16", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_24_4"), true);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "系统设计内功", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

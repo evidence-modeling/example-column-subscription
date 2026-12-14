@@ -1,0 +1,46 @@
+meta {
+  name: subscribe-core/@payment-proof-slot/third-party-pay#transfer
+  type: http
+  seq: 32
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_46}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  capture_292_32_1: res.body?.id
+  identity_292_32: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-08-10T10:00:00Z"
+  res.body?.paid_minor: eq 3900
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_292_31", "address_292_31_1", "ev:confirm-transfer", null, {"contractId":"capture_292_25_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"bill_id\"]", () => res.body?.bill_id, () => bru.getVar("identity_292_24"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

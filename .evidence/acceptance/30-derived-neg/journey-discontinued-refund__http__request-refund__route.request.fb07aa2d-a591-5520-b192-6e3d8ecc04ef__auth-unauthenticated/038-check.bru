@@ -12,7 +12,7 @@ post {
 
 headers {
   Content-Type: application/json
-  x-evidence-asof: {{asOf_30}}
+  x-evidence-asof: {{asOf_31}}
 }
 
 body:json {
@@ -30,8 +30,8 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_175_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
-  globalThis.followEvidenceLink("address_175_4", "address_175_4_2", "ev:request-discontinuation-refund", null, {"contractId":"capture_175_4_1"});
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_190_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+  globalThis.followEvidenceLink("address_190_4", "address_190_4_2", "ev:request-discontinuation-refund", null, {"contractId":"capture_190_4_1"});
 }
 
 tests {

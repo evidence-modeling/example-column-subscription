@@ -1,0 +1,38 @@
+meta {
+  name: column-lifecycle#verify-chapter
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{host}}/publishers/{{capture_294_2_1}}/columns/{{capture_294_4_1}}/chapters/{{capture_294_6_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_19}}
+}
+
+assert {
+  res.status: eq 200
+  res.body?.chapter_code: eq "SD-01"
+}
+
+script:post-response {
+  bru.setVar("etag_294_18", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+  evidenceChecks.value("$[\"chapter_code\"]", () => res.body?.chapter_code, () => "SD-01", false);
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_294_6"), true);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

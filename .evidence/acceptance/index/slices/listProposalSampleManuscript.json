@@ -1,0 +1,104 @@
+{
+  "activatedByStories": [
+    "read.context-column-proposal-b6a2538a47b4"
+  ],
+  "sliceKey": "listProposalSampleManuscript",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpTopicProposal",
+    "proposeProposalSampleManuscript"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-column-proposal-b6a2538a47b4",
+    "flowFolder": "10-happy-path/flow-006",
+    "stepSeq": 7,
+    "stepRef": "read.context-column-proposal-b6a2538a47b4#get-1",
+    "bruFile": "10-happy-path/flow-006/007-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.list.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "operation": ".evidence/delivery/release/paths/topic-proposals--proposalId--sample-manuscripts.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/proposal_sample-manuscriptCollection.json",
+        ".evidence/delivery/release/components/schemas/proposal_sample-manuscriptSummary.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.sample-manuscript-deadline",
+        "file": ".evidence/model/rules/rule--proposal-sample-manuscript-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.462734fd-3884-57f5-a11e-33d3faef5911.661f9284-d088-533a-b1f7-0e6bc9e225c2"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+    "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+    "purpose": "read",
+    "allowedRoles": [
+      "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "db6fc3af-2923-59dd-8d9a-4f2f62b0586e"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self"
+    ],
+    "targetSlices": []
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-006",
+    "prefixFiles": [
+      "10-happy-path/flow-006/001-register-publisher.bru",
+      "10-happy-path/flow-006/002-register-column.bru",
+      "10-happy-path/flow-006/003-register-chapter.bru",
+      "10-happy-path/flow-006/004-topic-proposal.bru",
+      "10-happy-path/flow-006/005-sample-draft.bru",
+      "10-happy-path/flow-006/006-sample-approved.bru",
+      "10-happy-path/flow-006/007-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter.bru 10-happy-path/flow-006/004-topic-proposal.bru 10-happy-path/flow-006/005-sample-draft.bru 10-happy-path/flow-006/006-sample-approved.bru 10-happy-path/flow-006/007-get-1.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

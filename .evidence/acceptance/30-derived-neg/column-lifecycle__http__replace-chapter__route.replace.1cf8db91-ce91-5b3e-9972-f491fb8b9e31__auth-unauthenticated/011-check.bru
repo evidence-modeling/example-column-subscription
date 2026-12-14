@@ -1,0 +1,38 @@
+meta {
+  name: column-lifecycle__http__replace-chapter__route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated#check
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{host}}/publishers/{{capture_118_2_1}}/columns/{{capture_118_4_1}}/chapters/{{capture_118_6_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_118_10}}
+  x-evidence-asof: {{asOf_15}}
+}
+
+body:json {
+  {
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body?.code: eq "auth.unauthenticated"
+  res.body?.status: eq 401
+}
+
+tests {
+  evidenceChecks.response(401);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,30 @@
+meta {
+  name: read.context-editor-performance-8f69828a9eba#get-3
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{host}}/editor-performances/{{capture_290_16_1}}/weekly-reviews
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_45}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

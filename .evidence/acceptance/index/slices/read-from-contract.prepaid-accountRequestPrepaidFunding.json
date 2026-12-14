@@ -1,0 +1,123 @@
+{
+  "activatedByStories": [
+    "read.context-prepaid-account-8c94e6206e4b"
+  ],
+  "sliceKey": "read-from-contract.prepaid-accountRequestPrepaidFunding",
+  "tier": "happy",
+  "dependsOn": [
+    "requestRequestPrepaidFunding",
+    "signContractPrepaidAccount"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-prepaid-account-8c94e6206e4b",
+    "flowFolder": "10-happy-path/flow-008",
+    "stepSeq": 9,
+    "stepRef": "read.context-prepaid-account-8c94e6206e4b#get-3",
+    "bruFile": "10-happy-path/flow-008/009-get-3.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-6984198f-a156-5ee1-ac26-b777257264b9.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "operation": ".evidence/delivery/release/paths/prepaid-accounts--contractId--prepaid-funding.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_prepaid-funding.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.prepaid-funding-amount",
+        "file": ".evidence/model/rules/rule--prepaid-funding-amount.json"
+      },
+      {
+        "id": "rule.request.prepaid-funding-deadline",
+        "file": ".evidence/model/rules/rule--request-prepaid-funding-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.f02c5b12-b7f2-5803-b37d-199765e738eb"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "f02c5b12-b7f2-5803-b37d-199765e738eb",
+    "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+    "purpose": "read",
+    "allowedRoles": [
+      "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "b6dce689-1812-5587-91fb-5e8f6539b7e1"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "amount_due_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "460a00e3-220a-54de-92eb-b71ef5a84d48",
+      "b6dce689-1812-5587-91fb-5e8f6539b7e1"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:confirmations",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-prepaid-funding"
+    ],
+    "targetSlices": [
+      "confirmConfirmationPrepaidFunding",
+      "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+      "readConfirmationPrepaidFunding",
+      "readContractPrepaidAccount",
+      "readRequestPrepaidFunding"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-008",
+    "prefixFiles": [
+      "10-happy-path/flow-008/001-open-account.bru",
+      "10-happy-path/flow-008/002-discover.bru",
+      "10-happy-path/flow-008/003-request-funding.bru",
+      "10-happy-path/flow-008/004-discover.bru",
+      "10-happy-path/flow-008/005-confirm-funding.bru",
+      "10-happy-path/flow-008/006-request-funding.bru",
+      "10-happy-path/flow-008/007-get-1.bru",
+      "10-happy-path/flow-008/008-get-2.bru",
+      "10-happy-path/flow-008/009-get-3.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-008/001-open-account.bru 10-happy-path/flow-008/002-discover.bru 10-happy-path/flow-008/003-request-funding.bru 10-happy-path/flow-008/004-discover.bru 10-happy-path/flow-008/005-confirm-funding.bru 10-happy-path/flow-008/006-request-funding.bru 10-happy-path/flow-008/007-get-1.bru 10-happy-path/flow-008/008-get-2.bru 10-happy-path/flow-008/009-get-3.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

@@ -1,0 +1,34 @@
+meta {
+  name: read.context-author-creation-24691ca224a3__http__get-3__route.read-from-2fcaefe7-857a-5c2c-8cc4-a01a83b65119.052d19e6-cf20-5983-b576-c86b86b5be5d__cache-conditional-get#check#initial
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{host}}/author-creations/{{capture_285_8_1}}/advance-payment/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_36}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

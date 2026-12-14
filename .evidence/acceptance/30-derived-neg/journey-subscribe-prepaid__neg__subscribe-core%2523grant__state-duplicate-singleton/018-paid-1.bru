@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_22}}
+  x-evidence-asof: {{asOf_23}}
 }
 
 body:json {
@@ -21,9 +21,9 @@ body:json {
 }
 
 vars:post-response {
-  address_147_18: req.getUrl()
-  address_147_18_1: res.body?._links?.["ev:request-access"]
-  identity_147_18: res.body?.id
+  address_162_18: req.getUrl()
+  address_162_18_1: res.body?._links?.["ev:request-access"]
+  identity_162_18: res.body?.id
 }
 
 assert {
@@ -33,12 +33,12 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_147_17", "address_147_17_1", "ev:confirm-subscription-payment", null, {"contractId":"capture_147_4_1"});
+  globalThis.followEvidenceLink("address_162_17", "address_162_17_1", "ev:confirm-subscription-payment", null, {"contractId":"capture_162_4_1"});
 }
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:capability-payment-proof","ev:contract","ev:request","ev:request-access","ev:request-discontinuation-refund"],"forbidden":["ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"receipt_id\"]", () => res.body?.receipt_id, () => bru.getVar("identity_147_15"), true);
+  evidenceChecks.value("$[\"receipt_id\"]", () => res.body?.receipt_id, () => bru.getVar("identity_162_15"), true);
 }
 
 settings {

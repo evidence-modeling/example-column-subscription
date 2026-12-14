@@ -1,0 +1,38 @@
+meta {
+  name: column-lifecycle__domain__publish__request-preconditionFailed-missing#reject
+  type: http
+  seq: 15
+}
+
+patch {
+  url: {{host}}/publishers/{{capture_133_2_1}}/columns/{{capture_133_4_1}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+body:json {
+  {
+    "status": "published"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

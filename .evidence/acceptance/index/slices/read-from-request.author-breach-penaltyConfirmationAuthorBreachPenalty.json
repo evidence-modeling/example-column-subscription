@@ -1,0 +1,130 @@
+{
+  "activatedByStories": [
+    "read.context-author-creation-e9e119e0688f"
+  ],
+  "sliceKey": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+  "tier": "happy",
+  "dependsOn": [
+    "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+    "confirmConfirmationAuthorBreachPenalty"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-author-creation-e9e119e0688f",
+    "flowFolder": "10-happy-path/flow-021",
+    "stepSeq": 22,
+    "stepRef": "read.context-author-creation-e9e119e0688f#get-1",
+    "bruFile": "10-happy-path/flow-021/022-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "operation": ".evidence/delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId--confirmation.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/confirmation_author-breach-penalty.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.author-breach-penalty-completed",
+        "file": ".evidence/model/rules/rule--author-breach-penalty-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "86de5e6b-ae2b-5598-b526-6dd50f93f300",
+    "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+    "purpose": "read",
+    "allowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "11f5265c-d1c6-566f-a963-c40e60f64626"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contract",
+      "ev:request"
+    ],
+    "targetSlices": [
+      "readConfirmationAuthorBreachPenalty",
+      "readContractAuthorCreation",
+      "readRequestAuthorBreachPenalty"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-021",
+    "prefixFiles": [
+      "10-happy-path/flow-021/001-register-publisher.bru",
+      "10-happy-path/flow-021/002-register-column.bru",
+      "10-happy-path/flow-021/003-register-chapter.bru",
+      "10-happy-path/flow-021/004-topic-proposal.bru",
+      "10-happy-path/flow-021/005-sample-draft.bru",
+      "10-happy-path/flow-021/006-sample-approved.bru",
+      "10-happy-path/flow-021/007-discover.bru",
+      "10-happy-path/flow-021/008-sign-author.bru",
+      "10-happy-path/flow-021/009-discover.bru",
+      "10-happy-path/flow-021/010-request-advance.bru",
+      "10-happy-path/flow-021/011-discover.bru",
+      "10-happy-path/flow-021/012-pay-advance.bru",
+      "10-happy-path/flow-021/013-request-advance.bru",
+      "10-happy-path/flow-021/014-discover.bru",
+      "10-happy-path/flow-021/015-request-ch1.bru",
+      "10-happy-path/flow-021/016-discover.bru",
+      "10-happy-path/flow-021/017-breach-penalty.bru",
+      "10-happy-path/flow-021/018-remedies.bru",
+      "10-happy-path/flow-021/019-discover.bru",
+      "10-happy-path/flow-021/020-breach-penalty-paid.bru",
+      "10-happy-path/flow-021/021-breach-penalty.bru",
+      "10-happy-path/flow-021/022-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-021/001-register-publisher.bru 10-happy-path/flow-021/002-register-column.bru 10-happy-path/flow-021/003-register-chapter.bru 10-happy-path/flow-021/004-topic-proposal.bru 10-happy-path/flow-021/005-sample-draft.bru 10-happy-path/flow-021/006-sample-approved.bru 10-happy-path/flow-021/007-discover.bru 10-happy-path/flow-021/008-sign-author.bru 10-happy-path/flow-021/009-discover.bru 10-happy-path/flow-021/010-request-advance.bru 10-happy-path/flow-021/011-discover.bru 10-happy-path/flow-021/012-pay-advance.bru 10-happy-path/flow-021/013-request-advance.bru 10-happy-path/flow-021/014-discover.bru 10-happy-path/flow-021/015-request-ch1.bru 10-happy-path/flow-021/016-discover.bru 10-happy-path/flow-021/017-breach-penalty.bru 10-happy-path/flow-021/018-remedies.bru 10-happy-path/flow-021/019-discover.bru 10-happy-path/flow-021/020-breach-penalty-paid.bru 10-happy-path/flow-021/021-breach-penalty.bru 10-happy-path/flow-021/022-get-1.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.context-author-creation-e9e119e0688f__http__get-1__route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-author-creation-e9e119e0688f__http__get-1__route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+        "sourceFlowId": "read.context-author-creation-e9e119e0688f",
+        "sourceStepRef": "read.context-author-creation-e9e119e0688f#get-1",
+        "stepCount": 23,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-author-creation-e9e119e0688f__http__get-1__route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

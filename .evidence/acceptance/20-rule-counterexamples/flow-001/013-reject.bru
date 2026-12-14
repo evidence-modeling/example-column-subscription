@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/prepaid-accounts/{{capture_12_7_1}}/prepaid-deductions
+  url: {{host}}/prepaid-accounts/{{capture_26_7_1}}/prepaid-deductions
   body: json
   auth: none
 }
@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_600f9e610394dcf6}}
-  x-evidence-asof: {{asOf_21}}
+  x-evidence-asof: {{asOf_22}}
 }
 
 body:json {
@@ -31,7 +31,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_12_6")], ["deduct_minor", JSON.parse("10001")]]));
+  req.setBody(Object.fromEntries([["bill_id", bru.getVar("identity_26_6")], ["deduct_minor", JSON.parse("10001")]]));
 }
 
 tests {

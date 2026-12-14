@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_20}}
+  x-evidence-asof: {{asOf_21}}
 }
 
 body:json {
@@ -27,7 +27,6 @@ vars:post-response {
   capture_6_4_1: res.body?.id
   address_6_4: req.getUrl()
   address_6_4_1: res.headers.location
-  address_6_4_2: res.body?._links?.["ev:request-discontinuation-refund"]
   identity_6_4: res.body?.id
   collection_6_4: req.getUrl()
 }

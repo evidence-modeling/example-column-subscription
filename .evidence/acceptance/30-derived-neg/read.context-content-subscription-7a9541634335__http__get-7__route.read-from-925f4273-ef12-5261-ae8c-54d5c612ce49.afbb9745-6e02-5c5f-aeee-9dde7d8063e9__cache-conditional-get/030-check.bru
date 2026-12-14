@@ -1,0 +1,31 @@
+meta {
+  name: read.context-content-subscription-7a9541634335__http__get-7__route.read-from-925f4273-ef12-5261-ae8c-54d5c612ce49.afbb9745-6e02-5c5f-aeee-9dde7d8063e9__cache-conditional-get#check
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{host}}/subscriptions/{{capture_277_4_1}}/access/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

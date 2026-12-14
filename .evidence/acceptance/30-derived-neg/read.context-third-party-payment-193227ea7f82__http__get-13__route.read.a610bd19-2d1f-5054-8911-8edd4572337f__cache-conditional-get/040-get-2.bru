@@ -1,0 +1,30 @@
+meta {
+  name: read.context-third-party-payment-193227ea7f82#get-2
+  type: http
+  seq: 40
+}
+
+get {
+  url: {{host}}/payment-mandates
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_beccd78ac24418c9}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,39 @@
+meta {
+  name: author-contract-onboarding#request-ch1#discover
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_25}}
+}
+
+vars:post-response {
+  address_286_14: req.getUrl()
+  address_286_14_1: res.body?._links?.["ev:request-manuscript-delivery"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_286_8", "address_286_8_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:child-advance-payment","ev:child-manuscript-deliveries","ev:child-royalty-settlements","ev:proposal","ev:subject","ev:request-manuscript-delivery"],"forbidden":["ev:request-advance-payment","ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

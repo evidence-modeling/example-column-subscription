@@ -1,0 +1,40 @@
+meta {
+  name: subscribe-core/@payment-proof-slot/third-party-pay#transfer#discover
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f5efa53f8fbabee2}}
+  x-evidence-asof: {{asOf_46}}
+}
+
+vars:post-response {
+  address_292_31: req.getUrl()
+  address_292_31_1: res.body?._links?.["ev:confirm-transfer"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_292_30", "address_292_30_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-transfer"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

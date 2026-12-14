@@ -1,0 +1,34 @@
+meta {
+  name: read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check#initial
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{host}}/publishers/{{capture_235_10_1}}/columns/{{capture_235_2_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_3}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

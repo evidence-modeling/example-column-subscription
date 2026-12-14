@@ -1,19 +1,19 @@
 meta {
-  name: editorial-manuscript-delivery#register-column
+  name: author-proposal-channel#register-column
   type: http
   seq: 2
 }
 
 get {
-  url: {{host}}/publishers/publisher-main/columns/column-cloud-native
+  url: {{host}}/publishers/publisher-main/columns/column-system-design
   body: none
   auth: none
 }
 
 headers {
   Content-Type: application/json
-  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
-  x-evidence-asof: {{asOf_16}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf}}
 }
 
 vars:post-response {
@@ -22,14 +22,14 @@ vars:post-response {
 
 assert {
   res.status: eq 200
-  res.body?.id: eq "column-cloud-native"
-  res.body?.planned_chapters: eq 24
+  res.body?.id: eq "column-system-design"
+  res.body?.planned_chapters: eq 30
   res.body?.status: eq "published"
 }
 
 tests {
   evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
-  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "云原生工程实践", false);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "系统设计内功", false);
 }
 
 settings {

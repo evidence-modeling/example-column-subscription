@@ -1,0 +1,144 @@
+{
+  "activatedByStories": [
+    "column-lifecycle",
+    "read.context-publishing-b6a2538a47b4"
+  ],
+  "sliceKey": "readThingColumn",
+  "tier": "smoke",
+  "dependsOn": [],
+  "dependsOnDomainSeeds": true,
+  "introducedIn": {
+    "flowId": "author-proposal-channel",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 2,
+    "stepRef": "author-proposal-channel#register-column",
+    "bruFile": "00-smoke/flow-001/002-register-column.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/thing_column.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.column-editable",
+        "file": ".evidence/model/rules/rule--column-editable.json"
+      },
+      {
+        "id": "rule.column-has-chapter",
+        "file": ".evidence/model/rules/rule--column-has-chapter.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+    "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+    "purpose": "read",
+    "allowedRoles": [
+      "1bf0e138-6298-5481-a350-8c56514e66da",
+      "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "1bf0e138-6298-5481-a350-8c56514e66da",
+      "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:create-chapter",
+      "ev:update-column",
+      "ev:child-chapters"
+    ],
+    "targetSlices": [
+      "createThingChapter",
+      "listThingChapter",
+      "updateThingColumn"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-register-publisher.bru",
+      "00-smoke/flow-001/002-register-column.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing",
+        "origin": "derived",
+        "rule": "resource.missing",
+        "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-column",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing --env test --bail)"
+      },
+      {
+        "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-column",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+        "folder": "30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sourceFlowId": "author-proposal-channel",
+        "sourceStepRef": "author-proposal-channel#register-column",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sourceFlowId": "read.context-publishing-b6a2538a47b4",
+        "sourceStepRef": "read.context-publishing-b6a2538a47b4#get-6",
+        "stepCount": 13,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get --env test --bail)"
+      }
+    ]
+  }
+}

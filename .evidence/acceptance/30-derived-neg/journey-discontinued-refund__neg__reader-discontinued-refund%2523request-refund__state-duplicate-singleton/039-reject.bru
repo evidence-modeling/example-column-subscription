@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/subscriptions/{{capture_179_4_1}}/discontinuation-refund
+  url: {{host}}/subscriptions/{{capture_194_4_1}}/discontinuation-refund
   body: json
   auth: none
 }
@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_30}}
+  x-evidence-asof: {{asOf_31}}
 }
 
 body:json {
@@ -31,7 +31,7 @@ assert {
 }
 
 script:pre-request {
-  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_179_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
+  req.setBody(Object.fromEntries([["column_id", JSON.parse("\"column-system-design\"")], ["payment_confirmation_id", bru.getVar("identity_194_18")], ["reason", JSON.parse("\"作者交稿超期触发专栏断更下架\"")]]));
 }
 
 tests {

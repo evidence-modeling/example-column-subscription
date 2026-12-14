@@ -11,10 +11,38 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "author-breach-penalty",
+    "author-contract-onboarding",
+    "author-proposal-channel",
+    "column-lifecycle",
+    "editor-goal-and-weekly-review",
+    "editorial-manuscript-delivery",
+    "fund-prepaid-account",
+    "monthly-author-royalty",
+    "prepaid-deduct",
+    "read.column-reviews",
+    "read.context-author-creation-0ad5b1432534",
+    "read.context-author-creation-24691ca224a3",
+    "read.context-author-creation-4b3b04265360",
+    "read.context-author-creation-e9e119e0688f",
+    "read.context-column-proposal-24691ca224a3",
+    "read.context-column-proposal-b6a2538a47b4",
+    "read.context-content-subscription-1a9d32ba3c97",
+    "read.context-content-subscription-7a9541634335",
+    "read.context-editor-performance-8f69828a9eba",
+    "read.context-prepaid-account-7a9541634335",
+    "read.context-prepaid-account-8c94e6206e4b",
+    "read.context-publishing-b6a2538a47b4",
+    "read.context-third-party-payment-193227ea7f82",
+    "reader-discontinued-refund",
+    "subscribe-core",
+    "third-party-pay"
+  ],
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:72a763daa92a5ad4a5895932fb9a217b7ff97a7c4d9d330e04ca2d25e4259d3a",
+    "digest": "sha256:158c2e36a944c71ec426a20908251b6051cfadc1e69c900f1b24b99fbecc203f",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -67,9 +95,9 @@
   ],
   "tierCounts": {
     "smoke": 4,
-    "happy": 7,
+    "happy": 21,
     "rule_counterexample": 2,
-    "derived_negative": 236
+    "derived_negative": 269
   },
   "contract": {
     "readOnlyPaths": [
@@ -203,48 +231,86 @@
     "routes": [
       {
         "routeId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "activatedByStories": [
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/007-get-1.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
-          "self"
+          "self",
+          "ev:create-publisher"
         ]
       },
       {
         "routeId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "activatedByStories": [
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId--chapters.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/008-get-2.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru 10-happy-path/flow-005/008-get-2.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "activatedByStories": [
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns.json#/get"
         },
         "bruno": {
-          "reads": [],
+          "reads": [
+            {
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/009-get-3.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru 10-happy-path/flow-005/008-get-2.bru 10-happy-path/flow-005/009-get-3.bru --env test --bail)"
+            }
+          ],
           "checks": []
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
           "self"
         ]
       },
       {
         "routeId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "activatedByStories": [
+          "column-lifecycle",
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId.json#/get"
         },
@@ -257,43 +323,123 @@
             },
             {
               "flowId": "editorial-manuscript-delivery",
-              "file": "00-smoke/flow-004/001-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-register-publisher.bru --env test --bail)"
+              "file": "00-smoke/flow-003/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/003-draft-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-prepaid",
-              "file": "10-happy-path/flow-001/001-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru --env test --bail)"
-            },
-            {
-              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-002/001-register-publisher.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru --env test --bail)"
             },
             {
-              "flowId": "journey-monthly-royalty",
+              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-003/001-register-publisher.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru --env test --bail)"
             },
             {
-              "flowId": "author-contract-onboarding",
+              "flowId": "journey-monthly-royalty",
               "file": "10-happy-path/flow-004/001-register-publisher.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru --env test --bail)"
             },
             {
-              "flowId": "editor-goal-and-weekly-review",
+              "flowId": "read.context-publishing-b6a2538a47b4",
               "file": "10-happy-path/flow-005/001-register-publisher.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru --env test --bail)"
             },
             {
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/010-get-4.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru 10-happy-path/flow-005/008-get-2.bru 10-happy-path/flow-005/009-get-3.bru 10-happy-path/flow-005/010-get-4.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-b6a2538a47b4",
+              "file": "10-happy-path/flow-006/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-007/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-4b3b04265360",
+              "file": "10-happy-path/flow-009/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-010/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-prepaid-account-7a9541634335",
+              "file": "10-happy-path/flow-011/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-register-publisher.bru --env test --bail)"
+            },
+            {
               "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-006/011-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru --env test --bail)"
+              "file": "10-happy-path/flow-012/003-draft-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/019-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru 10-happy-path/flow-012/018-verify-chapter.bru 10-happy-path/flow-012/019-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-7a9541634335",
+              "file": "10-happy-path/flow-013/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-013/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-1a9d32ba3c97",
+              "file": "10-happy-path/flow-014/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-014/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-0ad5b1432534",
+              "file": "10-happy-path/flow-015/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-015/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-24691ca224a3",
+              "file": "10-happy-path/flow-016/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-016/001-register-publisher.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
-              "file": "10-happy-path/flow-007/001-register-publisher.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru --env test --bail)"
+              "file": "10-happy-path/flow-017/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-017/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-24691ca224a3",
+              "file": "10-happy-path/flow-018/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-018/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-editor-performance-8f69828a9eba",
+              "file": "10-happy-path/flow-019/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-019/001-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/003-draft-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/019-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru 10-happy-path/flow-020/018-verify-chapter.bru 10-happy-path/flow-020/019-register-publisher.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-e9e119e0688f",
+              "file": "10-happy-path/flow-021/001-register-publisher.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-021/001-register-publisher.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -343,15 +489,24 @@
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
+          "self",
+          "curies",
+          "ev:create-column",
           "collection",
-          "ev:child-columns",
-          "self"
+          "ev:child-columns"
         ]
       },
       {
         "routeId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "activatedByStories": [
+          "column-lifecycle",
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId--chapters--chapterId.json#/get"
         },
@@ -363,64 +518,189 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru 00-smoke/flow-001/003-register-chapter.bru --env test --bail)"
             },
             {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru 00-smoke/flow-003/003-register-chapter-01.bru 00-smoke/flow-003/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
               "flowId": "column-lifecycle",
-              "file": "00-smoke/flow-003/010-verify-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru 00-smoke/flow-003/004-chapter-temp.bru 00-smoke/flow-003/005-update-chapter.bru 00-smoke/flow-003/006-replace-chapter.bru 00-smoke/flow-003/007-delete-chapter.bru 00-smoke/flow-003/008-publish.bru 00-smoke/flow-003/009-verify.bru 00-smoke/flow-003/010-verify-chapter.bru --env test --bail)"
+              "file": "00-smoke/flow-004/009-update-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru --env test --bail)"
             },
             {
-              "flowId": "editorial-manuscript-delivery",
-              "file": "00-smoke/flow-004/003-register-chapter-01.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-register-publisher.bru 00-smoke/flow-004/002-register-column.bru 00-smoke/flow-004/003-register-chapter-01.bru --env test --bail)"
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/011-replace-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru --env test --bail)"
             },
             {
-              "flowId": "editorial-manuscript-delivery",
-              "file": "00-smoke/flow-004/004-register-chapter-02.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-register-publisher.bru 00-smoke/flow-004/002-register-column.bru 00-smoke/flow-004/003-register-chapter-01.bru 00-smoke/flow-004/004-register-chapter-02.bru --env test --bail)"
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/013-delete-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru 00-smoke/flow-004/012-replace-chapter.bru 00-smoke/flow-004/013-delete-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/018-verify-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru 00-smoke/flow-004/012-replace-chapter.bru 00-smoke/flow-004/013-delete-chapter-discover.bru 00-smoke/flow-004/014-delete-chapter.bru 00-smoke/flow-004/015-publish-discover.bru 00-smoke/flow-004/016-publish.bru 00-smoke/flow-004/017-verify.bru 00-smoke/flow-004/018-verify-chapter.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-prepaid",
-              "file": "10-happy-path/flow-001/003-register-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru 10-happy-path/flow-001/003-register-chapter.bru --env test --bail)"
-            },
-            {
-              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-002/003-register-chapter.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru 10-happy-path/flow-002/003-register-chapter.bru --env test --bail)"
             },
             {
-              "flowId": "journey-monthly-royalty",
+              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-003/003-register-chapter.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru 10-happy-path/flow-003/003-register-chapter.bru --env test --bail)"
             },
             {
-              "flowId": "author-contract-onboarding",
+              "flowId": "journey-monthly-royalty",
               "file": "10-happy-path/flow-004/003-register-chapter.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru 10-happy-path/flow-004/003-register-chapter.bru --env test --bail)"
             },
             {
-              "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-005/003-register-chapter-01.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter-01.bru --env test --bail)"
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/011-get-5.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru 10-happy-path/flow-005/008-get-2.bru 10-happy-path/flow-005/009-get-3.bru 10-happy-path/flow-005/010-get-4.bru 10-happy-path/flow-005/011-get-5.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-b6a2538a47b4",
+              "file": "10-happy-path/flow-006/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru 10-happy-path/flow-006/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-007/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru 10-happy-path/flow-007/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-4b3b04265360",
+              "file": "10-happy-path/flow-009/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-register-publisher.bru 10-happy-path/flow-009/002-register-column.bru 10-happy-path/flow-009/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-4b3b04265360",
+              "file": "10-happy-path/flow-009/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-register-publisher.bru 10-happy-path/flow-009/002-register-column.bru 10-happy-path/flow-009/003-register-chapter-01.bru 10-happy-path/flow-009/004-register-chapter-02.bru --env test --bail)"
             },
             {
               "flowId": "editor-goal-and-weekly-review",
-              "file": "10-happy-path/flow-005/004-register-chapter-02.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter-01.bru 10-happy-path/flow-005/004-register-chapter-02.bru --env test --bail)"
+              "file": "10-happy-path/flow-010/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-register-publisher.bru 10-happy-path/flow-010/002-register-column.bru 10-happy-path/flow-010/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-010/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-register-publisher.bru 10-happy-path/flow-010/002-register-column.bru 10-happy-path/flow-010/003-register-chapter-01.bru 10-happy-path/flow-010/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-prepaid-account-7a9541634335",
+              "file": "10-happy-path/flow-011/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-register-publisher.bru 10-happy-path/flow-011/002-register-column.bru 10-happy-path/flow-011/003-register-chapter.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-006/010-verify-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru --env test --bail)"
+              "file": "10-happy-path/flow-012/009-update-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-006/013-register-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru 10-happy-path/flow-006/012-register-column.bru 10-happy-path/flow-006/013-register-chapter.bru --env test --bail)"
+              "file": "10-happy-path/flow-012/011-replace-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/013-delete-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/018-verify-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru 10-happy-path/flow-012/018-verify-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/021-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru 10-happy-path/flow-012/018-verify-chapter.bru 10-happy-path/flow-012/019-register-publisher.bru 10-happy-path/flow-012/020-register-column.bru 10-happy-path/flow-012/021-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-7a9541634335",
+              "file": "10-happy-path/flow-013/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-013/001-register-publisher.bru 10-happy-path/flow-013/002-register-column.bru 10-happy-path/flow-013/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-1a9d32ba3c97",
+              "file": "10-happy-path/flow-014/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-014/001-register-publisher.bru 10-happy-path/flow-014/002-register-column.bru 10-happy-path/flow-014/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-0ad5b1432534",
+              "file": "10-happy-path/flow-015/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-015/001-register-publisher.bru 10-happy-path/flow-015/002-register-column.bru 10-happy-path/flow-015/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-24691ca224a3",
+              "file": "10-happy-path/flow-016/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-016/001-register-publisher.bru 10-happy-path/flow-016/002-register-column.bru 10-happy-path/flow-016/003-register-chapter.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
-              "file": "10-happy-path/flow-007/003-register-chapter.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru 10-happy-path/flow-007/003-register-chapter.bru --env test --bail)"
+              "file": "10-happy-path/flow-017/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-017/001-register-publisher.bru 10-happy-path/flow-017/002-register-column.bru 10-happy-path/flow-017/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-24691ca224a3",
+              "file": "10-happy-path/flow-018/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-018/001-register-publisher.bru 10-happy-path/flow-018/002-register-column.bru 10-happy-path/flow-018/003-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-editor-performance-8f69828a9eba",
+              "file": "10-happy-path/flow-019/003-register-chapter-01.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-019/001-register-publisher.bru 10-happy-path/flow-019/002-register-column.bru 10-happy-path/flow-019/003-register-chapter-01.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-editor-performance-8f69828a9eba",
+              "file": "10-happy-path/flow-019/004-register-chapter-02.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-019/001-register-publisher.bru 10-happy-path/flow-019/002-register-column.bru 10-happy-path/flow-019/003-register-chapter-01.bru 10-happy-path/flow-019/004-register-chapter-02.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/009-update-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/011-replace-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/013-delete-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/018-verify-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru 10-happy-path/flow-020/018-verify-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/021-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru 10-happy-path/flow-020/018-verify-chapter.bru 10-happy-path/flow-020/019-register-publisher.bru 10-happy-path/flow-020/020-register-column.bru 10-happy-path/flow-020/021-register-chapter.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-e9e119e0688f",
+              "file": "10-happy-path/flow-021/003-register-chapter.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-021/001-register-publisher.bru 10-happy-path/flow-021/002-register-column.bru 10-happy-path/flow-021/003-register-chapter.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -470,13 +750,24 @@
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
-          "self"
+          "self",
+          "curies",
+          "ev:update-chapter",
+          "ev:replace-chapter",
+          "ev:delete-chapter"
         ]
       },
       {
         "routeId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "activatedByStories": [
+          "column-lifecycle",
+          "read.context-publishing-b6a2538a47b4"
+        ],
         "refs": {
           "operation": ".evidence/delivery/release/paths/publishers--publisherId--columns--columnId.json#/get"
         },
@@ -488,54 +779,169 @@
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-register-publisher.bru 00-smoke/flow-001/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "column-lifecycle",
-              "file": "00-smoke/flow-003/009-verify.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru 00-smoke/flow-003/004-chapter-temp.bru 00-smoke/flow-003/005-update-chapter.bru 00-smoke/flow-003/006-replace-chapter.bru 00-smoke/flow-003/007-delete-chapter.bru 00-smoke/flow-003/008-publish.bru 00-smoke/flow-003/009-verify.bru --env test --bail)"
+              "flowId": "editorial-manuscript-delivery",
+              "file": "00-smoke/flow-003/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-register-publisher.bru 00-smoke/flow-003/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "editorial-manuscript-delivery",
-              "file": "00-smoke/flow-004/002-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-register-publisher.bru 00-smoke/flow-004/002-register-column.bru --env test --bail)"
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/005-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/007-chapter-temp-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/015-publish-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru 00-smoke/flow-004/012-replace-chapter.bru 00-smoke/flow-004/013-delete-chapter-discover.bru 00-smoke/flow-004/014-delete-chapter.bru 00-smoke/flow-004/015-publish-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "column-lifecycle",
+              "file": "00-smoke/flow-004/017-verify.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru 00-smoke/flow-004/012-replace-chapter.bru 00-smoke/flow-004/013-delete-chapter-discover.bru 00-smoke/flow-004/014-delete-chapter.bru 00-smoke/flow-004/015-publish-discover.bru 00-smoke/flow-004/016-publish.bru 00-smoke/flow-004/017-verify.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-prepaid",
-              "file": "10-happy-path/flow-001/002-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-register-publisher.bru 10-happy-path/flow-001/002-register-column.bru --env test --bail)"
-            },
-            {
-              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-002/002-register-column.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-register-publisher.bru 10-happy-path/flow-002/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "journey-monthly-royalty",
+              "flowId": "journey-discontinued-refund",
               "file": "10-happy-path/flow-003/002-register-column.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-003/001-register-publisher.bru 10-happy-path/flow-003/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "author-contract-onboarding",
+              "flowId": "journey-monthly-royalty",
               "file": "10-happy-path/flow-004/002-register-column.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-register-publisher.bru 10-happy-path/flow-004/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "editor-goal-and-weekly-review",
+              "flowId": "read.context-publishing-b6a2538a47b4",
               "file": "10-happy-path/flow-005/002-register-column.bru",
               "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru --env test --bail)"
             },
             {
-              "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-006/009-verify.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru --env test --bail)"
+              "flowId": "read.context-publishing-b6a2538a47b4",
+              "file": "10-happy-path/flow-005/012-get-6.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-005/001-register-publisher.bru 10-happy-path/flow-005/002-register-column.bru 10-happy-path/flow-005/003-register-chapter.bru 10-happy-path/flow-005/004-topic-proposal.bru 10-happy-path/flow-005/005-sample-draft.bru 10-happy-path/flow-005/006-sample-approved.bru 10-happy-path/flow-005/007-get-1.bru 10-happy-path/flow-005/008-get-2.bru 10-happy-path/flow-005/009-get-3.bru 10-happy-path/flow-005/010-get-4.bru 10-happy-path/flow-005/011-get-5.bru 10-happy-path/flow-005/012-get-6.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-b6a2538a47b4",
+              "file": "10-happy-path/flow-006/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-register-publisher.bru 10-happy-path/flow-006/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "author-contract-onboarding",
+              "file": "10-happy-path/flow-007/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-4b3b04265360",
+              "file": "10-happy-path/flow-009/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-009/001-register-publisher.bru 10-happy-path/flow-009/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "editor-goal-and-weekly-review",
+              "file": "10-happy-path/flow-010/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-register-publisher.bru 10-happy-path/flow-010/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-prepaid-account-7a9541634335",
+              "file": "10-happy-path/flow-011/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-011/001-register-publisher.bru 10-happy-path/flow-011/002-register-column.bru --env test --bail)"
             },
             {
               "flowId": "journey-subscribe-third-party",
-              "file": "10-happy-path/flow-006/012-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru 10-happy-path/flow-006/012-register-column.bru --env test --bail)"
+              "file": "10-happy-path/flow-012/005-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/007-chapter-temp-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/015-publish-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/017-verify.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru --env test --bail)"
+            },
+            {
+              "flowId": "journey-subscribe-third-party",
+              "file": "10-happy-path/flow-012/020-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru 10-happy-path/flow-012/018-verify-chapter.bru 10-happy-path/flow-012/019-register-publisher.bru 10-happy-path/flow-012/020-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-7a9541634335",
+              "file": "10-happy-path/flow-013/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-013/001-register-publisher.bru 10-happy-path/flow-013/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-content-subscription-1a9d32ba3c97",
+              "file": "10-happy-path/flow-014/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-014/001-register-publisher.bru 10-happy-path/flow-014/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-0ad5b1432534",
+              "file": "10-happy-path/flow-015/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-015/001-register-publisher.bru 10-happy-path/flow-015/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-column-proposal-24691ca224a3",
+              "file": "10-happy-path/flow-016/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-016/001-register-publisher.bru 10-happy-path/flow-016/002-register-column.bru --env test --bail)"
             },
             {
               "flowId": "author-breach-penalty",
-              "file": "10-happy-path/flow-007/002-register-column.bru",
-              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-007/001-register-publisher.bru 10-happy-path/flow-007/002-register-column.bru --env test --bail)"
+              "file": "10-happy-path/flow-017/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-017/001-register-publisher.bru 10-happy-path/flow-017/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-24691ca224a3",
+              "file": "10-happy-path/flow-018/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-018/001-register-publisher.bru 10-happy-path/flow-018/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-editor-performance-8f69828a9eba",
+              "file": "10-happy-path/flow-019/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-019/001-register-publisher.bru 10-happy-path/flow-019/002-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/005-chapter-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/007-chapter-temp-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/015-publish-discover.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/017-verify.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-third-party-payment-193227ea7f82",
+              "file": "10-happy-path/flow-020/020-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-020/001-publisher-discover.bru 10-happy-path/flow-020/002-publisher.bru 10-happy-path/flow-020/003-draft-discover.bru 10-happy-path/flow-020/004-draft.bru 10-happy-path/flow-020/005-chapter-discover.bru 10-happy-path/flow-020/006-chapter.bru 10-happy-path/flow-020/007-chapter-temp-discover.bru 10-happy-path/flow-020/008-chapter-temp.bru 10-happy-path/flow-020/009-update-chapter-discover.bru 10-happy-path/flow-020/010-update-chapter.bru 10-happy-path/flow-020/011-replace-chapter-discover.bru 10-happy-path/flow-020/012-replace-chapter.bru 10-happy-path/flow-020/013-delete-chapter-discover.bru 10-happy-path/flow-020/014-delete-chapter.bru 10-happy-path/flow-020/015-publish-discover.bru 10-happy-path/flow-020/016-publish.bru 10-happy-path/flow-020/017-verify.bru 10-happy-path/flow-020/018-verify-chapter.bru 10-happy-path/flow-020/019-register-publisher.bru 10-happy-path/flow-020/020-register-column.bru --env test --bail)"
+            },
+            {
+              "flowId": "read.context-author-creation-e9e119e0688f",
+              "file": "10-happy-path/flow-021/002-register-column.bru",
+              "command": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-021/001-register-publisher.bru 10-happy-path/flow-021/002-register-column.bru --env test --bail)"
             }
           ],
           "checks": [
@@ -585,9 +991,15 @@
             }
           ]
         },
-        "allowedRoles": [],
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
         "outgoingLinks": [
           "self",
+          "curies",
+          "ev:create-chapter",
+          "ev:update-column",
           "ev:child-chapters"
         ]
       }
@@ -606,8 +1018,14 @@
         "flowIds": [
           "author-proposal-channel",
           "journey-monthly-royalty",
+          "read.context-publishing-b6a2538a47b4",
+          "read.context-column-proposal-b6a2538a47b4",
           "author-contract-onboarding",
-          "author-breach-penalty"
+          "read.context-author-creation-0ad5b1432534",
+          "read.context-column-proposal-24691ca224a3",
+          "author-breach-penalty",
+          "read.context-author-creation-24691ca224a3",
+          "read.context-author-creation-e9e119e0688f"
         ]
       },
       {
@@ -627,8 +1045,14 @@
         "flowIds": [
           "author-proposal-channel",
           "journey-monthly-royalty",
+          "read.context-publishing-b6a2538a47b4",
+          "read.context-column-proposal-b6a2538a47b4",
           "author-contract-onboarding",
-          "author-breach-penalty"
+          "read.context-author-creation-0ad5b1432534",
+          "read.context-column-proposal-24691ca224a3",
+          "author-breach-penalty",
+          "read.context-author-creation-24691ca224a3",
+          "read.context-author-creation-e9e119e0688f"
         ]
       },
       {
@@ -647,8 +1071,14 @@
         "flowIds": [
           "author-proposal-channel",
           "journey-monthly-royalty",
+          "read.context-publishing-b6a2538a47b4",
+          "read.context-column-proposal-b6a2538a47b4",
           "author-contract-onboarding",
-          "author-breach-penalty"
+          "read.context-author-creation-0ad5b1432534",
+          "read.context-column-proposal-24691ca224a3",
+          "author-breach-penalty",
+          "read.context-author-creation-24691ca224a3",
+          "read.context-author-creation-e9e119e0688f"
         ]
       },
       {
@@ -663,7 +1093,9 @@
         "instanceId": "publisher-main",
         "flowIds": [
           "editorial-manuscript-delivery",
-          "editor-goal-and-weekly-review"
+          "read.context-author-creation-4b3b04265360",
+          "editor-goal-and-weekly-review",
+          "read.context-editor-performance-8f69828a9eba"
         ]
       },
       {
@@ -682,7 +1114,9 @@
         "instanceId": "column-cloud-native",
         "flowIds": [
           "editorial-manuscript-delivery",
-          "editor-goal-and-weekly-review"
+          "read.context-author-creation-4b3b04265360",
+          "editor-goal-and-weekly-review",
+          "read.context-editor-performance-8f69828a9eba"
         ]
       },
       {
@@ -700,7 +1134,9 @@
         "instanceId": "chapter-cn-01",
         "flowIds": [
           "editorial-manuscript-delivery",
-          "editor-goal-and-weekly-review"
+          "read.context-author-creation-4b3b04265360",
+          "editor-goal-and-weekly-review",
+          "read.context-editor-performance-8f69828a9eba"
         ]
       },
       {
@@ -718,7 +1154,9 @@
         "instanceId": "chapter-cn-02",
         "flowIds": [
           "editorial-manuscript-delivery",
-          "editor-goal-and-weekly-review"
+          "read.context-author-creation-4b3b04265360",
+          "editor-goal-and-weekly-review",
+          "read.context-editor-performance-8f69828a9eba"
         ]
       },
       {
@@ -734,7 +1172,11 @@
         "flowIds": [
           "journey-subscribe-prepaid",
           "journey-discontinued-refund",
-          "journey-subscribe-third-party"
+          "read.context-prepaid-account-7a9541634335",
+          "journey-subscribe-third-party",
+          "read.context-content-subscription-7a9541634335",
+          "read.context-content-subscription-1a9d32ba3c97",
+          "read.context-third-party-payment-193227ea7f82"
         ]
       },
       {
@@ -754,7 +1196,11 @@
         "flowIds": [
           "journey-subscribe-prepaid",
           "journey-discontinued-refund",
-          "journey-subscribe-third-party"
+          "read.context-prepaid-account-7a9541634335",
+          "journey-subscribe-third-party",
+          "read.context-content-subscription-7a9541634335",
+          "read.context-content-subscription-1a9d32ba3c97",
+          "read.context-third-party-payment-193227ea7f82"
         ]
       },
       {
@@ -773,13 +1219,20 @@
         "flowIds": [
           "journey-subscribe-prepaid",
           "journey-discontinued-refund",
-          "journey-subscribe-third-party"
+          "read.context-prepaid-account-7a9541634335",
+          "journey-subscribe-third-party",
+          "read.context-content-subscription-7a9541634335",
+          "read.context-content-subscription-1a9d32ba3c97",
+          "read.context-third-party-payment-193227ea7f82"
         ]
       }
     ]
   },
   "slices": [
     {
+      "activatedByStories": [
+        "author-breach-penalty"
+      ],
       "sliceKey": "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
       "routeId": "route.branch-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
       "method": "POST",
@@ -787,14 +1240,18 @@
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
       "tier": "happy",
       "dependsOn": [
+        "readRequestManuscriptDelivery",
         "requestRequestManuscriptDelivery",
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e5a152f23427089e66cbf2b5456fb5ddd7e568545d97330c6066637d9eac9fb3",
+      "digest": "sha256:9d57c9bf76b078e36e5e7ecb7e5188e3b33db47bc677da5d01effc09910acaed",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
+      "activatedByStories": [
+        "subscribe-core"
+      ],
       "sliceKey": "confirmConfirmationAccess",
       "routeId": "route.confirm.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
       "method": "POST",
@@ -805,10 +1262,13 @@
         "requestRequestAccess"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fd096bc3319771ac371d83333e073a0427b1b39d19c7129b02b1c454d94e3e43",
+      "digest": "sha256:3b5694943ace70f28e1b5688eaf733620cf0d43f60a0523af499cdae3f37b9a6",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAccess.json"
     },
     {
+      "activatedByStories": [
+        "author-contract-onboarding"
+      ],
       "sliceKey": "confirmConfirmationAdvancePayment",
       "routeId": "route.confirm.052d19e6-cf20-5983-b576-c86b86b5be5d",
       "method": "POST",
@@ -819,10 +1279,13 @@
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:50d0bb081a912a53753968ee3ece8a1aecdd6b375f12c347eaf016538b53c8e8",
+      "digest": "sha256:20106d8694f7d6f5e8d4f5164a6ccdc9331cc983f19ff3bc71c7ce8105e2cdb4",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
+      "activatedByStories": [
+        "author-breach-penalty"
+      ],
       "sliceKey": "confirmConfirmationAuthorBreachPenalty",
       "routeId": "route.confirm.86de5e6b-ae2b-5598-b526-6dd50f93f300",
       "method": "POST",
@@ -833,10 +1296,13 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:33b8743333c37577669d5f4b7aed1679c606dd6ea3ac29956c910596f1bf69ce",
+      "digest": "sha256:138b05834f0cfb89a54d439315ac88f818fe9f4642f4dc9befe4f4d4cb81ff2f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
+      "activatedByStories": [
+        "third-party-pay"
+      ],
       "sliceKey": "confirmConfirmationAuthorization",
       "routeId": "route.confirm.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
       "method": "POST",
@@ -847,10 +1313,13 @@
         "requestRequestAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:30535b281d8452fcc62bd57839850490a43513004cb15fa0063f4dab324975a5",
+      "digest": "sha256:d039b7a485a4872814b10a6018b4a237b02b30335f8735302d5fa61a6b3805db",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorization.json"
     },
     {
+      "activatedByStories": [
+        "reader-discontinued-refund"
+      ],
       "sliceKey": "confirmConfirmationDiscontinuationRefund",
       "routeId": "route.confirm.089cd2f9-809f-595b-854c-105042cec326",
       "method": "POST",
@@ -861,10 +1330,13 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:56de3b442ef96735fa5f96aabf2f505d811ad84d17228a54c11b3233a5ac6093",
+      "digest": "sha256:a6965ffc1e588ce9e011be5b8146ffc13b92efd92bc5efcb689a6660b60d805c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
+      "activatedByStories": [
+        "editor-goal-and-weekly-review"
+      ],
       "sliceKey": "confirmConfirmationEditorialGoal",
       "routeId": "route.confirm.cad591d4-03e1-5807-bd4d-c2e654684b00",
       "method": "POST",
@@ -872,13 +1344,18 @@
       "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
       "tier": "happy",
       "dependsOn": [
+        "readRequestEditorialGoal",
         "requestRequestEditorialGoal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a36715207706f853494e69824c2726a63d835ceafbe1d2b8ac043f8d84050bf4",
+      "digest": "sha256:2b3ca8aa39264fd145a0a1f35b2f8bbda187058f12e1099d994218e05d7557d5",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationEditorialGoal.json"
     },
     {
+      "activatedByStories": [
+        "author-contract-onboarding",
+        "editorial-manuscript-delivery"
+      ],
       "sliceKey": "confirmConfirmationManuscriptDelivery",
       "routeId": "route.confirm.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
       "method": "POST",
@@ -886,13 +1363,17 @@
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
       "tier": "smoke",
       "dependsOn": [
+        "readRequestManuscriptDelivery",
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:cb07dac0a0b6ebed710fa0069ab77a1c23b2851dc2e3e87898968f51638ce46e",
+      "digest": "sha256:8303828a93d9cdc61aaaca44c442181af9dfe61dfacd1d1d9f54539dd9633207",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationManuscriptDelivery.json"
     },
     {
+      "activatedByStories": [
+        "prepaid-deduct"
+      ],
       "sliceKey": "confirmConfirmationPrepaidDeduction",
       "routeId": "route.confirm.61987c58-6813-585f-ab09-e5cff42129f3",
       "method": "POST",
@@ -903,10 +1384,13 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:46851abfe7396542437587b1fb50d342afa8ab1d0933958e996d582490e9967c",
+      "digest": "sha256:29b758f12b59624dd8b9a35699aca032dae6b8fa2fa4bbd047043b84c2fa39a1",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidDeduction.json"
     },
     {
+      "activatedByStories": [
+        "fund-prepaid-account"
+      ],
       "sliceKey": "confirmConfirmationPrepaidFunding",
       "routeId": "route.confirm.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
       "method": "POST",
@@ -914,13 +1398,17 @@
       "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
       "tier": "smoke",
       "dependsOn": [
+        "readRequestPrepaidFunding",
         "requestRequestPrepaidFunding"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:25786716da3c83f21b4ad42b3c7fd56b14586c431c2ee05685bfe5ddc4ebe1dc",
+      "digest": "sha256:73618f0146935aef843082b978c8e8ed8d4ec8156241a1b72ddf05bd27a75f5d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPrepaidFunding.json"
     },
     {
+      "activatedByStories": [
+        "monthly-author-royalty"
+      ],
       "sliceKey": "confirmConfirmationRoyaltySettlement",
       "routeId": "route.confirm.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
       "method": "POST",
@@ -931,10 +1419,13 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:07f9026f468eae98a0c1421c4f246f293f4298bcd775a926b4f6610989440a0f",
+      "digest": "sha256:ee093bdc667c4f8ced5920fe69cfb8dcf7cab6dff50f4eb5c8eff4a330806381",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
+      "activatedByStories": [
+        "subscribe-core"
+      ],
       "sliceKey": "confirmConfirmationSubscriptionPayment",
       "routeId": "route.confirm.7b1dff83-be05-5a2d-a2a7-732b34b52992",
       "method": "POST",
@@ -946,10 +1437,13 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:916db4e43fba38c0b359d2473a5e8c0949fd56b453ee81dd47fd46dbb0aa8537",
+      "digest": "sha256:6ea4658b6ba7f7175f4cc92b8d96b060bb3e0a617eefd1f857531c6cb70301b7",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
+      "activatedByStories": [
+        "third-party-pay"
+      ],
       "sliceKey": "confirmConfirmationTransfer",
       "routeId": "route.confirm.a610bd19-2d1f-5054-8911-8edd4572337f",
       "method": "POST",
@@ -960,10 +1454,13 @@
         "requestRequestTransfer"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bdd790b4cc7e5f9d506e365c6526399aab744e2dba0f674a6a1bc53efe25c463",
+      "digest": "sha256:88f8ea92171e2acfe3c26c7076721ba957bf68d4e24f625414cc51e02a47c15e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationTransfer.json"
     },
     {
+      "activatedByStories": [
+        "editor-goal-and-weekly-review"
+      ],
       "sliceKey": "confirmConfirmationWeeklyReview",
       "routeId": "route.confirm.0c59e394-a1a0-5266-b903-f0798371dfb1",
       "method": "POST",
@@ -972,14 +1469,18 @@
       "tier": "happy",
       "dependsOn": [
         "confirmConfirmationManuscriptDelivery",
+        "readRequestWeeklyReview",
         "requestRequestWeeklyReview"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5ecdc8025301d34eb0d5690d8007f9357f3cf3787cd1cd8f22426d29b9519577",
+      "digest": "sha256:834a3c8acdfabe5a70b6b29b86d82901e599a9f89af9fae40b88325af3bc215d",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationWeeklyReview.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "createPartyPublisher",
       "routeId": "route.create.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
       "method": "POST",
@@ -988,11 +1489,14 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d909dd07dd7bfb8cf45679d8e055a6c1ee8e4a5bc9aa37dfe9aa9829cdb96d69",
+      "digest": "sha256:336a60320b068919cb879b091a49b9be7a37d41b28ffe7a2844eba152b419110",
       "file": ".evidence/acceptance/index/slices/createPartyPublisher.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "createThingChapter",
       "routeId": "route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "method": "POST",
@@ -1000,14 +1504,18 @@
       "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "tier": "smoke",
       "dependsOn": [
-        "createThingColumn"
+        "createThingColumn",
+        "readThingColumn"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6e23f32e0457ff73327b0b06ae77d1af53e0eb679e0632b6f1c2ef392fd07543",
+      "digest": "sha256:af78bf19b3e1417ce1226f9321a764122ab3e8009a8c19394523df0fbfbc028e",
       "file": ".evidence/acceptance/index/slices/createThingChapter.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "createThingColumn",
       "routeId": "route.create.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
       "method": "POST",
@@ -1015,14 +1523,18 @@
       "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "tier": "smoke",
       "dependsOn": [
-        "createPartyPublisher"
+        "createPartyPublisher",
+        "readPartyPublisher"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8303169788bda9bce178218921f6a78ed77d8e864a0f3a08c010a000e88f249f",
+      "digest": "sha256:52a6b97fb25ca38a01b14f867d8b89c298f578c074acdfb03d03c2d5b15a1379",
       "file": ".evidence/acceptance/index/slices/createThingColumn.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "deleteThingChapter",
       "routeId": "route.delete.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "method": "DELETE",
@@ -1031,13 +1543,298 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingChapter",
+        "readThingChapter",
         "replaceThingChapter"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:3e6847444fd8005cd5ebb316c7e12a0e1f1a159a8ac857a9694ac4416925075e",
+      "digest": "sha256:46427a2ff5ccab8d011423bd56fc4cd9328a01fd9aab9e1eded854af0ef2101c",
       "file": ".evidence/acceptance/index/slices/deleteThingChapter.json"
     },
     {
+      "activatedByStories": [
+        "read.context-author-creation-e9e119e0688f"
+      ],
+      "sliceKey": "get-manuscript-delivery-requests-manuscriptdeliveryrequestid-compensations-author-b",
+      "routeId": "route.read-from-8e037162-f67a-523a-bef6-583816db1dea-relation.request.author-breach-penalty-request.manuscript-delivery.43924237-1329-5945-b9ae-d69b9a04be81",
+      "method": "GET",
+      "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/compensations/author-breach-penalty",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestManuscriptDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:396a7feea450497c3d45db72e26ae5bf5a14b0b0ca47d98535b2aa6cbb678dd2",
+      "file": ".evidence/acceptance/index/slices/get-manuscript-delivery-requests-manuscriptdeliveryrequestid-compensations-author-b.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "ledgerRequestEditorialGoal",
+      "routeId": "route.ledger.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "method": "GET",
+      "path": "/editor-performances/{contractId}/editorial-goals",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestEditorialGoal",
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e8cbacea94c43e8d47b08c52d6dacb1a434f463dc2bf3dc1e63522d4d7fb626c",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestEditorialGoal.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "ledgerRequestManuscriptDelivery",
+      "routeId": "route.ledger.8e037162-f67a-523a-bef6-583816db1dea",
+      "method": "GET",
+      "path": "/author-creations/{contractId}/manuscript-deliveries",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestManuscriptDelivery",
+        "signContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:fb1f618ebd2e9d06fd5ab0a32ac7ab750205b992191b828bb0c3062da8dc0966",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestManuscriptDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-7a9541634335"
+      ],
+      "sliceKey": "ledgerRequestPrepaidDeduction",
+      "routeId": "route.ledger.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "method": "GET",
+      "path": "/prepaid-accounts/{contractId}/prepaid-deductions",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:44c8206b4a3857c0c19bd8f72971043560778fc32ad8be2b923eebba9bb33aa8",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestPrepaidDeduction.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-0ad5b1432534"
+      ],
+      "sliceKey": "ledgerRequestRoyaltySettlement",
+      "routeId": "route.ledger.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "method": "GET",
+      "path": "/author-creations/{contractId}/royalty-settlements",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d9605e5b87916591cb6021cbdd617cce0351cbb56c7491805526e26536a75267",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestRoyaltySettlement.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "ledgerRequestWeeklyReview",
+      "routeId": "route.ledger.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "method": "GET",
+      "path": "/editor-performances/{contractId}/weekly-reviews",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestWeeklyReview",
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a9ef2a312117748bffe67a4848455ab264e2636ebeef7535c94ace90d0761341",
+      "file": ".evidence/acceptance/index/slices/ledgerRequestWeeklyReview.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "listContractAuthorCreation",
+      "routeId": "route.list.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "method": "GET",
+      "path": "/author-creations",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f5b44bebac2d74878ebe486e07bc9a84e2b8ffcee8800556500486e0d75cabd2",
+      "file": ".evidence/acceptance/index/slices/listContractAuthorCreation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "listContractEditorPerformance",
+      "routeId": "route.list.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "method": "GET",
+      "path": "/editor-performances",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ae40bb9f43304496a41b472254ab2e91e89cbe24c15ac7fb3aed9636ba52bf8f",
+      "file": ".evidence/acceptance/index/slices/listContractEditorPerformance.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "listContractPaymentMandate",
+      "routeId": "route.list.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "method": "GET",
+      "path": "/payment-mandates",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d208677320478250eaaae25526057725ea5a8b90fde465dce969a29e3ba8940f",
+      "file": ".evidence/acceptance/index/slices/listContractPaymentMandate.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "listContractPrepaidAccount",
+      "routeId": "route.list.6984198f-a156-5ee1-ac26-b777257264b9",
+      "method": "GET",
+      "path": "/prepaid-accounts",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:09742bff241410b3b0c19d8e939fe2f5ef9ef5419f106c9d5ef6905b84be79da",
+      "file": ".evidence/acceptance/index/slices/listContractPrepaidAccount.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "listContractSubscription",
+      "routeId": "route.list.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "method": "GET",
+      "path": "/subscriptions",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:5a64c5effbe94e0b8497049aabe7913add112c28511943de7bf0865a8f5528b7",
+      "file": ".evidence/acceptance/index/slices/listContractSubscription.json"
+    },
+    {
+      "activatedByStories": [
+        "read.column-reviews"
+      ],
+      "sliceKey": "listEvidenceEditorialApproval",
+      "routeId": "route.list.7a179103-bcba-540b-ac33-c98d53973c2b",
+      "method": "GET",
+      "path": "/editorial-approvals",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4f8d100e2da5412f2d803187af3e926f7232b7d17aee1c1efe1f44644c890f3f",
+      "file": ".evidence/acceptance/index/slices/listEvidenceEditorialApproval.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "listPartyPublisher",
+      "routeId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "method": "GET",
+      "path": "/publishers",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0ec1e9477899300c438ce338f294f27bc70e669c57950e00786e0eb97142c37d",
+      "file": ".evidence/acceptance/index/slices/listPartyPublisher.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-column-proposal-b6a2538a47b4"
+      ],
+      "sliceKey": "listProposalSampleManuscript",
+      "routeId": "route.list.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "method": "GET",
+      "path": "/topic-proposals/{proposalId}/sample-manuscripts",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTopicProposal",
+        "proposeProposalSampleManuscript"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a1bef990d3ef05c98917ff0643deff183488e1f7469f41ec1ca77632be6253e3",
+      "file": ".evidence/acceptance/index/slices/listProposalSampleManuscript.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-column-proposal-b6a2538a47b4"
+      ],
+      "sliceKey": "listRfpTopicProposal",
+      "routeId": "route.list.5f5bb769-3754-5080-938a-96f71b415ada",
+      "method": "GET",
+      "path": "/topic-proposals",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTopicProposal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7d4ceb6715815d3799b3ca0fb782199fd5ca6bb78f1090dfa7992235071968ff",
+      "file": ".evidence/acceptance/index/slices/listRfpTopicProposal.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "listThingChapter",
+      "routeId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:015b5b656ae890c7809ada5983f08bdc2a2a83605e37ff5ba72c505e9f732ca3",
+      "file": ".evidence/acceptance/index/slices/listThingChapter.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "listThingColumn",
+      "routeId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "happy",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:f84faa9352ae5092493d1852090cb910ebee292ada2070f92a64a872a4911ae1",
+      "file": ".evidence/acceptance/index/slices/listThingColumn.json"
+    },
+    {
+      "activatedByStories": [
+        "author-proposal-channel"
+      ],
       "sliceKey": "openRfpTopicProposal",
       "routeId": "route.open.5f5bb769-3754-5080-938a-96f71b415ada",
       "method": "POST",
@@ -1046,10 +1843,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e868e47832c347f3f69b8d0a61b4d96a0cf9fddd4b7399ff1d95e34d64addd34",
+      "digest": "sha256:75816e8f0e0d14951e5261e65f191a7bcb7f37bba2711ce9a7b19e11e5ad4d52",
       "file": ".evidence/acceptance/index/slices/openRfpTopicProposal.json"
     },
     {
+      "activatedByStories": [
+        "author-proposal-channel"
+      ],
       "sliceKey": "proposeProposalSampleManuscript",
       "routeId": "route.propose.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
       "method": "POST",
@@ -1060,11 +1860,1014 @@
         "openRfpTopicProposal"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bb8f4d28a26c5aa8d6109335ac6c9cb96224ade9c2f772f92fd200dfe42979fc",
+      "digest": "sha256:565433b6e1d5dbdf44ee014106098f17f8df1252fd5ba70a66289b8767dd03fe",
       "file": ".evidence/acceptance/index/slices/proposeProposalSampleManuscript.json"
     },
     {
+      "activatedByStories": [
+        "read.context-author-creation-24691ca224a3"
+      ],
+      "sliceKey": "read-from-contract.author-creationRequestAdvancePayment",
+      "routeId": "route.read-from-9caeefc3-5421-5800-936a-9f5a1b8db802.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "method": "GET",
+      "path": "/author-creations/{contractId}/advance-payment",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestAdvancePayment",
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1a00dba774e61676693f8a130c925f83471e48cac7d80d60a02b59edaf80a8e5",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.author-creationRequestAdvancePayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "read-from-contract.payment-mandateRequestAuthorization",
+      "routeId": "route.read-from-33aba223-16cb-5551-95e3-9a7657fe9036.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "method": "GET",
+      "path": "/payment-mandates/{contractId}/authorization",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c24ea528e41ed50a5386dfa5e72390be8c24d51e22a6f5d356ec9f373ecce9f4",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.payment-mandateRequestAuthorization.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "read-from-contract.payment-mandateRequestTransfer",
+      "routeId": "route.read-from-33aba223-16cb-5551-95e3-9a7657fe9036.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "method": "GET",
+      "path": "/payment-mandates/{contractId}/transfer",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:25a1b75e0b099ddd759bdeeff8bc4acf2b659039e47d4f767373e4568db55d94",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.payment-mandateRequestTransfer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "read-from-contract.prepaid-accountRequestPrepaidFunding",
+      "routeId": "route.read-from-6984198f-a156-5ee1-ac26-b777257264b9.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "method": "GET",
+      "path": "/prepaid-accounts/{contractId}/prepaid-funding",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestPrepaidFunding",
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:3a73df2af48c8f5ad565238a479465371c2e5b06078865d309c0ebc657d6b218",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.prepaid-accountRequestPrepaidFunding.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "read-from-contract.subscriptionRequestAccess",
+      "routeId": "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/access",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:33afdbec8482a6dfb3b6edb66d052274c6a6525ec1589c91ecd074fc8fa0e42c",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.subscriptionRequestAccess.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-1a9d32ba3c97"
+      ],
+      "sliceKey": "read-from-contract.subscriptionRequestDiscontinuationRefund",
+      "routeId": "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/discontinuation-refund",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1073d2bdefadde554890c3988c0a1a6a299f70ff307bc1fe9640d20e5effbaea",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.subscriptionRequestDiscontinuationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "read-from-contract.subscriptionRequestSubscriptionPayment",
+      "routeId": "route.read-from-84ada3a1-7c62-58ac-b6a7-ac699c065298.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/subscription-payment",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1eee3c93ecc5eb79b2313ffebca5d0893d0bcac7627e5372c54616d2053bd027",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.subscriptionRequestSubscriptionPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-column-proposal-24691ca224a3"
+      ],
+      "sliceKey": "read-from-proposal.sample-manuscriptContractAuthorCreation",
+      "routeId": "route.read-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "method": "GET",
+      "path": "/sample-manuscripts/{sampleManuscriptId}/author-creations",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalSampleManuscript",
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9573a761d9f3a48e43d583fa353dcc47b3f0cffc368fe6518fa04074627d840a",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.sample-manuscriptContractAuthorCreation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "read-from-request.accessConfirmationAccess",
+      "routeId": "route.read-from-925f4273-ef12-5261-ae8c-54d5c612ce49.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/access/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:cae731d9fd9c71a234d5e5e8e94c95ec5a3a853238d08ae4a77ee50af9ed6406",
+      "file": ".evidence/acceptance/index/slices/read-from-request.accessConfirmationAccess.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-24691ca224a3"
+      ],
+      "sliceKey": "read-from-request.advance-paymentConfirmationAdvancePayment",
+      "routeId": "route.read-from-2fcaefe7-857a-5c2c-8cc4-a01a83b65119.052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "method": "GET",
+      "path": "/author-creations/{contractId}/advance-payment/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationAdvancePayment",
+        "sign-from-proposal.sample-manuscriptContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a1aa6b6d5768ad639b63a8c8807c55b78a87dd80fa7e5a53dc6f0b9241b45873",
+      "file": ".evidence/acceptance/index/slices/read-from-request.advance-paymentConfirmationAdvancePayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-e9e119e0688f"
+      ],
+      "sliceKey": "read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty",
+      "routeId": "route.read-from-43924237-1329-5945-b9ae-d69b9a04be81.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "method": "GET",
+      "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty",
+        "confirmConfirmationAuthorBreachPenalty"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f9005b2192c8a716343f79f49ae5259c1f94e05b71c9f4c4ed612dfcefd690c3",
+      "file": ".evidence/acceptance/index/slices/read-from-request.author-breach-penaltyConfirmationAuthorBreachPenalty.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "read-from-request.authorizationConfirmationAuthorization",
+      "routeId": "route.read-from-e7363222-73e0-58e5-9a8b-cb67942e1925.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "method": "GET",
+      "path": "/payment-mandates/{contractId}/authorization/confirmation",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f0eb1c9b77722fa68220c5b06652019faa9129676fccf8de55988a4e694c3bb5",
+      "file": ".evidence/acceptance/index/slices/read-from-request.authorizationConfirmationAuthorization.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-1a9d32ba3c97"
+      ],
+      "sliceKey": "read-from-request.discontinuation-refundConfirmationDiscontinuationRefund",
+      "routeId": "route.read-from-fb07aa2d-a591-5520-b192-6e3d8ecc04ef.089cd2f9-809f-595b-854c-105042cec326",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/discontinuation-refund/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c6ae52c8ac2ea5aed452a8b51a3df497740cc76f7fbb81160b2a9c1940d52b4e",
+      "file": ".evidence/acceptance/index/slices/read-from-request.discontinuation-refundConfirmationDiscontinuationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "read-from-request.editorial-goalConfirmationEditorialGoal",
+      "routeId": "route.read-from-f7a25ae1-f192-5c1d-8968-8a2cde8b8131.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "method": "GET",
+      "path": "/editorial-goal-requests/{editorialGoalRequestId}/confirmation",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationEditorialGoal",
+        "requestRequestEditorialGoal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:91ffc5113baae91060f292408b6111263a3fcccbc1d2960351a1d0a569f67124",
+      "file": ".evidence/acceptance/index/slices/read-from-request.editorial-goalConfirmationEditorialGoal.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "read-from-request.manuscript-deliveryConfirmationManuscriptDelivery",
+      "routeId": "route.read-from-8e037162-f67a-523a-bef6-583816db1dea.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "method": "GET",
+      "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationManuscriptDelivery",
+        "requestRequestManuscriptDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6617ac9faeb31ac271e97675001778341b8e82c16f17d403b37807719f01e4a5",
+      "file": ".evidence/acceptance/index/slices/read-from-request.manuscript-deliveryConfirmationManuscriptDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-7a9541634335"
+      ],
+      "sliceKey": "read-from-request.prepaid-deductionConfirmationPrepaidDeduction",
+      "routeId": "route.read-from-28c0dc90-fa64-5e31-9a08-c8f5fe106bb6.61987c58-6813-585f-ab09-e5cff42129f3",
+      "method": "GET",
+      "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}/confirmation",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestPrepaidDeduction"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0875035eb7ea5fcd591258950255e69fd01a9c69a8edc953ed9d56a63bfb1a6e",
+      "file": ".evidence/acceptance/index/slices/read-from-request.prepaid-deductionConfirmationPrepaidDeduction.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "read-from-request.prepaid-fundingConfirmationPrepaidFunding",
+      "routeId": "route.read-from-f02c5b12-b7f2-5803-b37d-199765e738eb.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "method": "GET",
+      "path": "/prepaid-accounts/{contractId}/prepaid-funding/confirmation",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPrepaidFunding",
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:65fa73e0a17070be0f6346ab98cec161a5b1367c12b2540bf1f0728b6cc21d5c",
+      "file": ".evidence/acceptance/index/slices/read-from-request.prepaid-fundingConfirmationPrepaidFunding.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-0ad5b1432534"
+      ],
+      "sliceKey": "read-from-request.royalty-settlementConfirmationRoyaltySettlement",
+      "routeId": "route.read-from-a83ba6bc-3131-57dd-af71-9413845ad3dd.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "method": "GET",
+      "path": "/royalty-settlement-requests/{royaltySettlementRequestId}/confirmation",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestRoyaltySettlement"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:08274f306e58f39e87f89f1931ec7d983911a31765807716f31b1d03d468f825",
+      "file": ".evidence/acceptance/index/slices/read-from-request.royalty-settlementConfirmationRoyaltySettlement.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "read-from-request.subscription-paymentConfirmationSubscriptionPayment",
+      "routeId": "route.read-from-1066129f-0bbb-5624-90ce-244ad5841aa3.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}/subscription-payment/confirmation",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:550429b4f81135e1971f02aab548a7310d3d6bbbe16199537a865c0085668758",
+      "file": ".evidence/acceptance/index/slices/read-from-request.subscription-paymentConfirmationSubscriptionPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "read-from-request.transferConfirmationTransfer",
+      "routeId": "route.read-from-d2fdd125-dc52-5365-ac87-3d09eee11e88.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "method": "GET",
+      "path": "/payment-mandates/{contractId}/transfer/confirmation",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d3d776c1354dcd4153902ff1bec1b75333df33f25ebc7b0c2ca1576d277dd413",
+      "file": ".evidence/acceptance/index/slices/read-from-request.transferConfirmationTransfer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "read-from-request.weekly-reviewConfirmationWeeklyReview",
+      "routeId": "route.read-from-55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "method": "GET",
+      "path": "/weekly-review-requests/{weeklyReviewRequestId}/confirmation",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationWeeklyReview",
+        "requestRequestWeeklyReview"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a03dd98daef85298d4a3571de137931da4435f60a89492ca69d554514f70af01",
+      "file": ".evidence/acceptance/index/slices/read-from-request.weekly-reviewConfirmationWeeklyReview.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "readConfirmationAccess",
+      "routeId": "route.read.afbb9745-6e02-5c5f-aeee-9dde7d8063e9",
+      "method": "GET",
+      "path": "/access-confirmations/{accessConfirmationId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationAccess"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b1d800b7e7ad8710abe99e0c1f9bfc7ab9ba56f8d38942e5da2af943783fa2eb",
+      "file": ".evidence/acceptance/index/slices/readConfirmationAccess.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-24691ca224a3"
+      ],
+      "sliceKey": "readConfirmationAdvancePayment",
+      "routeId": "route.read.052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "method": "GET",
+      "path": "/advance-payment-confirmations/{advancePaymentConfirmationId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationAdvancePayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:33643050fc33702a718bd6968bbd3561134cd1fcf88a08f4ea109c483f854621",
+      "file": ".evidence/acceptance/index/slices/readConfirmationAdvancePayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-e9e119e0688f"
+      ],
+      "sliceKey": "readConfirmationAuthorBreachPenalty",
+      "routeId": "route.read.86de5e6b-ae2b-5598-b526-6dd50f93f300",
+      "method": "GET",
+      "path": "/author-breach-penalty-confirmations/{authorBreachPenaltyConfirmationId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationAuthorBreachPenalty"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:eabbb89a0b70083db47f0f278f0adce29efb9199130e9f4c945ac1f616518588",
+      "file": ".evidence/acceptance/index/slices/readConfirmationAuthorBreachPenalty.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "readConfirmationAuthorization",
+      "routeId": "route.read.3cb14aa1-30f3-58e5-b20e-6fccf7481e36",
+      "method": "GET",
+      "path": "/authorization-confirmations/{authorizationConfirmationId}",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationAuthorization"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6adf8ff7db6781c3bc12d6bbf1ce2238aecce2b77def6f33379c5ce466b42500",
+      "file": ".evidence/acceptance/index/slices/readConfirmationAuthorization.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-1a9d32ba3c97"
+      ],
+      "sliceKey": "readConfirmationDiscontinuationRefund",
+      "routeId": "route.read.089cd2f9-809f-595b-854c-105042cec326",
+      "method": "GET",
+      "path": "/discontinuation-refund-confirmations/{discontinuationRefundConfirmationId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationDiscontinuationRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e7264949e70ff7e1b31f4e09fe40b0e3a73d2e82b2e7ce96140edb7af089d8c5",
+      "file": ".evidence/acceptance/index/slices/readConfirmationDiscontinuationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "readConfirmationEditorialGoal",
+      "routeId": "route.read.cad591d4-03e1-5807-bd4d-c2e654684b00",
+      "method": "GET",
+      "path": "/editorial-goal-confirmations/{editorialGoalConfirmationId}",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationEditorialGoal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:64b0abb4a5d682eb0ec7c90259380eea6d73eec201ac6f0d50c6409bf85de4a7",
+      "file": ".evidence/acceptance/index/slices/readConfirmationEditorialGoal.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "readConfirmationManuscriptDelivery",
+      "routeId": "route.read.fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "method": "GET",
+      "path": "/manuscript-delivery-confirmations/{manuscriptDeliveryConfirmationId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationManuscriptDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:dfad18588aef8a73aa4b787f6fdf53bf15af4b17203c3802945a53da9f588bfd",
+      "file": ".evidence/acceptance/index/slices/readConfirmationManuscriptDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-7a9541634335"
+      ],
+      "sliceKey": "readConfirmationPrepaidDeduction",
+      "routeId": "route.read.61987c58-6813-585f-ab09-e5cff42129f3",
+      "method": "GET",
+      "path": "/prepaid-deduction-confirmations/{prepaidDeductionConfirmationId}",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPrepaidDeduction"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6635d68b6d31c5faa69e9efe81e206d658fbb635f3bf3f970e0febd6502fbc19",
+      "file": ".evidence/acceptance/index/slices/readConfirmationPrepaidDeduction.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "readConfirmationPrepaidFunding",
+      "routeId": "route.read.35686bd3-15ff-5312-8cb3-83f3bfb9918e",
+      "method": "GET",
+      "path": "/prepaid-funding-confirmations/{prepaidFundingConfirmationId}",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPrepaidFunding"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:424453028cac227f1b7fa1ab6e47def5ba9142d6969d46e9c655c3364bd00682",
+      "file": ".evidence/acceptance/index/slices/readConfirmationPrepaidFunding.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-0ad5b1432534"
+      ],
+      "sliceKey": "readConfirmationRoyaltySettlement",
+      "routeId": "route.read.f0f7c376-88f8-5a70-9fd4-0ec1dad624ea",
+      "method": "GET",
+      "path": "/royalty-settlement-confirmations/{royaltySettlementConfirmationId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRoyaltySettlement"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:63ccee26ab9e3e89faf0a305fe2807b03db1a53e6b2cb870999e7bb49e078bf5",
+      "file": ".evidence/acceptance/index/slices/readConfirmationRoyaltySettlement.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "readConfirmationSubscriptionPayment",
+      "routeId": "route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992",
+      "method": "GET",
+      "path": "/subscription-payment-confirmations/{subscriptionPaymentConfirmationId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationSubscriptionPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:16d3d0e41399c82aac823205c577f3fef678fe1019e38065fdb215ee77e86c50",
+      "file": ".evidence/acceptance/index/slices/readConfirmationSubscriptionPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "readConfirmationTransfer",
+      "routeId": "route.read.a610bd19-2d1f-5054-8911-8edd4572337f",
+      "method": "GET",
+      "path": "/transfer-confirmations/{transferConfirmationId}",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationTransfer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:42d061c9d1d550cbdfb23e368b8a1e1bf3dcbab9be89d6e0d9f540511b7faf29",
+      "file": ".evidence/acceptance/index/slices/readConfirmationTransfer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "readConfirmationWeeklyReview",
+      "routeId": "route.read.0c59e394-a1a0-5266-b903-f0798371dfb1",
+      "method": "GET",
+      "path": "/weekly-review-confirmations/{weeklyReviewConfirmationId}",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationWeeklyReview"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:f174a558bab3c4831fac9966f30a8d0cbdafa2ca41dbc303115f35c8cdd07f81",
+      "file": ".evidence/acceptance/index/slices/readConfirmationWeeklyReview.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "readContractAuthorCreation",
+      "routeId": "route.read.9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "method": "GET",
+      "path": "/author-creations/{contractId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractAuthorCreation"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:e9aa255eb6c872972d6deaa7e2ed2e090551d5e1cf32833c9c8ce4886219b763",
+      "file": ".evidence/acceptance/index/slices/readContractAuthorCreation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "readContractEditorPerformance",
+      "routeId": "route.read.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
+      "method": "GET",
+      "path": "/editor-performances/{contractId}",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationEditorialGoal",
+        "confirmConfirmationManuscriptDelivery",
+        "signContractEditorPerformance"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:5bb1dac14865d96b7e93d0e42dd6844669b0517a2d107b56f808a180c3f21de2",
+      "file": ".evidence/acceptance/index/slices/readContractEditorPerformance.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "readContractPaymentMandate",
+      "routeId": "route.read.33aba223-16cb-5551-95e3-9a7657fe9036",
+      "method": "GET",
+      "path": "/payment-mandates/{contractId}",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractPaymentMandate"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:108e59b8245e21aa7a79bfe96e9cb6cf7f4aaeafaa422d9c2e7d1ae2f42bd08a",
+      "file": ".evidence/acceptance/index/slices/readContractPaymentMandate.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "readContractPrepaidAccount",
+      "routeId": "route.read.6984198f-a156-5ee1-ac26-b777257264b9",
+      "method": "GET",
+      "path": "/prepaid-accounts/{contractId}",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractPrepaidAccount"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:455889b1d03990b5128188e9394db05e15b64b84b106384efa07c98915f19431",
+      "file": ".evidence/acceptance/index/slices/readContractPrepaidAccount.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "readContractSubscription",
+      "routeId": "route.read.84ada3a1-7c62-58ac-b6a7-ac699c065298",
+      "method": "GET",
+      "path": "/subscriptions/{contractId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractSubscription"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4d3a95b9c10717f2fefc68c2dffc8c615d3365395a3fbb1876802e70c505f58d",
+      "file": ".evidence/acceptance/index/slices/readContractSubscription.json"
+    },
+    {
+      "activatedByStories": [
+        "read.column-reviews"
+      ],
+      "sliceKey": "readEvidenceEditorialApproval",
+      "routeId": "route.read.7a179103-bcba-540b-ac33-c98d53973c2b",
+      "method": "GET",
+      "path": "/editorial-approvals/{editorialApprovalId}",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "listEvidenceEditorialApproval"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4419517adfd84083ba0ef33780f312acd42e2e6c34323dcbd01c2f60923a2d52",
+      "file": ".evidence/acceptance/index/slices/readEvidenceEditorialApproval.json"
+    },
+    {
+      "activatedByStories": [
+        "column-lifecycle",
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "readPartyPublisher",
+      "routeId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+      "method": "GET",
+      "path": "/publishers/{publisherId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8df83e5544fcf75d85d5aaa0c113aede5d8f7ba521c713fa9fd91ab519755f51",
+      "file": ".evidence/acceptance/index/slices/readPartyPublisher.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-column-proposal-b6a2538a47b4"
+      ],
+      "sliceKey": "readProposalSampleManuscript",
+      "routeId": "route.read.8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "method": "GET",
+      "path": "/sample-manuscripts/{sampleManuscriptId}",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalSampleManuscript"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:3a3940c6d1a364e371ced5b9248f729e5b122401d0ab8a030cd18b1944cf232b",
+      "file": ".evidence/acceptance/index/slices/readProposalSampleManuscript.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "readRequestAccess",
+      "routeId": "route.read.925f4273-ef12-5261-ae8c-54d5c612ce49",
+      "method": "GET",
+      "path": "/access-requests/{accessRequestId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestAccess"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:d200af0402a4ae02dc03c9786503e7cb2b6e952c49a6fc8172344eac31ce875a",
+      "file": ".evidence/acceptance/index/slices/readRequestAccess.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-24691ca224a3"
+      ],
+      "sliceKey": "readRequestAdvancePayment",
+      "routeId": "route.read.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "method": "GET",
+      "path": "/advance-payment-requests/{advancePaymentRequestId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestAdvancePayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a23b2d50070ba8af17f10f0ff2f36f2ae09a2fe8f85e9369c79cc76434ebd8cf",
+      "file": ".evidence/acceptance/index/slices/readRequestAdvancePayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-e9e119e0688f"
+      ],
+      "sliceKey": "readRequestAuthorBreachPenalty",
+      "routeId": "route.read.43924237-1329-5945-b9ae-d69b9a04be81",
+      "method": "GET",
+      "path": "/author-breach-penalty-requests/{authorBreachPenaltyRequestId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b343aa17351759370553cbf3e9013fd374ad7423d2d7f214703f4085a33feacb",
+      "file": ".evidence/acceptance/index/slices/readRequestAuthorBreachPenalty.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "readRequestAuthorization",
+      "routeId": "route.read.e7363222-73e0-58e5-9a8b-cb67942e1925",
+      "method": "GET",
+      "path": "/authorization-requests/{authorizationRequestId}",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestAuthorization"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1494b83a4f2b4031a7daa1cc6f24cede40aac515238eba124c186e1a0a7b27d0",
+      "file": ".evidence/acceptance/index/slices/readRequestAuthorization.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-1a9d32ba3c97"
+      ],
+      "sliceKey": "readRequestDiscontinuationRefund",
+      "routeId": "route.read.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
+      "method": "GET",
+      "path": "/discontinuation-refund-requests/{discontinuationRefundRequestId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationDiscontinuationRefund",
+        "requestRequestDiscontinuationRefund"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a43bf98861f2fc315ad4c02319acce56de589aa4342705c933e75099daadd67e",
+      "file": ".evidence/acceptance/index/slices/readRequestDiscontinuationRefund.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "readRequestEditorialGoal",
+      "routeId": "route.read.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
+      "method": "GET",
+      "path": "/editorial-goal-requests/{editorialGoalRequestId}",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestEditorialGoal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1f28fe17fc149281c17aac0968e4402051fdd90e26aa0d97c8c5577433c34923",
+      "file": ".evidence/acceptance/index/slices/readRequestEditorialGoal.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-4b3b04265360"
+      ],
+      "sliceKey": "readRequestManuscriptDelivery",
+      "routeId": "route.read.8e037162-f67a-523a-bef6-583816db1dea",
+      "method": "GET",
+      "path": "/manuscript-delivery-requests/{manuscriptDeliveryRequestId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestManuscriptDelivery"
+      ],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:763b9809fe87c59123d3fcb70f5772d410542e22b522257e8f2cdaacf4f02af6",
+      "file": ".evidence/acceptance/index/slices/readRequestManuscriptDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-7a9541634335"
+      ],
+      "sliceKey": "readRequestPrepaidDeduction",
+      "routeId": "route.read.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
+      "method": "GET",
+      "path": "/prepaid-deduction-requests/{prepaidDeductionRequestId}",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPrepaidDeduction",
+        "requestRequestPrepaidDeduction"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:66ed13b02410724699be6cfca948e7aac114b4b0f510341db16d81898a90ef8d",
+      "file": ".evidence/acceptance/index/slices/readRequestPrepaidDeduction.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-prepaid-account-8c94e6206e4b"
+      ],
+      "sliceKey": "readRequestPrepaidFunding",
+      "routeId": "route.read.f02c5b12-b7f2-5803-b37d-199765e738eb",
+      "method": "GET",
+      "path": "/prepaid-funding-requests/{prepaidFundingRequestId}",
+      "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestPrepaidFunding"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ac093274c60dcdd56d18442941d3a5fc36276b491cde78b39607fdb3f2e7ec35",
+      "file": ".evidence/acceptance/index/slices/readRequestPrepaidFunding.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-author-creation-0ad5b1432534"
+      ],
+      "sliceKey": "readRequestRoyaltySettlement",
+      "routeId": "route.read.a83ba6bc-3131-57dd-af71-9413845ad3dd",
+      "method": "GET",
+      "path": "/royalty-settlement-requests/{royaltySettlementRequestId}",
+      "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationRoyaltySettlement",
+        "requestRequestRoyaltySettlement"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:9df8f77b474a8680ef998dac647a0edc298696dd2706f00d32c03367dca08c33",
+      "file": ".evidence/acceptance/index/slices/readRequestRoyaltySettlement.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-content-subscription-7a9541634335"
+      ],
+      "sliceKey": "readRequestSubscriptionPayment",
+      "routeId": "route.read.1066129f-0bbb-5624-90ce-244ad5841aa3",
+      "method": "GET",
+      "path": "/subscription-payment-requests/{subscriptionPaymentRequestId}",
+      "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPrepaidDeduction",
+        "confirmConfirmationSubscriptionPayment",
+        "requestRequestSubscriptionPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:abb00c4bb207f31ed3a487c83c6aa14298fb3d1770ccb6683635ebdad3da2a58",
+      "file": ".evidence/acceptance/index/slices/readRequestSubscriptionPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-third-party-payment-193227ea7f82"
+      ],
+      "sliceKey": "readRequestTransfer",
+      "routeId": "route.read.d2fdd125-dc52-5365-ac87-3d09eee11e88",
+      "method": "GET",
+      "path": "/transfer-requests/{transferRequestId}",
+      "contextRef": "85fe38d7-592d-58c1-b742-015d970fd273",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestTransfer"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:4c0f61b004ca6762f28e3e4cf9cdede3b511a0bac19a0c4e7fd0b0caf5543be8",
+      "file": ".evidence/acceptance/index/slices/readRequestTransfer.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-editor-performance-8f69828a9eba"
+      ],
+      "sliceKey": "readRequestWeeklyReview",
+      "routeId": "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "method": "GET",
+      "path": "/weekly-review-requests/{weeklyReviewRequestId}",
+      "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationManuscriptDelivery",
+        "requestRequestWeeklyReview"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b6274ea259bf8892d4a9a09905252eb1c20c8e57019f3d593f435779ff14bb36",
+      "file": ".evidence/acceptance/index/slices/readRequestWeeklyReview.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-column-proposal-b6a2538a47b4"
+      ],
+      "sliceKey": "readRfpTopicProposal",
+      "routeId": "route.read.5f5bb769-3754-5080-938a-96f71b415ada",
+      "method": "GET",
+      "path": "/topic-proposals/{proposalId}",
+      "contextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpTopicProposal"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6544197deb54627e342148a5e06886169a9e46322728691dc8856ab3facf73e1",
+      "file": ".evidence/acceptance/index/slices/readRfpTopicProposal.json"
+    },
+    {
+      "activatedByStories": [
+        "column-lifecycle",
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "readThingChapter",
+      "routeId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:e69b901032389553de9c2046e1e961438c5fbec83c4a8b57ac3563eba2f3b34f",
+      "file": ".evidence/acceptance/index/slices/readThingChapter.json"
+    },
+    {
+      "activatedByStories": [
+        "column-lifecycle",
+        "read.context-publishing-b6a2538a47b4"
+      ],
+      "sliceKey": "readThingColumn",
+      "routeId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+      "method": "GET",
+      "path": "/publishers/{publisherId}/columns/{columnId}",
+      "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
+      "tier": "smoke",
+      "dependsOn": [],
+      "dependsOnDomainSeeds": true,
+      "digest": "sha256:9bd0bd980eb17a79aa53ab0ed01a64deaa09d3124c19dfb567593e13ca2a3079",
+      "file": ".evidence/acceptance/index/slices/readThingColumn.json"
+    },
+    {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "replaceThingChapter",
       "routeId": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "method": "PUT",
@@ -1073,13 +2876,17 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingChapter",
+        "readThingChapter",
         "updateThingChapter"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7620f2ec7acfff8c3b7f3762fcfce35acb9e6d17a28ead92d3b42158029d24d0",
+      "digest": "sha256:062a83b442b280e986d27b8e60a6753ab5463710b3b26f1c06e9300699ff63b5",
       "file": ".evidence/acceptance/index/slices/replaceThingChapter.json"
     },
     {
+      "activatedByStories": [
+        "subscribe-core"
+      ],
       "sliceKey": "requestRequestAccess",
       "routeId": "route.request.925f4273-ef12-5261-ae8c-54d5c612ce49",
       "method": "POST",
@@ -1090,10 +2897,13 @@
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dfa82249367434187811e9041c3a57667fd1d19a3bb5faf15efc0e5da932f065",
+      "digest": "sha256:ea577f0812f7dc2102d388b2785c8a7d7a83d7700bd439ff248f9e00ad7713e4",
       "file": ".evidence/acceptance/index/slices/requestRequestAccess.json"
     },
     {
+      "activatedByStories": [
+        "author-contract-onboarding"
+      ],
       "sliceKey": "requestRequestAdvancePayment",
       "routeId": "route.request.2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
       "method": "POST",
@@ -1101,13 +2911,17 @@
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
       "tier": "happy",
       "dependsOn": [
+        "readContractAuthorCreation",
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:24af40330b6a326a055a26685333edf203bff6ade1f5086a29dbf8b91a4e2687",
+      "digest": "sha256:a47cd4bb0717be0678afff7b67309190758c73788ffe0e2e2ad6482279d27628",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
+      "activatedByStories": [
+        "third-party-pay"
+      ],
       "sliceKey": "requestRequestAuthorization",
       "routeId": "route.request.e7363222-73e0-58e5-9a8b-cb67942e1925",
       "method": "POST",
@@ -1118,10 +2932,13 @@
         "signContractPaymentMandate"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dd7c1fa7368d95480a84716858d2f76cf10b40b11700d523132ab069c4596675",
+      "digest": "sha256:2774189432cca7adf02a51c1feb59f71f5d9b22d4c4dd9507ef05f5e95306e96",
       "file": ".evidence/acceptance/index/slices/requestRequestAuthorization.json"
     },
     {
+      "activatedByStories": [
+        "reader-discontinued-refund"
+      ],
       "sliceKey": "requestRequestDiscontinuationRefund",
       "routeId": "route.request.fb07aa2d-a591-5520-b192-6e3d8ecc04ef",
       "method": "POST",
@@ -1134,10 +2951,13 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2883d7eb1f3928d833dfb06d27b8efa820c6b1b348335077450cb429ae679b86",
+      "digest": "sha256:d2ef0ee5951e4855e1f062dc1e9e225a1a92b940cfd24d145be52cdb81834dba",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
+      "activatedByStories": [
+        "editor-goal-and-weekly-review"
+      ],
       "sliceKey": "requestRequestEditorialGoal",
       "routeId": "route.request.f7a25ae1-f192-5c1d-8968-8a2cde8b8131",
       "method": "POST",
@@ -1148,10 +2968,14 @@
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:3b7affb1c9e06e4ad3cdba537fb96d67d5404d8cee4c24f49b6922875c2a287e",
+      "digest": "sha256:6f0c3f95c09a21a56815ac44fe5b5d886341afb6d91c3fd0eda2ba203ad109dd",
       "file": ".evidence/acceptance/index/slices/requestRequestEditorialGoal.json"
     },
     {
+      "activatedByStories": [
+        "author-contract-onboarding",
+        "editorial-manuscript-delivery"
+      ],
       "sliceKey": "requestRequestManuscriptDelivery",
       "routeId": "route.request.8e037162-f67a-523a-bef6-583816db1dea",
       "method": "POST",
@@ -1159,13 +2983,17 @@
       "contextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
       "tier": "smoke",
       "dependsOn": [
+        "readContractAuthorCreation",
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:309a3835e4c649d145b8d7ff8f5dee81f798719b29dca92b06e0391e83c741ef",
+      "digest": "sha256:49fec4cdd418d159664e16a7527fed8ba19bbc7e33ffc8eae197812cfd419608",
       "file": ".evidence/acceptance/index/slices/requestRequestManuscriptDelivery.json"
     },
     {
+      "activatedByStories": [
+        "prepaid-deduct"
+      ],
       "sliceKey": "requestRequestPrepaidDeduction",
       "routeId": "route.request.28c0dc90-fa64-5e31-9a08-c8f5fe106bb6",
       "method": "POST",
@@ -1178,10 +3006,13 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:90be9d06c417882f1c544c0b3cb031ae2070553bcfe20af63f420803a06e22b4",
+      "digest": "sha256:bcd5ca6fc5ed3ce8d8dea8af640171bf20a27865cc95430edf542c11dcd8b2c0",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
+      "activatedByStories": [
+        "fund-prepaid-account"
+      ],
       "sliceKey": "requestRequestPrepaidFunding",
       "routeId": "route.request.f02c5b12-b7f2-5803-b37d-199765e738eb",
       "method": "POST",
@@ -1189,13 +3020,17 @@
       "contextRef": "17f25936-e4d9-527e-8b5f-5f053debe73c",
       "tier": "smoke",
       "dependsOn": [
+        "readContractPrepaidAccount",
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d8ff4fde153f2a25971316f1f8bd13886688af3df2ff07e1043016294cccf0f5",
+      "digest": "sha256:b61f539f0a227ba6aeb73b07885014c07b15bd3430ab063c1bee00b6b757b6f5",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidFunding.json"
     },
     {
+      "activatedByStories": [
+        "monthly-author-royalty"
+      ],
       "sliceKey": "requestRequestRoyaltySettlement",
       "routeId": "route.request.a83ba6bc-3131-57dd-af71-9413845ad3dd",
       "method": "POST",
@@ -1205,13 +3040,17 @@
       "dependsOn": [
         "confirmConfirmationAdvancePayment",
         "confirmConfirmationSubscriptionPayment",
+        "readContractAuthorCreation",
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b24ecbf160cf005105478f6c57d33d4f28c497a2054d3599931ebed319dd5fe0",
+      "digest": "sha256:a2b0ab75a4ce94141385a080b579d61bf24bb645084f9b1aad562806f47b260f",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
+      "activatedByStories": [
+        "subscribe-core"
+      ],
       "sliceKey": "requestRequestSubscriptionPayment",
       "routeId": "route.request.1066129f-0bbb-5624-90ce-244ad5841aa3",
       "method": "POST",
@@ -1222,10 +3061,13 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:36050e9fa9f3c22dfd23b61df1ddc71be0b7f1bf2d0aa7207c3e62520aec6023",
+      "digest": "sha256:728969735209a15909109401e5e5f8e1852fd773364bdd27cb2fda96703f0123",
       "file": ".evidence/acceptance/index/slices/requestRequestSubscriptionPayment.json"
     },
     {
+      "activatedByStories": [
+        "third-party-pay"
+      ],
       "sliceKey": "requestRequestTransfer",
       "routeId": "route.request.d2fdd125-dc52-5365-ac87-3d09eee11e88",
       "method": "POST",
@@ -1236,10 +3078,13 @@
         "confirmConfirmationAuthorization"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:30b7d5b5214935e4190a84e472529208c1e142de95065c7706ddbab91f2101d4",
+      "digest": "sha256:aba8db9924dc501199ffb86a302facb5d1c5d5fa7a69ecb9483dee2fba565544",
       "file": ".evidence/acceptance/index/slices/requestRequestTransfer.json"
     },
     {
+      "activatedByStories": [
+        "editor-goal-and-weekly-review"
+      ],
       "sliceKey": "requestRequestWeeklyReview",
       "routeId": "route.request.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
       "method": "POST",
@@ -1249,13 +3094,17 @@
       "dependsOn": [
         "confirmConfirmationEditorialGoal",
         "confirmConfirmationManuscriptDelivery",
+        "readContractEditorPerformance",
         "signContractEditorPerformance"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b87758ac4b949dbce9aa4d10756f9595fa54c4d07ca8f55aa8b5405b14df64fd",
+      "digest": "sha256:152420ba80457d4690f09de4cede17c74c7620d163201d83f27b12dc993e8ea6",
       "file": ".evidence/acceptance/index/slices/requestRequestWeeklyReview.json"
     },
     {
+      "activatedByStories": [
+        "author-contract-onboarding"
+      ],
       "sliceKey": "sign-from-proposal.sample-manuscriptContractAuthorCreation",
       "routeId": "route.sign-from-8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a.9caeefc3-5421-5800-936a-9f5a1b8db802",
       "method": "POST",
@@ -1266,10 +3115,13 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:bed755df41efaab31995b3cf50e83110421dc5a662e6a614e51dd72a204a8b22",
+      "digest": "sha256:bb09caa237b53577e8ede01e7ee2d2fd91d368aec93ccd9ef559ce1d41420765",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
+      "activatedByStories": [
+        "editorial-manuscript-delivery"
+      ],
       "sliceKey": "signContractAuthorCreation",
       "routeId": "route.sign.9caeefc3-5421-5800-936a-9f5a1b8db802",
       "method": "POST",
@@ -1278,10 +3130,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:495a4a8cc7b1bdb1dfb700a8cd8be265e3c00ea6ffbfd094b8128bca16c2a923",
+      "digest": "sha256:cb1d5e50ba13f78f55078cb81d5e2367f36dfeff2ef66dd12345c4208286967a",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
+      "activatedByStories": [
+        "editor-goal-and-weekly-review"
+      ],
       "sliceKey": "signContractEditorPerformance",
       "routeId": "route.sign.dd9aada8-e838-53cb-9a7a-186a53d34c8f",
       "method": "POST",
@@ -1290,10 +3145,13 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9a91ef7d4f5c7ebb42b086b7c4cca6b25b177d44ec4c4e14d3f5516620a33c01",
+      "digest": "sha256:e232a38c3ea6592844bccb7ee1965c5feb118c28d62229a6bf5922cdcf0b0cfe",
       "file": ".evidence/acceptance/index/slices/signContractEditorPerformance.json"
     },
     {
+      "activatedByStories": [
+        "third-party-pay"
+      ],
       "sliceKey": "signContractPaymentMandate",
       "routeId": "route.sign.33aba223-16cb-5551-95e3-9a7657fe9036",
       "method": "POST",
@@ -1304,10 +3162,13 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:58be2256d79232283f724992599aae65c45bb3620d78e6d541663c32d96529f5",
+      "digest": "sha256:44a4add21e7aae24581a11e61b2002465eb5f6e91c79e7d17b50f4571a3fe6eb",
       "file": ".evidence/acceptance/index/slices/signContractPaymentMandate.json"
     },
     {
+      "activatedByStories": [
+        "fund-prepaid-account"
+      ],
       "sliceKey": "signContractPrepaidAccount",
       "routeId": "route.sign.6984198f-a156-5ee1-ac26-b777257264b9",
       "method": "POST",
@@ -1316,10 +3177,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7660b2512482dd9e30ffefbc486f621a98d6a8d83c1f75eaba8e879aa299bd23",
+      "digest": "sha256:e4cb788ab9146b8cb66ac770fac973b3ea16daf81a37bce836120d83c9fc8eb7",
       "file": ".evidence/acceptance/index/slices/signContractPrepaidAccount.json"
     },
     {
+      "activatedByStories": [
+        "subscribe-core"
+      ],
       "sliceKey": "signContractSubscription",
       "routeId": "route.sign.84ada3a1-7c62-58ac-b6a7-ac699c065298",
       "method": "POST",
@@ -1330,11 +3194,14 @@
         "updateThingColumn"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:aedfa60dcb106e501f7678b9625859c4903464f5f19d5a370c4e65f027f71320",
+      "digest": "sha256:4e0aee190dc7d5976cdfd61c33941e8545b53a39c7c0954aba0e4d85fe5e0e0b",
       "file": ".evidence/acceptance/index/slices/signContractSubscription.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "updateThingChapter",
       "routeId": "route.update.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
       "method": "PATCH",
@@ -1342,14 +3209,18 @@
       "contextRef": "6e1f3e1e-7d22-5574-8628-0357373a9129",
       "tier": "smoke",
       "dependsOn": [
-        "createThingChapter"
+        "createThingChapter",
+        "readThingChapter"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9a06556d83dd766efb3dd18ec09926a88b43308d4f9d3cfaed784e41e5d3cfe3",
+      "digest": "sha256:1aba9ce93090ef376a0ef1ebdbf757d77918ca7299835f64c4f272b9f7825515",
       "file": ".evidence/acceptance/index/slices/updateThingChapter.json"
     },
     {
       "scope": "domain",
+      "activatedByStories": [
+        "column-lifecycle"
+      ],
       "sliceKey": "updateThingColumn",
       "routeId": "route.update.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
       "method": "PATCH",
@@ -1358,10 +3229,11 @@
       "tier": "smoke",
       "dependsOn": [
         "createThingColumn",
-        "deleteThingChapter"
+        "deleteThingChapter",
+        "readThingColumn"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c4a1e8f5953c8a3f691a05e3557bdd670e37e0a07aeb8eb0dee9d92acb0ce751",
+      "digest": "sha256:ca57a70540fd6cef9ed4abde717133d583128f966b9b015ea03bd5448365964a",
       "file": ".evidence/acceptance/index/slices/updateThingColumn.json"
     }
   ],

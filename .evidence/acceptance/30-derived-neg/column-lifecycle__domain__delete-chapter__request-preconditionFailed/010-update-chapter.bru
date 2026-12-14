@@ -1,0 +1,49 @@
+meta {
+  name: column-lifecycle#update-chapter
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_122_9}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+body:json {
+  {
+    "summary": "已复核提纲"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body?.chapter_code: eq "SD-01"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_122_9", "address_122_9_1", "ev:update-chapter", null, {"chapterId":"capture_122_6_1","columnId":"capture_122_4_1","publisherId":"capture_122_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_122_10", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_122_6"), true);
+  evidenceChecks.value("$[\"summary\"]", () => res.body?.summary, () => "已复核提纲", false);
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

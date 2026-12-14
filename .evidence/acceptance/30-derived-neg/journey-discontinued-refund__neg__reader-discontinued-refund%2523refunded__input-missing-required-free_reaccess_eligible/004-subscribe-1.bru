@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
-  x-evidence-asof: {{asOf_20}}
+  x-evidence-asof: {{asOf_21}}
 }
 
 body:json {
@@ -24,11 +24,11 @@ body:json {
 }
 
 vars:post-response {
-  capture_182_4_1: res.body?.id
-  address_182_4: req.getUrl()
-  address_182_4_1: res.headers.location
-  address_182_4_2: res.body?._links?.["ev:request-discontinuation-refund"]
-  identity_182_4: res.body?.id
+  capture_197_4_1: res.body?.id
+  address_197_4: req.getUrl()
+  address_197_4_1: res.headers.location
+  address_197_4_2: res.body?._links?.["ev:request-discontinuation-refund"]
+  identity_197_4: res.body?.id
 }
 
 assert {

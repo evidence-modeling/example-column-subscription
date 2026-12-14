@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-column-proposal-b6a2538a47b4",
+  "title": "查阅作者提交选题并审稿 · 专栏立项磋商",
+  "origin": "ai_derived",
+  "primaryContextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "prerequisites": [
+    {
+      "storyId": "author-proposal-channel"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-proposal-channel#sample-draft"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-proposal-channel#sample-draft"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "author-proposal-channel#topic-proposal"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "author-proposal-channel#topic-proposal"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-proposal-channel#sample-draft"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "8bbf686c-30b4-5af4-af87-0ca1e7aa8c1a",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-proposal-channel#sample-draft"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-proposal-channel#topic-proposal"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "5f5bb769-3754-5080-938a-96f71b415ada",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-proposal-channel#topic-proposal"
+    }
+  ]
+}

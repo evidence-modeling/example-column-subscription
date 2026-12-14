@@ -1,0 +1,39 @@
+meta {
+  name: editorial-manuscript-delivery#deliver-ch1-req#discover
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  address_263_6: req.getUrl()
+  address_263_6_1: res.body?._links?.["ev:request-manuscript-delivery"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_263_5", "address_263_5_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:child-manuscript-deliveries","ev:child-royalty-settlements","ev:subject","ev:request-manuscript-delivery"],"forbidden":["ev:request-advance-payment","ev:request-royalty-settlement"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

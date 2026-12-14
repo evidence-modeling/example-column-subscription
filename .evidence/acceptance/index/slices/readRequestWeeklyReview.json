@@ -1,0 +1,144 @@
+{
+  "activatedByStories": [
+    "read.context-editor-performance-8f69828a9eba"
+  ],
+  "sliceKey": "readRequestWeeklyReview",
+  "tier": "happy",
+  "dependsOn": [
+    "confirmConfirmationManuscriptDelivery",
+    "requestRequestWeeklyReview"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "editor-goal-and-weekly-review",
+    "flowFolder": "10-happy-path/flow-010",
+    "stepSeq": 26,
+    "stepRef": "editor-goal-and-weekly-review#weekly-review-confirm#discover",
+    "bruFile": "10-happy-path/flow-010/026-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+      "operation": ".evidence/delivery/release/paths/weekly-review-requests--weeklyReviewRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/request_weekly-review.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.weekly-review-deadline",
+        "file": ".evidence/model/rules/rule--request-weekly-review-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
+    "entityRef": "55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+    "contextRef": "799af8f0-2c69-5c10-b020-30b53e223c0c",
+    "purpose": "read",
+    "allowedRoles": [
+      "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "60b7d85d-04da-500d-81c7-b9f0056cb5aa",
+      "91489615-bde4-5900-a033-1d89eca8a587"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:confirm-weekly-review",
+      "ev:confirmations",
+      "ev:result"
+    ],
+    "targetSlices": [
+      "confirmConfirmationWeeklyReview",
+      "read-from-request.weekly-reviewConfirmationWeeklyReview",
+      "readConfirmationWeeklyReview",
+      "readContractEditorPerformance"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-010",
+    "prefixFiles": [
+      "10-happy-path/flow-010/001-register-publisher.bru",
+      "10-happy-path/flow-010/002-register-column.bru",
+      "10-happy-path/flow-010/003-register-chapter-01.bru",
+      "10-happy-path/flow-010/004-register-chapter-02.bru",
+      "10-happy-path/flow-010/005-sign-author.bru",
+      "10-happy-path/flow-010/006-discover.bru",
+      "10-happy-path/flow-010/007-deliver-ch1-req.bru",
+      "10-happy-path/flow-010/008-discover.bru",
+      "10-happy-path/flow-010/009-deliver-ch1.bru",
+      "10-happy-path/flow-010/010-deliver-ch1-req.bru",
+      "10-happy-path/flow-010/011-discover.bru",
+      "10-happy-path/flow-010/012-deliver-ch2-req.bru",
+      "10-happy-path/flow-010/013-discover.bru",
+      "10-happy-path/flow-010/014-deliver-ch2.bru",
+      "10-happy-path/flow-010/015-deliver-ch2-req.bru",
+      "10-happy-path/flow-010/016-agree-performance.bru",
+      "10-happy-path/flow-010/017-goal-1.bru",
+      "10-happy-path/flow-010/018-discover.bru",
+      "10-happy-path/flow-010/019-goal-1-rejected.bru",
+      "10-happy-path/flow-010/020-goal-2.bru",
+      "10-happy-path/flow-010/021-discover.bru",
+      "10-happy-path/flow-010/022-goal-2-approved.bru",
+      "10-happy-path/flow-010/023-goal-2.bru",
+      "10-happy-path/flow-010/024-discover.bru",
+      "10-happy-path/flow-010/025-weekly-review-req.bru",
+      "10-happy-path/flow-010/026-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-010/001-register-publisher.bru 10-happy-path/flow-010/002-register-column.bru 10-happy-path/flow-010/003-register-chapter-01.bru 10-happy-path/flow-010/004-register-chapter-02.bru 10-happy-path/flow-010/005-sign-author.bru 10-happy-path/flow-010/006-discover.bru 10-happy-path/flow-010/007-deliver-ch1-req.bru 10-happy-path/flow-010/008-discover.bru 10-happy-path/flow-010/009-deliver-ch1.bru 10-happy-path/flow-010/010-deliver-ch1-req.bru 10-happy-path/flow-010/011-discover.bru 10-happy-path/flow-010/012-deliver-ch2-req.bru 10-happy-path/flow-010/013-discover.bru 10-happy-path/flow-010/014-deliver-ch2.bru 10-happy-path/flow-010/015-deliver-ch2-req.bru 10-happy-path/flow-010/016-agree-performance.bru 10-happy-path/flow-010/017-goal-1.bru 10-happy-path/flow-010/018-discover.bru 10-happy-path/flow-010/019-goal-1-rejected.bru 10-happy-path/flow-010/020-goal-2.bru 10-happy-path/flow-010/021-discover.bru 10-happy-path/flow-010/022-goal-2-approved.bru 10-happy-path/flow-010/023-goal-2.bru 10-happy-path/flow-010/024-discover.bru 10-happy-path/flow-010/025-weekly-review-req.bru 10-happy-path/flow-010/026-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "editor-goal-and-weekly-review__http__weekly-review-req__route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5__auth-unauthenticated",
+        "folder": "30-derived-neg/editor-goal-and-weekly-review__http__weekly-review-req__route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5",
+        "sourceFlowId": "editor-goal-and-weekly-review",
+        "sourceStepRef": "editor-goal-and-weekly-review#weekly-review-req",
+        "stepCount": 26,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/editor-goal-and-weekly-review__http__weekly-review-req__route.read.55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5__auth-unauthenticated --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

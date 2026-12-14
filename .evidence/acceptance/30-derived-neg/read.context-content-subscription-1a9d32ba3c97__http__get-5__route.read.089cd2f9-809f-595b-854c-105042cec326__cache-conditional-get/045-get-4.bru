@@ -1,0 +1,30 @@
+meta {
+  name: read.context-content-subscription-1a9d32ba3c97#get-4
+  type: http
+  seq: 45
+}
+
+get {
+  url: {{host}}/subscriptions/{{capture_282_4_1}}/discontinuation-refund/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_adbdea26d2dd3acf}}
+  x-evidence-asof: {{asOf_32}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

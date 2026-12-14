@@ -1,0 +1,41 @@
+meta {
+  name: column-lifecycle__domain__draft__request-preconditionFailed#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/publishers/{{capture_44_2_1}}/columns
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: "stale"
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_11}}
+}
+
+body:json {
+  {
+    "planned_chapters": 30,
+    "status": "draft",
+    "title": "系统设计内功"
+  }
+}
+
+assert {
+  res.status: eq 412
+  res.body?.code: eq "request.preconditionFailed"
+  res.body?.status: eq 412
+}
+
+tests {
+  evidenceChecks.response(412);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

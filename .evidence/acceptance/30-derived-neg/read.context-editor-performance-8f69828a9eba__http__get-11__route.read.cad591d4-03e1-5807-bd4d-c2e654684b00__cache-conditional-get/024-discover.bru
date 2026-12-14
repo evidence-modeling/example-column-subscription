@@ -1,0 +1,39 @@
+meta {
+  name: editor-goal-and-weekly-review#weekly-review-req#discover
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_44}}
+}
+
+vars:post-response {
+  address_289_24: req.getUrl()
+  address_289_24_1: res.body?._links?.["ev:request-weekly-review"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_289_16", "address_289_16_2", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","collection","ev:child-editorial-goals","ev:child-weekly-reviews","ev:request-weekly-review"],"forbidden":["ev:request-editorial-goal"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

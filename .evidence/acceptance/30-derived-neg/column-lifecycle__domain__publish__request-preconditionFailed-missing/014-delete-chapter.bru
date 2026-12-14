@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#delete-chapter
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_133_13}}
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_133_13", "address_133_13_1", "ev:delete-chapter", null, {"chapterId":"capture_133_8_1","columnId":"capture_133_4_1","publisherId":"capture_133_2_1"});
+}
+
+script:post-response {
+  bru.setVar("etag_133_14", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(204, {"strongVersion":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

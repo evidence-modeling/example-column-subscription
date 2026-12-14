@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#publish-discover
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}/publishers/{{capture_293_2_1}}/columns/{{capture_293_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+vars:post-response {
+  address_293_15: req.getUrl()
+  address_293_15_1: res.body?._links?.["ev:update-column"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_293_15", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:update-column"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

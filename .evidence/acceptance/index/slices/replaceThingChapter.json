@@ -1,18 +1,22 @@
 {
   "scope": "domain",
+  "activatedByStories": [
+    "column-lifecycle"
+  ],
   "sliceKey": "replaceThingChapter",
   "tier": "smoke",
   "dependsOn": [
     "createThingChapter",
+    "readThingChapter",
     "updateThingChapter"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "column-lifecycle",
-    "flowFolder": "00-smoke/flow-003",
-    "stepSeq": 6,
+    "flowFolder": "00-smoke/flow-004",
+    "stepSeq": 12,
     "stepRef": "column-lifecycle#replace-chapter",
-    "bruFile": "00-smoke/flow-003/006-replace-chapter.bru",
+    "bruFile": "00-smoke/flow-004/012-replace-chapter.bru",
     "expectedStatus": 200,
     "asyncPoll": null
   },
@@ -79,26 +83,43 @@
     "lineageRefs": [],
     "causalPredecessors": [],
     "capabilities": [],
-    "readAllowedRoles": []
+    "readAllowedRoles": [
+      "1bf0e138-6298-5481-a350-8c56514e66da",
+      "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+    ]
   },
   "navigation": {
     "outgoingLinks": [
-      "self"
+      "self",
+      "curies",
+      "ev:update-chapter",
+      "ev:replace-chapter",
+      "ev:delete-chapter"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "deleteThingChapter",
+      "readThingChapter",
+      "updateThingChapter"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-003",
+    "flowFolder": "00-smoke/flow-004",
     "prefixFiles": [
-      "00-smoke/flow-003/001-publisher.bru",
-      "00-smoke/flow-003/002-draft.bru",
-      "00-smoke/flow-003/003-chapter.bru",
-      "00-smoke/flow-003/004-chapter-temp.bru",
-      "00-smoke/flow-003/005-update-chapter.bru",
-      "00-smoke/flow-003/006-replace-chapter.bru"
+      "00-smoke/flow-004/001-publisher-discover.bru",
+      "00-smoke/flow-004/002-publisher.bru",
+      "00-smoke/flow-004/003-draft-discover.bru",
+      "00-smoke/flow-004/004-draft.bru",
+      "00-smoke/flow-004/005-chapter-discover.bru",
+      "00-smoke/flow-004/006-chapter.bru",
+      "00-smoke/flow-004/007-chapter-temp-discover.bru",
+      "00-smoke/flow-004/008-chapter-temp.bru",
+      "00-smoke/flow-004/009-update-chapter-discover.bru",
+      "00-smoke/flow-004/010-update-chapter.bru",
+      "00-smoke/flow-004/011-replace-chapter-discover.bru",
+      "00-smoke/flow-004/012-replace-chapter.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-003/001-publisher.bru 00-smoke/flow-003/002-draft.bru 00-smoke/flow-003/003-chapter.bru 00-smoke/flow-003/004-chapter-temp.bru 00-smoke/flow-003/005-update-chapter.bru 00-smoke/flow-003/006-replace-chapter.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-004/001-publisher-discover.bru 00-smoke/flow-004/002-publisher.bru 00-smoke/flow-004/003-draft-discover.bru 00-smoke/flow-004/004-draft.bru 00-smoke/flow-004/005-chapter-discover.bru 00-smoke/flow-004/006-chapter.bru 00-smoke/flow-004/007-chapter-temp-discover.bru 00-smoke/flow-004/008-chapter-temp.bru 00-smoke/flow-004/009-update-chapter-discover.bru 00-smoke/flow-004/010-update-chapter.bru 00-smoke/flow-004/011-replace-chapter-discover.bru 00-smoke/flow-004/012-replace-chapter.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "column-lifecycle__domain__replace-chapter__request-preconditionFailed",
@@ -108,7 +129,7 @@
         "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
+        "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__request-preconditionFailed --env test --bail)"
       },
       {
@@ -119,19 +140,8 @@
         "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
+        "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__request-preconditionFailed-missing --env test --bail)"
-      },
-      {
-        "id": "column-lifecycle__domain__replace-chapter__auth-forbidden-role",
-        "folder": "30-derived-neg/column-lifecycle__domain__replace-chapter__auth-forbidden-role",
-        "origin": "derived",
-        "rule": "auth.forbidden_role",
-        "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "sourceFlowId": "column-lifecycle",
-        "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__auth-forbidden-role --env test --bail)"
       },
       {
         "id": "column-lifecycle__http__replace-chapter__route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
@@ -141,19 +151,8 @@
         "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
+        "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__http__replace-chapter__route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated --env test --bail)"
-      },
-      {
-        "id": "column-lifecycle__domain__replace-chapter__auth-foreign-instance",
-        "folder": "30-derived-neg/column-lifecycle__domain__replace-chapter__auth-foreign-instance",
-        "origin": "derived",
-        "rule": "auth.foreign_instance",
-        "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
-        "sourceFlowId": "column-lifecycle",
-        "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__auth-foreign-instance --env test --bail)"
       },
       {
         "id": "column-lifecycle__domain__replace-chapter__input-forbidden-field",
@@ -163,8 +162,30 @@
         "key": "chapter_code",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 6,
+        "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__input-forbidden-field --env test --bail)"
+      },
+      {
+        "id": "column-lifecycle__domain__replace-chapter__auth-forbidden-role",
+        "folder": "30-derived-neg/column-lifecycle__domain__replace-chapter__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "column-lifecycle",
+        "sourceStepRef": "column-lifecycle#replace-chapter",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "column-lifecycle__domain__replace-chapter__auth-foreign-instance",
+        "folder": "30-derived-neg/column-lifecycle__domain__replace-chapter__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sourceFlowId": "column-lifecycle",
+        "sourceStepRef": "column-lifecycle#replace-chapter",
+        "stepCount": 12,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__auth-foreign-instance --env test --bail)"
       },
       {
         "id": "column-lifecycle__domain__replace-chapter__domain-before-write",
@@ -174,7 +195,7 @@
         "key": "rule.chapter-editable",
         "sourceFlowId": "column-lifecycle",
         "sourceStepRef": "column-lifecycle#replace-chapter",
-        "stepCount": 9,
+        "stepCount": 17,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/column-lifecycle__domain__replace-chapter__domain-before-write --env test --bail)"
       }
     ],

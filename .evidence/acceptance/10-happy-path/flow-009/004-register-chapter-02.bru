@@ -1,0 +1,37 @@
+meta {
+  name: editorial-manuscript-delivery#register-chapter-02
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+vars:post-response {
+  capture_13_4_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.chapter_code: eq "CN-02"
+  res.body?.id: eq "chapter-cn-02"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 2 讲：服务网格演进", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

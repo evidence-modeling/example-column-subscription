@@ -1,0 +1,37 @@
+{
+  "type": "read_story",
+  "id": "read.column-reviews",
+  "title": "查阅专栏立项评审记录",
+  "origin": "authored",
+  "primaryContextRef": "462734fd-3884-57f5-a11e-33d3faef5911",
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+      "readKind": "top_level_collection"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "02bc0b92-4ba9-5fb9-91ed-0e11a40f9688",
+      "targetEntityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+      "readKind": "canonical_detail"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "db6fc3af-2923-59dd-8d9a-4f2f62b0586e",
+      "targetEntityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
+      "readKind": "canonical_detail"
+    }
+  ]
+}

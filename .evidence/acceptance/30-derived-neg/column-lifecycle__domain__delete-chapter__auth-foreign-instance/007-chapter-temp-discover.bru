@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#chapter-temp-discover
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{host}}/publishers/{{capture_131_2_1}}/columns/{{capture_131_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_13}}
+}
+
+vars:post-response {
+  address_131_7: req.getUrl()
+  address_131_7_1: res.body?._links?.["ev:create-chapter"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_131_7", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:create-chapter"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

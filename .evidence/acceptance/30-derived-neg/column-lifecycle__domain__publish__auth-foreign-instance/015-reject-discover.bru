@@ -1,0 +1,34 @@
+meta {
+  name: column-lifecycle__domain__publish__auth-foreign-instance#reject-discover
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{host}}/publishers/{{capture_141_2_1}}/columns/{{capture_141_4_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_foreign_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_17}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_141_15", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies"],"forbidden":["ev:update-column"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

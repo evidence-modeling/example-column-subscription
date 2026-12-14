@@ -1,0 +1,34 @@
+meta {
+  name: read.context-editor-performance-8f69828a9eba__http__get-9__route.read-from-55c6a003-2eeb-5e1d-a309-b36ff3ec5cb5.0c59e394-a1a0-5266-b903-f0798371dfb1__cache-conditional-get#check#initial
+  type: http
+  seq: 37
+}
+
+get {
+  url: {{host}}/weekly-review-requests/{{capture_288_25_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_08fd50b1e03f8227}}
+  x-evidence-asof: {{asOf_45}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

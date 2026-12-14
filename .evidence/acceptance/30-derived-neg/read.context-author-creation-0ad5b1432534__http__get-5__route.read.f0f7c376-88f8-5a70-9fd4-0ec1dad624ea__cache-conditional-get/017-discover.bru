@@ -1,0 +1,40 @@
+meta {
+  name: sub1/@payment-proof-slot/prepaid-deduct#deducted-1#discover
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_f53bcce398ccabb0}}
+  x-evidence-asof: {{asOf_22}}
+}
+
+vars:post-response {
+  address_284_17: req.getUrl()
+  address_284_17_1: res.body?._links?.["ev:confirm-prepaid-deduction"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_284_16", "address_284_16_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self","curies","ev:contract","ev:confirm-prepaid-deduction"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

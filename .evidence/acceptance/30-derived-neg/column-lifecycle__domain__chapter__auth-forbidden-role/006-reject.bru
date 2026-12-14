@@ -1,0 +1,41 @@
+meta {
+  name: column-lifecycle__domain__chapter__auth-forbidden-role#reject
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{host}}/publishers/{{capture_87_2_1}}/columns/{{capture_87_4_1}}/chapters
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-Match: {{etag_87_5}}
+  Authorization: Bearer {{auth_primary_d89cb0f1af7bcd52}}
+  x-evidence-asof: {{asOf_12}}
+}
+
+body:json {
+  {
+    "chapter_code": "SD-01",
+    "summary": "初稿提纲",
+    "title": "第 1 讲：业务建模起点"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+  res.body?.status: eq 403
+}
+
+tests {
+  evidenceChecks.response(403);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

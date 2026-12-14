@@ -1,0 +1,31 @@
+meta {
+  name: read.context-content-subscription-7a9541634335__http__get-13__route.read.7b1dff83-be05-5a2d-a2a7-732b34b52992__cache-conditional-get#check
+  type: http
+  seq: 36
+}
+
+get {
+  url: {{host}}/subscription-payment-confirmations/{{capture_280_18_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
+  x-evidence-asof: {{asOf_24}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

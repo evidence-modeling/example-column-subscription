@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "third-party-pay"
+  ],
   "sliceKey": "confirmConfirmationTransfer",
   "tier": "happy",
   "dependsOn": [
@@ -7,10 +10,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "journey-subscribe-third-party",
-    "flowFolder": "10-happy-path/flow-006",
-    "stepSeq": 24,
+    "flowFolder": "10-happy-path/flow-012",
+    "stepSeq": 32,
     "stepRef": "subscribe-core/@payment-proof-slot/third-party-pay#transfer",
-    "bruFile": "10-happy-path/flow-006/024-transfer.bru",
+    "bruFile": "10-happy-path/flow-012/032-transfer.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -113,38 +116,50 @@
       "ev:contract",
       "ev:request"
     ],
-    "targetSlices": []
+    "targetSlices": [
+      "readConfirmationTransfer",
+      "readContractPaymentMandate",
+      "readRequestTransfer"
+    ]
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-006",
+    "flowFolder": "10-happy-path/flow-012",
     "prefixFiles": [
-      "10-happy-path/flow-006/001-publisher.bru",
-      "10-happy-path/flow-006/002-draft.bru",
-      "10-happy-path/flow-006/003-chapter.bru",
-      "10-happy-path/flow-006/004-chapter-temp.bru",
-      "10-happy-path/flow-006/005-update-chapter.bru",
-      "10-happy-path/flow-006/006-replace-chapter.bru",
-      "10-happy-path/flow-006/007-delete-chapter.bru",
-      "10-happy-path/flow-006/008-publish.bru",
-      "10-happy-path/flow-006/009-verify.bru",
-      "10-happy-path/flow-006/010-verify-chapter.bru",
-      "10-happy-path/flow-006/011-register-publisher.bru",
-      "10-happy-path/flow-006/012-register-column.bru",
-      "10-happy-path/flow-006/013-register-chapter.bru",
-      "10-happy-path/flow-006/014-subscribe-1.bru",
-      "10-happy-path/flow-006/015-discover.bru",
-      "10-happy-path/flow-006/016-bill-1.bru",
-      "10-happy-path/flow-006/017-mandate.bru",
-      "10-happy-path/flow-006/018-discover.bru",
-      "10-happy-path/flow-006/019-authorize-debit.bru",
-      "10-happy-path/flow-006/020-discover.bru",
-      "10-happy-path/flow-006/021-authorize.bru",
-      "10-happy-path/flow-006/022-instruct.bru",
-      "10-happy-path/flow-006/023-discover.bru",
-      "10-happy-path/flow-006/024-transfer.bru"
+      "10-happy-path/flow-012/001-publisher-discover.bru",
+      "10-happy-path/flow-012/002-publisher.bru",
+      "10-happy-path/flow-012/003-draft-discover.bru",
+      "10-happy-path/flow-012/004-draft.bru",
+      "10-happy-path/flow-012/005-chapter-discover.bru",
+      "10-happy-path/flow-012/006-chapter.bru",
+      "10-happy-path/flow-012/007-chapter-temp-discover.bru",
+      "10-happy-path/flow-012/008-chapter-temp.bru",
+      "10-happy-path/flow-012/009-update-chapter-discover.bru",
+      "10-happy-path/flow-012/010-update-chapter.bru",
+      "10-happy-path/flow-012/011-replace-chapter-discover.bru",
+      "10-happy-path/flow-012/012-replace-chapter.bru",
+      "10-happy-path/flow-012/013-delete-chapter-discover.bru",
+      "10-happy-path/flow-012/014-delete-chapter.bru",
+      "10-happy-path/flow-012/015-publish-discover.bru",
+      "10-happy-path/flow-012/016-publish.bru",
+      "10-happy-path/flow-012/017-verify.bru",
+      "10-happy-path/flow-012/018-verify-chapter.bru",
+      "10-happy-path/flow-012/019-register-publisher.bru",
+      "10-happy-path/flow-012/020-register-column.bru",
+      "10-happy-path/flow-012/021-register-chapter.bru",
+      "10-happy-path/flow-012/022-subscribe-1.bru",
+      "10-happy-path/flow-012/023-discover.bru",
+      "10-happy-path/flow-012/024-bill-1.bru",
+      "10-happy-path/flow-012/025-mandate.bru",
+      "10-happy-path/flow-012/026-discover.bru",
+      "10-happy-path/flow-012/027-authorize-debit.bru",
+      "10-happy-path/flow-012/028-discover.bru",
+      "10-happy-path/flow-012/029-authorize.bru",
+      "10-happy-path/flow-012/030-instruct.bru",
+      "10-happy-path/flow-012/031-discover.bru",
+      "10-happy-path/flow-012/032-transfer.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-006/001-publisher.bru 10-happy-path/flow-006/002-draft.bru 10-happy-path/flow-006/003-chapter.bru 10-happy-path/flow-006/004-chapter-temp.bru 10-happy-path/flow-006/005-update-chapter.bru 10-happy-path/flow-006/006-replace-chapter.bru 10-happy-path/flow-006/007-delete-chapter.bru 10-happy-path/flow-006/008-publish.bru 10-happy-path/flow-006/009-verify.bru 10-happy-path/flow-006/010-verify-chapter.bru 10-happy-path/flow-006/011-register-publisher.bru 10-happy-path/flow-006/012-register-column.bru 10-happy-path/flow-006/013-register-chapter.bru 10-happy-path/flow-006/014-subscribe-1.bru 10-happy-path/flow-006/015-discover.bru 10-happy-path/flow-006/016-bill-1.bru 10-happy-path/flow-006/017-mandate.bru 10-happy-path/flow-006/018-discover.bru 10-happy-path/flow-006/019-authorize-debit.bru 10-happy-path/flow-006/020-discover.bru 10-happy-path/flow-006/021-authorize.bru 10-happy-path/flow-006/022-instruct.bru 10-happy-path/flow-006/023-discover.bru 10-happy-path/flow-006/024-transfer.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-012/001-publisher-discover.bru 10-happy-path/flow-012/002-publisher.bru 10-happy-path/flow-012/003-draft-discover.bru 10-happy-path/flow-012/004-draft.bru 10-happy-path/flow-012/005-chapter-discover.bru 10-happy-path/flow-012/006-chapter.bru 10-happy-path/flow-012/007-chapter-temp-discover.bru 10-happy-path/flow-012/008-chapter-temp.bru 10-happy-path/flow-012/009-update-chapter-discover.bru 10-happy-path/flow-012/010-update-chapter.bru 10-happy-path/flow-012/011-replace-chapter-discover.bru 10-happy-path/flow-012/012-replace-chapter.bru 10-happy-path/flow-012/013-delete-chapter-discover.bru 10-happy-path/flow-012/014-delete-chapter.bru 10-happy-path/flow-012/015-publish-discover.bru 10-happy-path/flow-012/016-publish.bru 10-happy-path/flow-012/017-verify.bru 10-happy-path/flow-012/018-verify-chapter.bru 10-happy-path/flow-012/019-register-publisher.bru 10-happy-path/flow-012/020-register-column.bru 10-happy-path/flow-012/021-register-chapter.bru 10-happy-path/flow-012/022-subscribe-1.bru 10-happy-path/flow-012/023-discover.bru 10-happy-path/flow-012/024-bill-1.bru 10-happy-path/flow-012/025-mandate.bru 10-happy-path/flow-012/026-discover.bru 10-happy-path/flow-012/027-authorize-debit.bru 10-happy-path/flow-012/028-discover.bru 10-happy-path/flow-012/029-authorize.bru 10-happy-path/flow-012/030-instruct.bru 10-happy-path/flow-012/031-discover.bru 10-happy-path/flow-012/032-transfer.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "journey-subscribe-third-party__neg__subscribe-core%2F%40payment-proof-slot%2Fthird-party-pay%23transfer__auth-forbidden-role",

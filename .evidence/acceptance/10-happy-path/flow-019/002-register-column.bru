@@ -1,0 +1,38 @@
+meta {
+  name: editorial-manuscript-delivery#register-column
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/publishers/publisher-main/columns/column-cloud-native
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+vars:post-response {
+  capture_23_2_1: res.body?.id
+}
+
+assert {
+  res.status: eq 200
+  res.body?.id: eq "column-cloud-native"
+  res.body?.planned_chapters: eq 24
+  res.body?.status: eq "published"
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "云原生工程实践", false);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

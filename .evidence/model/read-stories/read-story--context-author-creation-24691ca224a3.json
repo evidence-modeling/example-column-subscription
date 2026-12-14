@@ -1,0 +1,78 @@
+{
+  "type": "read_story",
+  "id": "read.context-author-creation-24691ca224a3",
+  "title": "查阅作者签约、预付款与首章交付 · 作者创作协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "prerequisites": [
+    {
+      "storyId": "author-contract-onboarding"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#request-advance"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#request-advance"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#pay-advance"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "author-contract-onboarding#pay-advance"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-contract-onboarding#pay-advance"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-contract-onboarding#pay-advance"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-contract-onboarding#request-advance"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "author-contract-onboarding#request-advance"
+    }
+  ]
+}

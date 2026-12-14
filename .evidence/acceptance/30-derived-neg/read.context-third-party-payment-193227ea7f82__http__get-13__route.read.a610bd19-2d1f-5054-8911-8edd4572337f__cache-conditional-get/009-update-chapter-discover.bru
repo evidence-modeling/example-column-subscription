@@ -1,0 +1,39 @@
+meta {
+  name: column-lifecycle#update-chapter-discover
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/publishers/{{capture_294_2_1}}/columns/{{capture_294_4_1}}/chapters/{{capture_294_6_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_a910724ede267eb3}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+vars:post-response {
+  address_294_9: req.getUrl()
+  address_294_9_1: res.body?._links?.["ev:update-chapter"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("etag_294_9", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"strongVersion":true,"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self","curies","ev:update-chapter"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

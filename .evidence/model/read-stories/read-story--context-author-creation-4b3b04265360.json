@@ -1,0 +1,110 @@
+{
+  "type": "read_story",
+  "id": "read.context-author-creation-4b3b04265360",
+  "title": "查阅编辑周度核对所需的作者交稿 · 作者创作协议",
+  "origin": "ai_derived",
+  "primaryContextRef": "661f9284-d088-533a-b1f7-0e6bc9e225c2",
+  "prerequisites": [
+    {
+      "storyId": "editorial-manuscript-delivery"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get-1",
+      "sequence": 1,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req"
+    },
+    {
+      "id": "get-2",
+      "sequence": 2,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req"
+    },
+    {
+      "id": "get-3",
+      "sequence": 3,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#sign-author"
+    },
+    {
+      "id": "get-4",
+      "sequence": 4,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "top_level_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#sign-author"
+    },
+    {
+      "id": "get-5",
+      "sequence": 5,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1"
+    },
+    {
+      "id": "get-6",
+      "sequence": 6,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "readKind": "contextual_collection",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1"
+    },
+    {
+      "id": "get-7",
+      "sequence": 7,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1"
+    },
+    {
+      "id": "get-8",
+      "sequence": 8,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1"
+    },
+    {
+      "id": "get-9",
+      "sequence": 9,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#sign-author"
+    },
+    {
+      "id": "get-10",
+      "sequence": 10,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "9caeefc3-5421-5800-936a-9f5a1b8db802",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#sign-author"
+    },
+    {
+      "id": "get-11",
+      "sequence": 11,
+      "actorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
+      "targetEntityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req"
+    },
+    {
+      "id": "get-12",
+      "sequence": 12,
+      "actorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
+      "targetEntityRef": "8e037162-f67a-523a-bef6-583816db1dea",
+      "readKind": "canonical_detail",
+      "sourceStepRef": "editorial-manuscript-delivery#deliver-ch1-req"
+    }
+  ]
+}

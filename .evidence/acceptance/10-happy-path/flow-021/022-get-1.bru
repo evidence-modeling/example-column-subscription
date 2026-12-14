@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-e9e119e0688f#get-1
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{host}}/author-breach-penalty-requests/{{capture_25_17_1}}/confirmation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_7563e19e8d40b4e0}}
+  x-evidence-asof: {{asOf_30}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

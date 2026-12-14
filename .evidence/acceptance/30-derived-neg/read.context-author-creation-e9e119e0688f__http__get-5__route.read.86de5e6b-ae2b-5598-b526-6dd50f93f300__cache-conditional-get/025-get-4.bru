@@ -1,0 +1,30 @@
+meta {
+  name: read.context-author-creation-e9e119e0688f#get-4
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{host}}/manuscript-delivery-requests/{{capture_296_15_1}}/compensations/author-breach-penalty
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{auth_primary_b716ac691764c682}}
+  x-evidence-asof: {{asOf_30}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":false},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
