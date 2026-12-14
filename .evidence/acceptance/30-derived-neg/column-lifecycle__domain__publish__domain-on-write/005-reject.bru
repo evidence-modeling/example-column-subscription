@@ -24,14 +24,14 @@ body:json {
 }
 
 assert {
-  res.status: eq 422
+  res.status: eq 409
   res.body?.code: eq "invariant.violated"
   res.body?.failedRuleRef: eq "rule.column-has-chapter"
-  res.body?.status: eq 422
+  res.body?.status: eq 409
 }
 
 tests {
-  evidenceChecks.response(422);
+  evidenceChecks.response(409);
 }
 
 settings {

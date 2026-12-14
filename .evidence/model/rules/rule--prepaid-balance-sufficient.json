@@ -25,7 +25,6 @@
       "title": "扣款金额超过账户余额",
       "storyId": "journey-subscribe-prepaid",
       "atStepId": "deduct-1",
-      "expectedStatus": 422,
       "inputs": {
         "deduct_minor": 10001
       }

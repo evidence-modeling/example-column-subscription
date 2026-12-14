@@ -42,7 +42,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:158c2e36a944c71ec426a20908251b6051cfadc1e69c900f1b24b99fbecc203f",
+    "digest": "sha256:32bd293047ba129d0b1f2544b5a2e5cc61ec1e13df86d5a586627396723ed203",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -1617,7 +1617,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:44c8206b4a3857c0c19bd8f72971043560778fc32ad8be2b923eebba9bb33aa8",
+      "digest": "sha256:1bbf446bc7cf54a2a1094916649f3b342b14fff5a4ea9a4a2c95cff882d8a04a",
       "file": ".evidence/acceptance/index/slices/ledgerRequestPrepaidDeduction.json"
     },
     {
@@ -1669,7 +1669,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f5b44bebac2d74878ebe486e07bc9a84e2b8ffcee8800556500486e0d75cabd2",
+      "digest": "sha256:c4aff8d69925eabfb25106c8f7b137867fa4e97dfe1710bc48e0506e4341739a",
       "file": ".evidence/acceptance/index/slices/listContractAuthorCreation.json"
     },
     {
@@ -1999,7 +1999,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9573a761d9f3a48e43d583fa353dcc47b3f0cffc368fe6518fa04074627d840a",
+      "digest": "sha256:9a824a3f4d5edf97ec8d9cf1557871ae9f5abf0e1a2da434377d9e80b25a1d09",
       "file": ".evidence/acceptance/index/slices/read-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -2464,7 +2464,7 @@
         "signContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:e9aa255eb6c872972d6deaa7e2ed2e090551d5e1cf32833c9c8ce4886219b763",
+      "digest": "sha256:9157ce8bbfbc2ed336e5e92f440caea734a86f91bd33d01c264e97d3ebf2fff0",
       "file": ".evidence/acceptance/index/slices/readContractAuthorCreation.json"
     },
     {
@@ -2722,7 +2722,7 @@
         "requestRequestPrepaidDeduction"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:66ed13b02410724699be6cfca948e7aac114b4b0f510341db16d81898a90ef8d",
+      "digest": "sha256:f0b71eac2bbd94335d7b0df21bb997db9df0d985df7e5f360cb4348ee95f17ab",
       "file": ".evidence/acceptance/index/slices/readRequestPrepaidDeduction.json"
     },
     {
@@ -3006,7 +3006,7 @@
         "signContractPrepaidAccount"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bcd5ca6fc5ed3ce8d8dea8af640171bf20a27865cc95430edf542c11dcd8b2c0",
+      "digest": "sha256:35ee2cfc5fc338cfdb07009bb5c2774502692d1307c43615ec92ca5fbaa0f2d1",
       "file": ".evidence/acceptance/index/slices/requestRequestPrepaidDeduction.json"
     },
     {
@@ -3115,7 +3115,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:bb09caa237b53577e8ede01e7ee2d2fd91d368aec93ccd9ef559ce1d41420765",
+      "digest": "sha256:a1249b7479bcce9afc303731a5c18d5abe3574280101ae8c6c333d22755dff6e",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -3130,7 +3130,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:cb1d5e50ba13f78f55078cb81d5e2367f36dfeff2ef66dd12345c4208286967a",
+      "digest": "sha256:4602e6d08444228a5113f01e5eddad118d8b42562278c61747bb61dc7243e805",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {
@@ -3233,7 +3233,7 @@
         "readThingColumn"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ca57a70540fd6cef9ed4abde717133d583128f966b9b015ea03bd5448365964a",
+      "digest": "sha256:0ff644c21d181ae7592be6feb4cb42dfd59a390c9d552c6d1cc0c1943660e6b5",
       "file": ".evidence/acceptance/index/slices/updateThingColumn.json"
     }
   ],

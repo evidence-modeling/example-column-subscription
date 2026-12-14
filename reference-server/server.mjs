@@ -208,7 +208,7 @@ export function createReferenceServer() {
           candidate.status === 'published' &&
           !entries(`${path}/chapters`).length
         )
-          return fail(422, 'invariant.violated', 'rule.column-has-chapter');
+          return fail(409, 'invariant.violated', 'rule.column-has-chapter');
       }
       const self = create ? `${path}/${candidate.id}` : path;
       state.revision++;
