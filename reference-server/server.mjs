@@ -4,6 +4,10 @@ import { createServer } from 'node:http';
 import { json } from 'node:stream/consumers';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
+  ownershipRejectionContract,
+  workspaceConfigSchema,
+} from '../../../libs/evidence-schema/dist/index.js';
+import {
   halType,
   httpSurface,
   sendProblem,
@@ -14,6 +18,10 @@ const workspace = new URL('../', import.meta.url);
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`.evidence/${path}`, workspace), 'utf8'));
 const { domainResources } = read('acceptance/index/manifest.json');
+const { acceptance } = workspaceConfigSchema.parse(read('config.json'));
+const ownershipRejection = ownershipRejectionContract(
+  acceptance.ownership.rejectionStatus,
+);
 const roles = readdirSync(new URL('.evidence/model/entities/', workspace))
   .filter((file) => file.startsWith('role-party--'))
   .map((file) => read(`model/entities/${file}`));
@@ -153,7 +161,8 @@ export function createReferenceServer() {
         : owners.get(root);
       if (!newRoot && (!state || !records.has(parent)))
         return fail(404, 'resource.missing');
-      if (state.owner !== actor.owner) return fail(403, 'role.forbidden');
+      if (state.owner !== actor.owner)
+        return fail(ownershipRejection.status, ownershipRejection.code);
       if (!newRoot && req.headers['if-match'] !== tag(root, state.revision))
         return fail(412, 'request.preconditionFailed');
       if (!input || typeof input !== 'object' || Array.isArray(input))
