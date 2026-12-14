@@ -26,7 +26,6 @@
       "values": {
         "id": "author-onboarding-and-royalty-sign-author",
         "column_id": "column-system-design",
-        "editorial_approval_id": "approval-sd-01",
         "planned_chapters": 30,
         "advance_minor": 1500,
         "royalty_rate_bps": 3000,
@@ -34,7 +33,7 @@
         "settlement_cycle_days": 30,
         "signed_at": "2026-08-06T09:00:00Z"
       },
-      "narration": "立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
+      "narration": "立项策划编辑接受选题提案作者提交的第2版《试写大纲与样稿》，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
     },
     {
       "id": "request-advance",
@@ -44,9 +43,7 @@
       "workObjectRef": "2fcaefe7-857a-5c2c-8cc4-a01a83b65119",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-06T10:00:00Z",
-      "basedOn": [
-        "sign-author"
-      ],
+      "basedOn": ["sign-author"],
       "values": {
         "id": "author-onboarding-and-royalty-request-advance",
         "amount_due_minor": 1500,
@@ -63,9 +60,7 @@
       "workObjectRef": "052d19e6-cf20-5983-b576-c86b86b5be5d",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-06T12:00:00Z",
-      "basedOn": [
-        "request-advance"
-      ],
+      "basedOn": ["request-advance"],
       "values": {
         "id": "author-onboarding-and-royalty-pay-advance",
         "paid_minor": 1500,
@@ -81,10 +76,7 @@
       "workObjectRef": "8e037162-f67a-523a-bef6-583816db1dea",
       "targetActorRef": "0a3d30d1-8b0d-5947-827e-087e487c0003",
       "asOf": "2026-08-07T09:00:00Z",
-      "basedOn": [
-        "sign-author",
-        "author-proposal-channel#register-chapter"
-      ],
+      "basedOn": ["sign-author", "author-proposal-channel#register-chapter"],
       "values": {
         "id": "author-onboarding-and-royalty-request-ch1",
         "chapter_id": "chapter-sd-01",
@@ -102,10 +94,7 @@
       "workObjectRef": "fb3a4778-e8bc-5d25-b693-347e8cf0fbee",
       "targetActorRef": "11f5265c-d1c6-566f-a963-c40e60f64626",
       "asOf": "2026-08-08T15:00:00Z",
-      "basedOn": [
-        "request-ch1",
-        "author-proposal-channel#register-chapter"
-      ],
+      "basedOn": ["request-ch1", "author-proposal-channel#register-chapter"],
       "values": {
         "id": "author-onboarding-and-royalty-deliver-ch1",
         "chapter_id": "chapter-sd-01",

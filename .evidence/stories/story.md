@@ -80,7 +80,7 @@
 [`sign-from-proposal.sample-manuscriptContractAuthorCreation`](../delivery/release/paths/sample-manuscripts--sampleManuscriptId--author-creations.json#/post) · `ev:sign-author-creation`
 
 
-立项策划编辑依据《专栏立项评审凭证》接受选题提案作者的第2版试写，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。
+立项策划编辑接受选题提案作者提交的第2版《试写大纲与样稿》，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。
 
 ##### 作者创作协议书
 
@@ -90,7 +90,6 @@
 - 分成比例基点：3000
 - 分成结算周期天数：30
 - 签约专栏编号：column\-system\-design
-- 立项评审凭证编号：approval\-sd\-01
 - 签订时间：2026年8月6日 09:00 UTC
 
 > **协同待办**：待接续预付稿费申请、章节交稿申请，责任方待明确。
@@ -175,7 +174,7 @@
 
 [`signContractAuthorCreation`](../delivery/release/paths/author-creations.json#/post) · `ev:sign-author-creation`
 
-签约作者与平台签约方依据《专栏立项评审凭证》，签署《作者创作协议书》。双方就云原生工程实践专栏约定了创作交付。
+签约作者与平台签约方签署《作者创作协议书》。双方就云原生工程实践专栏约定了创作交付。
 
 ##### 作者创作协议书
 

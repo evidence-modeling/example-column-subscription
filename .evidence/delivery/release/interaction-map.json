@@ -778,14 +778,6 @@
               "path": "/sample-manuscripts/{sampleManuscriptId}",
               "targetResource": "proposal.sample-manuscript",
               "title": "读取资源详情"
-            },
-            {
-              "halRel": "ev:upstream",
-              "method": "GET",
-              "operationId": "readEvidenceEditorialApproval",
-              "path": "/editorial-approvals/{editorialApprovalId}",
-              "targetResource": "evidence.editorial-approval",
-              "title": "读取资源详情"
             }
           ],
           "state": "recorded",
@@ -926,7 +918,7 @@
       "entityRef": "7a179103-bcba-540b-ac33-c98d53973c2b",
       "initialState": "recorded",
       "label": "专栏立项评审凭证",
-      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-editorial-goal / requestRequestEditorialGoal\n  recorded : ev:sign-author-creation / signContractAuthorCreation",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-editorial-goal / requestRequestEditorialGoal",
       "states": [
         {
           "links": [
@@ -938,23 +930,6 @@
               "targetResource": "request.editorial-goal",
               "targetState": "open",
               "title": "发起编辑季度目标申请，开启一个有截止时间的履约窗口"
-            },
-            {
-              "halRel": "ev:sign-author-creation",
-              "method": "POST",
-              "operationId": "signContractAuthorCreation",
-              "path": "/author-creations",
-              "targetResource": "contract.author-creation",
-              "targetState": "recorded",
-              "title": "签署作者创作协议书，双方权责自此成立"
-            },
-            {
-              "halRel": "ev:downstream",
-              "method": "GET",
-              "operationId": "readContractAuthorCreation",
-              "path": "/author-creations/{contractId}",
-              "targetResource": "contract.author-creation",
-              "title": "读取资源详情"
             },
             {
               "halRel": "ev:upstream",
@@ -2880,9 +2855,6 @@
           "halRel": "ev:downstream",
           "method": "GET",
           "operationId": "readEvidenceEditorialApproval",
-          "otherRels": [
-            "ev:upstream"
-          ],
           "path": "/editorial-approvals/{editorialApprovalId}",
           "resource": "evidence.editorial-approval"
         },
@@ -2967,7 +2939,8 @@
     {
       "entryRels": [
         "ev:author-creations",
-        "ev:publishers"
+        "ev:publishers",
+        "ev:sign-author-creation"
       ],
       "label": "签约作者",
       "operations": [
@@ -3083,9 +3056,6 @@
           "halRel": "ev:contract",
           "method": "GET",
           "operationId": "readContractAuthorCreation",
-          "otherRels": [
-            "ev:downstream"
-          ],
           "path": "/author-creations/{contractId}",
           "resource": "contract.author-creation"
         },
@@ -3206,7 +3176,8 @@
     {
       "entryRels": [
         "ev:author-creations",
-        "ev:publishers"
+        "ev:publishers",
+        "ev:sign-author-creation"
       ],
       "label": "平台签约方",
       "operations": [
@@ -3329,9 +3300,6 @@
           "halRel": "ev:contract",
           "method": "GET",
           "operationId": "readContractAuthorCreation",
-          "otherRels": [
-            "ev:downstream"
-          ],
           "path": "/author-creations/{contractId}",
           "resource": "contract.author-creation"
         },
@@ -5032,9 +5000,6 @@
           "halRel": "ev:downstream",
           "method": "GET",
           "operationId": "readEvidenceEditorialApproval",
-          "otherRels": [
-            "ev:upstream"
-          ],
           "path": "/editorial-approvals/{editorialApprovalId}",
           "resource": "evidence.editorial-approval"
         },

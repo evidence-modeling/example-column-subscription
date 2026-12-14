@@ -14,7 +14,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:f664d68bb16bbb00c04958e40c415dc7ce35e0bf2482794243b590957559e1e8",
+    "digest": "sha256:72a763daa92a5ad4a5895932fb9a217b7ff97a7c4d9d330e04ca2d25e4259d3a",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -791,7 +791,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d8747087b501470a5948282012e1a4c6b175e20840095b8ad87265de803b0fd6",
+      "digest": "sha256:e5a152f23427089e66cbf2b5456fb5ddd7e568545d97330c6066637d9eac9fb3",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -819,7 +819,7 @@
         "requestRequestAdvancePayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:38028829024ca7e8298eda65e04c0e40d3e8be5e121c812a27f74e6047ab9f04",
+      "digest": "sha256:50d0bb081a912a53753968ee3ece8a1aecdd6b375f12c347eaf016538b53c8e8",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAdvancePayment.json"
     },
     {
@@ -833,7 +833,7 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:56aaacbf8afe566b94a1c8aa123184fb20eca55baad21394997674556d45034c",
+      "digest": "sha256:33b8743333c37577669d5f4b7aed1679c606dd6ea3ac29956c910596f1bf69ce",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationAuthorBreachPenalty.json"
     },
     {
@@ -861,7 +861,7 @@
         "requestRequestDiscontinuationRefund"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5447c7366c1923aa742a0e8551137301b59f2c3139df3507569f458b78946cee",
+      "digest": "sha256:56de3b442ef96735fa5f96aabf2f505d811ad84d17228a54c11b3233a5ac6093",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDiscontinuationRefund.json"
     },
     {
@@ -931,7 +931,7 @@
         "requestRequestRoyaltySettlement"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:596aef656dd422a487b948b0e4d3736e70c24c787088eec9096c603afe2cacab",
+      "digest": "sha256:07f9026f468eae98a0c1421c4f246f293f4298bcd775a926b4f6610989440a0f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationRoyaltySettlement.json"
     },
     {
@@ -1104,7 +1104,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:4ae564898ff9052651fc40a835cc097133b610537a6035a1336cc6558cc728ca",
+      "digest": "sha256:24af40330b6a326a055a26685333edf203bff6ade1f5086a29dbf8b91a4e2687",
       "file": ".evidence/acceptance/index/slices/requestRequestAdvancePayment.json"
     },
     {
@@ -1134,7 +1134,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cbe81c720647232f9fc269114c68af70ccfb59b90a4c7d5911f7aa497d7436c9",
+      "digest": "sha256:2883d7eb1f3928d833dfb06d27b8efa820c6b1b348335077450cb429ae679b86",
       "file": ".evidence/acceptance/index/slices/requestRequestDiscontinuationRefund.json"
     },
     {
@@ -1208,7 +1208,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dd9c6f1b3744bbe65318be5b189eea012513bcfcc6343d10a291217997c3d7d8",
+      "digest": "sha256:b24ecbf160cf005105478f6c57d33d4f28c497a2054d3599931ebed319dd5fe0",
       "file": ".evidence/acceptance/index/slices/requestRequestRoyaltySettlement.json"
     },
     {
@@ -1266,7 +1266,7 @@
         "proposeProposalSampleManuscript"
       ],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:473109372210108497a40af6620cfc58b790e222293b13b05b96acd7c2fc06da",
+      "digest": "sha256:bed755df41efaab31995b3cf50e83110421dc5a662e6a614e51dd72a204a8b22",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.sample-manuscriptContractAuthorCreation.json"
     },
     {
@@ -1278,7 +1278,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": true,
-      "digest": "sha256:2868250607582baf6055cec8f5731956a02615f469496764e4d5157280c164de",
+      "digest": "sha256:495a4a8cc7b1bdb1dfb700a8cd8be265e3c00ea6ffbfd094b8128bca16c2a923",
       "file": ".evidence/acceptance/index/slices/signContractAuthorCreation.json"
     },
     {

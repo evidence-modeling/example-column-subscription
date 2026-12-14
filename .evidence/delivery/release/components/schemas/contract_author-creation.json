@@ -22,7 +22,6 @@
       "advance_minor": 1500,
       "breach_penalty_minor": 10000,
       "column_id": "column-system-design",
-      "editorial_approval_id": "approval-sd-01",
       "id": "author-onboarding-and-royalty-sign-author",
       "planned_chapters": 30,
       "royalty_rate_bps": 3000,
@@ -73,11 +72,6 @@
     "column_id": {
       "description": "签约专栏编号",
       "title": "签约专栏编号",
-      "type": "string"
-    },
-    "editorial_approval_id": {
-      "description": "立项评审凭证编号",
-      "title": "立项评审凭证编号",
       "type": "string"
     },
     "id": {

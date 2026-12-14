@@ -68,12 +68,9 @@
       "shape": "collection"
     },
     "lineageRefs": [
-      "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
-      "7a179103-bcba-540b-ac33-c98d53973c2b"
+      "0e43e05e-5301-50e7-b5d0-71023d7ae18a"
     ],
-    "causalPredecessors": [
-      "7a179103-bcba-540b-ac33-c98d53973c2b"
-    ],
+    "causalPredecessors": [],
     "capabilities": [],
     "readAllowedRoles": [
       "0a3d30d1-8b0d-5947-827e-087e487c0003",
@@ -92,8 +89,7 @@
       "ev:request-royalty-settlement",
       "ev:request-manuscript-delivery",
       "ev:proposal",
-      "ev:child-advance-payment",
-      "ev:upstream"
+      "ev:child-advance-payment"
     ],
     "targetSlices": [
       "requestRequestAdvancePayment",

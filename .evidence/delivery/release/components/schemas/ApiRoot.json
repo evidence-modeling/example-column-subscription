@@ -84,6 +84,9 @@
         "ev:publishers": {
           "$ref": "./HALLink.json"
         },
+        "ev:sign-author-creation": {
+          "$ref": "./HALLink.json"
+        },
         "ev:sign-editor-performance": {
           "$ref": "./HALLink.json"
         },

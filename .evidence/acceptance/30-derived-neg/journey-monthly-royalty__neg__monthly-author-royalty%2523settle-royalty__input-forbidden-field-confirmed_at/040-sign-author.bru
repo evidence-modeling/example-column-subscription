@@ -21,7 +21,6 @@ body:json {
     "advance_minor": 1500,
     "breach_penalty_minor": 10000,
     "column_id": "column-system-design",
-    "editorial_approval_id": "approval-sd-01",
     "planned_chapters": 30,
     "royalty_rate_bps": 3000,
     "settlement_cycle_days": 30
@@ -40,7 +39,6 @@ assert {
   res.body?.advance_minor: eq 1500
   res.body?.breach_penalty_minor: eq 10000
   res.body?.column_id: eq "column-system-design"
-  res.body?.editorial_approval_id: eq "approval-sd-01"
   res.body?.planned_chapters: eq 30
   res.body?.royalty_rate_bps: eq 3000
   res.body?.settlement_cycle_days: eq 30
