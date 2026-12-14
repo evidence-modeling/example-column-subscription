@@ -210,7 +210,7 @@
         "title": "仅有一篇有效样稿时拒绝签约",
         "sourceFlowId": "author-contract-onboarding",
         "sourceStepRef": "author-contract-onboarding#sign-author",
-        "stepCount": 8,
+        "stepCount": 6,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 20-rule-counterexamples/flow-002 --env test --bail)"
       }
     ]
