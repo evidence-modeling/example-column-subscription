@@ -22,10 +22,7 @@
         "id": "column-discontinued-refund-request-refund",
         "column_id": "column-system-design",
         "payment_confirmation_id": "author-onboarding-and-royalty-paid-1",
-        "refund_due_minor": 3900,
-        "reason": "作者交稿超期触发专栏断更下架",
-        "started_at": "2026-08-29T10:00:00Z",
-        "expired_at": "2026-09-05T10:00:00Z"
+        "reason": "作者交稿超期触发专栏断更下架"
       },
       "narration": "专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。"
     },
@@ -37,15 +34,12 @@
       "workObjectRef": "089cd2f9-809f-595b-854c-105042cec326",
       "targetActorRef": "ad265ca1-91b0-5b37-8a39-5c6107f27dd3",
       "asOf": "2026-08-29T12:00:00Z",
-      "basedOn": [
-        "request-refund"
-      ],
+      "basedOn": ["request-refund"],
       "values": {
         "id": "column-discontinued-refund-refunded",
         "refunded_minor": 3900,
         "free_reaccess_eligible": true,
-        "original_payment_id": "author-onboarding-and-royalty-paid-1",
-        "confirmed_at": "2026-08-29T12:00:00Z"
+        "original_payment_id": "author-onboarding-and-royalty-paid-1"
       },
       "narration": "内容提供方在退款窗口内完成39元全额退款，向订阅方出具《断更退款及免付回执》，并确认若该专栏再次上架时订阅方享有免付免费阅读资格。"
     }

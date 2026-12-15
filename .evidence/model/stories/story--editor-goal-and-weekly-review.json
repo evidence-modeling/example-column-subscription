@@ -15,8 +15,7 @@
       "basedOn": [],
       "values": {
         "id": "editor-goal-and-weekly-review-agree-performance",
-        "cycle_label": "2026-Q3",
-        "signed_at": "2026-08-01T10:00:00Z"
+        "cycle_label": "2026-Q3"
       },
       "narration": "负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。"
     },
@@ -35,9 +34,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-goal-1",
         "column_id": "column-cloud-native",
-        "target_launched_chapters": 24,
-        "started_at": "2026-08-01T10:30:00Z",
-        "expired_at": "2026-08-04T10:30:00Z"
+        "target_launched_chapters": 24
       },
       "narration": "负责专栏编辑参考《专栏立项评审凭证》，向内容主编提交首份《编辑季度目标申请》。申请列明云原生工程实践专栏本季度上线24章的目标。"
     },
@@ -53,8 +50,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-goal-1-rejected",
         "approved": false,
-        "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量",
-        "confirmed_at": "2026-08-01T14:00:00Z"
+        "review_comment": "首季排期偏高，建议先聚焦前12章打磨质量"
       },
       "narration": "内容主编行使不同意权，出具《编辑目标审批回执》驳回24章目标，要求编辑重新拆解并调整季度上线计划。"
     },
@@ -73,9 +69,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-goal-2",
         "column_id": "column-cloud-native",
-        "target_launched_chapters": 12,
-        "started_at": "2026-08-01T15:00:00Z",
-        "expired_at": "2026-08-04T15:00:00Z"
+        "target_launched_chapters": 12
       },
       "narration": "负责专栏编辑参考《专栏立项评审凭证》调整计划，向内容主编重新提交《编辑季度目标申请》。修订后的季度目标为上线12章。"
     },
@@ -91,8 +85,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-goal-2-approved",
         "approved": true,
-        "review_comment": "目标合理，同意按12章推进并纳入周度检查",
-        "confirmed_at": "2026-08-01T18:00:00Z"
+        "review_comment": "目标合理，同意按12章推进并纳入周度检查"
       },
       "narration": "内容主编签发《编辑目标审批回执》同意12章目标，目标设定履约完成。"
     },
@@ -112,9 +105,7 @@
       ],
       "values": {
         "id": "editor-goal-and-weekly-review-weekly-review-req",
-        "week_label": "2026-W33",
-        "started_at": "2026-08-14T09:00:00Z",
-        "expired_at": "2026-08-17T09:00:00Z"
+        "week_label": "2026-W33"
       },
       "narration": "内容主编按《编辑绩效约定书》向负责专栏编辑发起2026-W33周次《周度进度检查申请》，要求以作者实际交稿凭证核验推进进度。"
     },
@@ -134,8 +125,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-weekly-review-confirm",
         "verified_chapters_count": 2,
-        "on_track": true,
-        "confirmed_at": "2026-08-14T15:00:00Z"
+        "on_track": true
       },
       "narration": "负责专栏编辑跨合同引用作者的两份《章节交稿确认》，向内容主编出具《周度进度核验确认》，实证已交稿2章且进度达标。"
     }

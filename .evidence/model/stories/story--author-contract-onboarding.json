@@ -30,8 +30,7 @@
         "advance_minor": 1500,
         "royalty_rate_bps": 3000,
         "breach_penalty_minor": 10000,
-        "settlement_cycle_days": 30,
-        "signed_at": "2026-08-06T09:00:00Z"
+        "settlement_cycle_days": 30
       },
       "narration": "立项策划编辑接受选题提案作者提交的第2版《试写大纲与样稿》，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。"
     },
@@ -45,10 +44,7 @@
       "asOf": "2026-08-06T10:00:00Z",
       "basedOn": ["sign-author"],
       "values": {
-        "id": "author-onboarding-and-royalty-request-advance",
-        "amount_due_minor": 1500,
-        "started_at": "2026-08-06T10:00:00Z",
-        "expired_at": "2026-08-09T10:00:00Z"
+        "id": "author-onboarding-and-royalty-request-advance"
       },
       "narration": "签约作者依协议向平台签约方提交《预付稿费申请》，应收预付款自动核算为15元。"
     },
@@ -63,8 +59,7 @@
       "basedOn": ["request-advance"],
       "values": {
         "id": "author-onboarding-and-royalty-pay-advance",
-        "paid_minor": 1500,
-        "confirmed_at": "2026-08-06T12:00:00Z"
+        "paid_minor": 1500
       },
       "narration": "平台签约方向签约作者支付15元预付稿费并出具《预付稿费支付凭证》，后续结算分成时须先抵扣该笔预付款。"
     },
@@ -80,9 +75,7 @@
       "values": {
         "id": "author-onboarding-and-royalty-request-ch1",
         "chapter_id": "chapter-sd-01",
-        "chapter_index": 1,
-        "started_at": "2026-08-07T09:00:00Z",
-        "expired_at": "2026-08-14T09:00:00Z"
+        "chapter_index": 1
       },
       "narration": "平台签约方围绕领域章节标的向签约作者发出第1章的《章节交稿申请》，交稿窗口7天。"
     },
@@ -96,10 +89,7 @@
       "asOf": "2026-08-08T15:00:00Z",
       "basedOn": ["request-ch1", "author-proposal-channel#register-chapter"],
       "values": {
-        "id": "author-onboarding-and-royalty-deliver-ch1",
-        "chapter_id": "chapter-sd-01",
-        "chapter_index": 1,
-        "confirmed_at": "2026-08-08T15:00:00Z"
+        "id": "author-onboarding-and-royalty-deliver-ch1"
       },
       "narration": "签约作者按期完成第1章文稿创作并落入专栏出版领域标的，出具《章节交稿确认》。"
     }

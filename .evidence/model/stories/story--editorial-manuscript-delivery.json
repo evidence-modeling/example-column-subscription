@@ -80,8 +80,7 @@
         "advance_minor": 1500,
         "royalty_rate_bps": 3000,
         "breach_penalty_minor": 10000,
-        "settlement_cycle_days": 30,
-        "signed_at": "2026-08-02T09:00:00Z"
+        "settlement_cycle_days": 30
       },
       "narration": "签约作者与平台签约方签署《作者创作协议书》。双方就云原生工程实践专栏约定了创作交付。"
     },
@@ -97,9 +96,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch1-req",
         "chapter_id": "chapter-cn-01",
-        "chapter_index": 1,
-        "started_at": "2026-08-03T09:00:00Z",
-        "expired_at": "2026-08-10T09:00:00Z"
+        "chapter_index": 1
       },
       "narration": "平台签约方向签约作者发出第1章《章节交稿申请》。"
     },
@@ -113,10 +110,7 @@
       "asOf": "2026-08-05T15:00:00Z",
       "basedOn": ["deliver-ch1-req", "register-chapter-01"],
       "values": {
-        "id": "editor-goal-and-weekly-review-deliver-ch1",
-        "chapter_id": "chapter-cn-01",
-        "chapter_index": 1,
-        "confirmed_at": "2026-08-05T15:00:00Z"
+        "id": "editor-goal-and-weekly-review-deliver-ch1"
       },
       "narration": "签约作者按期完成第1章文稿交付并出具《章节交稿确认》。"
     },
@@ -132,9 +126,7 @@
       "values": {
         "id": "editor-goal-and-weekly-review-deliver-ch2-req",
         "chapter_id": "chapter-cn-02",
-        "chapter_index": 2,
-        "started_at": "2026-08-08T09:00:00Z",
-        "expired_at": "2026-08-15T09:00:00Z"
+        "chapter_index": 2
       },
       "narration": "平台签约方向签约作者发出第2章《章节交稿申请》。"
     },
@@ -148,10 +140,7 @@
       "asOf": "2026-08-11T16:00:00Z",
       "basedOn": ["deliver-ch2-req", "register-chapter-02"],
       "values": {
-        "id": "editor-goal-and-weekly-review-deliver-ch2",
-        "chapter_id": "chapter-cn-02",
-        "chapter_index": 2,
-        "confirmed_at": "2026-08-11T16:00:00Z"
+        "id": "editor-goal-and-weekly-review-deliver-ch2"
       },
       "narration": "签约作者按期完成第2章文稿交付并出具《章节交稿确认》。"
     }

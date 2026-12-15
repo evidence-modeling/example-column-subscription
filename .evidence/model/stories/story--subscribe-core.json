@@ -17,8 +17,7 @@
       "values": {
         "id": "author-onboarding-and-royalty-subscribe-1",
         "column_id": "column-system-design",
-        "price_minor": 3900,
-        "signed_at": "2026-08-10T09:00:00Z"
+        "price_minor": 3900
       },
       "narration": "订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。"
     },
@@ -32,10 +31,7 @@
       "asOf": "2026-08-10T09:00:00Z",
       "basedOn": ["subscribe-1"],
       "values": {
-        "id": "author-onboarding-and-royalty-bill-1",
-        "amount_due_minor": 3900,
-        "started_at": "2026-08-10T09:00:00Z",
-        "expired_at": "2026-08-11T09:00:00Z"
+        "id": "author-onboarding-and-royalty-bill-1"
       },
       "narration": "内容提供方就该笔订阅发出39元的《订阅款申请》。"
     },
@@ -59,10 +55,7 @@
       "asOf": "2026-08-10T10:15:00Z",
       "basedOn": ["bill-1", "payment-proof-slot"],
       "values": {
-        "id": "author-onboarding-and-royalty-paid-1",
-        "receipt_id": "author-onboarding-and-royalty-deducted-1",
-        "paid_minor": 3900,
-        "confirmed_at": "2026-08-10T10:15:00Z"
+        "id": "author-onboarding-and-royalty-paid-1"
       }
     },
     {
@@ -75,9 +68,7 @@
       "asOf": "2026-08-10T12:00:00Z",
       "basedOn": ["paid-1"],
       "values": {
-        "id": "subscribe-and-open-open",
-        "started_at": "2026-08-10T12:00:00Z",
-        "expired_at": "2026-08-11T12:00:00Z"
+        "id": "subscribe-and-open-open"
       }
     },
     {
@@ -90,9 +81,7 @@
       "asOf": "2026-08-10T12:00:00Z",
       "basedOn": ["open"],
       "values": {
-        "id": "subscribe-and-open-grant",
-        "column_id": "column-system-design",
-        "confirmed_at": "2026-08-10T12:00:00Z"
+        "id": "subscribe-and-open-grant"
       }
     }
   ],

@@ -16,8 +16,7 @@
       "basedOn": [],
       "values": {
         "id": "author-onboarding-and-royalty-open-account",
-        "balance_minor": 10000,
-        "signed_at": "2026-08-10T08:30:00Z"
+        "balance_minor": 10000
       },
       "narration": "预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。"
     },
@@ -31,10 +30,7 @@
       "asOf": "2026-08-10T08:30:00Z",
       "basedOn": ["open-account"],
       "values": {
-        "id": "author-onboarding-and-royalty-request-funding",
-        "amount_due_minor": 10000,
-        "started_at": "2026-08-10T08:30:00Z",
-        "expired_at": "2026-08-11T08:30:00Z"
+        "id": "author-onboarding-and-royalty-request-funding"
       },
       "narration": "预付账户发行方发出100元的《预付账户缴存申请》。"
     },
@@ -49,8 +45,7 @@
       "basedOn": ["request-funding"],
       "values": {
         "id": "author-onboarding-and-royalty-confirm-funding",
-        "paid_minor": 10000,
-        "confirmed_at": "2026-08-10T08:45:00Z"
+        "paid_minor": 10000
       },
       "narration": "预付账户持有人缴存100元并签发《预付账户缴存确认》。"
     }
