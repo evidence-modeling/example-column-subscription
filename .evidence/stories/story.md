@@ -39,7 +39,7 @@
 [`branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty`](../delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--compensations--author-breach-penalty.json#/post) · `ev:compensate-author-breach-penalty`
 
 
-第1章交稿申请超过8月15日截止时间仍未交稿，触发断更违约。平台签约方在作者协议违约补偿分支上向签约作者发起100元的《作者断更违约金申请》。
+第1章交稿申请于8月14日09:00 UTC截止。超过截止时间仍未交稿，触发断更违约。平台签约方在作者协议违约补偿分支上向签约作者发起100元的《作者断更违约金申请》。
 
 ##### 作者断更违约金申请
 

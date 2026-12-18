@@ -42,7 +42,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:3702d6aa755f01b888f54ff86f948cca64266fbc4587cf2d64e24085b5b5d8d7",
+    "digest": "sha256:70f5f741b615726b2ff7e0d73ca37e3aa33956794bffd48bcd2f3631ce8b147c",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -1245,7 +1245,7 @@
         "sign-from-proposal.sample-manuscriptContractAuthorCreation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9d57c9bf76b078e36e5e7ecb7e5188e3b33db47bc677da5d01effc09910acaed",
+      "digest": "sha256:3391e7abb1152af4371fc18e3c93effb6620f4edf8f8e44632e1213175400e7d",
       "file": ".evidence/acceptance/index/slices/branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty.json"
     },
     {
@@ -1564,7 +1564,7 @@
         "requestRequestManuscriptDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:396a7feea450497c3d45db72e26ae5bf5a14b0b0ca47d98535b2aa6cbb678dd2",
+      "digest": "sha256:7f7a550e331f447d4088e1bb9dc17f011b1213cad8a5c938f1c8c2c82c13cbda",
       "file": ".evidence/acceptance/index/slices/get-manuscript-delivery-requests-manuscriptdeliveryrequestid-compensations-author-b.json"
     },
     {
@@ -2635,7 +2635,7 @@
         "branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b343aa17351759370553cbf3e9013fd374ad7423d2d7f214703f4085a33feacb",
+      "digest": "sha256:ed0df582b7e7529206bb4853cee3911121df80ca30f5352d6b19c50144bb196b",
       "file": ".evidence/acceptance/index/slices/readRequestAuthorBreachPenalty.json"
     },
     {
