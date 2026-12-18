@@ -42,7 +42,7 @@
   "model": {
     "id": "column-subscription",
     "name": "内容专栏订阅与第三方代付",
-    "digest": "sha256:aef9ff351ae1ff6469de248b2c1e86787bdcaf2dd25cb43e67f15437edea9d9e",
+    "digest": "sha256:3702d6aa755f01b888f54ff86f948cca64266fbc4587cf2d64e24085b5b5d8d7",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -1437,7 +1437,7 @@
         "requestRequestSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6ea4658b6ba7f7175f4cc92b8d96b060bb3e0a617eefd1f857531c6cb70301b7",
+      "digest": "sha256:e78f9687fcb91627851182f38382a47710b29e0e37f22c186078c32076ac2c75",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationSubscriptionPayment.json"
     },
     {
@@ -2191,7 +2191,7 @@
         "signContractSubscription"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:550429b4f81135e1971f02aab548a7310d3d6bbbe16199537a865c0085668758",
+      "digest": "sha256:804f63d05d71d9c00507920b459d9be7144427978f4ec0367ae6c693f0f2c402",
       "file": ".evidence/acceptance/index/slices/read-from-request.subscription-paymentConfirmationSubscriptionPayment.json"
     },
     {
@@ -2413,7 +2413,7 @@
         "confirmConfirmationSubscriptionPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:16d3d0e41399c82aac823205c577f3fef678fe1019e38065fdb215ee77e86c50",
+      "digest": "sha256:aad965d7efd266ed4cdbaec18959ba9744e18848513261e71bded68a526ab22f",
       "file": ".evidence/acceptance/index/slices/readConfirmationSubscriptionPayment.json"
     },
     {

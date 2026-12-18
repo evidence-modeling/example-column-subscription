@@ -1,0 +1,25 @@
+{
+  "type": "rule",
+  "id": "rule.payment-receipt-precondition",
+  "kind": "precondition",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "7b1dff83-be05-5a2d-a2a7-732b34b52992"
+  },
+  "label": "仅凭同一账单足额且在付款窗口内的回执确认到账",
+  "description": "确认到账前核对回执的账单、实付金额、回执时间和当前确认时间。",
+  "contextRef": "3cfa87d0-ea5c-5e09-8f99-f72ccd3f5bc6",
+  "bindings": {
+    "bill": {
+      "ref": "1066129f-0bbb-5624-90ce-244ad5841aa3"
+    },
+    "receipt": {
+      "ref": "797a9303-c00e-5ed3-a409-40b147f9393f"
+    },
+    "now": {
+      "type": "timestamp"
+    }
+  },
+  "expression": "receipt.bill_id == bill.id && receipt.paid_minor == bill.amount_due_minor && receipt.confirmed_at >= bill.started_at && now >= receipt.confirmed_at && now <= bill.expired_at",
+  "resultType": "bool"
+}

@@ -39,6 +39,10 @@
         "file": ".evidence/model/rules/rule--payment-receipt.json"
       },
       {
+        "id": "rule.payment-receipt-precondition",
+        "file": ".evidence/model/rules/rule--payment-receipt-precondition.json"
+      },
+      {
         "id": "rule.payment-received",
         "file": ".evidence/model/rules/rule--payment-received.json"
       }
