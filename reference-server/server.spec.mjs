@@ -1,6 +1,4 @@
-import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
-import { runPlaywrightSuite } from '../../../libs/evidence-acceptance/dist/runner/playwright/runSuite.js';
-import { loadStubContracts } from '../../../libs/evidence-acceptance/dist/runner/stubs/loadStubContracts.js';
+import { stubFixture } from '../../../tools/examples/stub-fixture.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { once } from 'node:events';
@@ -63,7 +61,7 @@ try {
     `PASS: column-subscription publishing (${new Set(steps.map((step) => step.flow)).size} flows, ${steps.length} HTTP steps)`,
   );
   const workspace = root + '/examples/column-subscription';
-  const suite = await readAcceptanceSuite(`${workspace}/.evidence/acceptance`);
+  const { suite, contract, run } = await stubFixture(workspace);
   const { url: chapterUrl } = steps.find(
     (step) =>
       step.flow === 'column-lifecycle' &&
@@ -118,17 +116,13 @@ try {
       },
     ],
   };
-  const publishedDeleteResult = await runPlaywrightSuite(
+  const publishedDeleteResult = await run(
     { ...suite, flows: [publishedDelete] },
     {
       targetUrl: 'http://stub.evidence.invalid',
       scope: '@stub',
       stubMap: new Map(),
-      stubContract: await loadStubContracts(
-        workspace,
-        [publishing],
-        suite.modelId,
-      ),
+      stubContract: contract([publishing]),
       strictDrift: true,
       timeoutMs: suite.execution.acceptance.timeoutMs,
       concurrency: 1,
@@ -148,13 +142,9 @@ try {
   const external = [
     ...new Set(flow.steps.map((step) => step.contextRef)),
   ].filter((id) => id !== publishing);
-  const stubContract = await loadStubContracts(
-    workspace,
-    external,
-    suite.modelId,
-  );
+  const stubContract = contract(external);
   const journeys = [flow, { ...flow, id: `${flow.id}-repeat` }];
-  const journey = await runPlaywrightSuite(
+  const journey = await run(
     { ...suite, flows: journeys },
     {
       targetUrl: target,
