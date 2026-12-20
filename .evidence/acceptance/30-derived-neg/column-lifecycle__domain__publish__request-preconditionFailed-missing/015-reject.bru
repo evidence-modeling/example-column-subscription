@@ -26,6 +26,7 @@ assert {
   res.status: eq 412
   res.body?.code: eq "request.preconditionFailed"
   res.body?.status: eq 412
+  res.body?.type: eq "https://evidence.local/problems/request.preconditionFailed"
 }
 
 tests {

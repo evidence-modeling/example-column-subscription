@@ -28,6 +28,7 @@ assert {
   res.body?.code: eq "invariant.violated"
   res.body?.failedRuleRef: eq "rule.column-has-chapter"
   res.body?.status: eq 409
+  res.body?.type: eq "https://evidence.local/problems/invariant.violated"
 }
 
 tests {

@@ -28,6 +28,7 @@ assert {
   res.body?.code: eq "guard.rejected"
   res.body?.failedRuleRef: eq "rule.prepaid-balance-sufficient"
   res.body?.status: eq 422
+  res.body?.type: eq "https://evidence.local/problems/guard.rejected"
 }
 
 script:pre-request {

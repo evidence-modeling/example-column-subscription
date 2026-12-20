@@ -28,6 +28,7 @@ assert {
   res.body?.code: eq "guard.rejected"
   res.body?.failedRuleRef: eq "rule.chapter-editable"
   res.body?.status: eq 409
+  res.body?.type: eq "https://evidence.local/problems/guard.rejected"
 }
 
 tests {
