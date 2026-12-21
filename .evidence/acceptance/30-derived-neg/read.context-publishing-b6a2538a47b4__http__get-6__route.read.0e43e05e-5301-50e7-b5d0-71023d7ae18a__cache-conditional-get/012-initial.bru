@@ -21,11 +21,11 @@ assert {
 }
 
 script:post-response {
-  bru.setVar("conditional_etag", res.getHeader("etag"));
+  bru.setVar("conditional_etag_235_12", res.getHeader("etag"));
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true}});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept","authorization"],"etag":true},"initialEtag":true});
 }
 
 settings {

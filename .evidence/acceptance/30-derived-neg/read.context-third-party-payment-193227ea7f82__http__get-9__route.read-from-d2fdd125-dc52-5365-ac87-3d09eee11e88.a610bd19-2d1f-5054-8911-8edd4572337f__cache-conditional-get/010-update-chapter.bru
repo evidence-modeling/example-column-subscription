@@ -37,7 +37,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.response(200, {"strongVersion":true,"previousEtag":"etag_292_9","required":["self"]});
   evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_292_6"), true);
   evidenceChecks.value("$[\"summary\"]", () => res.body?.summary, () => "已复核提纲", false);
   evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);

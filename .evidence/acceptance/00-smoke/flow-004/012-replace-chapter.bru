@@ -37,7 +37,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(200, {"strongVersion":true,"required":["self"]});
+  evidenceChecks.response(200, {"strongVersion":true,"previousEtag":"etag_4_11","required":["self"]});
   evidenceChecks.value("$[\"id\"]", () => res.body?.id, () => bru.getVar("identity_4_6"), true);
   evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "第 1 讲：业务建模起点", false);
 }

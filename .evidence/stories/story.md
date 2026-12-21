@@ -36,7 +36,7 @@
 
 2026年8月20日 09:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty`](../delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--compensations--author-breach-penalty.json#/post) · `ev:compensate-author-breach-penalty`
+[`branch-relation.request.author-breach-penalty-request.manuscript-deliveryRequestAuthorBreachPenalty`](../delivery/release/openapi.json#/paths/~1manuscript-delivery-requests~1%7BmanuscriptDeliveryRequestId%7D~1compensations~1author-breach-penalty/post) · `ev:compensate-author-breach-penalty`
 
 
 第1章交稿申请于8月14日09:00 UTC截止。超过截止时间仍未交稿，触发断更违约。平台签约方在作者协议违约补偿分支上向签约作者发起100元的《作者断更违约金申请》。
@@ -54,7 +54,7 @@
 
 2026年8月21日 09:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`confirmConfirmationAuthorBreachPenalty`](../delivery/release/paths/author-breach-penalty-requests--authorBreachPenaltyRequestId--confirmation.json#/post) · `ev:confirm-author-breach-penalty`
+[`confirmConfirmationAuthorBreachPenalty`](../delivery/release/openapi.json#/paths/~1author-breach-penalty-requests~1%7BauthorBreachPenaltyRequestId%7D~1confirmation/post) · `ev:confirm-author-breach-penalty`
 
 - **承接第 1 步**：平台签约方发起《作者断更违约金申请》
 
@@ -77,7 +77,7 @@
 
 2026年8月6日 09:00 UTC · 立项策划编辑（用户） → 选题提案作者（用户）
 
-[`sign-from-proposal.sample-manuscriptContractAuthorCreation`](../delivery/release/paths/sample-manuscripts--sampleManuscriptId--author-creations.json#/post) · `ev:sign-author-creation`
+[`sign-from-proposal.sample-manuscriptContractAuthorCreation`](../delivery/release/openapi.json#/paths/~1sample-manuscripts~1%7BsampleManuscriptId%7D~1author-creations/post) · `ev:sign-author-creation`
 
 
 立项策划编辑接受选题提案作者提交的第2版《试写大纲与样稿》，签署《作者创作协议书》。双方约定预付稿费15元、分成比例30%、断更违约金100元。
@@ -98,7 +98,7 @@
 
 2026年8月6日 10:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`requestRequestAdvancePayment`](../delivery/release/paths/author-creations--contractId--advance-payment.json#/post) · `ev:request-advance-payment`
+[`requestRequestAdvancePayment`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1advance-payment/post) · `ev:request-advance-payment`
 
 - **承接第 1 步**：立项策划编辑签署《作者创作协议书》
 
@@ -116,7 +116,7 @@
 
 2026年8月6日 12:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`confirmConfirmationAdvancePayment`](../delivery/release/paths/author-creations--contractId--advance-payment--confirmation.json#/post) · `ev:confirm-advance-payment`
+[`confirmConfirmationAdvancePayment`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1advance-payment~1confirmation/post) · `ev:confirm-advance-payment`
 
 - **承接第 2 步**：签约作者提交《预付稿费申请》
 
@@ -131,7 +131,7 @@
 
 2026年8月7日 09:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`requestRequestManuscriptDelivery`](../delivery/release/paths/author-creations--contractId--manuscript-deliveries.json#/post) · `ev:request-manuscript-delivery`
+[`requestRequestManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1manuscript-deliveries/post) · `ev:request-manuscript-delivery`
 
 - **承接第 1 步**：立项策划编辑签署《作者创作协议书》
 
@@ -150,7 +150,7 @@
 
 2026年8月8日 15:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`confirmConfirmationManuscriptDelivery`](../delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--confirmation.json#/post) · `ev:confirm-manuscript-delivery`
+[`confirmConfirmationManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1manuscript-delivery-requests~1%7BmanuscriptDeliveryRequestId%7D~1confirmation/post) · `ev:confirm-manuscript-delivery`
 
 - **承接第 4 步**：平台签约方发出《章节交稿申请》
 
@@ -172,7 +172,7 @@
 
 2026年8月2日 09:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`signContractAuthorCreation`](../delivery/release/paths/author-creations.json#/post) · `ev:sign-author-creation`
+[`signContractAuthorCreation`](../delivery/release/openapi.json#/paths/~1author-creations/post) · `ev:sign-author-creation`
 
 签约作者与平台签约方签署《作者创作协议书》。双方就云原生工程实践专栏约定了创作交付。
 
@@ -192,7 +192,7 @@
 
 2026年8月3日 09:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`requestRequestManuscriptDelivery`](../delivery/release/paths/author-creations--contractId--manuscript-deliveries.json#/post) · `ev:request-manuscript-delivery`
+[`requestRequestManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1manuscript-deliveries/post) · `ev:request-manuscript-delivery`
 
 - **承接第 1 步**：签约作者签署《作者创作协议书》
 
@@ -211,7 +211,7 @@
 
 2026年8月5日 15:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`confirmConfirmationManuscriptDelivery`](../delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--confirmation.json#/post) · `ev:confirm-manuscript-delivery`
+[`confirmConfirmationManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1manuscript-delivery-requests~1%7BmanuscriptDeliveryRequestId%7D~1confirmation/post) · `ev:confirm-manuscript-delivery`
 
 - **承接第 2 步**：平台签约方发出《章节交稿申请》
 
@@ -227,7 +227,7 @@
 
 2026年8月8日 09:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`requestRequestManuscriptDelivery`](../delivery/release/paths/author-creations--contractId--manuscript-deliveries.json#/post) · `ev:request-manuscript-delivery`
+[`requestRequestManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1manuscript-deliveries/post) · `ev:request-manuscript-delivery`
 
 - **承接第 1 步**：签约作者签署《作者创作协议书》
 
@@ -246,7 +246,7 @@
 
 2026年8月11日 16:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`confirmConfirmationManuscriptDelivery`](../delivery/release/paths/manuscript-delivery-requests--manuscriptDeliveryRequestId--confirmation.json#/post) · `ev:confirm-manuscript-delivery`
+[`confirmConfirmationManuscriptDelivery`](../delivery/release/openapi.json#/paths/~1manuscript-delivery-requests~1%7BmanuscriptDeliveryRequestId%7D~1confirmation/post) · `ev:confirm-manuscript-delivery`
 
 - **承接第 4 步**：平台签约方发出《章节交稿申请》
 
@@ -270,7 +270,7 @@
 
 2026年9月1日 09:00 UTC · 签约作者（用户） → 平台签约方（内容平台）
 
-[`requestRequestRoyaltySettlement`](../delivery/release/paths/author-creations--contractId--royalty-settlements.json#/post) · `ev:request-royalty-settlement`
+[`requestRequestRoyaltySettlement`](../delivery/release/openapi.json#/paths/~1author-creations~1%7BcontractId%7D~1royalty-settlements/post) · `ev:request-royalty-settlement`
 
 
 签约作者汇总8月两笔共计78元的《订阅款到账确认》并关联已付15元预付稿费凭证，提交《专栏分成结算申请》。系统按30%分成率自动核算毛分成23\.40元，先抵扣15元预付款后得出盈余实付8\.40元。
@@ -292,7 +292,7 @@
 
 2026年9月2日 10:00 UTC · 平台签约方（内容平台） → 签约作者（用户）
 
-[`confirmConfirmationRoyaltySettlement`](../delivery/release/paths/royalty-settlement-requests--royaltySettlementRequestId--confirmation.json#/post) · `ev:confirm-royalty-settlement`
+[`confirmConfirmationRoyaltySettlement`](../delivery/release/openapi.json#/paths/~1royalty-settlement-requests~1%7BroyaltySettlementRequestId%7D~1confirmation/post) · `ev:confirm-royalty-settlement`
 
 - **承接第 1 步**：签约作者提交《专栏分成结算申请》
 
@@ -317,7 +317,7 @@
 
 2026年8月1日 09:00 UTC · 选题提案作者（用户） → 立项策划编辑（用户）
 
-[`openRfpTopicProposal`](../delivery/release/paths/topic-proposals.json#/post) · `ev:open-topic-proposal`
+[`openRfpTopicProposal`](../delivery/release/openapi.json#/paths/~1topic-proposals/post) · `ev:open-topic-proposal`
 
 选题提案作者（专栏作者）在立项磋商渠道向立项策划编辑（专栏编辑）提交《专栏选题意向》，拟定选题为系统设计内功、计划30篇。
 
@@ -334,7 +334,7 @@
 
 2026年8月3日 09:00 UTC · 选题提案作者（用户） → 立项策划编辑（用户）
 
-[`proposeProposalSampleManuscript`](../delivery/release/paths/topic-proposals--proposalId--sample-manuscripts.json#/post) · `ev:propose-sample-manuscript`
+[`proposeProposalSampleManuscript`](../delivery/release/openapi.json#/paths/~1topic-proposals~1%7BproposalId%7D~1sample-manuscripts/post) · `ev:propose-sample-manuscript`
 
 - **承接第 1 步**：选题提案作者提交《专栏选题意向》
 
@@ -353,7 +353,7 @@
 
 2026年8月5日 09:00 UTC · 选题提案作者（用户） → 立项策划编辑（用户）
 
-[`proposeProposalSampleManuscript`](../delivery/release/paths/topic-proposals--proposalId--sample-manuscripts.json#/post) · `ev:propose-sample-manuscript`
+[`proposeProposalSampleManuscript`](../delivery/release/openapi.json#/paths/~1topic-proposals~1%7BproposalId%7D~1sample-manuscripts/post) · `ev:propose-sample-manuscript`
 
 - **承接第 1 步**：选题提案作者提交《专栏选题意向》
 - **承接第 2 步**：选题提案作者提交《试写大纲与样稿》
@@ -379,7 +379,7 @@
 
 2026年8月1日 10:00 UTC · 负责专栏编辑（用户） → 内容主编（内容平台）
 
-[`signContractEditorPerformance`](../delivery/release/paths/editor-performances.json#/post) · `ev:sign-editor-performance`
+[`signContractEditorPerformance`](../delivery/release/openapi.json#/paths/~1editor-performances/post) · `ev:sign-editor-performance`
 
 负责专栏编辑（专栏编辑）与内容主编（内容平台）签署2026\-Q3周期的《编辑绩效约定书》，确立自主申报目标与周度进度核验的权责。
 
@@ -394,7 +394,7 @@
 
 2026年8月1日 10:30 UTC · 负责专栏编辑（用户） → 内容主编（内容平台）
 
-[`requestRequestEditorialGoal`](../delivery/release/paths/editor-performances--contractId--editorial-goals.json#/post) · `ev:request-editorial-goal`
+[`requestRequestEditorialGoal`](../delivery/release/openapi.json#/paths/~1editor-performances~1%7BcontractId%7D~1editorial-goals/post) · `ev:request-editorial-goal`
 
 - **承接第 1 步**：负责专栏编辑签署《编辑绩效约定书》
 
@@ -413,7 +413,7 @@
 
 2026年8月1日 14:00 UTC · 内容主编（内容平台） → 负责专栏编辑（用户）
 
-[`confirmConfirmationEditorialGoal`](../delivery/release/paths/editorial-goal-requests--editorialGoalRequestId--confirmation.json#/post) · `ev:confirm-editorial-goal`
+[`confirmConfirmationEditorialGoal`](../delivery/release/openapi.json#/paths/~1editorial-goal-requests~1%7BeditorialGoalRequestId%7D~1confirmation/post) · `ev:confirm-editorial-goal`
 
 - **承接第 2 步**：负责专栏编辑提交《编辑季度目标申请》
 
@@ -429,7 +429,7 @@
 
 2026年8月1日 15:00 UTC · 负责专栏编辑（用户） → 内容主编（内容平台）
 
-[`requestRequestEditorialGoal`](../delivery/release/paths/editor-performances--contractId--editorial-goals.json#/post) · `ev:request-editorial-goal`
+[`requestRequestEditorialGoal`](../delivery/release/openapi.json#/paths/~1editor-performances~1%7BcontractId%7D~1editorial-goals/post) · `ev:request-editorial-goal`
 
 - **承接第 1 步**：负责专栏编辑签署《编辑绩效约定书》
 
@@ -448,7 +448,7 @@
 
 2026年8月1日 18:00 UTC · 内容主编（内容平台） → 负责专栏编辑（用户）
 
-[`confirmConfirmationEditorialGoal`](../delivery/release/paths/editorial-goal-requests--editorialGoalRequestId--confirmation.json#/post) · `ev:confirm-editorial-goal`
+[`confirmConfirmationEditorialGoal`](../delivery/release/openapi.json#/paths/~1editorial-goal-requests~1%7BeditorialGoalRequestId%7D~1confirmation/post) · `ev:confirm-editorial-goal`
 
 - **承接第 4 步**：负责专栏编辑提交《编辑季度目标申请》
 
@@ -466,7 +466,7 @@
 
 2026年8月14日 09:00 UTC · 内容主编（内容平台） → 负责专栏编辑（用户）
 
-[`requestRequestWeeklyReview`](../delivery/release/paths/editor-performances--contractId--weekly-reviews.json#/post) · `ev:request-weekly-review`
+[`requestRequestWeeklyReview`](../delivery/release/openapi.json#/paths/~1editor-performances~1%7BcontractId%7D~1weekly-reviews/post) · `ev:request-weekly-review`
 
 - **承接第 1 步**：负责专栏编辑签署《编辑绩效约定书》
 - **承接第 5 步**：内容主编签发《编辑目标审批回执》
@@ -485,7 +485,7 @@
 
 2026年8月14日 15:00 UTC · 负责专栏编辑（用户） → 内容主编（内容平台）
 
-[`confirmConfirmationWeeklyReview`](../delivery/release/paths/weekly-review-requests--weeklyReviewRequestId--confirmation.json#/post) · `ev:confirm-weekly-review`
+[`confirmConfirmationWeeklyReview`](../delivery/release/openapi.json#/paths/~1weekly-review-requests~1%7BweeklyReviewRequestId%7D~1confirmation/post) · `ev:confirm-weekly-review`
 
 - **承接第 6 步**：内容主编发出《周度进度检查申请》
 
@@ -511,7 +511,7 @@
 
 2026年8月10日 08:30 UTC · 预付账户持有人（用户） → 预付账户发行方（内容平台）
 
-[`signContractPrepaidAccount`](../delivery/release/paths/prepaid-accounts.json#/post) · `ev:sign-prepaid-account`
+[`signContractPrepaidAccount`](../delivery/release/openapi.json#/paths/~1prepaid-accounts/post) · `ev:sign-prepaid-account`
 
 预付账户持有人（订阅用户）与预付账户发行方签署100元额度的《预付费账户协议书》，用于多笔专栏订阅付款。
 
@@ -526,7 +526,7 @@
 
 2026年8月10日 08:30 UTC · 预付账户发行方（内容平台） → 预付账户持有人（用户）
 
-[`requestRequestPrepaidFunding`](../delivery/release/paths/prepaid-accounts--contractId--prepaid-funding.json#/post) · `ev:request-prepaid-funding`
+[`requestRequestPrepaidFunding`](../delivery/release/openapi.json#/paths/~1prepaid-accounts~1%7BcontractId%7D~1prepaid-funding/post) · `ev:request-prepaid-funding`
 
 - **承接第 1 步**：预付账户持有人签署《预付费账户协议书》
 
@@ -544,7 +544,7 @@
 
 2026年8月10日 08:45 UTC · 预付账户持有人（用户） → 预付账户发行方（内容平台）
 
-[`confirmConfirmationPrepaidFunding`](../delivery/release/paths/prepaid-accounts--contractId--prepaid-funding--confirmation.json#/post) · `ev:confirm-prepaid-funding`
+[`confirmConfirmationPrepaidFunding`](../delivery/release/openapi.json#/paths/~1prepaid-accounts~1%7BcontractId%7D~1prepaid-funding~1confirmation/post) · `ev:confirm-prepaid-funding`
 
 - **承接第 2 步**：预付账户发行方发出《预付账户缴存申请》
 
@@ -567,7 +567,7 @@
 
 2026年8月10日 09:30 UTC · 预付账户持有人（用户） → 预付账户发行方（内容平台）
 
-[`requestRequestPrepaidDeduction`](../delivery/release/paths/prepaid-accounts--contractId--prepaid-deductions.json#/post) · `ev:request-prepaid-deduction`
+[`requestRequestPrepaidDeduction`](../delivery/release/openapi.json#/paths/~1prepaid-accounts~1%7BcontractId%7D~1prepaid-deductions/post) · `ev:request-prepaid-deduction`
 
 
 预付账户持有人提交一笔39元的《预付费扣款申请》。
@@ -585,7 +585,7 @@
 
 2026年8月10日 09:30 UTC · 预付账户发行方（内容平台） → 预付账户持有人（用户）
 
-[`confirmConfirmationPrepaidDeduction`](../delivery/release/paths/prepaid-deduction-requests--prepaidDeductionRequestId--confirmation.json#/post) · `ev:confirm-prepaid-deduction`
+[`confirmConfirmationPrepaidDeduction`](../delivery/release/openapi.json#/paths/~1prepaid-deduction-requests~1%7BprepaidDeductionRequestId%7D~1confirmation/post) · `ev:confirm-prepaid-deduction`
 
 - **承接第 1 步**：预付账户持有人提交《预付费扣款申请》
 
@@ -611,7 +611,7 @@
 
 2026年8月29日 10:00 UTC · 订阅方（用户） → 内容提供方（内容平台）
 
-[`requestRequestDiscontinuationRefund`](../delivery/release/paths/subscriptions--contractId--discontinuation-refund.json#/post) · `ev:request-discontinuation-refund`
+[`requestRequestDiscontinuationRefund`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1discontinuation-refund/post) · `ev:request-discontinuation-refund`
 
 
 专栏因断更下架后，订阅方向内容提供方提交《专栏断更退款申请》，依据原《订阅款到账确认》请求全额退还39元。退款申请自发起起7天内有效。
@@ -630,7 +630,7 @@
 
 2026年8月29日 12:00 UTC · 内容提供方（内容平台） → 订阅方（用户）
 
-[`confirmConfirmationDiscontinuationRefund`](../delivery/release/paths/subscriptions--contractId--discontinuation-refund--confirmation.json#/post) · `ev:confirm-discontinuation-refund`
+[`confirmConfirmationDiscontinuationRefund`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1discontinuation-refund~1confirmation/post) · `ev:confirm-discontinuation-refund`
 
 - **承接第 1 步**：订阅方提交《专栏断更退款申请》
 
@@ -655,7 +655,7 @@
 
 2026年8月10日 09:00 UTC · 订阅方（用户） → 内容提供方（内容平台）
 
-[`signContractSubscription`](../delivery/release/paths/subscriptions.json#/post) · `ev:sign-subscription`
+[`signContractSubscription`](../delivery/release/openapi.json#/paths/~1subscriptions/post) · `ev:sign-subscription`
 
 订阅方签署《专栏订阅合同》，订阅系统设计内功专栏，标价39元。
 
@@ -671,7 +671,7 @@
 
 2026年8月10日 09:00 UTC · 内容提供方（内容平台） → 订阅方（用户）
 
-[`requestRequestSubscriptionPayment`](../delivery/release/paths/subscriptions--contractId--subscription-payment.json#/post) · `ev:request-subscription-payment`
+[`requestRequestSubscriptionPayment`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1subscription-payment/post) · `ev:request-subscription-payment`
 
 - **承接第 1 步**：订阅方签署《专栏订阅合同》
 
@@ -689,7 +689,7 @@
 
 2026年8月10日 10:15 UTC · 订阅方（用户）
 
-旅程提供方 [`confirmConfirmationPrepaidDeduction`](../delivery/release/paths/prepaid-deduction-requests--prepaidDeductionRequestId--confirmation.json#/post) · `ev:confirm-prepaid-deduction` 或 [`confirmConfirmationTransfer`](../delivery/release/paths/payment-mandates--contractId--transfer--confirmation.json#/post) · `ev:confirm-transfer`
+旅程提供方 [`confirmConfirmationPrepaidDeduction`](../delivery/release/openapi.json#/paths/~1prepaid-deduction-requests~1%7BprepaidDeductionRequestId%7D~1confirmation/post) · `ev:confirm-prepaid-deduction` 或 [`confirmConfirmationTransfer`](../delivery/release/openapi.json#/paths/~1payment-mandates~1%7BcontractId%7D~1transfer~1confirmation/post) · `ev:confirm-transfer`
 
 - **承接第 2 步**：内容提供方发出《订阅款申请》
 
@@ -705,7 +705,7 @@
 
 2026年8月10日 10:15 UTC · 订阅方（用户） → 内容提供方（内容平台）
 
-[`confirmConfirmationSubscriptionPayment`](../delivery/release/paths/subscriptions--contractId--subscription-payment--confirmation.json#/post) · `ev:confirm-subscription-payment`
+[`confirmConfirmationSubscriptionPayment`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1subscription-payment~1confirmation/post) · `ev:confirm-subscription-payment`
 
 - **承接第 2 步**：内容提供方发出《订阅款申请》
 - **承接第 3 步**：订阅方取得《订阅到账依据》
@@ -724,7 +724,7 @@
 
 2026年8月10日 12:00 UTC · 订阅方（用户） → 内容提供方（内容平台）
 
-[`requestRequestAccess`](../delivery/release/paths/subscriptions--contractId--access.json#/post) · `ev:request-access`
+[`requestRequestAccess`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1access/post) · `ev:request-access`
 
 - **承接第 4 步**：订阅方登记《订阅款到账确认》
 
@@ -743,7 +743,7 @@
 
 2026年8月10日 12:00 UTC · 内容提供方（内容平台） → 订阅方（用户）
 
-[`confirmConfirmationAccess`](../delivery/release/paths/subscriptions--contractId--access--confirmation.json#/post) · `ev:confirm-access`
+[`confirmConfirmationAccess`](../delivery/release/openapi.json#/paths/~1subscriptions~1%7BcontractId%7D~1access~1confirmation/post) · `ev:confirm-access`
 
 - **承接第 5 步**：订阅方提交《专栏开通申请》
 
@@ -770,7 +770,7 @@
 
 2026年8月10日 10:00 UTC · 付款委托方（用户） → 代付服务方（支付机构）
 
-[`signContractPaymentMandate`](../delivery/release/paths/payment-mandates.json#/post) · `ev:sign-payment-mandate`
+[`signContractPaymentMandate`](../delivery/release/openapi.json#/paths/~1payment-mandates/post) · `ev:sign-payment-mandate`
 
 2026年8月10日 10:00 UTC，付款委托方向代付服务方签署《代付委托书》。
 
@@ -786,7 +786,7 @@
 
 2026年8月10日 10:00 UTC · 代付服务方（支付机构） → 付款委托方（用户）
 
-[`requestRequestAuthorization`](../delivery/release/paths/payment-mandates--contractId--authorization.json#/post) · `ev:request-authorization`
+[`requestRequestAuthorization`](../delivery/release/openapi.json#/paths/~1payment-mandates~1%7BcontractId%7D~1authorization/post) · `ev:request-authorization`
 
 - **承接第 1 步**：付款委托方签署《代付委托书》
 
@@ -805,7 +805,7 @@
 
 2026年8月10日 10:00 UTC · 付款委托方（用户） → 代付服务方（支付机构）
 
-[`confirmConfirmationAuthorization`](../delivery/release/paths/payment-mandates--contractId--authorization--confirmation.json#/post) · `ev:confirm-authorization`
+[`confirmConfirmationAuthorization`](../delivery/release/openapi.json#/paths/~1payment-mandates~1%7BcontractId%7D~1authorization~1confirmation/post) · `ev:confirm-authorization`
 
 - **承接第 2 步**：代付服务方提交《扣款授权申请》
 
@@ -823,7 +823,7 @@
 
 2026年8月10日 10:00 UTC · 付款委托方（用户） → 代付服务方（支付机构）
 
-[`requestRequestTransfer`](../delivery/release/paths/payment-mandates--contractId--transfer.json#/post) · `ev:request-transfer`
+[`requestRequestTransfer`](../delivery/release/openapi.json#/paths/~1payment-mandates~1%7BcontractId%7D~1transfer/post) · `ev:request-transfer`
 
 - **承接第 3 步**：付款委托方签发《扣款授权回执》
 
@@ -842,7 +842,7 @@
 
 2026年8月10日 10:00 UTC · 代付服务方（支付机构） → 付款委托方（用户）
 
-[`confirmConfirmationTransfer`](../delivery/release/paths/payment-mandates--contractId--transfer--confirmation.json#/post) · `ev:confirm-transfer`
+[`confirmConfirmationTransfer`](../delivery/release/openapi.json#/paths/~1payment-mandates~1%7BcontractId%7D~1transfer~1confirmation/post) · `ev:confirm-transfer`
 
 - **承接第 4 步**：付款委托方发出《代付指令》
 

@@ -1,0 +1,1760 @@
+{
+  "data": {
+    "bindingIndex": "bruno-tool-binding.json",
+    "reads": [
+      {
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-3__route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-3__route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetRouteId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetSliceKey": "cap-read-route-list-0e43e05e-5301-50e7-b5d0--9d2a1e79c5ddcfebe37ca197016f9af9de9b9278414feaf536706af10f24c269",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-3"
+          }
+        ],
+        "operationId": "listThingColumn",
+        "pointer": "#/paths/~1publishers~1%7BpublisherId%7D~1columns/get",
+        "routeId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sliceKey": "cap-read-route-list-0e43e05e-5301-50e7-b5d0--9d2a1e79c5ddcfebe37ca197016f9af9de9b9278414feaf536706af10f24c269"
+      },
+      {
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-2__route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-2__route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetRouteId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-read-route-list-1cf8db91-ce91-5b3e-9972--c73dd4ece00d4128769fbd7baafb6adb17eb03c4afd103b3b8f97ca63cbd77ad",
+            "templated": true
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-2"
+          }
+        ],
+        "operationId": "listThingChapter",
+        "pointer": "#/paths/~1publishers~1%7BpublisherId%7D~1columns~1%7BcolumnId%7D~1chapters/get",
+        "routeId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sliceKey": "cap-read-route-list-1cf8db91-ce91-5b3e-9972--c73dd4ece00d4128769fbd7baafb6adb17eb03c4afd103b3b8f97ca63cbd77ad"
+      },
+      {
+        "allowedRoles": [
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-1__route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-1__route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetSliceKey": "cap-read-route-list-d1dfec0f-1d89-57cd-9799--e27cc0cfd8d57e4b84a4b595850f32376c456578accbba82e52254c210567ff5",
+            "templated": false
+          },
+          {
+            "hrefTemplate": "/publishers",
+            "kind": "action",
+            "rel": "ev:create-publisher",
+            "sourceRouteId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.create.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetSliceKey": "cap-write-route-create-d1dfec0f-1d89-57cd-97-4058f318b0d006f74db5a373581dbc65bc3927e5d9bf0487f38ff9802506203d"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-1"
+          }
+        ],
+        "operationId": "listPartyPublisher",
+        "pointer": "#/paths/~1publishers/get",
+        "routeId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "sliceKey": "cap-read-route-list-d1dfec0f-1d89-57cd-9799--e27cc0cfd8d57e4b84a4b595850f32376c456578accbba82e52254c210567ff5"
+      },
+      {
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated",
+            "occurrenceId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__auth-unauthenticated#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+            "occurrenceId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__method-notAllowed",
+            "occurrenceId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__method-notAllowed#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing",
+            "occurrenceId": "author-proposal-channel__http__register-column__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-6__route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetRouteId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetSliceKey": "cap-read-route-read-0e43e05e-5301-50e7-b5d0--30ad56e638c564e70a9e613b2698d6e6c10c84b2aa2359ba2ff2cebb6399a816",
+            "templated": true
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters",
+            "kind": "link",
+            "rel": "ev:child-chapters",
+            "sourceRouteId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetRouteId": "route.list.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-read-route-list-1cf8db91-ce91-5b3e-9972--c73dd4ece00d4128769fbd7baafb6adb17eb03c4afd103b3b8f97ca63cbd77ad",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}",
+            "kind": "action",
+            "rel": "ev:update-column",
+            "sourceRouteId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetRouteId": "route.update.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetSliceKey": "cap-write-route-update-0e43e05e-5301-50e7-b5-dc4acf005edba03cf2d6594766b717e6317be9f56012976f2579b90bcbf4330a"
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters",
+            "kind": "action",
+            "rel": "ev:create-chapter",
+            "sourceRouteId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetRouteId": "route.create.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-write-route-create-1cf8db91-ce91-5b3e-99-f6a718b2d2e9097152a554e450e7fcb28102c4c5596796c4e2ae88e9c5ae6471"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "author-proposal-channel",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#chapter-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#chapter-temp-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#publish-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#verify"
+          },
+          {
+            "flowId": "editorial-manuscript-delivery",
+            "occurrenceId": "editorial-manuscript-delivery#register-column"
+          },
+          {
+            "flowId": "author-breach-penalty",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "author-contract-onboarding",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "editor-goal-and-weekly-review",
+            "occurrenceId": "editorial-manuscript-delivery#register-column"
+          },
+          {
+            "flowId": "journey-discontinued-refund",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "journey-monthly-royalty",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "journey-subscribe-prepaid",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#chapter-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#chapter-temp-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#publish-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#verify"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "read.context-author-creation-0ad5b1432534",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-author-creation-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-author-creation-4b3b04265360",
+            "occurrenceId": "editorial-manuscript-delivery#register-column"
+          },
+          {
+            "flowId": "read.context-author-creation-e9e119e0688f",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-column-proposal-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-column-proposal-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-content-subscription-1a9d32ba3c97",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "read.context-content-subscription-7a9541634335",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "read.context-editor-performance-8f69828a9eba",
+            "occurrenceId": "editorial-manuscript-delivery#register-column"
+          },
+          {
+            "flowId": "read.context-prepaid-account-7a9541634335",
+            "occurrenceId": "subscribe-core#register-column"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-column"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-6"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#chapter-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#chapter-temp-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#publish-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#verify"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "subscribe-core#register-column"
+          }
+        ],
+        "operationId": "readThingColumn",
+        "pointer": "#/paths/~1publishers~1%7BpublisherId%7D~1columns~1%7BcolumnId%7D/get",
+        "routeId": "route.read.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "sliceKey": "cap-read-route-read-0e43e05e-5301-50e7-b5d0--30ad56e638c564e70a9e613b2698d6e6c10c84b2aa2359ba2ff2cebb6399a816"
+      },
+      {
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated",
+            "occurrenceId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__auth-unauthenticated#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+            "occurrenceId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__method-notAllowed",
+            "occurrenceId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__method-notAllowed#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing",
+            "occurrenceId": "author-proposal-channel__http__register-chapter__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-5__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-5__route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetRouteId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-read-route-read-1cf8db91-ce91-5b3e-9972--a12ca6ceeff1bb7a79504de37e3fff0493decbaba0d8d93931b1a4bbd1ff57b0",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+            "kind": "action",
+            "rel": "ev:delete-chapter",
+            "sourceRouteId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetRouteId": "route.delete.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-write-route-delete-1cf8db91-ce91-5b3e-99-0e3ba35df3268e9b14a634d10555dd97fec29da79113188734ca62ca045ef7bb"
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+            "kind": "action",
+            "rel": "ev:replace-chapter",
+            "sourceRouteId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetRouteId": "route.replace.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-write-route-replace-1cf8db91-ce91-5b3e-9-d83bdc0c8b05c30e624b4b57544e07f8dcac9259cf3ad8c89bcba5cffddefcb8"
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns/{columnId}/chapters/{chapterId}",
+            "kind": "action",
+            "rel": "ev:update-chapter",
+            "sourceRouteId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetRouteId": "route.update.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+            "targetSliceKey": "cap-write-route-update-1cf8db91-ce91-5b3e-99-ed60eea5995a01f08157c1458ab2ca4b8350908a1f51d878d4a2008e7fa1a50b"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "author-proposal-channel",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#update-chapter-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#replace-chapter-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#delete-chapter-discover"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#verify-chapter"
+          },
+          {
+            "flowId": "editorial-manuscript-delivery",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-01"
+          },
+          {
+            "flowId": "editorial-manuscript-delivery",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-02"
+          },
+          {
+            "flowId": "author-breach-penalty",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "author-contract-onboarding",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "editor-goal-and-weekly-review",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-01"
+          },
+          {
+            "flowId": "editor-goal-and-weekly-review",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-02"
+          },
+          {
+            "flowId": "journey-discontinued-refund",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "journey-monthly-royalty",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "journey-subscribe-prepaid",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#update-chapter-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#replace-chapter-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#delete-chapter-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#verify-chapter"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "read.context-author-creation-0ad5b1432534",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-author-creation-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-author-creation-4b3b04265360",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-01"
+          },
+          {
+            "flowId": "read.context-author-creation-4b3b04265360",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-02"
+          },
+          {
+            "flowId": "read.context-author-creation-e9e119e0688f",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-column-proposal-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-column-proposal-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-content-subscription-1a9d32ba3c97",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "read.context-content-subscription-7a9541634335",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "read.context-editor-performance-8f69828a9eba",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-01"
+          },
+          {
+            "flowId": "read.context-editor-performance-8f69828a9eba",
+            "occurrenceId": "editorial-manuscript-delivery#register-chapter-02"
+          },
+          {
+            "flowId": "read.context-prepaid-account-7a9541634335",
+            "occurrenceId": "subscribe-core#register-chapter"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-chapter"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-5"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#update-chapter-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#replace-chapter-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#delete-chapter-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#verify-chapter"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "subscribe-core#register-chapter"
+          }
+        ],
+        "operationId": "readThingChapter",
+        "pointer": "#/paths/~1publishers~1%7BpublisherId%7D~1columns~1%7BcolumnId%7D~1chapters~1%7BchapterId%7D/get",
+        "routeId": "route.read.1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "sliceKey": "cap-read-route-read-1cf8db91-ce91-5b3e-9972--a12ca6ceeff1bb7a79504de37e3fff0493decbaba0d8d93931b1a4bbd1ff57b0"
+      },
+      {
+        "allowedRoles": [
+          "1bf0e138-6298-5481-a350-8c56514e66da",
+          "7fb6eb55-4d79-5fb2-8684-41bc85742904"
+        ],
+        "derivedChecks": [
+          {
+            "flowId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated",
+            "occurrenceId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__auth-unauthenticated#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get",
+            "occurrenceId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed",
+            "occurrenceId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__method-notAllowed#check"
+          },
+          {
+            "flowId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing",
+            "occurrenceId": "author-proposal-channel__http__register-publisher__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__resource-missing#check"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4__http__get-4__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4__http__get-4__route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0__cache-conditional-get#check"
+          }
+        ],
+        "navigation": [
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers",
+            "kind": "link",
+            "rel": "collection",
+            "sourceRouteId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.list.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetSliceKey": "cap-read-route-list-d1dfec0f-1d89-57cd-9799--e27cc0cfd8d57e4b84a4b595850f32376c456578accbba82e52254c210567ff5",
+            "templated": false
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}",
+            "kind": "link",
+            "rel": "self",
+            "sourceRouteId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetSliceKey": "cap-read-route-read-d1dfec0f-1d89-57cd-9799--2cd5519c47a56f24ea957a3f87448b411ef9b205acbd3af34129981dbfdcff92",
+            "templated": true
+          },
+          {
+            "cardinality": "single",
+            "hrefTemplate": "/publishers/{publisherId}/columns",
+            "kind": "link",
+            "rel": "ev:child-columns",
+            "sourceRouteId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.list.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetSliceKey": "cap-read-route-list-0e43e05e-5301-50e7-b5d0--9d2a1e79c5ddcfebe37ca197016f9af9de9b9278414feaf536706af10f24c269",
+            "templated": true
+          },
+          {
+            "hrefTemplate": "/publishers/{publisherId}/columns",
+            "kind": "action",
+            "rel": "ev:create-column",
+            "sourceRouteId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+            "targetRouteId": "route.create.0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+            "targetSliceKey": "cap-write-route-create-0e43e05e-5301-50e7-b5-782e4c2c442422ccaee5da15686ce7f302776fd934abc3f32424ada8b5684dc6"
+          }
+        ],
+        "occurrences": [
+          {
+            "flowId": "author-proposal-channel",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "column-lifecycle",
+            "occurrenceId": "column-lifecycle#draft-discover"
+          },
+          {
+            "flowId": "editorial-manuscript-delivery",
+            "occurrenceId": "editorial-manuscript-delivery#register-publisher"
+          },
+          {
+            "flowId": "author-breach-penalty",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "author-contract-onboarding",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "editor-goal-and-weekly-review",
+            "occurrenceId": "editorial-manuscript-delivery#register-publisher"
+          },
+          {
+            "flowId": "journey-discontinued-refund",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "journey-monthly-royalty",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "journey-subscribe-prepaid",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "column-lifecycle#draft-discover"
+          },
+          {
+            "flowId": "journey-subscribe-third-party",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "read.context-author-creation-0ad5b1432534",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-author-creation-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-author-creation-4b3b04265360",
+            "occurrenceId": "editorial-manuscript-delivery#register-publisher"
+          },
+          {
+            "flowId": "read.context-author-creation-e9e119e0688f",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-column-proposal-24691ca224a3",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-column-proposal-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-content-subscription-1a9d32ba3c97",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "read.context-content-subscription-7a9541634335",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "read.context-editor-performance-8f69828a9eba",
+            "occurrenceId": "editorial-manuscript-delivery#register-publisher"
+          },
+          {
+            "flowId": "read.context-prepaid-account-7a9541634335",
+            "occurrenceId": "subscribe-core#register-publisher"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "author-proposal-channel#register-publisher"
+          },
+          {
+            "flowId": "read.context-publishing-b6a2538a47b4",
+            "occurrenceId": "read.context-publishing-b6a2538a47b4#get-4"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "column-lifecycle#draft-discover"
+          },
+          {
+            "flowId": "read.context-third-party-payment-193227ea7f82",
+            "occurrenceId": "subscribe-core#register-publisher"
+          }
+        ],
+        "operationId": "readPartyPublisher",
+        "pointer": "#/paths/~1publishers~1%7BpublisherId%7D/get",
+        "routeId": "route.read.d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "sliceKey": "cap-read-route-read-d1dfec0f-1d89-57cd-9799--2cd5519c47a56f24ea957a3f87448b411ef9b205acbd3af34129981dbfdcff92"
+      }
+    ],
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "seeds": [
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "author-breach-penalty",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "author-breach-penalty",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "author-breach-penalty",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "author-contract-onboarding",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "author-contract-onboarding",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "author-contract-onboarding",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "author-proposal-channel",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "author-proposal-channel",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "author-proposal-channel",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "editor-goal-and-weekly-review",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "editorial-manuscript-delivery#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "editor-goal-and-weekly-review",
+        "instanceId": "column-cloud-native",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "ref": "editorial-manuscript-delivery#register-column",
+        "values": {
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "editor-goal-and-weekly-review",
+        "instanceId": "chapter-cn-01",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "ref": "editorial-manuscript-delivery#register-chapter-01",
+        "values": {
+          "chapter_code": "CN-01",
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "editor-goal-and-weekly-review",
+        "instanceId": "chapter-cn-02",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "ref": "editorial-manuscript-delivery#register-chapter-02",
+        "values": {
+          "chapter_code": "CN-02",
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "editorial-manuscript-delivery",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "editorial-manuscript-delivery#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "editorial-manuscript-delivery",
+        "instanceId": "column-cloud-native",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "ref": "editorial-manuscript-delivery#register-column",
+        "values": {
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "editorial-manuscript-delivery",
+        "instanceId": "chapter-cn-01",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "ref": "editorial-manuscript-delivery#register-chapter-01",
+        "values": {
+          "chapter_code": "CN-01",
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "editorial-manuscript-delivery",
+        "instanceId": "chapter-cn-02",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "ref": "editorial-manuscript-delivery#register-chapter-02",
+        "values": {
+          "chapter_code": "CN-02",
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "journey-discontinued-refund",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "journey-discontinued-refund",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "journey-discontinued-refund",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "journey-monthly-royalty",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "journey-monthly-royalty",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "journey-monthly-royalty",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "journey-subscribe-prepaid",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "journey-subscribe-prepaid",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "journey-subscribe-prepaid",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "journey-subscribe-third-party",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "journey-subscribe-third-party",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "journey-subscribe-third-party",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-author-creation-0ad5b1432534",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-author-creation-0ad5b1432534",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-author-creation-0ad5b1432534",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-author-creation-24691ca224a3",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-author-creation-24691ca224a3",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-author-creation-24691ca224a3",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-author-creation-4b3b04265360",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "editorial-manuscript-delivery#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-author-creation-4b3b04265360",
+        "instanceId": "column-cloud-native",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "ref": "editorial-manuscript-delivery#register-column",
+        "values": {
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-author-creation-4b3b04265360",
+        "instanceId": "chapter-cn-01",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "ref": "editorial-manuscript-delivery#register-chapter-01",
+        "values": {
+          "chapter_code": "CN-01",
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-author-creation-4b3b04265360",
+        "instanceId": "chapter-cn-02",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "ref": "editorial-manuscript-delivery#register-chapter-02",
+        "values": {
+          "chapter_code": "CN-02",
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-author-creation-e9e119e0688f",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-author-creation-e9e119e0688f",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-author-creation-e9e119e0688f",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-column-proposal-24691ca224a3",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-column-proposal-24691ca224a3",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-column-proposal-24691ca224a3",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-column-proposal-b6a2538a47b4",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-column-proposal-b6a2538a47b4",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-column-proposal-b6a2538a47b4",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-content-subscription-1a9d32ba3c97",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-content-subscription-1a9d32ba3c97",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-content-subscription-1a9d32ba3c97",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-content-subscription-7a9541634335",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-content-subscription-7a9541634335",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-content-subscription-7a9541634335",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-editor-performance-8f69828a9eba",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "editorial-manuscript-delivery#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-editor-performance-8f69828a9eba",
+        "instanceId": "column-cloud-native",
+        "path": "/publishers/publisher-main/columns/column-cloud-native",
+        "ref": "editorial-manuscript-delivery#register-column",
+        "values": {
+          "id": "column-cloud-native",
+          "planned_chapters": 24,
+          "status": "published",
+          "title": "云原生工程实践"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-editor-performance-8f69828a9eba",
+        "instanceId": "chapter-cn-01",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-01",
+        "ref": "editorial-manuscript-delivery#register-chapter-01",
+        "values": {
+          "chapter_code": "CN-01",
+          "id": "chapter-cn-01",
+          "title": "第 1 讲：容器编排核心"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "editorial-manuscript-delivery#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-editor-performance-8f69828a9eba",
+        "instanceId": "chapter-cn-02",
+        "path": "/publishers/publisher-main/columns/column-cloud-native/chapters/chapter-cn-02",
+        "ref": "editorial-manuscript-delivery#register-chapter-02",
+        "values": {
+          "chapter_code": "CN-02",
+          "id": "chapter-cn-02",
+          "title": "第 2 讲：服务网格演进"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-prepaid-account-7a9541634335",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-prepaid-account-7a9541634335",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-prepaid-account-7a9541634335",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-publishing-b6a2538a47b4",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "author-proposal-channel#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-publishing-b6a2538a47b4",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "author-proposal-channel#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "author-proposal-channel#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-publishing-b6a2538a47b4",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "author-proposal-channel#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [],
+        "entityRef": "d1dfec0f-1d89-57cd-9799-61bd6e13c9e0",
+        "flowId": "read.context-third-party-payment-193227ea7f82",
+        "instanceId": "publisher-main",
+        "path": "/publishers/publisher-main",
+        "ref": "subscribe-core#register-publisher",
+        "values": {
+          "display_name": "内容平台",
+          "id": "publisher-main"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-publisher"
+        ],
+        "entityRef": "0e43e05e-5301-50e7-b5d0-71023d7ae18a",
+        "flowId": "read.context-third-party-payment-193227ea7f82",
+        "instanceId": "column-system-design",
+        "path": "/publishers/publisher-main/columns/column-system-design",
+        "ref": "subscribe-core#register-column",
+        "values": {
+          "id": "column-system-design",
+          "planned_chapters": 30,
+          "status": "published",
+          "title": "系统设计内功"
+        }
+      },
+      {
+        "captures": {},
+        "dependsOn": [
+          "subscribe-core#register-column"
+        ],
+        "entityRef": "1cf8db91-ce91-5b3e-9972-f491fb8b9e31",
+        "flowId": "read.context-third-party-payment-193227ea7f82",
+        "instanceId": "chapter-sd-01",
+        "path": "/publishers/publisher-main/columns/column-system-design/chapters/chapter-sd-01",
+        "ref": "subscribe-core#register-chapter",
+        "values": {
+          "chapter_code": "SD-01",
+          "id": "chapter-sd-01",
+          "title": "第 1 讲：业务建模起点"
+        }
+      }
+    ]
+  },
+  "kind": "ImplementationDomainResources",
+  "schemaVersion": 2,
+  "source": {
+    "kind": "publication",
+    "modelDigest": "sha256:70f5f741b615726b2ff7e0d73ca37e3aa33956794bffd48bcd2f3631ce8b147c",
+    "modelId": "column-subscription",
+    "planDigest": "sha256:b2c0c6fa585a40fbec44e9895b4fb6699043b91e813ee685fd3ad6f27a96a565",
+    "policyDigest": "sha256:4d6d16bf04cdf24f22c8346e6c9f910c0ef2f9b2ea80f26fe11673293cd50d23"
+  }
+}

@@ -43,7 +43,7 @@ script:post-response {
 }
 
 tests {
-  evidenceChecks.response(201, {"strongVersion":true,"location":true,"singleton":false,"required":["self"]});
+  evidenceChecks.response(201, {"strongVersion":true,"location":true,"previousEtag":"etag_135_7","singleton":false,"required":["self"]});
   evidenceChecks.value("$[\"title\"]", () => res.body?.title, () => "待删草稿", false);
 }
 

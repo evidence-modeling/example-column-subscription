@@ -12,7 +12,7 @@ get {
 
 headers {
   Content-Type: application/json
-  If-None-Match: {{conditional_etag}}
+  If-None-Match: {{conditional_etag_277_29}}
   Authorization: Bearer {{auth_primary_1a37999d21ce5dd0}}
   x-evidence-asof: {{asOf_24}}
 }
@@ -22,7 +22,7 @@ assert {
 }
 
 tests {
-  evidenceChecks.response(304, {"empty":true});
+  evidenceChecks.response(304, {"empty":true,"conditionalEtag":"conditional_etag_277_29"});
 }
 
 settings {
