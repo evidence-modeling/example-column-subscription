@@ -24,6 +24,8 @@ try {
       '--target',
       target,
       '--no-bail',
+      '--concurrency',
+      '1',
       '--json',
     ],
     {
@@ -177,6 +179,20 @@ try {
     return id;
   });
   assert.equal(new Set(columnIds).size, journeys.length);
+  const seed = suite.flows
+    .find(({ id }) => id === 'author-proposal-channel')
+    .domainSeeds.find(({ values }) => values.chapter_code === 'SD-01');
+  assert.ok(seed);
+  assert.equal(
+    (await fetch(`${target}/__reset`, { method: 'POST' })).status,
+    200,
+  );
+  const restored = await fetch(new URL(seed.path, target), { headers });
+  assert.equal(restored.status, 200);
+  const { _links: restoredLinks, ...seedValues } = await restored.json();
+  assert.deepEqual(seedValues, seed.values);
+  assert.equal(restoredLinks.self.href, seed.path);
+  assert.equal((await fetch(chapterUrl, { headers })).status, 404);
   console.log(`PASS: publishing → subscription (${journey.length} HTTP steps)`);
 } finally {
   await new Promise((resolve) => server.close(resolve));

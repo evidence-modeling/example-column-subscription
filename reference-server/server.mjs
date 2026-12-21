@@ -10,6 +10,7 @@ import {
 import {
   halType,
   httpSurface,
+  sendJson,
   sendProblem,
   serviceLink,
 } from '../../../tools/examples/hal-http.mjs';
@@ -17,7 +18,6 @@ import {
 const workspace = new URL('../', import.meta.url);
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`.evidence/${path}`, workspace), 'utf8'));
-const { domainResources } = read('acceptance/index/manifest.json');
 const { acceptance } = workspaceConfigSchema.parse(read('config.json'));
 const ownershipRejection = ownershipRejectionContract(
   acceptance.ownership.rejectionStatus,
@@ -25,19 +25,19 @@ const ownershipRejection = ownershipRejectionContract(
 const roles = readdirSync(new URL('.evidence/model/entities/', workspace))
   .filter((file) => file.startsWith('role-party--'))
   .map((file) => read(`model/entities/${file}`));
-const surface = httpSurface(fileURLToPath(workspace));
 export const publishing = roles.find(
   (role) => role.key === 'role.publisher-admin',
 ).contextRef;
+const surface = httpSurface(fileURLToPath(workspace), [publishing]);
 // Local test identities. The two roles share an owner within a slot.
 const actors = new Map();
 export const profiles = Object.fromEntries(
   ['primary', 'foreign'].map((owner) => [
     owner,
     Object.fromEntries(
-      roles.map(({ id, key }) => {
+      roles.map(({ id }) => {
         const token = `fixture-${owner}-${id}`;
-        actors.set(`Bearer ${token}`, { owner, role: key, id });
+        actors.set(`Bearer ${token}`, { owner, id });
         return [id, { token }];
       }),
     ),
@@ -53,17 +53,31 @@ const fields = {
   chapters: ['title', 'summary'],
 };
 const string = (value) => typeof value === 'string' && value.length > 0;
+const seeds = new Map(
+  surface.seeds.map(({ path, instanceId, values }) => {
+    if (
+      !path ||
+      path.split('/').at(-1) !== instanceId ||
+      values.id !== instanceId ||
+      !surface.routeFor('GET', path)
+    )
+      throw new Error(`Invalid publisher seed: ${path}`);
+    return [path, values];
+  }),
+);
 
 export function createReferenceServer() {
-  const records = new Map(
-    domainResources.seeds.map((seed) => [seed.path, seed.values]),
-  );
-  const owners = new Map(
-    domainResources.seeds.map(({ path }) => [
-      rootOf(path),
-      { revision: 1, owner: 'primary' },
-    ]),
-  );
+  const records = new Map();
+  const owners = new Map();
+  const reset = () => {
+    records.clear();
+    owners.clear();
+    for (const [path, values] of seeds) {
+      records.set(path, values);
+      owners.set(rootOf(path), { revision: 1, owner: 'primary' });
+    }
+  };
+  reset();
   const represent = (path, values, actor) => {
     const data = {
       ...values,
@@ -87,13 +101,19 @@ export function createReferenceServer() {
     const fail = (status, code, failedRuleRef) =>
       sendProblem(res, status, code, { failedRuleRef });
     try {
+      const path = req.url.split('?')[0];
+      if (path === '/__reset' && req.method === 'POST') {
+        reset();
+        return sendJson(res, 200, { ok: true });
+      }
       if (!surface.prepare(req, res)) return;
       const actor = actors.get(req.headers.authorization);
       if (!actor) return fail(401, 'auth.unauthenticated');
-      const path = req.url.split('?')[0];
       if (path === '/') return surface.root(res, actor.id);
-      if (!/^\/publishers(?:\/|$)/.test(path))
-        return fail(404, 'route.missing');
+      const method = req.method === 'HEAD' ? 'GET' : req.method;
+      const operation = surface.routeFor(method, path);
+      if (operation.roles.length && !operation.roles.includes(actor.id))
+        return fail(403, 'role.forbidden');
       const root = rootOf(path);
       const send = (status, body, etag, location) => {
         const headers = {
@@ -142,10 +162,6 @@ export function createReferenceServer() {
       const remove = req.method === 'DELETE';
       const kind = (create ? path : parentOf(path)).split('/').at(-1);
       const newRoot = path === '/publishers';
-      if (
-        actor.role !== (newRoot ? 'role.platform-ops' : 'role.publisher-admin')
-      )
-        return fail(403, 'role.forbidden');
       let input = {};
       if (!remove) {
         try {
@@ -219,7 +235,9 @@ export function createReferenceServer() {
         )
           return fail(409, 'invariant.violated', 'rule.column-has-chapter');
       }
-      const self = create ? `${path}/${candidate.id}` : path;
+      const self = create
+        ? surface.locationFor(operation, path, candidate.id)
+        : path;
       state.revision++;
       owners.set(rootOf(self), state);
       records.set(self, candidate);
