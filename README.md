@@ -1,5 +1,15 @@
 # 内容专栏订阅与多协议出版协作
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch column-subscription
+pnpm nx build cli
+```
+
 ## 业务背景
 
 围绕知识专栏出版，同一业务生态横跨“提案立项 -> 作者创作 -> 编辑考核 -> 读者订阅 -> 断更退赔”五大合约协作与领域服务：读者既可以委托第三方支付机构代付（39 元 / 3,900 分），也可以通过预付费账户扣款开通专栏；专栏立项前需通过选题提案与两篇样稿核准；作者签约后的预付款与章节交稿同时支撑版税抵扣与编辑周度核验；专栏断更时则同时闭合读者退款与作者违约赔付。
